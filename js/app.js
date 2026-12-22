@@ -3801,14 +3801,9 @@ function generateQuestions(tip, uso, title) {
 
     // ── GUÍAS Y ESTUDIOS ACADÉMICOS ──────────────────────────────
     'Mangavisión : [Guía del tebeo japonés]': [
-      '¿Por qué fue importante que apareciera una guía académica del manga en España en 1995? ¿Qué dice de la recepción del manga fuera de Japón?',
-      '¿Qué diferencias encuentras entre cómo se describía el manga en 1995 y cómo lo entendemos hoy?',
-      '¿Cómo utilizarías este libro como fuente histórica sobre la cultura pop y la edición en España?'
-    ],
-    'Manga : ritos y adivinaciones': [
-      '¿Qué diferencia hay entre este estuche de cartas y un estudio sobre religiosidad popular?',
-      '¿Qué imagen de Oriente transmite y con qué fin?',
-      '¿Cómo distinguirías una tradición documentada de un tópico comercial?'
+      '¿Qué dice este libro de la llegada del manga a España en los años noventa?',
+      '¿Qué diferencias hay entre cómo se describía el manga en 1995 y cómo se entiende hoy?',
+      '¿Cómo se usa un libro antiguo de divulgación como fuente histórica?'
     ],
     'Pokémon y feminismo : la gran revolución transmedia': [
       '¿Qué argumentos usa el autor para vincular Pokémon con el feminismo? ¿Estás de acuerdo?',
@@ -6957,7 +6952,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ══════════════════════════════════════════════════════════════
    BÚSQUEDA GLOBAL — v6.0
    Busca simultáneamente en:
-     · Catálogo (288 títulos)
+     · Catálogo (287 títulos)
      · Línea del tiempo (.card)
      · Itinerarios (.itin-card)
      · Situaciones de Aprendizaje (.sa-card)
@@ -8234,7 +8229,7 @@ AVISO EU AI Act: Eres un sistema de IA generativa. El docente debe revisar y val
     if (online) {
       _addMsg('assistant', '¡Hola! Soy el asistente pedagógico IA de la **Biblioteca del Campus del Obelisco**. Puedo ayudarte a encontrar títulos del fondo manga, diseñar actividades y conectar con el currículo LOMLOE.\n\n*Recuerda revisar cualquier contenido generado antes de llevarlo al aula.*');
     } else {
-      _addMsg('assistant', '📡 **Modo sin conexión** — Puedo consultar el catálogo local (288 títulos) aunque no tengo acceso a la IA generativa.\n\nPrueba preguntas como:\n• «Busco manga para secundaria»\n• «Títulos de ciencia y tecnología»\n• «Manga conectado con ODS 4»\n\n*Cuando recuperes la conexión, tendré acceso completo a las funciones de IA.*');
+      _addMsg('assistant', '📡 **Modo sin conexión** — Puedo consultar el catálogo local (287 títulos) aunque no tengo acceso a la IA generativa.\n\nPrueba preguntas como:\n• «Busco manga para secundaria»\n• «Títulos de ciencia y tecnología»\n• «Manga conectado con ODS 4»\n\n*Cuando recuperes la conexión, tendré acceso completo a las funciones de IA.*');
     }
 
     // Quick suggestions adaptadas al estado de red
@@ -9258,15 +9253,12 @@ document.addEventListener('DOMContentLoaded', initGlosarioPronunciador);
 const LECTURA_ALIAS = {
   // ── Títulos largos del catálogo → key de LECTURA_TITULOS ─────────
   'death note edicion integral'                                : 'Death Note',
-  'uzumaki espiral'                                            : 'Uzumaki',
   'nausicaa del valle del viento'                              : 'Nausicaä',
   'atelier of witch hat el atelier de sombreros de mago'       : 'Atelier of Witch Hat',
   'kota ven'                                                   : '¡Kota, ven!',
   'el raton de biblioteca'                                     : 'El ratón de biblioteca',
   'don quijote de la mancha el manga'                          : 'Don Quijote de la Mancha : el manga',
-  'monster kanzenban i'                                        : 'Monster',
   'antologia'                                                  : 'Antología de Tezuka',
-  'hokusai'                                                    : 'Hokusai (biografía)',
   'mundo perdido'                                              : 'Mundo perdido de Tatsumi',
   'norte sur'                                                  : 'Norte Sur',
   // ── Acceso desde vitrina (no cat-card) ────────────────────────────
@@ -9277,24 +9269,17 @@ const LECTURA_ALIAS = {
   'okinawa el viento habla'                                    : 'Okinawa',
   'tengo cancer terminal pero estoy bien una dibujante de manga erotico de 38 anos con cancer de colon': 'Tengo cáncer terminal, pero estoy bien',
   // ── Ediciones múltiples → misma ficha ────────────────────────────
-  'ayako 1'                                                    : 'Ayako',
-  'ayako 2'                                                    : 'Ayako',
-  'ayako 1'                                                    : 'Ayako',
-  'ayako 2'                                                    : 'Ayako',
   'regreso al mar'                                             : 'Regreso al mar.',
   'usagi yojimbo la coleccion fantagraphics'                   : 'Usagi Yojimbo',
   'usagi yojimbo saga'                                         : 'Usagi Yojimbo',
   'master keaton  re master'                                   : 'Master Keaton',
   'solanin integral'                                           : 'Solanin',
   'planetes integral'                                          : 'Planetes',
-  'el lobo solitario y su cachorro'                            : 'Lobo solitario y su cachorro',
   'devorar la tierra'                                          : 'Devorar la tierra',
   'la pequena forastera siuil a run'                           : 'La pequeña forastera',
-  'la hora del te de la pequena forastera'                     : 'La pequeña forastera',
   'romeo y julieta'                                            : 'Romeo y Julieta.',
   'team medical dragon'                                        : 'Team Medical Dragon',
   'ikigami comunicado de muerte'                               : 'Ikigami',
-  'the ghost in the shell'                                     : 'Ghost in the Shell',
   // ── Adaptaciones manga de textos filosóficos → ficha del original ─
   'la metamorfosis el manga'                                   : 'La metamorfosis',
   'hamlet'                                                     : 'Hamlet',
@@ -9336,6 +9321,250 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'Manga : the Citi exhibition': {
+    lomloe: ['CCEC', 'CCL', 'CP'],
+    nota_docente: 'Catálogo en inglés de la exposición del Museo Británico (mayo-agosto de 2019), editado por Nicole Rousmaniere y Ryoko Matsuba. Reúne ensayos, entrevistas y reproducciones. Fuente secundaria sólida, con una selección hecha desde el museo y con las editoriales: leer junto con reseñas críticas. Exige un nivel medio-alto de inglés.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Por qué expone cómics un museo?', '¿Qué se pierde al colgar una página en la pared?'],
+      durante: ['¿Qué autores y géneros se han elegido?', '¿Cómo se explica la historia del manga?', '¿Quién habla en las entrevistas?'],
+      despues: ['Resume en español un apartado breve.', 'Diseña una sala de exposición con cinco obras del fondo.', 'Compara el catálogo con una reseña de la exposición.'],
+      visual: '¿Cómo se presentan los originales?',
+    }}
+  },
+  'En este rincón del mundo': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Fumiyo Kouno narra la vida de Suzu, que en 1944 se casa y se traslada de Hiroshima a Kure, ciudad con un gran puerto militar. Escasez, bombardeos y, al final, la bomba atómica. Muerte de una niña y mutilación. Muestra el sufrimiento civil japonés; completar con la responsabilidad de Japón en la guerra de Asia.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué ocurrió en Hiroshima el 6 de agosto de 1945?', '¿Cómo se vive una guerra lejos del frente?'],
+      durante: ['¿Qué tareas ocupan el día de Suzu?', '¿Cuándo entra la guerra en la casa?', '¿Qué significa para ella dibujar?'],
+      despues: ['Haz un calendario con los hechos de la obra y los de la guerra.', 'Compárala con Una mujer y la guerra: ¿cómo vive cada protagonista los bombardeos?', 'Debate: ¿puede una víctima formar parte de un país agresor?'],
+      visual: '¿Cómo cambia el dibujo tras la herida de Suzu?',
+    }}
+  },
+  'Nana': {
+    lomloe: ['CPSAA', 'CCL', 'CC'],
+    nota_docente: 'Ai Yazawa publica Nana desde 2000; la serie está interrumpida desde 2009 por la enfermedad de la autora. Dos jóvenes con el mismo nombre comparten piso en Tokio. Trata la dependencia afectiva, el sexo, las drogas y la violencia en la pareja. Avisar de que no tiene final. No pedir experiencias personales.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cambia al irse a vivir a otra ciudad?', '¿Qué diferencia hay entre querer y necesitar?'],
+      durante: ['¿Qué busca cada Nana en Tokio?', '¿Qué señales de dependencia aparecen?', '¿Quién cuenta la historia y desde cuándo?'],
+      despues: ['Analiza una relación de la obra: ¿hay igualdad?', 'Escribe una posible última página.', 'Debate: ¿necesita un final una buena historia?'],
+      visual: '¿Qué dice la ropa de cada personaje?',
+    }}
+  },
+  'Pokémon y feminismo : la gran revolución transmedia': {
+    lomloe: ['CC', 'CD', 'CCL'],
+    nota_docente: 'Ensayo divulgativo de Héctor Hierro en dos volúmenes (Héroes de Papel, 2022 y 2023), no un estudio académico revisado por pares. Defiende que Pokémon ha sido una franquicia avanzada en representación. Su tono es entusiasta: sirve para practicar la lectura crítica de una tesis y sus pruebas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué significa «transmedia»?', '¿Qué personajes femeninos recuerdas de los videojuegos?'],
+      durante: ['¿Qué tesis defiende el autor?', '¿Qué ejemplos usa y cuáles podría estar olvidando?', '¿Dónde opina y dónde demuestra?'],
+      despues: ['Busca un contraejemplo a una de sus afirmaciones.', 'Compara el libro con un artículo académico sobre videojuegos y género.', 'Debate: ¿puede una marca comercial ser feminista?'],
+      visual: '¿Cómo ha cambiado el diseño de las entrenadoras?',
+    }}
+  },
+  'Ataque a los titanes': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Hajime Isayama la publicó entre 2009 y 2021. La humanidad vive tras unas murallas, amenazada por titanes; más tarde se revela que son personas transformadas. Su uso de guetos y brazaletes ha generado una polémica: unos la leen como crítica del fascismo y otros, como ambigua ante él. Trabajar las dos lecturas. Violencia extrema. Contiene revelaciones de la trama.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo se fabrica un enemigo?', '¿Qué recuerdan unas murallas?'],
+      durante: ['¿Quién decide qué se puede saber dentro de las murallas?', '¿Cuándo cambia tu opinión sobre un personaje?', '¿Qué símbolos históricos reconoces?'],
+      despues: ['Resume un artículo que critique la obra y otro que la defienda.', 'Investiga qué fue un gueto y compara con prudencia.', 'Debate: ¿muestra la obra el odio o lo justifica?'],
+      visual: '¿Qué efecto tiene la escala de los titanes?',
+    }}
+  },
+  'Buda': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Vida muy novelada de Siddhartha por Osamu Tezuka (1972-1983), en cinco tomos de Planeta. Personajes como Tatta o Chapra son inventados y hay humor y anacronismos. Útil para hablar de las castas y de la ética budista, junto con una fuente sobre el budismo. Desnudos, violencia y muertes de niños.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes del budismo?', '¿Qué es una casta?'],
+      durante: ['¿Qué personajes sufren por su nacimiento?', '¿Qué lleva a Siddhartha a dejar su palacio?', '¿Dónde usa Tezuka el humor?'],
+      despues: ['Separa en dos columnas lo que cuenta la tradición y lo que añade Tezuka.', 'Compara la idea budista del sufrimiento con la de los estoicos.', 'Debate: ¿se puede contar una vida sagrada con humor?'],
+      visual: '¿Cómo se relacionan los paisajes con el estado de los personajes?',
+    }}
+  },
+  'Uzumaki : espiral': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Edición integral de Planeta (2017) de la obra de Junji Ito (1998-1999). En el pueblo de Kurouzu, las espirales obsesionan y deforman a la gente; lo cuentan los adolescentes Kirie y Shuichi. Horror corporal muy explícito y muertes, algunas por suicidio: seleccionar páginas y avisar antes.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Dónde ves espirales a tu alrededor?', '¿Por qué da miedo algo cotidiano?'],
+      durante: ['¿Cuándo deja de ser normal la espiral?', '¿Por qué no se marcha Kirie?', '¿Qué escenas inquietan sin mostrar violencia?'],
+      despues: ['Localiza las espirales ocultas en una página.', 'Compara el miedo en Uzumaki y en un relato de Lovecraft.', 'Diseña una página de terror a partir de una forma geométrica.'],
+      visual: '¿Cómo guía la espiral la mirada por la página?',
+    }}
+  },
+  'En la vida real': {
+    lomloe: ['CC', 'CD', 'CCL'],
+    nota_docente: 'Novela gráfica estadounidense, no manga: guion de Cory Doctorow y dibujo de Jen Wang (Sapristi, 2015). Anda juega en línea y descubre que Raymond, un chico chino, trabaja recogiendo objetos del juego para venderlos. Recomendada a partir de 12 años por Kirkus. Conviene discutir también la mirada de Anda, que intenta «salvar» a Raymond.',
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿A qué juegas en línea y con quién?', '¿Qué harías si alguien te pagara por jugar?'], durante: ['¿Qué le gusta a Anda del juego?', '¿Quién es Raymond?', '¿Qué hace cambiar de opinión a Anda?'], despues: ['Haz una lista de normas para jugar en línea con respeto y seguridad.', 'Explica con un ejemplo qué es un trabajo digno.'], visual: '¿Cómo es Anda dentro y fuera del juego?' }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se compra y se vende dentro de un videojuego?', '¿Quién decide qué es hacer trampa?'],
+      durante: ['¿Qué cree Anda al principio y qué descubre?', '¿Qué riesgos corre Raymond?', '¿Qué consecuencias tiene la ayuda de Anda?'],
+      despues: ['Investiga qué son los gold farmers con dos fuentes distintas.', 'Reescribe una escena desde el punto de vista de Raymond.', 'Debate: ¿qué responsabilidad tienen los jugadores?'],
+      visual: '¿Qué diferencia hay entre los colores del juego y los de la vida diaria?',
+    }}
+  },
+  'Hokusai manga': {
+    lomloe: ['CCEC', 'CCL'],
+    nota_docente: 'Edición íntegra en dos tomos de Satori (2023), con comentarios de David Almazán, de los quince volúmenes publicados entre 1814 y 1878. Son repertorios de imágenes, no relatos. La palabra «manga» ya existía y no significaba lo mismo que hoy: evitar la idea de una línea directa entre estos cuadernos y el cómic actual.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Para qué sirve un cuaderno de bocetos?', '¿Qué significa hoy la palabra «manga»?'],
+      durante: ['¿Qué temas aparecen?', '¿Dónde hay humor?', '¿Qué parece copiado del natural y qué imaginado?'],
+      despues: ['Elige una página y clasifica sus figuras.', 'Dibuja durante una semana gestos de personas que veas.', 'Explica por qué este libro no es un cómic.'],
+      visual: '¿Cómo se sugiere el movimiento con pocas líneas?',
+    }}
+  },
+  'Hokusai': {
+    lomloe: ['CCEC', 'CCL', 'CPSAA'],
+    nota_docente: 'Biografía novelada de Katsushika Hokusai (1760-1849) por Shotaro Ishinomori, en la edición de Panini. Los capítulos no siguen un orden lineal y combinan datos e invención. Cambió muchas veces de nombre y de casa. Puede contener escenas eróticas: revisar antes.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Conoces La gran ola? ¿Qué se ve en ella?', '¿Por qué cambiaría de nombre un artista?'],
+      durante: ['¿Qué impulsa a Hokusai a seguir dibujando?', '¿Cómo trata a su familia y a sus discípulos?', '¿Qué escenas parecen inventadas?'],
+      despues: ['Ordena los episodios en una línea del tiempo.', 'Compara la vida narrada con una ficha de museo.', 'Compárala con Miss Hokusai: ¿qué cambia al mirar desde su hija?'],
+      visual: '¿Cómo integra Ishinomori obras de Hokusai en las viñetas?',
+    }}
+  },
+  'El Lobo solitario y su cachorro': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima (1970-1976), en veinte tomos de Planeta. A finales del siglo XVII, Ogami Itto, ejecutor del sogún, cae en una trampa del clan Yagyu y recorre el país como asesino a sueldo con su hijo Daigoro. Violencia extrema, también sexual. El «código samurái» es en buena parte una idealización posterior.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué función tenían los samuráis en tiempo de paz?', '¿Es justa la venganza?'],
+      durante: ['¿Qué perdió Ogami y qué busca?', '¿Qué ve y qué entiende Daigoro?', '¿A quién acepta matar y a quién no?'],
+      despues: ['Compara la obra con Asa, el ejecutor, de los mismos autores.', 'Investiga cuándo se escribió Bushido, de Inazo Nitobe.', 'Debate: ¿puede educarse a un niño en la violencia?'],
+      visual: '¿Cómo se representa el movimiento de la espada?',
+    }}
+  },
+  'Pluto': {
+    lomloe: ['CCL', 'CC', 'STEM'],
+    nota_docente: 'Naoki Urasawa y Takashi Nagasaki reescriben un episodio de Astroboy, de Tezuka, como historia de detectives. Gesicht, inspector robot de Europol, investiga la destrucción de los siete robots más avanzados del mundo, entre los que está él. Ocho tomos. La guerra de fondo recuerda a la de Irak. Violencia.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre simular una emoción y sentirla?', '¿Quién es Astroboy?'],
+      durante: ['¿Qué recuerdos ocultan a Gesicht?', '¿Cómo influye la guerra en los robots?', '¿Qué distingue a un robot de una persona en la obra?'],
+      despues: ['Explica la prueba de Turing y la crítica de John Searle.', 'Compara a Atom en Pluto y en el original de Tezuka.', 'Debate: ¿puede el odio programarse?'],
+      visual: '¿Cómo se dibuja un rostro que apenas expresa nada?',
+    }}
+  },
+  'Vinland Saga': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Makoto Yukimura se inspira en las sagas islandesas y en Thorfinn Karlsefni, viajero del siglo XI. La serie terminó en 2025, con 29 tomos. Empieza como venganza y se convierte en una reflexión sobre la esclavitud y la renuncia a la violencia. Combates muy explícitos, sobre todo al principio.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de los vikingos y de dónde procede esa idea?', '¿Es valiente quien se niega a luchar?'],
+      durante: ['¿Qué siente Thorfinn por Askeladd?', '¿Qué aprende sobre la guerra?', '¿Cómo viven los esclavos?'],
+      despues: ['Sitúa en un mapa Islandia, Inglaterra y Terranova.', 'Compara un personaje con lo que cuentan las sagas.', 'Debate: ¿se puede fundar un país sin violencia?'],
+      visual: '¿Cómo cambia el dibujo del rostro de Thorfinn?',
+    }}
+  },
+  'Fénix': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Tezuka trabajó en esta serie durante décadas y la dejó inconclusa al morir en 1989. Cada arco se entiende por separado y alterna el pasado remoto y el futuro. La edición completa de Planeta tiene doce tomos: comprobar cuáles hay en el fondo. Mezcla historia, mito y ciencia ficción; no sirve como fuente sobre el Japón antiguo.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué representa el ave fénix en otras culturas?', '¿Querrías vivir para siempre?'],
+      durante: ['¿Quién busca la inmortalidad y para qué?', '¿Qué personajes parecen repetirse?', '¿Qué relación hay entre pasado y futuro?'],
+      despues: ['Haz una línea del tiempo con los arcos leídos.', 'Compara un episodio antiguo con lo que se sabe de esa época.', 'Debate: ¿da sentido a la vida saber que termina?'],
+      visual: '¿Cómo rompe Tezuka la forma habitual de la página?',
+    }}
+  },
+  'Akira': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Katsuhiro Otomo publicó Akira entre 1982 y 1990. En el manga, una explosión destruye Tokio en 1982 y la acción ocurre en Neo-Tokio en 2019; la película de 1988 cambia esa primera fecha. Los Juegos de 2020 son una coincidencia, no una predicción. Tagsold (2023) lee la obra desde los Juegos de 1964 y 2020. Violencia y drogas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué temores había durante la Guerra Fría?', '¿Qué significaron para Japón los Juegos de 1964?'],
+      durante: ['¿Quién manda en Neo-Tokio?', '¿Qué efecto tiene el poder en Tetsuo?', '¿Cómo se trata a los niños del proyecto?'],
+      despues: ['Compara un mismo episodio en el manga y en la película.', 'Explica por qué una coincidencia no es una profecía.', 'Debate: ¿puede justificarse un experimento por la seguridad de todos?'],
+      visual: '¿Cómo consiguen las viñetas la sensación de velocidad?',
+    }}
+  },
+  'The ghost in the shell': {
+    lomloe: ['STEM', 'CCL', 'CD'],
+    nota_docente: 'Manga de Masamune Shirow (1989-1991) sobre Motoko Kusanagi, agente cíborg de la Sección 9, y un enemigo conocido como el Titiritero. Más denso y humorístico que la película de 1995. La edición de Planeta de 2017 prescinde de algunas escenas explícitas; comprobar el ejemplar. Contenido sexual y violencia.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué partes de ti podrían sustituirse sin que dejaras de ser tú?', '¿Qué es un cíborg?'],
+      durante: ['¿Qué significa «ghost» en la obra?', '¿Qué reclama el Titiritero?', '¿Quién controla la tecnología?'],
+      despues: ['Aplica el problema del barco de Teseo a Kusanagi.', 'Compara una escena con la película de Mamoru Oshii.', 'Debate: ¿cómo sabríamos que una máquina es consciente?'],
+      visual: '¿Cómo se representa la red?',
+    }}
+  },
+  'Ayako. 2': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Segundo tomo y desenlace. Ayako crece encerrada y sale a un mundo que no conoce, mientras el país se enriquece. Abuso, incesto y sexualidad: mismas cautelas que en el primer tomo. No usarla como caso clínico ni compararla con víctimas reales.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué recuerdas del primer tomo?', '¿Qué cambió en Japón entre 1950 y 1970?'],
+      durante: ['¿Cómo mira Ayako el mundo exterior?', '¿Quién reconoce lo que hizo?', '¿Qué ha pasado con cada hermano?'],
+      despues: ['Compara la evolución del país con la de la familia.', 'Escribe la carta que Ayako podría enviar a su familia.', 'Debate: ¿es posible reparar un daño así?'],
+      visual: '¿Qué papel tienen la luz y la oscuridad?',
+    }}
+  },
+  'Ayako. 1': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Primer tomo de dos. En la posguerra, los Tenge, terratenientes en decadencia, encierran a la pequeña Ayako en un sótano para ocultar los crímenes y el incesto de los adultos. Tezuka la publicó entre 1972 y 1973. Abuso, incesto y asesinato: lectura previa imprescindible y aviso al grupo. No pedir experiencias personales.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué supuso la reforma agraria en el Japón de 1946?', '¿Qué hace una familia para proteger su apellido?'],
+      durante: ['¿Qué ha visto Ayako y por qué molesta?', '¿Quién decide encerrarla y quién calla?', '¿Qué papel tiene la ocupación estadounidense?'],
+      despues: ['Haz un árbol de la familia y anota qué oculta cada uno.', 'Investiga la ocupación de Japón (1945-1952).', 'Debate: ¿es culpable quien sabe y no actúa?'],
+      visual: '¿Cómo se dibuja la casa familiar?',
+    }}
+  },
+  'Vagabond': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Takehiko Inoue adapta con libertad la novela Musashi, de Eiji Yoshikawa (1935). Empieza en 1600, tras la batalla de Sekigahara. No es una biografía: del Miyamoto Musashi histórico se sabe poco y la leyenda pesa mucho. Son 37 tomos; la serie está en pausa desde 2015. Violencia muy gráfica y contenido sexual.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cambió en Japón después de 1600?', '¿Qué diferencia hay entre una biografía y una leyenda?'],
+      durante: ['¿Qué busca Takezo al principio y qué busca después?', '¿Qué cuentan las páginas sin texto?', '¿Qué precio tiene ser el mejor?'],
+      despues: ['Compara un episodio con lo que dice una enciclopedia sobre Musashi.', 'Analiza una página en la que el ritmo se detenga.', 'Debate: ¿embellece la obra la violencia?'],
+      visual: '¿Qué diferencia hay entre el trazo de pluma y el de pincel?',
+    }}
+  },
+  'Monster : [Kanzenban I]': {
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'Primer tomo de nueve de la edición kanzenban (Planeta, 2009). En Düsseldorf, en 1986, el neurocirujano Kenzo Tenma desobedece a su hospital y opera a un niño, Johan, antes que a un político. Años después descubre que el niño es un asesino. Violencia y experimentos con menores. Obtuvo el Gran Premio Osamu Tezuka en 1999.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Vale lo mismo la vida de cualquier paciente?', '¿Qué era la Alemania dividida?'],
+      durante: ['¿Qué arriesga Tenma al operar al niño?', '¿Cuándo empieza a cambiar su vida?', '¿Qué sabe el lector que Tenma ignora?'],
+      despues: ['Resume las posturas de Max Weber sobre convicción y responsabilidad.', 'Escribe la decisión de Tenma como un caso para un comité de ética.', 'Debate: ¿es responsable de lo que hace después el paciente al que salvó?'],
+      visual: '¿Cómo se crea la tensión sin mostrar violencia?',
+    }}
+  },
+  'Mangavisión : [Guía del tebeo japonés]': {
+    lomloe: ['CCL', 'CCEC', 'CD'],
+    nota_docente: 'Ensayo divulgativo de Santiago García, firmado con el seudónimo de Trajano Bermúdez (Glénat, 1995). Recorre la historia del manga e incluye un repertorio de autores. Hoy es también una fuente histórica: muestra qué se sabía y qué se publicaba en España en los años noventa. Contrastar sus datos con estudios posteriores.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué manga se leía en España hacia 1995?', '¿Cómo envejece un libro de divulgación?'],
+      durante: ['¿Qué autores destaca y cuáles faltan?', '¿Con qué criterios ordena la historia?', '¿Qué términos usa para hablar del manga?'],
+      despues: ['Compara un capítulo con una historia del manga reciente.', 'Haz una lista de tres datos que habría que actualizar.', 'Entrevista a alguien que leyera manga en los noventa.'],
+      visual: '¿Qué imágenes elige para presentar el manga?',
+    }}
+  },
+  'La hora del té de la pequeña forastera': {
+    lomloe: ['CPSAA', 'CCL', 'CCEC'],
+    nota_docente: 'Relato ilustrado de 32 páginas que complementa La pequeña forastera: una tarde cualquiera, Shiva y el doctor preparan el té. Puede leerse solo, sin conocer la serie. En Primaria, propuesto para el tercer ciclo. No es necesario contar la trama del manga principal, que trata la muerte y la maldición.',
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué es un relato complementario de una serie?', '¿Pueden cuidarse dos seres muy distintos?'], durante: ['¿Qué rutina comparten?', '¿Qué distancia guardan y cómo se nota?', '¿Qué cuenta cada ilustración?'], despues: ['Compara este relato con un capítulo de La pequeña forastera.', 'Escribe una escena cotidiana entre dos personajes muy distintos.'], visual: '¿Cómo se usa el contraste entre blanco y negro?' }, primaria: {
+      label: 'Primaria',
+      antes: ['¿Qué haces en casa para cuidar a alguien?', '¿Cómo es una tarde tranquila para ti?'],
+      durante: ['¿Qué prepara cada uno?', '¿Cómo se ayudan?', '¿Qué muestran los dibujos que no dice el texto?'],
+      despues: ['Dibuja una merienda con alguien a quien quieres.', 'Escribe los pasos para preparar algo sencillo.'],
+      visual: '¿En qué se diferencian los dos personajes?',
+    }}
+  },
   'El morador de las tinieblas': {
     lomloe: ['CCL', 'CCEC'],
     nota_docente: 'Incluye dos adaptaciones: Dagón y El morador de las tinieblas. En la segunda, Robert Blake se obsesiona con una iglesia abandonada de Federal Hill. El personaje es un guiño a Robert Bloch, escritor amigo de Lovecraft. Terror, ocultismo y muerte. Lovecraft expresó ideas racistas que afloran en su obra: nombrarlas y analizarlas.',
@@ -10018,17 +10247,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cambia el dibujo según el género del relato?',
     }}
   },
-  'Manga : ritos y adivinaciones': {
-    lomloe: ['CC', 'CCL', 'CD'],
-    nota_docente: 'No es un manga ni un estudio académico: es un estuche de cartas de adivinación con un manual de 96 páginas, publicado por Libsa. La adivinación no tiene respaldo científico. Solo tiene interés como objeto de cultura popular: cómo un producto usa la imagen del manga y una idea vaga de «espiritualidad oriental» para vender.',
-    niveles: { universidad: {
-      label: 'Universidad',
-      antes: ['¿Qué sabes del origen del tarot?', '¿Qué imágenes asocia la publicidad con Oriente?'],
-      durante: ['¿Qué promete el texto del estuche? ¿Aporta alguna prueba?', '¿Qué rasgos del dibujo se identifican como manga?', '¿Qué elementos japoneses son reales y cuáles son un tópico?'],
-      despues: ['Analiza el estuche con el concepto de orientalismo de Edward Said.', 'Explica qué es el efecto Forer y diseña una prueba sencilla para mostrarlo.', 'Debate: ¿debe una biblioteca universitaria conservar obras de este tipo? ¿Con qué criterio?'],
-      visual: '¿Qué convenciones gráficas del manga adoptan las cartas?',
-    }}
-  },
   'Santuario': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Guion de Sho Fumimura y dibujo de Ryoichi Ikegami (1990-1995). Akira Hojo y Chiaki Asami sobrevivieron de niños a los campos de los Jemeres Rojos en Camboya. De vuelta en Japón, uno asciende en la yakuza y el otro en la política para cambiar el país. Obra para adultos por su violencia y sus escenas sexuales; atender a cómo se representa a las mujeres. Reservada al profesorado o a fragmentos.',
@@ -10471,28 +10689,6 @@ const LECTURA_TITULOS = {
   // ── Bachillerato ──────────────────────────────────────────────
 
 
-  'Uzumaki': {
-    lomloe: ['CCL', 'CCEC', 'CD'],
-    nota_docente: 'Usar páginas seleccionadas (primeros capítulos, sin los más perturbadores). La espiral como motivo gráfico omnipresente es un caso de estudio magistral sobre cómo el lenguaje visual construye significado. Avisar al alumnado del tono perturbador antes de la lectura.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la "elipsis narrativa"? ¿Cómo funciona en la literatura y en el cine?',
-          'Lee el concepto de "sublime" en Burke o Kant. ¿Puede el horror visual ser sublime?',
-        ],
-        durante: [
-          'Analiza el papel del espacio entre viñetas (la calle): ¿qué ocurre en los espacios vacíos de Uzumaki que no se muestra?',
-          '¿Cómo usa Ito el "fuera de campo" (lo que no se ve) para generar más tensión que lo que sí se muestra?',
-        ],
-        despues: [
-          'Compara la técnica narrativa de Uzumaki con un relato de Poe o Lovecraft: recursos de suspense, tempo narrativo y uso del lenguaje.',
-          'Redacta un análisis de comunicación multimodal de una página de Uzumaki: identifica los sistemas semióticos presentes (imagen, texto, onomatopeya, espacio) y su interacción.',
-        ],
-        visual: 'Realiza un análisis de composición de una doble página: eje horizontal/vertical, distribución del peso visual, dirección de lectura y uso del contraste tonal.',
-      },
-    },
-  },
 
   'Nausicaä': {
     lomloe: ['STEM', 'CC', 'CCL', 'CCEC'],
@@ -10601,138 +10797,9 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Vagabond': {
-    lomloe: ['CCL', 'CCEC', 'CC', 'CPSAA'],
-    nota_docente: 'Basado en el legendario samurái Miyamoto Musashi (1584–1645). Las páginas de contemplación y silencio son materiales únicos para trabajar la elipsis narrativa. El nivel de detalle histórico (arquitectura, vestimenta, armamento del período Edo) es extraordinario.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué sabes del Japón feudal? ¿En qué se diferencia del feudalismo europeo?',
-          '"El más fuerte" y "el mejor" no son siempre la misma cosa. ¿Conoces casos reales o ficticios que ilustren esa diferencia?',
-          'El bushido es el código ético del samurái. ¿Qué principios lo componen? ¿Tiene equivalentes en otras culturas?',
-        ],
-        durante: [
-          '¿Cómo evoluciona Takezo/Musashi a lo largo de los primeros volúmenes? ¿Qué provoca cada cambio?',
-          'Identifica tres páginas donde el silencio visual comunica más que el texto. ¿Qué dice el silencio en cada caso?',
-          '¿Cómo usa Inoue el espacio (interior/exterior, ciudad/naturaleza) para reflejar el estado mental de Musashi?',
-        ],
-        despues: [
-          'Compara la representación del samurái en Vagabond con la de otros medios (cine de Kurosawa, videojuegos). ¿Qué diferencia la versión de Inoue?',
-          'Conecta con Historia: ¿qué período histórico japonés retrata la obra? ¿Qué estaba pasando en Europa al mismo tiempo?',
-        ],
-        visual: 'Elige una página de combate y una de contemplación. Analiza la diferencia en densidad visual, uso del negro y del blanco, y ritmo de viñetas. ¿Qué emociones genera cada tipo de página?',
-      },
-      universidad: {
-        label: 'Universidad',
-        antes: [
-          'Lee el prólogo de "El libro de los cinco anillos" de Miyamoto Musashi. ¿Qué relación tiene con la representación que hace Inoue?',
-        ],
-        durante: [
-          'Analiza la representación de la violencia en Vagabond: ¿cómo evita Inoue la estetización gratuita sin renunciar al realismo?',
-          '¿Qué dice la obra sobre la relación entre arte (el trazo del pincel) y combate (el trazo de la espada)? ¿Es una analogía consistente?',
-        ],
-        despues: [
-          'Redacta un análisis de la obra desde la perspectiva de los estudios culturales japoneses: qué dice sobre la memoria histórica del bushido en el Japón contemporáneo.',
-          '¿Cómo se inscribe Vagabond en la tradición del jidaigeki (drama histórico)? ¿Qué hereda y qué subvierte?',
-        ],
-        visual: 'Analiza el estilo visual de Inoue en Vagabond: ¿cómo usa el trazo, el ritmo y la composición para convertir el combate en reflexión interior?',
-      },
-    },
-  },
 
-  'Akira': {
-    lomloe: ['CC', 'CCL', 'STEM', 'CCEC'],
-    nota_docente: 'La ansiedad nuclear postHiroshima y los Juegos Olímpicos de Tokio prefigurados 38 años antes de 2020. Conectar con fuentes históricas sobre la bomba atómica y con el debate actual sobre energía nuclear. Otomo revolucionó la puesta en página; usar como material de estudio de narrativa visual avanzada.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue Hiroshima y Nagasaki? ¿Cómo afectó al imaginario cultural japonés del siglo XX?',
-          'Akira se publicó a partir de 1982, durante la Guerra Fría. ¿Qué miedos globales existían entonces? ¿Cuáles persisten hoy?',
-          '¿Qué es el cyberpunk? ¿Qué visión del futuro propone?',
-        ],
-        durante: [
-          'Tetsuo adquiere un poder que no puede controlar. ¿Qué metáfora sugiere eso sobre la energía nuclear o la tecnología en general?',
-          '¿Cómo representa Otomo el Estado y las instituciones (ejército, científicos, gobierno)? ¿Qué relación tienen con el ciudadano?',
-          'Fíjate en las composiciones de página: ¿cuándo usa Otomo páginas de una sola viñeta? ¿Qué efecto produce?',
-        ],
-        despues: [
-          'Neo-Tokio 2019 se parece y se diferencia del Tokio real de 2019/2020. Investiga qué predijo Otomo con precisión y qué no.',
-          'Conecta con Historia: ¿en qué sentido Akira es un documento sobre el trauma nuclear japonés? ¿Qué dice que los libros de texto no dicen?',
-          'Debate: ¿puede la ciencia ficción funcionar como crítica política más eficaz que el ensayo? Argumenta con Akira como ejemplo.',
-        ],
-        visual: 'Analiza la famosa apertura de la película de 1988 (disponible en YouTube) y compárala con las páginas equivalentes del manga. ¿Qué pierde y qué gana cada medio?',
-      },
-    },
-  },
 
-  'Pluto': {
-    lomloe: ['CCL', 'CPSAA', 'STEM', 'CC'],
-    nota_docente: 'Reinterpretación de Astroboy como thriller filosófico. Conectar con el test de Turing (1950) y el argumento del cuarto chino de Searle (1980) antes de la lectura. Urasawa convierte preguntas filosóficas abstractas en emoción narrativa accesible.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué hace humano a un ser humano? ¿Puede una máquina ser humana si siente, razona y sufre?',
-          '¿Conoces el test de Turing? ¿Qué demuestra y qué no demuestra?',
-          '¿Tienen derechos los animales? ¿Por qué? ¿Aplicaría eso a un robot que sufre?',
-        ],
-        durante: [
-          '¿En qué momento sientes empatía por un personaje robótico de la obra? ¿Qué provoca esa empatía?',
-          'Atom (Astroboy) tiene órdenes de no matar. Pero en determinadas situaciones eso entra en conflicto con salvar vidas. ¿Cómo lo resuelve? ¿Es una solución satisfactoria éticamente?',
-          'Identifica tres momentos donde Urasawa plantea preguntas filosóficas sin responderlas explícitamente.',
-        ],
-        despues: [
-          'Aplica el argumento del cuarto chino de Searle a uno de los robots de Pluto. ¿Lo refuta o lo confirma?',
-          'Conecta con el debate actual sobre IA: ¿qué preguntas de Pluto son ahora urgentes y reales?',
-          'Redacta un ensayo filosófico (400 palabras): ¿debería el robot Atom tener derechos? Argumenta desde el utilitarismo y desde el deontologismo.',
-        ],
-        visual: 'Compara el diseño visual de Atom en Astroboy original (Tezuka) y en Pluto (Urasawa). ¿Qué cambios hace Urasawa y qué dicen esos cambios sobre su interpretación del personaje?',
-      },
-      universidad: {
-        label: 'Universidad',
-        antes: [
-          'Lee "Minds, Brains, and Programs" de Searle (1980), extracto. ¿Cómo dialoga Pluto con ese argumento?',
-        ],
-        durante: [
-          'Analiza la estructura de thriller en Pluto: ¿cómo usa Urasawa el suspense para mantener vivas preguntas filosóficas que en un ensayo serían abstractas?',
-          '¿Qué modelo de subjetividad propone la obra? ¿Es compatible con el funcionalismo de Putnam o con el eliminativismo de Churchland?',
-        ],
-        despues: [
-          'Redacta un ensayo sobre la representación de la conciencia artificial en Pluto usando marcos teóricos de filosofía de la mente contemporánea.',
-          '¿En qué sentido Pluto anticipa debates actuales sobre ética de la IA (EU AI Act, directrices OCDE)? Señala tres conexiones concretas.',
-        ],
-        visual: 'Analiza la iconografía visual del "llanto de un robot" en la obra: ¿qué decisiones gráficas toma Urasawa para hacer creíble emocionalmente algo que el texto podría simplemente declarar?',
-      },
-    },
-  },
 
-  'Buda': {
-    lomloe: ['CCL', 'CC', 'CCEC', 'CPSAA'],
-    nota_docente: 'La búsqueda espiritual de Siddharta narrada por Tezuka con considerable libertad artística. Advertir al alumnado que Tezuka toma libertades históricas significativas. Útil como punto de entrada a la ética budista y la filosofía oriental comparada con la occidental.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué sabes del budismo? ¿En qué se diferencia de las religiones monoteístas?',
-          '¿Qué es el sufrimiento para ti? ¿Crees que se puede eliminar o solo reducir?',
-          'Siddharta nació en el siglo VI a.C. en lo que hoy es Nepal. ¿Qué estaba pasando en el resto del mundo entonces (Grecia, Persia, Israel)?',
-        ],
-        durante: [
-          '¿Cómo representa Tezuka la estructura social de la India antigua (sistema de castas)? ¿Qué posición moral toma la obra?',
-          'El Buda de Tezuka a veces duda, se equivoca, ríe. ¿Qué efecto produce humanizar así a una figura religiosa?',
-          'Identifica tres valores budistas que aparecen en la obra (ahimsa, dukkha, nirvana). ¿Cómo los ilustra Tezuka narrativamente?',
-        ],
-        despues: [
-          'Conecta con Filosofía: compara el concepto budista de dukkha (sufrimiento) con la visión del sufrimiento en el estoicismo (Marco Aurelio) y en el existencialismo (Camus).',
-          '¿Es posible estudiar una religión a través de un manga de entretenimiento? ¿Qué ventajas y qué riesgos tiene?',
-          'Redacta una comparación de 300 palabras entre la búsqueda espiritual de Buda (Tezuka) y la de un personaje de otra obra que hayas leído.',
-        ],
-        visual: 'Tezuka usa su estilo visual característico (influenciado por Disney) para narrar hechos del siglo VI a.C. ¿Cómo afecta ese contraste estético a la lectura? ¿Lo considerarías un problema o una estrategia?',
-      },
-    },
-  },
 
 
   // ── M16: 15 fichas adicionales — ESO, Primaria, títulos prioritarios ──
@@ -10860,30 +10927,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Nana': {
-    lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Obra madura sobre identidad, dependencia emocional y sueños. La obra está inconclusa desde 2009 (problema de salud de Yazawa). Advertir al alumnado antes de empezar. Especialmente poderosa en bachillerato y universidad para trabajar relaciones tóxicas vs. sanas y la construcción de la identidad adulta.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué significa "depender" de alguien? ¿Cuándo la dependencia emocional se convierte en un problema?',
-          'Hay dos Nanas completamente distintas que comparten piso. ¿Qué tienen en común las personas que parecen opuestas?',
-        ],
-        durante: [
-          '¿Cuál de las dos Nanas te parece más libre? ¿Por qué?',
-          '¿Cómo usa Yazawa el diseño visual para diferenciar a las dos protagonistas desde el primer capítulo?',
-          'Identifica un momento en que una de las Nanas toma una decisión que sabes que le va a hacer daño. ¿Qué sientes como lector?',
-        ],
-        despues: [
-          'Nana Osaki persigue su sueño musical a cualquier precio. ¿Qué paga por ello? ¿Vale la pena?',
-          'La obra está inconclusa. ¿Cómo afecta eso a tu experiencia como lector? ¿Puede una obra ser valiosa aunque no tenga final?',
-          'Conecta con Psicología: identifica rasgos de dependencia emocional en la relación de las dos Nanas.',
-        ],
-        visual: 'Yazawa tiene un estilo visual muy reconocible. Analiza el uso de la moda y el diseño de personajes: ¿cómo la ropa cuenta cosas sobre la personalidad de cada Nana?',
-      },
-    },
-  },
 
   'Dororo': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
@@ -11061,30 +11104,6 @@ const LECTURA_TITULOS = {
   },
 
 
-  'Monster': {
-    lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'Monster tiene la escala de una novela rusa. Es perfectamente usable en fragmentos: los primeros 3 capítulos ya plantean el dilema central completo. No es necesario leer los 18 tomos para trabajarlo pedagógicamente. Especialmente útil en Filosofía para el problema de la responsabilidad moral por consecuencias no previstas.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Si salvas la vida de alguien que luego causa un gran daño, ¿eres moralmente responsable de ese daño?',
-          'El Dr. Tenma desobedeció una orden para salvar la vida de un niño. ¿Fue eso heroico o imprudente?',
-        ],
-        durante: [
-          'El dilema de Tenma es concreto: obedecer la jerarquía (dejar morir al niño) o seguir su conciencia médica (salvarle). ¿Cuál de los dos principios crees que debe prevalecer?',
-          '¿Cómo construye Urasawa la figura de Johan como amenaza? ¿Cuándo empieza a resultar aterrador?',
-          'Identifica un momento en que el lector tiene más información que Tenma. ¿Qué efecto produce esa diferencia de conocimiento?',
-        ],
-        despues: [
-          'Conecta con ética: ¿es Tenma responsable de los crímenes de Johan? Argumenta desde el utilitarismo y desde el deontologismo.',
-          'Max Weber distingue entre "ética de la convicción" (actúa según tus principios, sin importar las consecuencias) y "ética de la responsabilidad" (considera las consecuencias antes de actuar). ¿Cuál representa Tenma?',
-          'Redacta: ¿puede la responsabilidad moral extenderse a las consecuencias no previstas de nuestros actos? ¿Hasta dónde?',
-        ],
-        visual: 'Monster tiene un ritmo visual muy pausado para ser un thriller. Analiza cómo Urasawa usa el silencio y los planos de detalle para construir tensión sin acción explícita.',
-      },
-    },
-  },
 
   'Barrio lejano': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
@@ -11203,30 +11222,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Ghost in the Shell': {
-    lomloe: ['STEM', 'CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Obra fundacional de la ciencia ficción sobre identidad posthumana, IA y ciberespacio (1989). Más relevante hoy que en su momento de publicación. Usar en Filosofía (¿qué nos hace humanos?), Tecnología (IA, ciberseguridad) e Historia (contexto de la Guerra Fría tecnológica). Advertir del contenido adulto en algunas versiones.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué hace que una persona sea "ella misma" a lo largo del tiempo? ¿La memoria? ¿El cuerpo? ¿La conciencia?',
-          'Motoko Kusanagi tiene un cuerpo completamente artificial pero afirma tener una "alma" (ghost). ¿Crees que eso es posible?',
-        ],
-        durante: [
-          'La Sección 9 hackea cerebros y borra memorias. ¿Qué queda de una persona si le borras los recuerdos?',
-          'El Proyecto Muñeca de Piel crea copias de personas. ¿Cuál es la "original"? ¿Importa?',
-          'El Fantoche suplica que se le reconozca como entidad viva. ¿Con qué argumento? ¿Es convincente?',
-        ],
-        despues: [
-          'Conecta con Filosofía: el argumento del barco de Teseo. Si todas las partes de un objeto se reemplazan, ¿es el mismo objeto? ¿Aplica a Kusanagi?',
-          'El EU AI Act (2024) clasifica los sistemas de IA por riesgo. ¿En qué categoría entraría el Fantoche? ¿Y Kusanagi?',
-          'Redacta: ¿debería tener derechos una IA que afirma ser consciente? ¿Qué criterios usarías para decidirlo?',
-        ],
-        visual: 'Ghost in the Shell tiene páginas de texto denso integradas en la narrativa. ¿Qué información aportan esas páginas que no podría darse solo con imágenes? ¿Cómo equilibra Shirow texto e imagen?',
-      },
-    },
-  },
 
   'Solanin': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
@@ -11282,30 +11277,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Vinland Saga': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'El arco narrativo de Vinland Saga es en dos fases: la primera (vol. 1-8) es un manga de acción violenta; la segunda (vol. 9+) es una meditación sobre el pacifismo y la renuncia a la violencia. Usar la segunda fase en Filosofía es más productivo pedagógicamente. Advertir del contenido violento de la primera fase.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          'Thorfinn empieza la historia buscando venganza. ¿Conoces otros textos o películas donde la venganza sea el motor narrativo? ¿Cómo terminan?',
-          '¿Es posible renunciar completamente a la violencia? ¿Hay situaciones en que sea imposible?',
-        ],
-        durante: [
-          '¿En qué momento exacto Thorfinn decide que ya no quiere seguir el camino de la guerra?',
-          'Askeladd es un personaje moralmente complejo: asesino pero con código ético propio. ¿Es un villano?',
-          'El título "Vinland" hace referencia a un lugar real. ¿Cuál? ¿Por qué es importante para la historia?',
-        ],
-        despues: [
-          'La segunda fase de Vinland Saga conecta con el pensamiento pacifista. ¿Qué filósofos o corrientes pacifistas conoces? ¿Con cuál conecta más Thorfinn?',
-          'Conecta con Historia: los vikingos tienen una imagen violenta en el imaginario popular. ¿Es históricamente justa esa imagen? ¿Qué más eran los vikingos?',
-          'Reflexión: ¿puede alguien que ha cometido violencia construir una identidad nueva basada en la paz? ¿Qué necesita para ello?',
-        ],
-        visual: 'Compara una página de combate de la primera fase con una página de trabajo en la granja de la segunda fase. ¿Cómo cambia el trazo, el ritmo de viñetas y el uso del espacio vacío? ¿Qué dice ese cambio visual sobre el arco del personaje?',
-      },
-    },
-  },
 
   'Happy!': {lomloe:['CPSAA','CC'],nota_docente:'Miyuki Umino, huérfana y estudiante de último curso, cuida de sus hermanos pequeños y se hace tenista profesional para pagar la deuda que deja su hermano mayor. Los acreedores la presionan para que ejerza la prostitución: requiere preparación y mediación.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Quién debería responder por las deudas de un familiar?','¿Qué responsabilidades puede asumir una persona de 17 años?'],durante:['¿Qué decisiones toma Miyuki y cuáles le imponen?','¿Cómo la tratan la prensa, las rivales y el público?','¿Qué papel desempeñan sus hermanos?'],despues:['¿Es justo el sacrificio que hace? Argumenta.','¿Cómo se presentan el dinero y la fama en el deporte profesional?'],visual:'¿Cómo mantiene la tensión Urasawa durante un partido de tenis?'}}},
 
@@ -11384,30 +11355,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Ayako': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Tezuka aborda la ocupación americana del Japón de posguerra y sus consecuencias familiares. Ayako es una niña encerrada durante décadas como secreto de familia que simboliza todo lo que Japón prefirió no ver en su pasado. Obra madura no apta para menores de 14 años. Muy útil en Historia Contemporánea.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué sabes de la ocupación americana de Japón (1945-1952)? ¿Qué transformaciones produjo?',
-          '¿Puede una familia reprimir un secreto durante décadas? ¿A qué coste humano?',
-        ],
-        durante: [
-          'Ayako no ha hecho nada malo; es víctima de los secretos de los adultos. ¿Quiénes son los verdaderos culpables?',
-          '¿Cómo usa Tezuka la historia de Ayako para hablar de la historia de Japón en ese período?',
-          '¿Qué dice la obra sobre la complicidad silenciosa? ¿Quién sabía y no dijo nada?',
-        ],
-        despues: [
-          'Conecta con Historia: ¿qué fue el Tribunal de Tokio (1946-1948)? ¿Se juzgaron todos los crímenes de guerra japoneses?',
-          'La "víctima inocente" como metáfora de la inocencia perdida de una nación aparece en otras obras. ¿Conoces alguna?',
-          'Reflexión: ¿tiene Japón una relación honesta con su pasado colonial y bélico? Compara con Alemania.',
-        ],
-        visual: 'Tezuka alterna escenas de la "gran historia" (política, guerra) con la historia íntima de Ayako. ¿Cómo visualiza ese contraste de escala? ¿Qué dice sobre la relación entre lo público y lo privado?',
-      },
-    },
-  },
 
   'Skip and Loafer': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
@@ -11434,30 +11381,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Ataque a los titanes': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'La obra tiene una primera fase de acción pura y una segunda fase de revelación política de gran profundidad. Para uso didáctico, los volúmenes 11-20 (donde se revelan los giros narrativos) son los más ricos. Advertir del contenido violento y perturbador — no apto para menores de 14 años.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Cómo funciona la propaganda? ¿Puedes identificar algún ejemplo histórico de propaganda efectiva?',
-          'La obra empieza como un manga de acción y se convierte en algo muy diferente. ¿Conoces otras obras que cambien de género a medida que avanzan?',
-        ],
-        durante: [
-          'La gran revelación de Ataque a los titanes cambia completamente la lectura de todo lo anterior. ¿Cuándo sospechas que algo no es lo que parece?',
-          '¿Cómo usa la obra la perspectiva para hacer que el lector simpatice con un lado y luego con el otro?',
-          'El ciclo de odio entre grupos que se transmite de generación en generación es central en la obra. ¿Con qué conflictos reales conecta?',
-        ],
-        despues: [
-          'Conecta con Historia: el ciclo de violencia y represalia entre pueblos aparece en conflictos reales. ¿Cómo se puede romper ese ciclo?',
-          'La obra plantea que los monstruos son creados por las circunstancias. ¿Estás de acuerdo? ¿Hay monstruos "naturales"?',
-          'Redacta: ¿puede una obra de entretenimiento masivo hacer reflexionar sobre política, historia y ética? Argumenta con Ataque a los titanes.',
-        ],
-        visual: 'La obra cambia visualmente cuando revela que los titanes son humanos. ¿Cómo cambia el diseño de los personajes y el tratamiento del horror cuando sabes lo que son? ¿Qué diferencia hay entre el horror a lo desconocido y el horror a lo humano?',
-      },
-    },
-  },
 
 
   // ── 23 fichas para cerrar el ciclo de todos los solo-quiz ────────
@@ -11621,30 +11544,6 @@ const LECTURA_TITULOS = {
   },
 
 
-  'Hokusai manga': {
-    lomloe: ['CCEC', 'CCL', 'CC'],
-    nota_docente: 'Los cuadernos de bocetos de Hokusai (1814) son el origen etimológico del término "manga". No son cómics narrativos, sino una enciclopedia visual del Japón del período Edo. Usar como punto de partida para trabajar la historia del medio y la observación como método artístico.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿De dónde viene la palabra "manga"? Investiga su etimología antes de leer.',
-          'Hokusai publicó sus primeros cuadernos a los 55 años. ¿Qué te dice eso sobre su trayectoria artística?',
-        ],
-        durante: [
-          '¿Qué categorías de observación aparecen en los cuadernos? ¿Qué incluye Hokusai que te sorprende?',
-          '¿Hay humor en los bocetos? ¿Cómo combina Hokusai la precisión observacional con la expresividad?',
-          '¿Qué relación tienen estos cuadernos con el manga contemporáneo? ¿Qué comparten y qué los separa?',
-        ],
-        despues: [
-          'Conecta con la xilografía ukiyo-e: ¿qué era? ¿Cómo influyó en los impresionistas europeos?',
-          '"La gran ola" es la imagen japonesa más reproducida del mundo. ¿Por qué crees que esa imagen es tan universal?',
-          'Crea tu propio "cuaderno de bocetos" de una semana: dibuja lo que observas cada día. ¿Qué ves que normalmente no ves?',
-        ],
-        visual: 'Compara el trazo de los cuadernos de Hokusai con el de una página de manga contemporáneo. ¿Qué técnicas tienen en común? ¿Qué ha cambiado en 200 años de historia del dibujo japonés?',
-      },
-    },
-  },
 
   'Innocent rouge': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -11748,30 +11647,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Lobo solitario y su cachorro': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Obra magna del manga histórico de samuráis (1970-1976). El dúo padre-hijo recorriendo el Japón Edo como asesinos a sueldo es una meditación sobre la lealtad, el honor y el precio de la venganza. Contiene violencia extrema — usar fragmentos seleccionados. Muy útil para Historia y Filosofía de bachillerato.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es un "rōnin" (samurái sin señor)? ¿Qué opciones tenía en el Japón Edo?',
-          'Itto Ogami lleva a su hijo bebé en un carrito mientras trabaja como asesino. ¿Qué dice ese detalle sobre la obra?',
-        ],
-        durante: [
-          'Ogami vive en la "vía del infierno" (jigoku-dō): ha renunciado al honor samurái convencional. ¿Qué código ético sigue en cambio?',
-          '¿Qué relación tiene Daigorō (el bebé) con su padre? ¿Comprende lo que hacen juntos?',
-          '¿Cómo usa Koike los flashbacks para mostrar el pasado de Ogami sin interrumpir la acción?',
-        ],
-        despues: [
-          'El bushido ordena lealtad absoluta al señor. Ogami fue traicionado por su señor. ¿Cómo resuelve ese dilema?',
-          'Conecta con Filosofía: ¿es la venganza una forma de justicia? ¿Qué tradiciones filosóficas la aprueban o la condenan?',
-          'Compara con Vagabond: dos obras sobre samuráis del mismo período. ¿Qué visión del bushido tiene cada una?',
-        ],
-        visual: 'Kojima es conocido por las dobles páginas de acción. Elige una y analiza: la dirección del movimiento, el uso del espacio en blanco y la energía cinética. ¿Cómo comunica velocidad y violencia sin confundir al lector?',
-      },
-    },
-  },
 
 
   // ── Fichas para emocional, filosofia y genero nuevos ─────────────
@@ -11803,30 +11678,6 @@ const LECTURA_TITULOS = {
 
 
 
-  'Fénix': {
-    lomloe: ['CCL', 'CPSAA', 'CC', 'CCEC'],
-    nota_docente: 'Fénix es la obra más ambiciosa de Tezuka: 12 arcos narrativos que alternan pasado y futuro, unidos por el pájaro Fénix inmortal. Cada arco es autocontenido y puede usarse por separado. El arco "Yamato" (Japón antiguo) y el arco "Cosmos" (ciencia ficción) son los más accesibles como puntos de entrada.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el ciclo de vida-muerte-renacimiento en el pensamiento budista? ¿En qué se diferencia de la resurrección cristiana?',
-          'Tezuka trabajó en Fénix desde 1954 hasta su muerte en 1989. ¿Qué dice de una obra que ocupa toda la vida creativa de un artista?',
-        ],
-        durante: [
-          'El Fénix observa la historia humana durante milenios. ¿Qué concluye sobre la condición humana?',
-          'Cada arco termina de forma diferente. ¿Hay algún patrón en cómo mueren o sobreviven los protagonistas?',
-          '¿Qué dice la obra sobre el valor de una vida individual frente al ciclo eterno?',
-        ],
-        despues: [
-          'Conecta con el pensamiento budista: ¿qué es el karma? ¿Cómo opera en los arcos de Fénix?',
-          'Fénix fue influenciada por el monumental poema épico japonés Man\'yōshū (s. VIII). ¿Qué dice eso sobre la relación entre el manga y la tradición literaria japonesa?',
-          'Reflexión: si pudieras ser inmortal como el Fénix y ver toda la historia humana, ¿qué creerías sobre el progreso? ¿Progresa la humanidad?',
-        ],
-        visual: 'El Fénix siempre aparece rodeado de fuego y luz. ¿Cómo cambia su representación visual según la época histórica que retrata el arco? ¿Es siempre el mismo pájaro visualmente?',
-      },
-    },
-  },
 
   'Gorda': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
@@ -12116,7 +11967,8 @@ const LECTURA_TITULOS = {
   'Shinobino': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Seis tomos. En 1853, el sogunato envía a Jinzaburo Sawamura, un ninja de 58 años, a infiltrarse en los barcos del comodoro Perry. Sawamura existió y se conserva noticia de su misión, pero la obra inventa buena parte de la acción. Útil para la apertura de Japón.',
-    niveles: { bachillerato: {
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué era un ninja en realidad, más allá de las películas?', '¿Qué pasa cuando un país vive casi cerrado al exterior?'], durante: ['¿Por qué eligen a un hombre de 58 años?', '¿Qué peligros corre en los barcos?', '¿Qué escenas te parecen exageradas?'], despues: ['Busca un grabado japonés que muestre los barcos de Perry y descríbelo.', 'Haz dos columnas: lo que ocurrió y lo que inventa el manga.'], visual: '¿Cómo se dibuja la sorpresa ante los barcos?' }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Por qué estaba Japón casi cerrado al comercio exterior?', '¿Qué quería Estados Unidos en 1853?'],
       durante: ['¿Qué debe averiguar Sawamura y para quién trabaja?', '¿Cómo aprovecha su edad y su experiencia?', '¿Qué posturas hay ante la llegada de los extranjeros?'],
@@ -12134,7 +11986,8 @@ const LECTURA_TITULOS = {
   'Tokio día a día': {
     lomloe: ['CCEC', 'CCL', 'CPSAA'],
     nota_docente: 'Tres tomos. Kazuo Shiozawa deja su trabajo tras treinta años como editor de manga y decide preparar una última publicación con autores a los que admira. La edición inglesa la recomienda para adolescentes. Muy útil para explicar el oficio editorial y la relación entre arte y mercado.',
-    niveles: { bachillerato: {
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Quiénes trabajan para que un manga llegue a tus manos?', '¿Qué te gustaría crear aunque no diera dinero?'], durante: ['¿Por qué deja Shiozawa su trabajo?', '¿Qué siente al volver a leer los cómics que ama?', '¿Qué miedo tienen los dibujantes?'], despues: ['Haz un esquema con los pasos que sigue un cómic desde la idea hasta la tienda.', 'Escribe una carta a un autor para pedirle una historia.'], visual: '¿Qué detalles de la ciudad aparecen en silencio?' }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué hace un editor? ¿Qué parte de su trabajo no se ve?', '¿Qué pesa más en un libro: que se venda o que perdure?'],
       durante: ['¿De qué se siente culpable Shiozawa?', '¿Qué dificultades tienen los autores a los que visita?', '¿Qué distingue a los autores jóvenes de los veteranos?'],
@@ -12194,7 +12047,8 @@ const LECTURA_TITULOS = {
   'Torpe de nacimiento': {
     lomloe: ['CPSAA', 'CCL'],
     nota_docente: 'Yaro Abe recrea su infancia a través de Makoto, un niño tímido, enfermizo y malo en los deportes, y de su padre, bromista y excéntrico. Episodios breves con humor y ternura. Cuidar al alumnado que haya perdido a su padre.',
-    niveles: { bachillerato: {
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué te cuesta más que a los demás?', '¿Qué recuerdo familiar te hace reír?'], durante: ['¿Qué hace sentir torpe a Makoto?', '¿Cómo lo anima su padre?', '¿Qué se le da bien?'], despues: ['Dibuja en tres viñetas una anécdota divertida de tu infancia.', 'Escribe una lista de cosas que has aprendido equivocándote.'], visual: '¿Cómo se nota el humor en las caras?' }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué se te da mal y ya no te importa?', '¿Qué diferencia hay entre recordar e inventar la infancia?'],
       durante: ['¿Cómo es la relación de Makoto con su padre?', '¿Qué encuentra Makoto en el dibujo?', '¿En qué se parecen padre e hijo?'],
@@ -12214,7 +12068,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
     }}
   },
-  'Hokusai (biografía)': {lomloe:['CCEC','CCL','CC'],nota_docente:'La vida extraordinaria de Hokusai narrada por Ishinomori. Desde la pobreza a la influencia global.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes de Hokusai? ¿Conoces La gran ola?','¿Por qué Hokusai firmó con más de 30 nombres diferentes a lo largo de su vida?'],durante:['¿Cómo eran las condiciones de vida de Hokusai?','¿Qué relación tenía con sus discípulos y su hija O-Ei?','¿La pobreza impidió su trabajo o no?'],despues:['Conecta con Miss Hokusai: ¿qué añade la perspectiva de O-Ei a la imagen de Hokusai?','¿Cómo llegaron sus obras a influir en los impresionistas europeos?'],visual:'¿Cómo representa Ishinomori el proceso creativo de Hokusai?'}}},
   'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO.',niveles:{primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Conoces alguien que solo piense en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
 
   // ── Ciencia batch ─────────────────────────────────────────────
@@ -12475,41 +12328,8 @@ const LECTURA_TITULOS = {
 
   // ── Historia fichas ──────────────────────────────────────────────
 
-  'Ayako. 1': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Primera parte de la díptico de Tezuka sobre la posguerra japonesa. Usar junto con Ayako 2 para el análisis del salto temporal. Contexto previo: la ocupación americana de Japón (1945-1952) es imprescindible.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué condiciones impuso EEUU al Japón derrotado en 1945? ¿Qué continuidades históricas hubo?', '¿Puede una familia ser el microcosmos de una sociedad entera? ¿Cómo?'],
-      durante: ['¿Por qué encierran a Ayako? ¿Cuál es el secreto que quieren proteger?', '¿La familia Takaura es mala? ¿O es víctima de un sistema que les supera?', '¿Cómo usa Tezuka la presencia americana (personajes americanos, referencias a la ocupación) en el relato familiar?'],
-      despues: ['Investiga: ¿qué fue la Purga de la Ocupación Americana (SCAP)? ¿Quiénes fueron depurados y quiénes quedaron impunes?', 'Conecta: el secreto familiar que todos conocen y nadie nombra. ¿Conoces casos históricos de ese tipo de silencio colectivo?', 'Prepárate para la segunda parte: ¿cómo imaginas que estará Ayako décadas después?'],
-      visual: 'Tezuka alterna escenas de la "gran historia" (política, ocupación) con la historia íntima de Ayako encerrada. ¿Cómo muestra visualmente esa diferencia de escala?',
-    }}
-  },
 
-  'Ayako. 2': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Segunda parte. El salto temporal es el recurso central. Usar después de Ayako 1 para el análisis del tiempo narrativo y las consecuencias del encierro prolongado.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Cómo imaginabas que estaría Ayako después de tantos años encerrada?', '¿Qué le haría a una persona crecer en la oscuridad, sin contacto con el mundo exterior?'],
-      durante: ['¿Cómo ha cambiado Ayako? ¿Qué ha ganado y qué ha perdido?', '¿Puede "liberarse" alguien después de ese encierro? ¿Qué significaría esa liberación?', '¿Hay alguien en el segundo volumen que reconozca su responsabilidad?'],
-      despues: ['Conecta con Psicología: los estudios sobre aislamiento prolongado (presos en régimen de aislamiento, rehenes de larga duración). ¿Qué efectos documentan?', 'Reflexión: ¿hay crímenes que no se juzgaron en el Japón de posguerra? ¿Cuáles? ¿Qué dice eso sobre la justicia transicional?', 'Compara el cierre de Ayako con el de alguna otra obra que hayas leído sobre culpa histórica y memoria.'],
-      visual: '¿Cómo representa Tezuka a Ayako en el segundo volumen respecto al primero? ¿Qué cambios hay en su diseño visual?',
-    }}
-  },
 
-  'El Lobo solitario y su cachorro': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Una de las obras más influyentes del manga de autor. Usar en Bachillerato para el análisis del código de honor, la violencia como narrativa y la relación padre-hijo en un contexto extremo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es la venganza? ¿Es lo mismo que la justicia?', '¿Puede alguien que ha cometido actos terribles tener un código ético propio?'],
-      durante: ['¿Cuál es el código ético de Ogami si no es el bushido? ¿Cómo lo detectas en la obra?', '¿Qué relación tiene Ogami con Daigorō? ¿Cómo lo educa?', '¿Hay belleza estética en la violencia de la obra? ¿Es eso un problema ético?'],
-      despues: ['Conecta con la filosofía japonesa: ¿qué es el mono no aware (la tristeza de las cosas)? ¿Aparece en la obra?', 'Compara con Vagabond: dos obras sobre samuráis del mismo período con visiones muy distintas de la violencia. ¿Cuál es más honesta?', 'Debate: ¿puede la violencia ser bella en el arte sin que eso la justifique moralmente?'],
-      visual: 'Kojima es maestro de las páginas de doble espada. Elige una secuencia de combate y analiza: dirección del movimiento, uso del negro, ritmo. ¿Qué dice ese ritmo sobre el personaje?',
-    }}
-  },
 
 
   'Norte Sur': {
@@ -12574,17 +12394,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'En la vida real': {
-    lomloe: ['CD', 'CC', 'CCL'],
-    nota_docente: 'Cory Doctorow + Jen Wang: ciencia ficción social sobre videojuegos y economía digital. Muy relevante para trabajar con alumnado que juega online. Conectar con los ODS sobre desigualdad y trabajo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Sabes qué son los gold farmers en los videojuegos online? ¿Cómo funciona esa economía?', '¿La economía de los videojuegos (monedas virtuales, skins, NFTs) es una economía real?'],
-      durante: ['¿Qué descubre la protagonista sobre el gold farmer chino? ¿Qué cambia en su perspectiva?', '¿Cómo usa Doctorow el videojuego como espejo de la economía real?', '¿Hay una solución satisfactoria al final? ¿Qué puedes hacer una persona individual ante un problema global?'],
-      despues: ['Investiga los gold farmers reales: ¿dónde trabajan, cuánto ganan, en qué condiciones?', 'Conecta con ODS 8 (trabajo decente) y ODS 10 (desigualdad). ¿Qué normas laborales aplican a los gold farmers?', 'Debate: ¿tiene el jugador occidental responsabilidad por las condiciones de trabajo del gold farmer?'],
-      visual: '¿Cómo diferencia el manga visualmente el mundo del videojuego del mundo real? ¿Qué dice esa diferencia sobre la tesis de la obra?',
-    }}
-  },
 
   '3 x 3 eyes': {
     lomloe: ['CCL', 'CCEC'],
@@ -12640,7 +12449,8 @@ const LECTURA_TITULOS = {
   'Los artistas no pisan las flores': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Diez capítulos sobre un grupo de niños en un pueblo francés cercano a Alemania en los años treinta. Las heridas de la Primera Guerra Mundial siguen abiertas. Tono esperanzado y pocos diálogos. Es ficción, no una fuente sobre el período. Por su tono podría servir también en la ESO.',
-    niveles: { bachillerato: {
+    niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué queda en un pueblo cuando termina una guerra?', '¿Has oído alguna vez hablar mal de alguien por su origen?'], durante: ['¿Qué le falta a cada niño y quién lo ayuda?', '¿Qué opinan los adultos de quienes vienen de fuera?', '¿Qué cambia cuando los personajes se conocen mejor?'], despues: ['Dibuja una viñeta sin palabras que muestre una reconciliación.', 'Busca un monumento a los caídos y averigua qué recuerda.'], visual: '¿Qué sentimientos expresan los gestos?' }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Cómo quedaron las regiones fronterizas de Francia después de 1918?', '¿Qué es un prejuicio y cómo se aprende?'],
       durante: ['¿Qué consecuencias de la guerra sufre cada familia?', '¿Cómo tratan los vecinos a quienes son distintos?', '¿Qué hacen los niños que los adultos no se atreven a hacer?'],
@@ -12714,17 +12524,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Pokémon y feminismo : la gran revolución transmedia': {
-    lomloe: ['CC', 'CD', 'CCL'],
-    nota_docente: 'Texto académico sobre Pokémon y estudios de género. Usar en Bachillerato o Universidad para introducir los estudios culturales y la idea de que la cultura popular puede analizarse con rigor académico.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es la teoría transmedia? ¿Qué diferencia hay entre una franquicia y una narrativa transmedia?', '¿Has jugado a Pokémon? ¿Qué recuerdas de los personajes femeninos?'],
-      durante: ['¿Cuáles son los argumentos principales del texto sobre Pokémon y género?', '¿Qué metodología académica aplica el análisis?', '¿Estás de acuerdo con la tesis principal? ¿Por qué?'],
-      despues: ['Aplica el mismo análisis a otra franquicia que conozcas (Dragon Ball, Naruto, One Piece). ¿Qué encuentras?', 'Conecta con los Estudios Culturales: ¿por qué es legítimo estudiar académicamente la cultura popular?', 'Redacta tu propio análisis de género de una obra de manga o anime que conozcas bien.'],
-      visual: '¿Cómo han evolucionado los diseños de los personajes femeninos de Pokémon a lo largo de las generaciones? ¿Hay un patrón?',
-    }}
-  },
 
   'La mujer del espía': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -12893,17 +12692,6 @@ const LECTURA_TITULOS = {
 
 
 
-  'Monster : [Kanzenban I]': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'La edición kanzenban de Monster. Mismo tratamiento pedagógico que la edición estándar. Ver ficha de Monster en las entradas anteriores. Esta ficha cubre la variante de título.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Somos responsables de las consecuencias no previstas de actos bienintencionados?', '¿Qué diferencia hay entre la ética de la convicción y la ética de la responsabilidad?'],
-      durante: ['¿En qué momento el Dr. Tenma deja de ser un héroe y empieza a ser algo más complejo?', '¿Johan es un monstruo nato o es el producto de su historia?', '¿Qué dice Urasawa sobre la relación entre inteligencia, trauma y maldad?'],
-      despues: ['Conecta con Max Weber: ¿qué son la ética de la convicción y la ética de la responsabilidad? ¿Cuál representa Tenma?', 'Reflexión: ¿hay situaciones en que hacer lo correcto puede tener consecuencias terribles?', 'Redacta: ¿es Tenma responsable de los crímenes de Johan?'],
-      visual: 'Urasawa construye tensión con silencios visuales. Analiza una secuencia donde casi no pasa nada pero la tensión es máxima. ¿Cómo lo consigue?',
-    }}
-  },
 
 
   'Grand dolls': {
@@ -12942,17 +12730,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Uzumaki : espiral': {
-    lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'La obra magna de Ito: la espiral como horror total. Usar para el análisis del horror como sistema semiótico y para la reflexión sobre la obsesión como tema narrativo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has sentido alguna vez que un pensamiento se "enrosca" solo, que no puedes parar de pensar en algo? ¿Cómo es esa experiencia?', '¿Puede una forma geométrica ser aterradora? ¿Por qué?'],
-      durante: ['¿En qué momento la espiral deja de ser solo una forma y empieza a ser una amenaza?', '¿Hay escenas en que la espiral es casi hermosa antes de volverse aterradora?', '¿Los personajes que intentan resistir la espiral tienen más o menos poder que los que la aceptan?'],
-      despues: ['Conecta con la psicología del pensamiento obsesivo: ¿qué dice la Psicología Clínica sobre los pensamientos que se "enroscan"?', 'Compara con el horror cósmico de Lovecraft: ¿qué tienen en común la espiral de Ito y los Grandes Antiguos de Lovecraft (algo que no puede nombrarse ni combatirse)?', 'Escribe un relato de una página usando un objeto cotidiano (una ventana, un reloj, una puerta) como fuente de horror progresivo.'],
-      visual: 'La espiral es el único elemento visual que une toda la obra. Analiza cómo aparece en distintos contextos (naturaleza, cuerpo, arquitectura). ¿Cómo cambia su significado visual según el contexto?',
-    }}
-  },
 
   'Atelier of witch hat = El atelier de sombreros de mago': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
@@ -13701,6 +13478,288 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'Manga : the Citi exhibition': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué museo organizó la exposición?',
+        opciones:['El Museo Británico', 'El Museo del Louvre', 'El Museo del Prado', 'El Museo de Osaka'],
+        respuesta:0,
+        explicacion:'Se celebró en Londres en 2019 y fue una de las mayores dedicadas al manga fuera de Japón.' },
+      { tipo:'curriculo', p:'¿Qué conviene preguntarse ante un catálogo?',
+        opciones:['Quién ha elegido las obras y por qué', 'Cuánto pesa el libro en la mochila', 'Qué famosos fueron a la inauguración', 'Cuántas tiendas tiene el museo'],
+        respuesta:0,
+        explicacion:'Toda selección destaca unas obras y deja fuera otras. Conocer el criterio ayuda a usar bien la fuente.' }
+    ]}
+  },
+  'En este rincón del mundo': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué se muda Suzu a Kure?',
+        opciones:['Porque se casa allí', 'Porque estudia medicina', 'Porque huye de la ley', 'Porque busca trabajo'],
+        respuesta:0,
+        explicacion:'Deja Hiroshima en 1944 para vivir con la familia de su marido. Desde allí ve crecer la guerra.' },
+      { tipo:'curriculo', p:'¿Qué muestra la obra sobre la guerra?',
+        opciones:['La vida diaria de la población civil', 'Las decisiones de los altos generales', 'La fabricación de los aviones', 'El viaje de los diplomáticos'],
+        respuesta:0,
+        explicacion:'Cocinar, remendar o hacer cola también es historia. La obra deja fuera otros sufrimientos, como los de los pueblos ocupados.' }
+    ]}
+  },
+  'Nana': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde se conocen las dos protagonistas?',
+        opciones:['En un tren hacia Tokio', 'En un concierto de jazz', 'En una escuela de moda', 'En un hospital de Osaka'],
+        respuesta:0,
+        explicacion:'Se llaman igual y viajan a la misma ciudad. Más tarde comparten piso.' },
+      { tipo:'curriculo', p:'¿Qué distingue un vínculo sano de la dependencia?',
+        opciones:['Que cada persona conserva su vida', 'Que nunca hay ningún tipo de desacuerdo', 'Que se comparte todo el dinero', 'Que se deja a los amigos'],
+        respuesta:0,
+        explicacion:'La obra muestra relaciones en las que alguien se borra para no perder al otro. Reconocerlo ayuda a leerla críticamente.' }
+    ]}
+  },
+  'Pokémon y feminismo : la gran revolución transmedia': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué tipo de texto es?',
+        opciones:['Un ensayo divulgativo', 'Una tesis doctoral', 'Una guía del videojuego', 'Un manga de aventuras'],
+        respuesta:0,
+        explicacion:'Expone una interpretación para un público amplio. No ha pasado la revisión por pares propia de una revista académica.' },
+      { tipo:'curriculo', p:'¿Cómo se comprueba la tesis de un ensayo?',
+        opciones:['Buscando también ejemplos en contra', 'Contando sus páginas y capítulos', 'Preguntando si el autor es famoso', 'Mirando cuántos dibujos incluye'],
+        respuesta:0,
+        explicacion:'Una lista de casos favorables no basta. Hay que preguntarse qué se ha dejado fuera.' }
+    ]}
+  },
+  'Ataque a los titanes': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué se descubre sobre los titanes?',
+        opciones:['Que son personas transformadas', 'Que son robots venidos del futuro', 'Que son estatuas antiguas', 'Que son actores disfrazados'],
+        respuesta:0,
+        explicacion:'La revelación obliga a releer los primeros tomos: los «monstruos» eran también víctimas.' },
+      { tipo:'curriculo', p:'¿Por qué es polémica la obra?',
+        opciones:['Por su uso de símbolos del fascismo', 'Por criticar los videojuegos de guerra', 'Por defender el uso de murallas', 'Por copiar una novela francesa'],
+        respuesta:0,
+        explicacion:'Hay quien ve una denuncia y quien ve ambigüedad. Una interpretación debe apoyarse en escenas concretas.' }
+    ]}
+  },
+  'Buda': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién era Siddhartha antes de su búsqueda?',
+        opciones:['Un príncipe', 'Un mercader', 'Un soldado', 'Un esclavo'],
+        respuesta:0,
+        explicacion:'Según la tradición, abandonó una vida de privilegios al descubrir la enfermedad, la vejez y la muerte.' },
+      { tipo:'curriculo', p:'¿Qué consigue Tezuka con personajes inventados?',
+        opciones:['Mostrar los conflictos de una sociedad', 'Probar que el Buda nunca llegó a existir', 'Reproducir los textos budistas', 'Dar una cronología exacta'],
+        respuesta:0,
+        explicacion:'Chapra, por ejemplo, permite ver la injusticia de las castas. La obra no debe usarse como biografía histórica.' }
+    ]}
+  },
+  'Uzumaki : espiral': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué maldición sufre el pueblo de Kurouzu?',
+        opciones:['La de las espirales', 'La de los espejos', 'La de los números', 'La de los relojes'],
+        respuesta:0,
+        explicacion:'La forma aparece en caracoles, remolinos, cabellos y cuerpos. Lo familiar se vuelve amenazante.' },
+      { tipo:'curriculo', p:'¿Qué consigue Ito al repetir una sola forma?',
+        opciones:['Unir relato y dibujo en un mismo motivo', 'Reducir el número de páginas del libro', 'Explicar cómo se forman los huracanes', 'Evitar que el lector mire los fondos'],
+        respuesta:0,
+        explicacion:'La espiral es tema y recurso gráfico a la vez. El lector empieza a buscarla en cada viñeta.' }
+    ]}
+  },
+  'En la vida real': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Dónde se conocen Anda y Raymond?',
+        opciones:['En un videojuego en línea', 'En un campamento de verano', 'En un concurso de cocina', 'En una estación de tren'],
+        respuesta:0,
+        explicacion:'Viven en países muy alejados. El juego los pone en contacto y revela lo distintas que son sus vidas.' },
+      { tipo:'curriculo', p:'¿Qué derecho le falta a Raymond?',
+        opciones:['Trabajar en buenas condiciones', 'Tener un ordenador muy caro', 'Ganar todas las partidas', 'Cambiar el nombre de su personaje'],
+        respuesta:0,
+        explicacion:'Trabaja muchas horas y sin atención médica adecuada. Los derechos laborales importan también en internet.' }
+    ], bachillerato: [
+      { tipo:'comprension', p:'¿Por qué recoge Raymond objetos en el juego?',
+        opciones:['Porque es su trabajo', 'Porque quiere ganar un torneo', 'Porque se lo pide su escuela', 'Porque colecciona rarezas'],
+        respuesta:0,
+        explicacion:'Los vende a jugadores con dinero. Pasa muchas horas en malas condiciones.' },
+      { tipo:'curriculo', p:'¿Qué se puede criticar de la ayuda de Anda?',
+        opciones:['Que decide sin conocer bien su situación', 'Que abandona el juego demasiado pronto', 'Que le cobra a Raymond por su consejo', 'Que se niega a escuchar a su familia'],
+        respuesta:0,
+        explicacion:'Su intención es buena, pero las consecuencias las sufre Raymond. Ayudar exige escuchar primero.' }
+    ]}
+  },
+  'Hokusai manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué contiene el Hokusai manga?',
+        opciones:['Miles de dibujos sueltos', 'Una novela por entregas', 'Un diario de viaje', 'Un tratado de medicina'],
+        respuesta:0,
+        explicacion:'Hay personas, animales, paisajes, oficios y seres fantásticos. Servía también como modelo para aprender a dibujar.' },
+      { tipo:'curriculo', p:'¿Es el Hokusai manga un cómic?',
+        opciones:['No: sus imágenes no forman un relato', 'Sí: tiene viñetas, bocadillos y trama', 'No: solo contiene poemas', 'Sí: narra la vida del autor'],
+        respuesta:0,
+        explicacion:'Comparte el nombre con el manga actual, pero la palabra ha cambiado de sentido. El cómic japonés moderno tiene varios orígenes, también occidentales.' }
+    ]}
+  },
+  'Hokusai': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué fue Hokusai?',
+        opciones:['Pintor y grabador', 'Actor de kabuki', 'Capitán de barco', 'Médico de la corte'],
+        respuesta:0,
+        explicacion:'Trabajó hasta casi los noventa años. La gran ola pertenece a sus Treinta y seis vistas del monte Fuji.' },
+      { tipo:'curriculo', p:'¿Cómo hay que leer una biografía novelada?',
+        opciones:['Separando los datos de la invención', 'Creyendo todo lo que se cuenta en ella', 'Buscando solo los errores', 'Saltando las partes históricas'],
+        respuesta:0,
+        explicacion:'El autor inventa diálogos y escenas para dar vida al personaje. Hay que contrastar lo que se quiera usar como dato.' }
+    ]}
+  },
+  'El Lobo solitario y su cachorro': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién acompaña a Ogami Itto?',
+        opciones:['Su hijo Daigoro', 'Su maestro', 'Un perro llamado Joe', 'Un monje viajero'],
+        respuesta:0,
+        explicacion:'El niño viaja en un carrito de madera. Su mirada contrasta con la violencia de cuanto ocurre a su alrededor.' },
+      { tipo:'curriculo', p:'¿Qué hay que saber del «código samurái»?',
+        opciones:['Que en parte se idealizó más tarde', 'Que lo redactó el propio Ogami', 'Que era igual en todos los países', 'Que prohibía llevar espada'],
+        respuesta:0,
+        explicacion:'El libro que lo difundió en Occidente, Bushido, es de 1900, cuando ya no había samuráis. Las normas reales variaron mucho.' }
+    ]}
+  },
+  'Pluto': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué investiga Gesicht?',
+        opciones:['Los ataques a siete robots', 'El robo de un cuadro antiguo', 'La fuga de un preso', 'La avería de un avión'],
+        respuesta:0,
+        explicacion:'Son los robots más avanzados del mundo y Gesicht es uno de ellos: el detective es también una posible víctima.' },
+      { tipo:'curriculo', p:'¿De dónde parte Pluto?',
+        opciones:['De un episodio de Astroboy', 'De una novela de Isaac Asimov', 'De una película muda', 'De una leyenda griega'],
+        respuesta:0,
+        explicacion:'Urasawa cambia el punto de vista: el protagonista ya no es Atom, sino un personaje secundario del original.' }
+    ]}
+  },
+  'Vinland Saga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué era Vinland?',
+        opciones:['Una zona de Norteamérica', 'Una isla de Noruega', 'Un reino de Inglaterra', 'Una ciudad de Dinamarca'],
+        respuesta:0,
+        explicacion:'Los nórdicos llegaron allí hacia el año 1000. El yacimiento de L\'Anse aux Meadows, en Terranova, prueba su presencia en América.' },
+      { tipo:'curriculo', p:'¿Cómo evoluciona Thorfinn?',
+        opciones:['De la venganza al rechazo de la violencia', 'De la pobreza a la corona de Inglaterra', 'De la vida de monje a la de guerrero', 'De la amistad a la traición de su pueblo'],
+        respuesta:0,
+        explicacion:'La granja en la que trabaja como esclavo marca el cambio. La primera parte se entiende mejor a la luz de la segunda.' }
+    ]}
+  },
+  'Fénix': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué une los distintos arcos de la obra?',
+        opciones:['El ave fénix', 'Un mismo rey', 'Una espada mágica', 'Un barco perdido'],
+        respuesta:0,
+        explicacion:'El ave aparece en épocas muy alejadas. Muchos la persiguen porque creen que su sangre da la inmortalidad.' },
+      { tipo:'curriculo', p:'¿Por qué no tiene un final definitivo?',
+        opciones:['Porque Tezuka murió antes de acabarla', 'Porque la editorial perdió el original', 'Porque los lectores votaron otro cierre', 'Porque se prohibió en todo el país'],
+        respuesta:0,
+        explicacion:'El autor la consideraba la obra de su vida. Aun así, cada arco tiene su propia conclusión.' }
+    ]}
+  },
+  'Akira': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde transcurre la historia?',
+        opciones:['En Neo-Tokio, en 2019', 'En Osaka, durante la guerra', 'En una colonia lunar', 'En el Kioto imperial'],
+        respuesta:0,
+        explicacion:'La ciudad se levantó tras la explosión que destruyó Tokio. Bajo su apariencia moderna hay corrupción y violencia.' },
+      { tipo:'curriculo', p:'¿Predijo Akira los Juegos de Tokio de 2020?',
+        opciones:['No: es una coincidencia llamativa', 'Sí: el autor conocía la decisión', 'Sí: lo confirmó el Comité Olímpico', 'No: en la obra no hay referencias'],
+        respuesta:0,
+        explicacion:'La obra sitúa unos Juegos en 2020, pero Tokio no fue elegida hasta 2013. Recordamos los aciertos y olvidamos los fallos.' }
+    ]}
+  },
+  'The ghost in the shell': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué duda acompaña a Motoko Kusanagi?',
+        opciones:['Si conserva una identidad propia', 'Si debe volver a la escuela militar', 'Si sabrá pilotar un barco', 'Si llegará a ser actriz'],
+        respuesta:0,
+        explicacion:'Casi todo su cuerpo es artificial. El «ghost» es lo que la haría ser ella misma.' },
+      { tipo:'curriculo', p:'¿Qué problema filosófico recuerda su situación?',
+        opciones:['El barco de Teseo', 'La paradoja del mentiroso', 'El velo de ignorancia', 'La apuesta de Pascal'],
+        respuesta:0,
+        explicacion:'Si se cambian todas las piezas de un barco, ¿sigue siendo el mismo? La pregunta vale para un cuerpo.' }
+    ]}
+  },
+  'Ayako. 2': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué dificultad encuentra Ayako al salir?',
+        opciones:['No conoce el mundo exterior', 'Ha olvidado a toda su familia', 'Nadie habla ya su idioma', 'La persigue el ejército'],
+        respuesta:0,
+        explicacion:'Ha pasado años encerrada. La libertad no borra de golpe lo que ha sufrido.' },
+      { tipo:'curriculo', p:'¿Qué contraste construye el segundo tomo?',
+        opciones:['El país crece y la culpa sigue oculta', 'La guerra termina y vuelve el sogún', 'La familia se arruina y Ayako reina', 'El campo se llena y la ciudad se vacía'],
+        respuesta:0,
+        explicacion:'La prosperidad convive con delitos que nadie ha reconocido. Tezuka une la historia familiar y la del país.' }
+    ]}
+  },
+  'Ayako. 1': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué encierran a Ayako?',
+        opciones:['Para ocultar los secretos familiares', 'Para protegerla de una grave epidemia', 'Para castigarla por un robo', 'Para prepararla para un viaje'],
+        respuesta:0,
+        explicacion:'La niña es testigo y prueba viva de lo que la familia no quiere que se sepa. Ella no ha hecho nada malo.' },
+      { tipo:'curriculo', p:'¿Qué refleja la caída de los Tenge?',
+        opciones:['El fin del poder de los terratenientes', 'El éxito de las nuevas industrias navales', 'La llegada de los barcos de Perry', 'El comienzo del período Edo'],
+        respuesta:0,
+        explicacion:'La reforma agraria repartió tierras tras la guerra. La familia reacciona con violencia ante la pérdida de su poder.' }
+    ]}
+  },
+  'Vagabond': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué obra se basa Vagabond?',
+        opciones:['En una novela de Eiji Yoshikawa', 'En el diario del propio Musashi', 'En una crónica de la corte', 'En una película de Kurosawa'],
+        respuesta:0,
+        explicacion:'La novela Musashi apareció en 1935 y ya mezclaba historia e invención. Inoue añade sus propios episodios.' },
+      { tipo:'curriculo', p:'¿Se puede leer como una biografía de Musashi?',
+        opciones:['No: es ficción sobre un personaje real', 'Sí: cada escena está documentada', 'No: Musashi es un personaje de cuento', 'Sí: la escribió uno de sus alumnos'],
+        respuesta:0,
+        explicacion:'Musashi existió, pero los datos seguros son escasos. La obra usa ese vacío para inventar.' }
+    ]}
+  },
+  'Monster : [Kanzenban I]': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué orden desobedece el doctor Tenma?',
+        opciones:['La de operar antes a un político', 'La de abandonar Alemania', 'La de denunciar a un compañero', 'La de cerrar el hospital'],
+        respuesta:0,
+        explicacion:'Decide atender al niño, que había llegado primero. Su carrera se resiente y las consecuencias aparecen años más tarde.' },
+      { tipo:'curriculo', p:'¿Qué problema moral plantea la obra?',
+        opciones:['Si respondemos de efectos que no previmos', 'Si es lícito cobrar por una operación grave', 'Si un médico puede cambiar de país', 'Si los políticos deben ir al hospital'],
+        respuesta:0,
+        explicacion:'Tenma actuó conforme a su deber. La obra pregunta si eso basta cuando el resultado es terrible.' }
+    ]}
+  },
+  'Mangavisión : [Guía del tebeo japonés]': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué tipo de libro es Mangavisión?',
+        opciones:['Un ensayo de divulgación', 'Un manga de aventuras largas', 'Una novela histórica', 'Un curso de japonés'],
+        respuesta:0,
+        explicacion:'Se publicó en 1995, en pleno auge del manga en España. Reúne historia y un repertorio de autores.' },
+      { tipo:'curriculo', p:'¿Cómo conviene usar hoy un libro de 1995 sobre manga?',
+        opciones:['Como fuente de su época, contrastada', 'Como un manual que sigue al día hoy', 'Como una obra sin ningún interés', 'Como una lista de novedades'],
+        respuesta:0,
+        explicacion:'Informa sobre el manga y también sobre cómo se veía entonces en España. Parte de sus datos ha cambiado.' }
+    ]}
+  },
+  'La hora del té de la pequeña forastera': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué relación tiene con La pequeña forastera?',
+        opciones:['Es un relato que la complementa', 'Es el último tomo de la serie', 'Es una versión para el teatro', 'Es una guía para dibujarla'],
+        respuesta:0,
+        explicacion:'Muestra un momento tranquilo de sus protagonistas y se entiende sin haber leído la serie.' },
+      { tipo:'curriculo', p:'¿Qué aporta una escena cotidiana a una historia?',
+        opciones:['Permite conocer a los personajes', 'Resuelve el misterio principal', 'Sustituye al final de la serie', 'Explica dónde vive la autora'],
+        respuesta:0,
+        explicacion:'Cuando no hay peligro, se ve cómo se tratan. Ese vínculo da sentido al resto de la historia.' }
+    ], primaria: [
+      { tipo:'comprension', p:'¿Qué preparan Shiva y el doctor?',
+        opciones:['El té', 'Un viaje', 'Una carta', 'Un disfraz'],
+        respuesta:0,
+        explicacion:'Es una tarde corriente. Lo importante es el tiempo que pasan juntos.' },
+      { tipo:'curriculo', p:'¿Cómo se puede cuidar a alguien?',
+        opciones:['Con gestos sencillos de cada día', 'Solo con regalos que sean muy caros', 'Haciendo todo en su lugar', 'Dándole siempre la razón'],
+        respuesta:0,
+        explicacion:'Preparar algo, escuchar o esperar también es cuidar. No hace falta un gran gesto.' }
+    ]}
+  },
   'El morador de las tinieblas': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué lugar obsesiona a Robert Blake?',
@@ -14445,18 +14504,6 @@ const QUIZ_BANCO = {
         explicacion:'Cada escena cuenta más cuando hay poco espacio. Por eso el final suele tener mucho peso.' }
     ]}
   },
-  'Manga : ritos y adivinaciones': {
-    niveles: { universidad: [
-      { tipo:'comprension', p:'¿Qué es Manga: ritos y adivinaciones?',
-        opciones:['Un estudio universitario sobre religiones', 'Un juego de cartas con un manual de uso', 'Una serie de manga publicada en Japón', 'Un catálogo de una exposición de arte'],
-        respuesta:1,
-        explicacion:'El estuche reúne 42 cartas ilustradas y un libro breve. Se vende como material de adivinación, no como investigación.' },
-      { tipo:'curriculo', p:'¿Qué se puede analizar con rigor en este objeto?',
-        opciones:['La capacidad de las cartas para predecir', 'El uso comercial de una imagen de Oriente', 'La historia del sintoísmo desde su origen', 'La vida de los dibujantes más famosos'],
-        respuesta:1,
-        explicacion:'No hay pruebas de que las cartas anticipen el futuro. En cambio, sí puede estudiarse qué imagen de Japón construyen y con qué fin.' }
-    ]}
-  },
   'Santuario': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué camino elige cada protagonista?',
@@ -14772,142 +14819,9 @@ const QUIZ_BANCO = {
 
 
 
-  'Akira': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿En qué año ficcional está ambientado Akira y qué evento histórico marcó a Neo-Tokio?',
-          opciones: ['2019; una explosión misteriosa destruyó Tokio en 1988', '2045; una guerra nuclear devastó Japón en 1945', '2030; un terremoto masivo hundió la capital en 2011', '2025; una pandemia biológica despobló la ciudad en 2001'],
-          respuesta: 0,
-          explicacion: 'La obra se sitúa en 2019, 31 años después de que una explosión de origen desconocido destruyera Tokio en 1988 (año de publicación de la película). La fecha no es casual: Otomo publicaba mientras Japón se preparaba para los Juegos Olímpicos de 1964, y la obra anticipa los de 2020.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'El poder de Tetsuo crece más rápido de lo que puede controlar. ¿Qué metáfora sobre la tecnología nuclear sugiere ese arco?',
-          opciones: ['Que el poder nuclear es necesariamente destructivo y no debe usarse', 'Que la energía liberada puede superar la capacidad humana para contenerla o dirigirla', 'Que la tecnología solo es peligrosa en manos de adolescentes inestables', 'Que el Estado siempre abusará de cualquier poder que controle'],
-          respuesta: 1,
-          explicacion: 'La explosión nuclear de Hiroshima y Nagasaki (1945) marcó el imaginario japonés: la energía puede ser mayor que la capacidad de quienes la poseen para controlarla. Tetsuo es esa metáfora encarnada.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'Akira pertenece al género cyberpunk. ¿Cuál de estas características define mejor ese género?',
-          opciones: ['Tecnología avanzada en un futuro utópico con instituciones estables', 'Alta tecnología combinada con colapso social, corrupción institucional y protagonistas marginales', 'Ciencia ficción optimista centrada en la exploración espacial', 'Distopía agraria en la que la tecnología ha sido erradicada'],
-          respuesta: 1,
-          explicacion: '"High tech, low life" es la fórmula clásica del cyberpunk (Bruce Sterling, 1986). Akira combina biotecnología psicokinética de vanguardia con un estado corrupto, bandas callejeras y ciudadanos marginados: el manual del género.'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'El Estado de Akira experimenta en secreto con niños para desarrollar armas. ¿Puede el Estado justificar daño a individuos concretos por el bien de la seguridad colectiva?',
-          opciones: ['Sí: la seguridad nacional puede requerir sacrificios individuales', 'No: la dignidad de la persona es un límite absoluto que el Estado no puede cruzar', 'Depende del grado de amenaza y de si hay alternativas menos dañinas', 'La pregunta asume que el Estado actúa de buena fe, lo cual no siempre es así'],
-          respuesta: null,
-          explicacion: 'Conecta con el debate entre seguridad y derechos fundamentales (artículo 15 CE: derecho a la integridad física). Debate vivo en bioética, inteligencia artificial y seguridad nacional.'
-        },
-      ],
-    },
-  },
 
-  'Pluto': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿Qué tienen en común los ocho robots más poderosos del mundo que son asesinados uno a uno?',
-          opciones: ['Todos fueron creados por el mismo ingeniero', 'Todos han desarrollado alguna forma de emoción o conciencia', 'Todos participaron en la misma guerra ilegal', 'Todos pertenecen al mismo gobierno'],
-          respuesta: 1,
-          explicacion: 'Urasawa convierte la premisa de la caza de robots en una reflexión: los robots más poderosos son también los más "humanos". La obra pregunta si es eso una coincidencia o una causalidad.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'Atom (Astroboy) tiene una directiva que le impide matar. Cuando esa directiva entra en conflicto con salvar vidas humanas, ¿qué problema filosófico plantea?',
-          opciones: ['Un problema técnico de programación que los ingenieros deberían resolver', 'El dilema entre seguir reglas universales (deontología) y actuar por las consecuencias (utilitarismo)', 'Una cuestión legal sobre la responsabilidad civil de los fabricantes de robots', 'Un problema exclusivo de la ficción sin aplicación real'],
-          respuesta: 1,
-          explicacion: 'Es el dilema central de la ética de la IA: ¿deben los sistemas autónomos seguir reglas fijas (deontología) o calcular consecuencias (utilitarismo)? En 2025 este debate es real en el diseño de vehículos autónomos y sistemas militares.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'El test de Turing (1950) propone que una máquina es "inteligente" si sus respuestas son indistinguibles de las humanas en una conversación. ¿Qué limitación tiene ese test?',
-          opciones: ['No mide si la máquina puede realizar tareas físicas', 'Confunde comportamiento externo con comprensión interna o consciencia real', 'Es demasiado fácil de superar para cualquier ordenador moderno', 'Solo funciona con idiomas europeos'],
-          respuesta: 1,
-          explicacion: 'Es exactamente el argumento del "cuarto chino" de Searle (1980): una máquina puede imitar comprensión sin comprender nada realmente. Pluto dramatiza ese debate: ¿los robots sienten o solo lo parecen?'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'Si un robot muestra comportamientos indistinguibles del sufrimiento —llora, recuerda, teme morir— ¿debería tener derechos?',
-          opciones: ['Sí: el criterio para los derechos debe ser la capacidad de sufrir, no la biología', 'No: los derechos son un concepto exclusivamente humano basado en la dignidad', 'Depende: habría que determinar primero si hay consciencia real o solo simulación', 'La pregunta es prematura porque esa tecnología aún no existe'],
-          respuesta: null,
-          explicacion: 'Conecta con la ética utilitarista de Singer (capacidad de sufrir como criterio moral) y con el debate actual sobre el estatus moral de los sistemas de IA. Pregunta abierta con creciente urgencia real.'
-        },
-      ],
-    },
-  },
 
-  'Uzumaki': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿Cuál es el motivo visual que se repite de forma obsesiva en toda la obra de Ito?',
-          opciones: ['El círculo cerrado, en ventanas, ojos y pozos', 'La línea recta, en calles, horizontes y muros', 'La espiral, en objetos, cuerpos y edificios', 'El cuadrado, en casas, habitaciones y puertas'],
-          respuesta: 2,
-          explicacion: 'La espiral (uzumaki en japonés) es el protagonista real de la obra. Aparece en caracoles, tifones, ADN, remolinos, cabellos y finalmente en la propia estructura de la ciudad: lo microscópico y lo cósmico comparten la misma forma.'
-        },
-        {
-          tipo: 'inferencia',
-          p: '¿Por qué resulta más perturbador lo que no se muestra directamente que lo que sí aparece en pantalla?',
-          opciones: ['Porque Ito evita dibujar las escenas que le resultan difíciles', 'Porque las normas editoriales impedían enseñar esas escenas', 'Porque el blanco y negro no permite representar bien el horror', 'Porque el lector imagina lo que falta según sus propios miedos'],
-          respuesta: 3,
-          explicacion: 'Es el principio del "horror fuera de campo" que usan Lovecraft en literatura y Hitchcock en cine. Lo sugerido activa la imaginación del lector; lo mostrado siempre es menos terrorífico que lo que uno mismo completa.'
-        },
-        { tipo:'curriculo', p:'La espiral de la obra existe también en la naturaleza. ¿Dónde puede observarse?',
-        opciones:['En las conchas de algunos caracoles', 'En las celdas de un panal de abejas', 'En las caras de un cristal de sal', 'En los estratos de una ladera'],
-        respuesta:0,
-        explicacion:'La concha de muchos caracoles crece en espiral. Las celdas del panal son hexagonales, los cristales de sal tienden al cubo y los estratos forman capas.' },
-        {
-          tipo: 'reflexion',
-          p: 'El pueblo de Kurozu-cho es destruido por una obsesión colectiva que nadie puede detener. ¿Conoces algún ejemplo real de "pánico colectivo" o comportamiento de masas que recuerde eso?',
-          opciones: ['No, el comportamiento humano colectivo siempre es racional', 'Sí: las burbujas especulativas, el pánico financiero o las modas destructivas tienen esa lógica', 'Solo en culturas con creencias supersticiosas arraigadas', 'La pregunta mezcla ficción y realidad de forma inapropiada'],
-          respuesta: null,
-          explicacion: 'Conecta con psicología social (Gustave Le Bon, "La psicología de las masas", 1895) y con fenómenos actuales como la desinformación viral. Debate abierto sobre la racionalidad colectiva.'
-        },
-      ],
-    },
-  },
 
-  'Vagabond': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿En qué período histórico japonés transcurre Vagabond y quién es su protagonista real?',
-          opciones: ['Era Meiji (1868–1912); un samurái ficticio llamado Takezo', 'Período Edo temprano (s. XVII); basado en el samurái histórico Miyamoto Musashi', 'Era Sengoku (s. XVI); Oda Nobunaga en sus años de formación', 'Período Heian (s. X); un guerrero de la nobleza cortesana'],
-          respuesta: 1,
-          explicacion: 'Vagabond es una adaptación de "Musashi" de Eiji Yoshikawa (1935), basada en la vida del samurái Miyamoto Musashi (1584–1645). Inoue toma libertades artísticas pero el marco histórico es real.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'Inoue usa páginas casi sin texto en las escenas de contemplación de Musashi en la naturaleza. ¿Qué pretende lograr con esa elección?',
-          opciones: ['Ahorrar páginas para cumplir plazos editoriales', 'Hacer que el lector experimente la misma quietud meditativa que el personaje', 'Compensar visualmente la complejidad de los combates anteriores', 'Es una convención del jidaigeki (drama histórico) sin intención expresiva'],
-          respuesta: 1,
-          explicacion: 'El silencio visual es el equivalente en cómic de la meditación zen que practica Musashi. Inoue hace que el ritmo de lectura se ralentice: el lector debe detenerse ante las páginas contemplativas igual que el personaje.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'El bushido es el código ético del samurái. ¿Cuál de estos principios NO pertenece al bushido tradicional?',
-          opciones: ['Rectitud (gi): actuar con justicia', 'Lealtad (chūgi): fidelidad al señor', 'Acumulación de riqueza (tomi) como medida del honor', 'Honor (meiyo): preservar la reputación con la vida si es necesario'],
-          respuesta: 2,
-          explicacion: 'El bushido valora la pobreza y el desapego material como virtudes. La acumulación de riqueza es incompatible con el código: el samurái que busca fortuna traiciona el espíritu guerrero. Esto conecta con Vagabond, donde Musashi rechaza sistemáticamente privilegios materiales.'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'Musashi pasa su vida buscando "ser el mejor espadachín del mundo". ¿Es ese un objetivo de vida válido? ¿Qué diferencia hay entre la excelencia y la obsesión?',
-          opciones: ['La excelencia y la obsesión son lo mismo: ambas requieren sacrificarlo todo', 'La excelencia implica crecimiento personal; la obsesión implica destrucción de vínculos y bienestar', 'Es un objetivo válido solo en culturas donde el combate tiene valor social', 'No se puede juzgar desde fuera: cada persona elige sus prioridades'],
-          respuesta: null,
-          explicacion: 'Conecta con la psicología del logro (Dweck, mentalidad de crecimiento) y con la filosofía del bushido. Debate abierto sobre qué da sentido a una vida humana.'
-        },
-      ],
-    },
-  },
 
   'Adolf': {
     niveles: {
@@ -14982,26 +14896,6 @@ const QUIZ_BANCO = {
 
   // ── M12: 30 títulos adicionales ─────────────────────────────────
 
-  'Buda': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Qué sistema social rígido regía la India en la que nació Siddharta según el manga?',
-          opciones:['El feudalismo europeo','El sistema de castas','La democracia griega','El califato árabe'],
-          respuesta:1, explicacion:'El sistema de castas (varna) dividía la sociedad india en sacerdotes, guerreros, comerciantes y siervos. Siddharta nació en la casta guerrera (kshatriya), pero Tezuka muestra cómo esa estructura genera sufrimiento y exclusión.' },
-        { tipo:'inferencia', p:'Tezuka añade personajes y episodios inventados a la vida del Buda. ¿Qué consigue con ello?',
-        opciones:['Demostrar que el Buda nunca existió', 'Reproducir palabra por palabra los textos', 'Dar rostro a los conflictos de una sociedad', 'Ofrecer una cronología exacta de la época'],
-        respuesta:2,
-        explicacion:'Los personajes inventados muestran la desigualdad, la guerra y el sufrimiento desde vidas concretas. Por eso la obra no debe leerse como una biografía histórica.' },
-        { tipo:'curriculo', p:'¿Qué significa dukkha en el pensamiento budista?',
-        opciones:['La alegría que proporciona la riqueza', 'La condición insatisfactoria de la vida', 'El castigo que los dioses imponen a todos', 'La obediencia debida a los reyes'],
-        respuesta:1,
-        explicacion:'Suele traducirse por «sufrimiento», pero abarca también la insatisfacción que acompaña a todo lo que cambia. Es la primera de las cuatro nobles verdades.' },
-        { tipo:'reflexion', p:'Siddharta abandona su vida de privilegios para buscar la verdad. ¿Qué renunciarías tú si creyeras que eso daría sentido a tu vida?',
-          opciones:['Respondería que nada merece esa renuncia','Depende de qué entienda por "sentido de la vida"','Cualquier cosa material, pero no las relaciones personales','No lo sé, y esa incertidumbre ya es una respuesta filosófica'],
-          respuesta:null, explicacion:'Pregunta de reflexión personal. No hay respuesta única. El objetivo es que el alumno confronte sus propias prioridades y valores.' }
-      ]
-    }
-  },
 
   'Black Jack': {
     niveles: {
@@ -15017,44 +14911,8 @@ const QUIZ_BANCO = {
   },
 
 
-  'Monster': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Cuál es el dilema central que enfrenta el Dr. Tenma en Monster?',
-          opciones:['Si debe operar a un paciente sin seguro médico','Si salvar la vida del niño que se convertirá en asesino fue una decisión correcta','Si debe abandonar la medicina para ser detective','Si la medicina alemana es superior a la japonesa'],
-          respuesta:1, explicacion:'Tenma salvó la vida de un niño ignorando órdenes que lo habrían condenado. Ese niño se convierte en Johan, un asesino en serie extraordinariamente inteligente. La obra explora si Tenma cometió un error moral al salvarle y si ahora tiene responsabilidad sobre sus crímenes.' },
-        { tipo:'curriculo', p:'¿Con qué pregunta filosófica clásica conecta directamente Monster?',
-          opciones:['¿Qué es la belleza?','¿Somos responsables de las consecuencias imprevistas de nuestros actos?','¿Existe la vida extraterrestre?','¿Qué es más justo, la democracia o la monarquía?'],
-          respuesta:1, explicacion:'Monster trabaja la responsabilidad moral por consecuencias no previstas, concepto central en la ética contemporánea. Conecta con la ética de la responsabilidad de Max Weber y con el debate entre utilitarismo y deontologismo.' }
-      ]
-    }
-  },
 
-  'Ghost in the Shell': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Cuál es la pregunta existencial central que se hace la Mayor Motoko Kusanagi?',
-          opciones:['Si puede ser más poderosa que los humanos','Si tiene alma propia aunque su cuerpo sea artificial','Si debe obedecer al gobierno que la creó','Si puede enamorarse de un humano'],
-          respuesta:1, explicacion:'La pregunta de Kusanagi es la pregunta filosófica de Ghost in the Shell: ¿qué hace a un ser consciente? Su cuerpo es completamente artificial, pero su "ghost" (alma/conciencia) parece genuina. ¿Es eso suficiente para ser humano?' },
-        { tipo:'curriculo', p:'Ghost in the Shell anticipó debates que hoy son reales. ¿Cuál de estos temas actuales prefigura con más precisión?',
-          opciones:['El calentamiento global','La identidad digital y los límites de la conciencia artificial','La crisis de la vivienda urbana','El envejecimiento de la población'],
-          respuesta:1, explicacion:'Ghost in the Shell (1989) anticipa debates actuales sobre identidad digital, IA consciente, hackeo de la mente y posthumanismo que son hoy parte del debate del EU AI Act y la ética tecnológica.' }
-      ]
-    }
-  },
 
-  'Ataque a los titanes': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Qué revela la obra sobre "los titanes" que cambia completamente la lectura de los primeros volúmenes?',
-          opciones:['Que son aliens de otro planeta','Que en realidad son seres humanos transformados como arma de guerra','Que son una pesadilla colectiva','Que son creaciones robóticas del gobierno'],
-          respuesta:1, explicacion:'El giro narrativo central de la obra revela que los titanes son seres humanos transformados. Esta revelación convierte lo que parecía un manga de acción fantasiosa en una reflexión sobre guerra, identidad y el ciclo de la violencia entre pueblos.' },
-        { tipo:'reflexion', p:'La obra presenta grupos que consideran "monstruos" a otros que son realmente humanos. ¿Con qué fenómeno histórico real conectas eso?',
-          opciones:['Con la Revolución Industrial','Con la deshumanización del "enemigo" en conflictos reales como el Holocausto o el colonialismo','Con la Revolución Francesa','Con la caída del Imperio Romano'],
-          respuesta:1, explicacion:'La deshumanización del otro es un mecanismo histórico documentado que facilita la violencia. Conecta con el estudio de propagandas bélicas, genocidios y colonialismo.' }
-      ]
-    }
-  },
 
   'Nausicaä': {
     niveles: { secundaria: [
@@ -15321,22 +15179,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Lobo solitario y su cachorro': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el trabajo del protagonista Itto Ogami en el Japón Edo?',
-          opciones:['Comerciante de seda','Verdugo oficial del shogunato, convertido en asesino a sueldo tras ser traicionado','Médico itinerante','Espía del daimio de Satsuma'],
-          respuesta:1,
-          explicacion:'Ogami era el Kōshaku (verdugo oficial) del shogunato Tokugawa, encargado de ejecutar a los samurái con honor. Traicionado por el clan Yagyū, se convierte en un assassino errante (rōnin) que lleva a su hijo Daigorō en un carrito de bebé.' },
-        { tipo:'curriculo',
-          p:'El código del bushido ordena que el samurái muera antes que deshonrarse. ¿Qué dilema plantea la situación de Ogami respecto a ese código?',
-          opciones:['Que el bushido es compatible con ser un asesino a sueldo','Que Ogami vive fuera del bushido pero lo utiliza para su venganza, creando una contradicción moral','Que Ogami simplemente abandonó el bushido sin conflicto interno','Que el bushido no existía en el período Edo'],
-          respuesta:1,
-          explicacion:'Ogami vive en la vía del infierno (jigoku-dō), opuesta al bushido, pero combate con precisión y honor samurái. Esa contradicción — entre la forma y el fondo — es el núcleo filosófico de la obra.' }
-      ]
-    }
-  },
 
   'La cumbre de los dioses': {
     niveles: { bachillerato: [
@@ -15484,22 +15326,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Nana': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué tienen en común las dos Nanas que hace que formen un vínculo tan intenso?',
-          opciones:['Ambas quieren ser músicas profesionales','Ambas buscan algo que les falta y encuentran en la otra lo que no tienen: una, energía y determinación; la otra, calidez y arraigo','Ambas vienen de la misma ciudad pequeña','Ambas tienen relaciones amorosas con el mismo chico'],
-          respuesta:1,
-          explicacion:'Nana O. tiene determinación pero le falta calidez; Nana K. tiene calidez pero le falta dirección. Yazawa construye su vínculo como una complementariedad: cada una tiene lo que la otra necesita, creando una dependencia emocional que la obra explora sin romantizarla.' },
-        { tipo:'reflexion',
-          p:'Nana está inconclusa desde 2009 por problemas de salud de la autora. ¿Puede ser valiosa una obra sin final?',
-          opciones:['No, una historia sin final no puede entenderse','Sí, la inconclusión abre la reflexión sobre qué nos quedaría y qué esperaríamos','Solo si el editor añade un final alternativo','Depende de si se sabe de antemano que está incompleta'],
-          respuesta:null,
-          explicacion:'Reflexión metacrítica. Una obra inconclusa puede generar preguntas muy valiosas: ¿qué necesitamos de un final? ¿Qué dice ese deseo sobre nosotros como lectores? ¿Puede una historia quedar "abierta" y seguir siendo significativa?' }
-      ]
-    }
-  },
 
 
   'Patlabor': {
@@ -15593,39 +15419,7 @@ const QUIZ_BANCO = {
 
 
 
-  'Vinland Saga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'Los vikingos de Vinland Saga hablan de llegar a "Vinland". ¿Qué es ese lugar y existe realmente?',
-          opciones:['La costa de Norteamérica a la que llegaron los nórdicos hacia el año 1000', 'Un lugar mítico donde los guerreros nórdicos vivían después de la muerte', 'Un reino que los vikingos fundaron en Escocia durante el siglo IX', 'El nombre que los vikingos daban a Islandia antes de colonizarla'],
-          respuesta:0,
-          explicacion:'Vinland (tierra del vino o de las vides) es el nombre nórdico de las costas de Norteamérica. El yacimiento de L\'Anse aux Meadows (Terranova, Canadá), descubierto en 1960, confirma la presencia vikinga en América hacia el año 1000 d.C.' },
-        { tipo:'curriculo',
-          p:'La imagen popular de los vikingos es de guerreros y saqueadores. ¿Qué otros aspectos de la cultura vikinga muestra Vinland Saga?',
-          opciones:['Que eran pueblos pacíficos y nunca participaron en saqueos', 'Que también eran comerciantes, exploradores y agricultores', 'Que vivían aislados y apenas conocían otros territorios', 'Que carecían de leyes, jerarquías y organización social'],
-          respuesta:1,
-          explicacion:'Los vikingos eran, según el contexto, guerreros, mercaderes, colonos y exploradores. La imagen del saqueador violento proviene principalmente de las fuentes europeas atacadas, que no registraron el resto de la actividad vikinga. Vinland Saga muestra esa complejidad.' }
-      ]
-    }
-  },
 
-  'Hokusai manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué son los "Hokusai manga" originales y por qué dieron nombre al medio?',
-          opciones:['Una serie de historietas narrativas con personajes de aventuras','Los cuadernos de bocetos (mangá: imágenes espontáneas/desordenadas) de Katsushika Hokusai (1814), que documentan el mundo japonés con humor y precisión observacional','La primera publicación japonesa con personajes con ojos grandes','Los primeros cómics de superhéroes japoneses del siglo XVIII'],
-          respuesta:1,
-          explicacion:'Mangá (漫画) significa literalmente "imágenes irresponsables" o "bocetos informales". Hokusai usó ese término para sus cuadernos de dibujo, publicados desde 1814. No son narrativas como el manga contemporáneo, pero su libertad de trazo y observación de la vida cotidiana influyó decisivamente en el medio.' },
-        { tipo:'curriculo',
-          p:'¿Por qué es importante que el manga contemporáneo derive su nombre de los cuadernos de Hokusai?',
-          opciones:['Porque demuestra que el manga siempre fue para adultos','Porque conecta el manga como medio con una tradición japonesa de imagen cotidiana que precede al cómic occidental','Porque significa que todos los manga son cuadernos de bocetos','Porque Hokusai también dibujaba en hojas de derecha a izquierda'],
-          respuesta:1,
-          explicacion:'La genealogía manga → Hokusai manga → emaki → chōjū-giga conecta el medio con una tradición japonesa de imagen narrativa de más de mil años. Eso lo distingue del cómic occidental, que tiene otra genealogía. Esta conexión es relevante para entender por qué el manga tiene sus convenciones propias.' }
-      ]
-    }
-  },
 
   'Furari': {
     niveles: { bachillerato: [
@@ -15777,22 +15571,6 @@ const QUIZ_BANCO = {
 
 
 
-  'Fénix': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el tema central que atraviesa todos los arcos narrativos de Fénix de Tezuka?',
-          opciones:['La historia política de Japón desde el período Yayoi hasta el futuro','El ciclo eterno de la vida, la muerte y el renacimiento a través del pájaro Fénix como observador inmortal de la historia humana','La evolución biológica de los seres vivos a lo largo de millones de años','La conquista del espacio por parte de la humanidad'],
-          respuesta:1,
-          explicacion:'Fénix (Hi no Tori) es la obra magna de Tezuka, publicada de forma discontinua entre 1954 y su muerte en 1989. El pájaro Fénix inmortal observa la historia humana — pasado y futuro alternando — y la pregunta central es siempre la misma: ¿qué valor tiene la vida humana individual frente al ciclo eterno?' },
-        { tipo:'curriculo',
-          p:'¿Qué tradición filosófica y religiosa japonesa conecta con el concepto del ciclo eterno de vida-muerte-renacimiento en Fénix?',
-          opciones:['El shintoísmo: los espíritus kami que habitan la naturaleza','El budismo japonés: el samsara (ciclo de renacimientos) y la búsqueda del nirvana como liberación de ese ciclo','El confucianismo: la piedad filial y el orden social','El zen: la iluminación súbita a través de la meditación'],
-          respuesta:1,
-          explicacion:'El samsara budista (ciclo de renacimientos determinado por el karma) es el marco conceptual central de Fénix. Los personajes mueren y renacen en distintos cuerpos y épocas, cargando el peso de sus acciones anteriores. Tezuka usa ese marco para explorar qué permanece y qué cambia en la condición humana.' }
-      ]
-    }
-  },
 
   // ── Genero: 3 títulos nuevos ──────────────────────────────────────
 
@@ -16158,7 +15936,16 @@ const QUIZ_BANCO = {
   },
 
   'Tokio día a día': {
-    niveles: { bachillerato: [
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿En qué trabajaba Shiozawa?',
+        opciones:['Era editor de manga', 'Era conductor de tren', 'Era maestro de escuela', 'Era médico de barrio'],
+        respuesta:0,
+        explicacion:'Durante treinta años ayudó a otros a publicar sus historias.' },
+      { tipo:'curriculo', p:'¿Qué hace un editor?',
+        opciones:['Acompaña al autor y cuida la obra', 'Dibuja todas las páginas en secreto', 'Vende entradas para el cine', 'Traduce las canciones de moda'],
+        respuesta:0,
+        explicacion:'Lee, propone cambios, organiza los plazos y defiende el libro. Su nombre casi nunca aparece en la cubierta.' }
+    ], bachillerato: [
       { tipo:'comprension', p:'¿Qué decide hacer Shiozawa tras dejar su empleo?',
         opciones:['Preparar una nueva publicación de manga', 'Abrir una librería en su pueblo natal', 'Escribir sus memorias como dibujante', 'Demandar a la editorial que lo despidió'],
         respuesta:0,
@@ -16292,7 +16079,16 @@ const QUIZ_BANCO = {
   },
 
   'Shinobino': {
-    niveles: { bachillerato: [
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quién llega a Japón en 1853?',
+        opciones:['Una flota de Estados Unidos', 'Un ejército de Mongolia', 'Una embajada de España', 'Una familia de mercaderes'],
+        respuesta:0,
+        explicacion:'La manda el comodoro Perry, que quiere abrir los puertos japoneses al comercio.' },
+      { tipo:'curriculo', p:'¿Todo lo que cuenta el manga sucedió?',
+        opciones:['No: mezcla historia y ficción', 'Sí: es un documento oficial', 'No: Perry nunca existió', 'Sí: lo escribió un testigo'],
+        respuesta:0,
+        explicacion:'Hay noticia de un ninja llamado Sawamura, pero gran parte de la acción es inventada.' }
+    ], bachillerato: [
       { tipo:'comprension', p:'¿Qué misión recibe Jinzaburo Sawamura?',
         opciones:['Proteger al emperador en su viaje a Kioto', 'Infiltrarse en los barcos del comodoro Perry', 'Robar los planos de un castillo enemigo', 'Entrenar a los jóvenes de una escuela ninja'],
         respuesta:1,
@@ -16335,18 +16131,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Hokusai (biografía)': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué aspectos de la vida de Hokusai retrata la biografía manga de Ishinomori?',
-        opciones:['Solo sus obras más famosas sin contexto biográfico','Su vida completa: su origen humilde, su aprendizaje, su nomadismo (se cambió de nombre más de 30 veces), su pobreza a pesar del éxito y su obsesión por mejorar hasta el final de su vida','Su vida aristocrática en la corte del shogunato','Su relación con los pintores impresionistas europeos que le admiraban'],
-        respuesta:1,
-        explicacion:'Hokusai (1760-1849) tuvo una vida extraordinaria: nacido en el seno de un artesano del shogunato, vivió en extrema pobreza gran parte de su vida a pesar de producir obras de valor incalculable. Su famosa frase: "Si pudiera vivir otros cinco años, llegaría a ser un verdadero artista" la pronunció con 89 años.' },
-      { tipo:'curriculo', p:'La obra de Hokusai influyó masivamente en los impresionistas europeos. ¿Cómo llegó esa influencia a Europa?',
-        opciones:['Hokusai viajó a París para enseñar su técnica','Las estampas japonesas (ukiyo-e) llegaron a Europa inicialmente como material de embalaje de mercancías exportadas; artistas como Monet, Degas y Van Gogh las coleccionaron y absorbieron su estética','El gobierno japonés Meiji exportó activamente el arte japonés a Europa','Los pintores europeos visitaron Japón durante el período Edo'],
-        respuesta:1,
-        explicacion:'El Japonismo (influencia del arte japonés en el arte occidental) comenzó en los años 1860-1870. Las estampas de Hokusai y Hiroshige llegaron a Europa a través del comercio y causaron fascinación: Monet decoró su casa de Giverny con ukiyo-e, Van Gogh copió a Hiroshige. La "Gran ola" de Hokusai influyó directamente en el Impresionismo.' }
-    ]}
-  },
 
 
 
@@ -16394,7 +16178,16 @@ const QUIZ_BANCO = {
   },
 
   'Torpe de nacimiento': {
-    niveles: { bachillerato: [
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué le gusta hacer a Makoto?',
+        opciones:['Dibujar', 'Correr', 'Nadar', 'Pescar'],
+        respuesta:0,
+        explicacion:'Los deportes se le dan mal, pero en el dibujo encuentra algo suyo.' },
+      { tipo:'curriculo', p:'¿Qué enseña la historia sobre las dificultades?',
+        opciones:['Que no dicen todo de una persona', 'Que hay que esconderlas siempre', 'Que solo las tienen los niños', 'Que se curan con castigos'],
+        respuesta:0,
+        explicacion:'Makoto es torpe en unas cosas y hábil en otras. El cariño y el humor lo ayudan a aceptarse.' }
+    ], bachillerato: [
       { tipo:'comprension', p:'¿Quién es Makoto?',
         opciones:['Un niño que recuerda al propio autor', 'Un cocinero que trabaja de madrugada', 'Un deportista que sufre una lesión', 'Un maestro recién llegado al pueblo'],
         respuesta:0,
@@ -16891,50 +16684,8 @@ const QUIZ_BANCO = {
 
   // ── Historia: 8 títulos ─────────────────────────────────────────
 
-  'Ayako. 1': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué representa Ayako como personaje en el contexto histórico de la obra?',
-        opciones:['La inocencia de la infancia japonesa antes de la modernización Meiji','La víctima inocente del sistema familiar que, al ser encerrada, encarna lo que el Japón de posguerra prefirió no ver de su propio pasado','La primera mujer feminista de la posguerra japonesa','La representación del milagro económico japonés y sus beneficios'],
-        respuesta:1,
-        explicacion:'Ayako nace durante la ocupación americana, es encerrada por los secretos de los adultos y crece en la oscuridad. Tezuka la usa como metáfora: el Japón de posguerra encerró también sus traumas, sus complicidades y sus vergüenzas. Ayako es el símbolo de esa represión colectiva.' },
-      { tipo:'curriculo',
-        p:'¿Por qué Tezuka elige la familia como microcosmos para analizar el Japón de posguerra?',
-        opciones:['Porque la familia es el único espacio que los censores no vigilaban','Porque la familia refleja en pequeño las mismas estructuras de poder, secreto y complicidad que operan en la sociedad: el autoritarismo del padre, la sumisión de la esposa, la víctima que nadie menciona','Porque Tezuka era un experto en sociología de la familia','Porque la ley japonesa solo permitía criticar al gobierno a través de ficciones familiares'],
-        respuesta:1,
-        explicacion:'El análisis de la sociedad a través de la familia es una técnica literaria clásica (Tolstói, Zola, García Márquez). Tezuka usa la familia Takaura como microscopio: sus patologías reflejan las patologías del Japón de posguerra. Lo privado es político.' }
-    ]}
-  },
 
-  'Ayako. 2': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cómo evoluciona Ayako en el segundo volumen respecto al primero?',
-        opciones:['Encuentra libertad y felicidad tras escapar del encierro','Tras décadas de encierro en la oscuridad, su mundo se redujo completamente y, cuando la realidad exterior finalmente llega a ella, ya no puede comprenderla ni integrarse en ella','Se convierte en la líder de un movimiento político revolucionario','Nunca escapa del encierro y muere en él'],
-        respuesta:1,
-        explicacion:'El segundo volumen muestra las consecuencias devastadoras del encierro prolongado: Ayako ha perdido toda referencia del mundo exterior. Su "liberación" es una tragedia: no hay mundo al que volver porque el mundo que existía cuando la encerraron ya no existe.' },
-      { tipo:'curriculo',
-        p:'¿Qué fenómeno psicológico real ilustra la situación de Ayako en el segundo volumen?',
-        opciones:['La amnesia traumática: el olvido de recuerdos dolorosos como mecanismo de defensa','El efecto del aislamiento prolongado en la cognición y la personalidad, documentado en casos reales de personas encerradas durante años (presos en aislamiento, víctimas de secuestro)','La disociación: la separación entre identidad presente y pasada','El síndrome de Estocolmo: identificación con el captor'],
-        respuesta:1,
-        explicacion:'Los estudios sobre el efecto del aislamiento prolongado (presos en régimen de aislamiento, supervivientes de secuestros como Jaycee Dugard o Elisabeth Fritzl) documentan efectos similares a los que muestra Ayako: pérdida de referencias temporales, incapacidad de relacionarse, regresión. La ficción de Tezuka anticipa ese conocimiento.' }
-    ]}
-  },
 
-  'El Lobo solitario y su cachorro': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la "vía del infierno" (jigoku-dō) que elige Itto Ogami?',
-        opciones:['La vía del buda: la iluminación a través de la renuncia al ego','La renuncia al código de honor samurái para abrazar la venganza sin límites, vivir como asesino a sueldo y caminar hacia la muerte con su hijo','La vía del demonio: el uso de magia oscura para ganar combates','El suicidio ritual como respuesta al deshonor'],
-        respuesta:1,
-        explicacion:'Ogami, traicionado y sin señor, elige una vida que está fuera del bushido: ser asesino (hitokiri) errante. La jigoku-dō no es el camino del mal sino el camino sin código que acepta la muerte como destino. Su hijo Daigorō elige seguirle conscientemente desde bebé (en el ritual de la espada y la pelota).' },
-      { tipo:'curriculo',
-        p:'¿Qué dice la popularidad global de Lobo solitario y su cachorro sobre la universalidad del código de honor samurái?',
-        opciones:['Que el código samurái es solo interesante para el público japonés','Que el arquetipo del guerrero con código de honor (honor, lealtad, muerte antes que deshonor) es universal y aparece en todas las culturas, lo que explica su resonancia más allá de Japón','Que Occidente romantiza el Japón feudal de forma irresponsable','Que los cómics japoneses siempre son mejores que los occidentales'],
-        respuesta:1,
-        explicacion:'El samurái como arquetipo conecta con el caballero medieval europeo, el cowboy americano, el espadachín chino (wuxia) y el ronin occidental (el pistolero sin ley). El honor, la lealtad y la muerte como destino elegido son patrones narrativos universales que Lobo solitario encarna con extraordinaria intensidad.' }
-    ]}
-  },
 
 
   'Norte Sur': {
@@ -17008,19 +16759,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'En la vida real': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el planteamiento central de En la vida real de Cory Doctorow y Jen Wang?',
-        opciones:['Una chica adicta a los videojuegos que pierde contacto con la realidad','Una gamer americana descubre en un MMORPG a un minero chino que trabaja de forma real por dinero virtual, lo que abre una reflexión sobre la economía digital y la desigualdad global','Un torneo de videojuegos que determina el destino del mundo','La historia del diseñador de un videojuego que descubre que sus personajes tienen vida propia'],
-        respuesta:1,
-        explicacion:'En la vida real trabaja la economía de los videojuegos en línea: los "gold farmers" (personas que trabajan en países con salarios bajos para vender moneda virtual a jugadores ricos de países desarrollados) son una realidad documentada. La obra la usa para hablar de desigualdad global, trabajo digital y solidaridad.' },
-      { tipo:'curriculo', p:'¿Qué problema laboral descubre Anda dentro del juego?',
-        opciones:['El cierre de las tiendas de videojuegos', 'El trabajo precario de quien juega por dinero', 'La falta de programadoras en las empresas', 'El salario de los deportistas profesionales'],
-        respuesta:1,
-        explicacion:'Anda conoce a Raymond, un joven chino que reúne objetos del juego para venderlos y trabaja en malas condiciones. El conflicto une ocio, desigualdad y derechos laborales.' }
-    ]}
-  },
 
   '3 x 3 eyes': {
     niveles: { bachillerato: [
@@ -17109,7 +16847,16 @@ const QUIZ_BANCO = {
 
 
   'Los artistas no pisan las flores': {
-    niveles: { bachillerato: [
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué ha ocurrido poco antes de esta historia?',
+        opciones:['La Primera Guerra Mundial', 'La Revolución francesa', 'La llegada a la Luna', 'La caída del Imperio romano'],
+        respuesta:0,
+        explicacion:'La guerra terminó en 1918. En los años treinta, el pueblo todavía sufre sus consecuencias.' },
+      { tipo:'curriculo', p:'¿De dónde nace un prejuicio?',
+        opciones:['De juzgar a alguien sin conocerlo', 'De conocer bien a una persona', 'De escuchar varias opiniones', 'De comprobar si algo es cierto'],
+        respuesta:0,
+        explicacion:'En la obra, algunos vecinos juzgan por el origen o la familia. Conocer a la persona ayuda a desmontar esa idea.' }
+    ], bachillerato: [
       { tipo:'comprension', p:'¿Dónde y cuándo transcurre la obra?',
         opciones:['En el París ocupado de la Segunda Guerra Mundial', 'En un pueblo francés de los años treinta', 'En una escuela de arte del Tokio actual', 'En un hospital alemán durante la guerra'],
         respuesta:1,
@@ -17134,20 +16881,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Pokémon y feminismo : la gran revolución transmedia': {
-    niveles: { universidad: [
-      { tipo:'comprension',
-        p:'¿Cuál es el argumento central de Pokémon y feminismo como texto académico?',
-        opciones:['Que Pokémon es una franquicia sexista que debe ser criticada','Que la franquicia Pokémon, analizada desde los estudios de género y los estudios de medios, permite ver cómo los productos transmedia construyen identidades y reproducen o cuestionan estructuras de género','Que las chicas no deben jugar a Pokémon por sus estereotipos','Que los estudios académicos sobre videojuegos son irrelevantes'],
-        respuesta:1,
-        explicacion:'Este texto aplica las herramientas de los estudios de género y la teoría transmedia a una franquicia de entretenimiento masivo. El argumento es que la cultura popular no es trivial: Pokémon moldea identidades, construye imaginarios y puede ser analizado con el mismo rigor que un texto literario.' },
-      { tipo:'curriculo',
-        p:'¿Qué método de los estudios culturales usa este tipo de análisis?',
-        opciones:['El análisis estructuralista puro de los relatos de Pokémon','El análisis cultural crítico: estudiar los productos de la cultura popular como textos que reflejan y reproducen (o subvierten) estructuras de poder, género, raza y clase','La semiótica de los logotipos y diseños gráficos de la marca Pokémon','El estudio de mercado sobre el impacto económico de la franquicia'],
-        respuesta:1,
-        explicacion:'El análisis cultural crítico (de la Escuela de Birmingham, Stuart Hall) analiza cómo los medios masivos construyen y transmiten ideología. No asume que la cultura popular es trivial: Pokémon, Disney, Marvel pueden leerse como textos que naturalizan o cuestionan estructuras sociales.' }
-    ]}
-  },
 
   // ── Lenguas: 5 títulos (variantes) ──────────────────────────────
 
@@ -17167,20 +16900,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Ayako': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuántos tomos componen la historia de Ayako y qué marca el paso entre el primero y el segundo?',
-        opciones:['Es un volumen único: la historia es continua sin división narrativa','Dos volúmenes: el primero narra cómo Ayako es encerrada durante la posguerra; el segundo, décadas después, muestra a una Ayako adulta que ha crecido en la oscuridad y se enfrenta a un mundo que ya no reconoce','Tres volúmenes: el tercero muestra la reconciliación final de la familia','Es una serie inacabada de volúmenes individuales'],
-        respuesta:1,
-        explicacion:'El salto temporal entre los dos volúmenes es el recurso narrativo central: el lector ve a Ayako de niña (inocente, encerrada) y luego a Ayako adulta (que ha crecido en la oscuridad). Ese salto hace visible el daño del encierro sin necesidad de describirlo: el tiempo transcurrido habla por sí solo.' },
-      { tipo:'curriculo',
-        p:'¿Con qué fenómeno histórico real del Japón de posguerra conecta la figura de Ayako encerrada?',
-        opciones:['El fenómeno hikikomori (aislamiento voluntario de jóvenes) que emergió en los 80-90','El silencio sobre los crímenes de guerra japoneses: igual que Ayako es encerrada para ocultar un secreto vergonzoso, el Japón de posguerra enterró bajo el crecimiento económico su historia de colonialismo y guerra biológica','El fenómeno del trabajo excesivo (karoshi) que emergió con el milagro económico','La crisis de identidad nacional generada por la nueva constitución pacifista de 1947'],
-        respuesta:1,
-        explicacion:'El Japón de posguerra tuvo un proceso de revisión histórica muy incompleto: los crímenes del Ejército Imperial, los experimentos de la Unidad 731, el trabajo forzado — muchos quedaron sin reconocimiento oficial. Tezuka usa la familia Takaura como metáfora de esa represión colectiva.' }
-    ]}
-  },
 
   'Bride stories.': {
     niveles: { secundaria: [
@@ -17347,20 +17066,6 @@ const QUIZ_BANCO = {
 
   // ── Filosofia: 5 títulos ─────────────────────────────────────────
 
-  'Monster : [Kanzenban I]': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué edición es Monster Kanzenban y qué la diferencia de la edición normal?',
-        opciones:['Es una versión abreviada con los capítulos más importantes','Es la edición completa (kanzenban) que reúne la serie en volúmenes más gruesos con el texto íntegro: la misma obra en un formato diferente, sin cambios de contenido','Es una edición con material extra exclusivo que no está en la versión normal','Es una edición censurada para el mercado occidental'],
-        respuesta:1,
-        explicacion:'Kanzenban significa "edición completa" en japonés. Muchas series de manga se reeditan en este formato: los capítulos originales (publicados en revista) se recopilan en volúmenes más gruesos. El contenido es idéntico; el formato, más manejable.' },
-      { tipo:'curriculo',
-        p:'¿Cuál es el dilema ético central de Monster que lo convierte en texto filosófico imprescindible?',
-        opciones:['Si un médico debe cobrar por sus servicios o trabajar gratuitamente','Si somos responsables de las consecuencias no previstas de actos bienintencionados: el Dr. Tenma salvó una vida y esa vida se convirtió en Johan, un asesino en serie — ¿es Tenma responsable?','Si la medicina debe experimentar con humanos para progresar','Si la inteligencia artificial debería diagnosticar enfermedades en lugar de los médicos'],
-        respuesta:1,
-        explicacion:'Monster plantea la pregunta de la responsabilidad moral por consecuencias no previstas, central en la ética contemporánea. La tensión entre ética de la convicción (hice lo correcto) y ética de la responsabilidad (soy responsable de las consecuencias) de Max Weber es el eje filosófico de la obra.' }
-    ]}
-  },
 
 
   'Grand dolls': {
@@ -17404,20 +17109,6 @@ const QUIZ_BANCO = {
 
   // ── Visual: 2 últimos ────────────────────────────────────────────
 
-  'Uzumaki : espiral': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cómo convierte Junji Ito la espiral en el elemento central del horror de Uzumaki?',
-        opciones:['Las espirales son simplemente la decoración visual del pueblo','La espiral infecta progresivamente todos los elementos del pueblo: las caracolas, el cabello, el humo, los mismos cuerpos de los habitantes — lo que parecía un simple patrón geométrico se vuelve una maldición que lo consume todo','Los habitantes del pueblo adoran la espiral como dios y cometen crímenes rituales','Un científico descubre que la espiral tiene propiedades físicas peligrosas'],
-        respuesta:1,
-        explicacion:'Ito usa la espiral (uzumaki) como metáfora del pensamiento obsesivo que se enrosca sobre sí mismo: la ciudad queda atrapada en su propia espiral de horror que se autoalimenta. Es horror cósmico en su forma más pura: algo que no puede nombrarse ni combatirse, solo sufrirse.' },
-      { tipo:'curriculo',
-        p:'¿Qué convierte a Uzumaki en un objeto de estudio válido para análisis visual y semiótico?',
-        opciones:['Que es la obra de horror más vendida de Ito, lo que la hace representativa del género','Que Ito construye todo el sistema simbólico y narrativo de la obra a partir de un único motivo visual (la espiral), demostrando cómo un elemento formal puede convertirse en el generador de toda una semántica del horror','Que la espiral es un símbolo universal en todas las culturas del mundo','Que la obra ha sido adaptada a película, lo que permite el análisis comparativo entre medios'],
-        respuesta:1,
-        explicacion:'La semiótica visual analiza cómo los elementos formales (una forma geométrica, un color, un encuadre) construyen significado. Uzumaki es un caso extremo: toda la obra surge de un único elemento formal. Ese ejercicio de economía semiótica lo hace idóneo para el análisis de la construcción visual del significado.' }
-    ]}
-  },
 
   'Atelier of witch hat = El atelier de sombreros de mago': {
     niveles: { primaria: [
