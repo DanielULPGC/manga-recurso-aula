@@ -3837,7 +3837,8 @@ p.sa-alternatives strong { color: var(--ink); }
 .pd-form-error { color: #a00; font-size: .82rem; padding: .35rem .5rem; background: rgba(160,0,0,.07); border-radius: 3px; border-left: 3px solid #a00; }
 
 /* Dark mode del editor */
-@media (prefers-color-scheme: dark) {
+/* Desactivado en 5.78.0: solo oscurecía las ventanas, sobre una página clara, y dejaba textos ilegibles. */
+@media not all {
   .pd-cat-search-input, .pd-form-input, .pd-form-select, .pd-form-textarea {
     background: rgba(255,255,255,.06) !important; color: var(--modal-text) !important;
     border-color: rgba(255,255,255,.15) !important;
@@ -3916,7 +3917,8 @@ p.sa-alternatives strong { color: var(--ink); }
 .pd-title--danger { color: #a00 !important; }
 
 /* Dark mode */
-@media (prefers-color-scheme: dark) {
+/* Desactivado en 5.78.0: solo oscurecía las ventanas, sobre una página clara, y dejaba textos ilegibles. */
+@media not all {
   .panel-docente-modal { background: var(--modal-bg); color: var(--modal-text); }
   .pd-tab { color: rgba(245,239,224,.5); }
   .pd-tab.active { color: var(--modal-text); }
@@ -6464,6 +6466,21 @@ body.modo-proyeccion .emocion-bar { display: none; }
   border-left: 3px solid rgba(184,134,11,.4);
   padding-left: .7rem;
 }
+/* Rúbricas de las situaciones de aprendizaje */
+.sa-rub { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .6rem 0; }
+.sa-rub th, .sa-rub td { border: 1px solid rgba(90,64,48,.35); padding: .45rem .55rem; vertical-align: top; text-align: left; line-height: 1.45; }
+.sa-rub thead th { background: rgba(42,58,122,.1); }
+.sa-rub tbody th { width: 16%; }
+.sa-rub td { width: 21%; }
+@media screen and (max-width: 760px) {
+  .sa-rub, .sa-rub tbody, .sa-rub tr, .sa-rub tbody th, .sa-rub td { display: block; width: auto; }
+  .sa-rub thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sa-rub tr { margin-bottom: .8rem; }
+  .sa-rub tbody th { background: rgba(42,58,122,.1); }
+  .sa-rub td { border-top: 0; }
+  .sa-rub td::before { content: attr(data-nivel); display: block; font-weight: 700; }
+}
+@media print { .sa-rub tr { break-inside: avoid; } }
 .rubrica-fallback-note {
   margin-top: .6rem;
   font-size: .75rem;
@@ -7114,7 +7131,8 @@ body.modo-proyeccion .emocion-bar { display: none; }
    del sistema operativo. El encabezado principal ya es oscuro.
    ══════════════════════════════════════════════════════════════ */
 
-@media (prefers-color-scheme: dark) {
+/* Desactivado en 5.78.0: solo oscurecía las ventanas, sobre una página clara, y dejaba textos ilegibles. */
+@media not all {
 
   /* Variables globales de modo oscuro */
   :root {

@@ -3417,7 +3417,7 @@ function ensureVitrinaUI() {
       <!-- ── Botones de acción pedagógica ── -->
       <div id="vitrineActions" class="vitrina-actions">
         <button type="button" class="vitrina-action-btn" id="vitrineFichaBtn" title="Ficha de aula">📋 Ficha aula</button>
-        <button type="button" class="vitrina-action-btn" id="vitrineRubricaBtn" title="Rúbrica IA">⭐ Rúbrica IA</button>
+        <button type="button" class="vitrina-action-btn" id="vitrineRubricaBtn" title="Generar rúbrica">⭐ Rúbrica</button>
         <button type="button" class="vitrina-action-btn" id="vitrineLecturaBtn" title="Ficha de lectura">📖 Lectura</button>
         <button type="button" class="vitrina-action-btn" id="vitrineExpresBtn" title="Actividad exprés">⚡ Exprés</button>
       </div>
@@ -4414,7 +4414,7 @@ async function generarRubrica() {
   const _normativaR = window.MANGA_CURRICULO_NORMATIVO?.textoNormativoEtapa(nivel)
     || 'Marco general LOMLOE. Selecciona una etapa para concretar normativa estatal y canaria.';
 
-  const prompt = `Actúa como experto en pedagogía LOMLOE. Genera una rúbrica de evaluación detallada para trabajar el manga "${titulo}" en ${nivel}.${_tipR}${_odsR}${_sensR} Marco normativo: ${_normativaR}. Competencias clave: ${comp}. Devuelve SOLO código HTML limpio (sin bloques de código markdown). Incluye un párrafo de contexto y una tabla 4x4 con niveles: Inicial, En desarrollo, Conseguido y Excelente. Para cada criterio indica a qué competencia corresponde.`;
+  const prompt = `Actúa como experto en pedagogía LOMLOE. Genera una rúbrica de evaluación detallada para trabajar el manga "${titulo}" en ${nivel}.${_tipR}${_odsR}${_sensR} Marco normativo: ${_normativaR}. Competencias clave: ${comp}. Devuelve SOLO código HTML limpio (sin bloques de código markdown). Incluye un párrafo de contexto y una tabla con cuatro criterios y estos niveles: ${_rubricaEscala(nivel).niveles.join(', ')}. Cada criterio debe graduar el mismo aprendizaje en los cuatro niveles. Para cada criterio indica a qué competencia corresponde.`;
 
   try {
     let html = await _withRetry(
@@ -6522,7 +6522,7 @@ function renderCatalog() {
         `<button type="button" class="cat-ficha-btn"
                  style="background:rgba(42,58,122,.08);border-color:rgba(42,58,122,.3)"
                  data-action="openRubricaCard"
-                 title="Generar rúbrica IA">Rúbrica IA</button>` +
+                 title="Generar rúbrica">Rúbrica</button>` +
         `<button type="button" class="cat-lectura-btn"
                  data-action="openLecturaCard"
                  title="Ficha de lectura guiada">Lectura</button>`;
@@ -8811,7 +8811,7 @@ async function runGenerar() {
 
     sa: `Eres experto en didáctica y currículo LOMLOE. Genera una situación de aprendizaje para «${titulo}» en ${etapa} con ${comps}. Marco normativo: ${normativa}. Incluye: situación inicial, reto, actividades, metodología, evaluación con indicadores. Cita la normativa estatal y canaria aplicable desde el marco normativo indicado. Solo HTML limpio.`,
 
-    rubrica: `Actúa como experto en evaluación LOMLOE. Genera una rúbrica de evaluación 4×4 para «${titulo}» en ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Niveles: Inicial · En desarrollo · Conseguido · Excelente. Incluye contexto pedagógico. Solo HTML limpio con tabla.`,
+    rubrica: `Actúa como experto en evaluación LOMLOE. Genera una rúbrica de evaluación 4×4 para «${titulo}» en ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Niveles: ${_rubricaEscala(etapa).niveles.join(' · ')}. Incluye contexto pedagógico. Solo HTML limpio con tabla.`,
 
     expres: `Diseña una actividad exprés de 20 minutos con el manga «${titulo}» para ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Estructura: arranque (3 min) · desarrollo (14 min) · cierre (3 min). Materiales mínimos. Solo HTML limpio.`
   };
@@ -17915,146 +17915,134 @@ document.addEventListener('DOMContentLoaded', function() {
  * @type {Object.<string, {nombre:string, criterios:Array}>}
  */
 const RUBRICA_CRITERIOS = {
-
-  CCL: {
-    nombre: 'Competencia en Comunicación Lingüística',
-    criterios: [
-      {
-        dimension: 'Comprensión lectora',
-        inicial:    'Identifica información explícita básica con apoyo del docente.',
-        proceso:    'Localiza información explícita e infiere significados simples sin ayuda.',
-        alcanzado:  'Sintetiza la información, distingue ideas principales de secundarias y valora la estructura narrativa.',
-        excelente:  'Realiza inferencias complejas, valora críticamente el texto y lo relaciona con otros contextos culturales y literarios.',
-      },
-      {
-        dimension: 'Expresión escrita',
-        inicial:    'Produce textos simples con estructura básica y frecuentes errores formales.',
-        proceso:    'Produce textos con estructura reconocible, léxico apropiado y coherencia temática.',
-        alcanzado:  'Produce textos bien estructurados con recursos retóricos adecuados al género y propósito comunicativo.',
-        excelente:  'Produce textos elaborados, originales y formalmente correctos, plenamente adaptados a propósito, audiencia y género.',
-      },
-      {
-        dimension: 'Comunicación oral',
-        inicial:    'Expresa ideas básicas con dificultad para estructurarlas oralmente.',
-        proceso:    'Expresa ideas con cierta coherencia; vocabulario limitado pero adecuado.',
-        alcanzado:  'Comunica ideas con claridad, estructura y vocabulario variado; escucha activa.',
-        excelente:  'Argumenta con precisión, adapta el registro a la situación y demuestra escucha crítica y empática.',
-      },
+  CCL: { nombre: "Comunicación Lingüística",
+    inf: [
+      ["Comprensión", "No relaciona las imágenes con la historia, aunque reciba ayuda.", "Dice qué ocurre en una imagen, con preguntas de apoyo.", "Cuenta la historia en orden con ayuda de las imágenes.", "Cuenta la historia y anticipa qué puede pasar."],
+      ["Expresión oral", "No interviene, aunque se le invite.", "Responde con palabras o gestos.", "Se expresa con frases que se entienden.", "Se expresa con detalles y responde a los demás."],
+    ],
+    pri: [
+      ["Comprensión lectora", "Confunde los hechos principales.", "Identifica personajes y hechos principales.", "Explica por qué actúan así los personajes.", "Interpreta lo que no se dice y lo apoya en viñetas concretas."],
+      ["Expresión escrita", "El texto no se entiende sin ayuda.", "El texto se entiende, con ideas poco unidas.", "El texto está ordenado y usa palabras adecuadas.", "El texto está ordenado, revisado y pensado para quien lo lee."],
+    ],
+    eso: [
+      ["Comprensión lectora", "Confunde hechos importantes o solo repite frases.", "Resume la obra y reconoce su tema.", "Explica el tema y el punto de vista con ejemplos.", "Interpreta la obra con pruebas del texto y del dibujo."],
+      ["Expresión escrita", "El desorden o los errores impiden seguir el texto.", "El texto se sigue, con partes poco conectadas.", "El texto es claro, ordenado y adecuado a su género.", "El texto es claro, preciso y está revisado con criterio."],
+    ],
+    bac: [
+      ["Interpretación", "Resume la trama sin interpretarla.", "Propone una interpretación con apoyo escaso.", "Defiende una interpretación con pruebas de la obra.", "Defiende su interpretación frente a otras posibles y reconoce sus límites."],
+      ["Argumentación escrita", "Afirma sin dar razones.", "Da razones pertinentes, aunque incompletas.", "Encadena razones y cita sus fuentes.", "Responde a la objeción más fuerte y matiza su tesis."],
     ],
   },
-
-  CPSAA: {
-    nombre: 'Competencia Personal, Social y Aprender a Aprender',
-    criterios: [
-      {
-        dimension: 'Gestión emocional',
-        inicial:    'Identifica emociones básicas en los personajes con apoyo.',
-        proceso:    'Relaciona emociones de los personajes con situaciones del texto.',
-        alcanzado:  'Analiza la gestión emocional de los personajes y la conecta con experiencias propias.',
-        excelente:  'Evalúa estrategias de gestión emocional, argumenta su postura con ejemplos textuales y propone alternativas.',
-      },
-      {
-        dimension: 'Trabajo cooperativo',
-        inicial:    'Participa en el grupo con dificultad para respetar los turnos y roles.',
-        proceso:    'Colabora en el grupo asumiendo su rol con ayuda puntual.',
-        alcanzado:  'Contribuye activamente al grupo, respeta los roles y media en conflictos menores.',
-        excelente:  'Lidera procesos de trabajo cooperativo, impulsa la participación de todos y evalúa el funcionamiento del grupo.',
-      },
+  CP: { nombre: "Plurilingüe",
+    inf: [
+      ["Curiosidad por otras lenguas", "No muestra interés, aunque se le invite.", "Escucha o repite alguna palabra en otra lengua.", "Reconoce que existen otras lenguas y escrituras.", "Pregunta por ellas y las compara con la suya."],
+    ],
+    pri: [
+      ["Descubrimiento de la lengua", "No reconoce palabras de otras lenguas en la obra.", "Señala alguna palabra japonesa de la obra.", "Explica qué significan varias palabras y cuándo se usan.", "Las compara con palabras de su lengua o de otras que conoce."],
+    ],
+    eso: [
+      ["Lengua y traducción", "No distingue el original de la traducción.", "Reconoce términos o sonidos conservados del japonés.", "Explica por qué se conservan o se traducen algunos términos.", "Compara dos soluciones de traducción y valora su efecto."],
+    ],
+    bac: [
+      ["Lengua y traducción", "No tiene en cuenta que lee una traducción.", "Señala algún rasgo de la traducción.", "Analiza decisiones de traducción con ejemplos.", "Valora cómo influyen en la interpretación de la obra."],
     ],
   },
-
-  CC: {
-    nombre: 'Competencia Ciudadana',
-    criterios: [
-      {
-        dimension: 'Pensamiento crítico y democrático',
-        inicial:    'Identifica valores y normas presentes en el texto con ayuda.',
-        proceso:    'Reconoce conflictos de valores en la obra y los relaciona con la vida social.',
-        alcanzado:  'Analiza críticamente los valores de la obra y los conecta con principios democráticos y derechos humanos.',
-        excelente:  'Evalúa posiciones éticas complejas con argumentos elaborados; conecta la obra con debates ciudadanos actuales.',
-      },
-      {
-        dimension: 'Perspectiva histórica',
-        inicial:    'Sitúa los hechos de la obra en un período histórico con apoyo.',
-        proceso:    'Relaciona los hechos de la obra con su contexto histórico.',
-        alcanzado:  'Analiza cómo el contexto histórico condiciona la obra y sus personajes.',
-        excelente:  'Interpreta la obra como fuente histórica, contrasta con otras fuentes y evalúa su fiabilidad.',
-      },
+  STEM: { nombre: "Matemática, Científica y Tecnológica",
+    inf: [
+      ["Observación", "No observa, aunque se le oriente.", "Describe algo que ve en la imagen.", "Compara o clasifica lo que ve.", "Pregunta por qué ocurre y propone una respuesta."],
+    ],
+    pri: [
+      ["Pensamiento científico", "No separa lo real de lo inventado.", "Señala algo real y algo inventado en la obra.", "Explica por qué algo es posible o imposible.", "Lo comprueba con una fuente o una experiencia sencilla."],
+    ],
+    eso: [
+      ["Pensamiento científico", "Acepta como cierto todo lo que muestra la obra.", "Identifica ideas científicas de la obra.", "Contrasta una idea de la obra con una fuente fiable.", "Explica qué licencias se toma la obra y con qué fin."],
+    ],
+    bac: [
+      ["Ciencia y sociedad", "Describe la tecnología de la obra sin analizarla.", "Relaciona la obra con un problema científico o técnico actual.", "Contrasta la obra con fuentes especializadas.", "Valora implicaciones y límites, y distingue hechos de conjeturas."],
     ],
   },
-
-  CCEC: {
-    nombre: 'Competencia en Conciencia y Expresión Culturales',
-    criterios: [
-      {
-        dimension: 'Alfabetización visual',
-        inicial:    'Describe elementos visuales básicos de una viñeta (personaje, escenario).',
-        proceso:    'Analiza la composición de una viñeta identificando planos y expresión facial.',
-        alcanzado:  'Analiza el lenguaje visual del manga (encuadre, ritmo, onomatopeya) y su relación con el texto.',
-        excelente:  'Realiza un análisis semiótico completo, conecta las decisiones visuales con el estilo del autor y la tradición del manga.',
-      },
-      {
-        dimension: 'Valoración artística',
-        inicial:    'Expresa una opinión personal básica sobre la obra.',
-        proceso:    'Justifica su opinión con referencias concretas a la obra.',
-        alcanzado:  'Valora la obra en su contexto cultural y artístico con criterios argumentados.',
-        excelente:  'Compara la obra con otras obras y tradiciones artísticas, y emite un juicio estético fundamentado.',
-      },
+  CD: { nombre: "Digital",
+    inf: [
+      ["Uso acompañado", "No sigue las indicaciones, aunque reciba ayuda.", "Usa el dispositivo con ayuda y respeta el turno.", "Lo usa con indicaciones breves.", "Explica a otros cómo lo ha usado."],
+    ],
+    pri: [
+      ["Búsqueda de información", "Copia lo primero que encuentra.", "Busca en las páginas que se le indican.", "Elige la información útil y dice de dónde procede.", "Compara dos páginas y explica cuál es más fiable."],
+    ],
+    eso: [
+      ["Fuentes digitales", "Usa información sin indicar su origen.", "Indica de dónde procede la información.", "Comprueba autoría y fecha antes de usarla.", "Contrasta varias fuentes y explica por qué descarta alguna."],
+    ],
+    bac: [
+      ["Fuentes digitales", "Usa fuentes inadecuadas o sin citar.", "Usa fuentes adecuadas y las cita de forma incompleta.", "Selecciona fuentes fiables y las cita bien.", "Valora la calidad y los sesgos de las fuentes que usa."],
     ],
   },
-
-  STEM: {
-    nombre: 'Competencia Matemática y en Ciencia, Tecnología e Ingeniería',
-    criterios: [
-      {
-        dimension: 'Pensamiento científico y tecnológico',
-        inicial:    'Identifica referencias a la ciencia o tecnología presentes en la obra.',
-        proceso:    'Relaciona los elementos científicos o tecnológicos de la obra con conocimientos del área.',
-        alcanzado:  'Analiza cómo la obra representa el pensamiento científico y evalúa su precisión.',
-        excelente:  'Interpreta la obra como reflexión sobre el impacto social de la ciencia y la tecnología; contrasta con fuentes.',
-      },
+  CPSAA: { nombre: "Personal, Social y de Aprender a Aprender",
+    inf: [
+      ["Emociones y convivencia", "No reconoce emociones en los personajes, aunque reciba ayuda.", "Nombra una emoción de un personaje, con apoyo.", "Relaciona la emoción con lo que ocurre.", "Propone cómo ayudar al personaje."],
+    ],
+    pri: [
+      ["Comprensión de los demás", "No reconoce lo que siente un personaje.", "Nombra lo que siente y cuándo.", "Explica por qué se siente así.", "Entiende puntos de vista opuestos y propone una solución."],
+    ],
+    eso: [
+      ["Revisión del propio trabajo", "No revisa, aunque reciba comentarios.", "Corrige algo de lo que se le señala.", "Usa los comentarios para mejorar su trabajo.", "Detecta por sí mismo qué mejorar y explica los cambios."],
+    ],
+    bac: [
+      ["Autonomía", "Necesita ayuda constante para avanzar.", "Sigue un plan dado y corrige lo señalado.", "Planifica su trabajo y lo revisa.", "Valora su proceso con criterio y ajusta el plan."],
     ],
   },
-
-  CP: {
-    nombre: 'Competencia Plurilingüe',
-    criterios: [
-      {
-        dimension: 'Conciencia lingüística intercultural',
-        inicial:    'Reconoce que el manga proviene de otra lengua y cultura.',
-        proceso:    'Identifica elementos lingüísticos propios del japonés presentes en la obra (onomatopeyas, términos).',
-        alcanzado:  'Analiza las diferencias culturales y lingüísticas entre el original y la traducción.',
-        excelente:  'Reflexiona sobre las decisiones de traducción y localización, y evalúa su impacto en la recepción de la obra.',
-      },
+  CC: { nombre: "Ciudadana",
+    inf: [
+      ["Normas y cuidado", "No respeta el turno, aunque se le recuerde.", "Respeta el turno si se le recuerda.", "Respeta el turno y cuida los materiales.", "Ayuda a que los demás también participen."],
+    ],
+    pri: [
+      ["Justicia y convivencia", "No reconoce el conflicto de la historia.", "Dice qué conflicto hay.", "Explica qué le parece justo o injusto y por qué.", "Tiene en cuenta a todos los implicados y propone un acuerdo."],
+    ],
+    eso: [
+      ["Juicio crítico", "Opina sin dar razones.", "Da una razón relacionada con la obra.", "Argumenta con ejemplos y escucha otras posturas.", "Relaciona la obra con derechos o hechos históricos y matiza su postura."],
+    ],
+    bac: [
+      ["Juicio ético e histórico", "Juzga la obra sin tener en cuenta su contexto.", "Sitúa la obra en su contexto.", "Analiza el conflicto de valores en ese contexto.", "Contrasta posturas enfrentadas y justifica la suya."],
     ],
   },
-
-  CD: {
-    nombre: 'Competencia Digital',
-    criterios: [
-      {
-        dimension: 'Uso crítico de fuentes digitales',
-        inicial:    'Localiza información sobre la obra en internet con ayuda.',
-        proceso:    'Selecciona fuentes digitales relevantes sobre la obra o su contexto.',
-        alcanzado:  'Evalúa la fiabilidad de las fuentes digitales y contrasta la información encontrada.',
-        excelente:  'Construye un producto digital propio (reseña, infografía, presentación) con fuentes verificadas y atribución correcta.',
-      },
+  CE: { nombre: "Emprendedora",
+    inf: [
+      ["Iniciativa", "No comienza la tarea, aunque reciba ayuda.", "Comienza con ayuda.", "Elige qué hacer y lo termina.", "Prueba otra forma cuando algo no sale."],
+    ],
+    pri: [
+      ["Ideas y proyecto", "No propone ideas.", "Propone una idea con ayuda.", "Desarrolla su idea siguiendo unos pasos.", "Mejora la idea tras probarla y explica el cambio."],
+    ],
+    eso: [
+      ["Proyecto", "La idea no llega a concretarse.", "Concreta una idea sencilla y la termina.", "Planifica tareas y plazos, y los cumple.", "Prevé dificultades y mejora el proyecto con lo aprendido."],
+    ],
+    bac: [
+      ["Proyecto", "Presenta una idea sin plan.", "Presenta un plan realizable, poco detallado.", "Justifica el plan, los recursos y los destinatarios.", "Lo pone a prueba y lo mejora con los resultados."],
     ],
   },
-
-  CE: {
-    nombre: 'Competencia Emprendedora',
-    criterios: [
-      {
-        dimension: 'Creatividad y resolución de problemas',
-        inicial:    'Propone ideas básicas vinculadas al tema de la obra con apoyo.',
-        proceso:    'Desarrolla una idea creativa propia inspirada en la obra.',
-        alcanzado:  'Diseña un proyecto creativo viable relacionado con la obra, con planificación básica.',
-        excelente:  'Desarrolla un proyecto creativo con planificación detallada, evaluación de riesgos y propuesta de mejora.',
-      },
+  CCEC: { nombre: "Conciencia y Expresión Culturales",
+    inf: [
+      ["Expresión plástica", "No participa, aunque se le invite.", "Dibuja con ayuda algo relacionado con la historia.", "Dibuja una escena que se reconoce.", "Elige colores o gestos para expresar algo y lo cuenta."],
+    ],
+    pri: [
+      ["Lenguaje visual", "No distingue viñetas, bocadillos ni personajes.", "Reconoce las partes de una página.", "Explica qué aporta el dibujo a la historia.", "Usa esos recursos con intención en su propia viñeta."],
+    ],
+    eso: [
+      ["Lenguaje visual", "Describe el dibujo sin relacionarlo con la historia.", "Reconoce recursos como el encuadre o la onomatopeya.", "Explica qué efecto producen en una página concreta.", "Relaciona varios recursos con el sentido de la obra."],
+    ],
+    bac: [
+      ["Análisis visual y cultural", "Describe la página sin analizarla.", "Analiza algún recurso de forma aislada.", "Relaciona forma, sentido y contexto de la obra.", "Compara la obra con otras y fundamenta su valoración."],
     ],
   },
 };
+
+// Escalas de calificación por etapa. Infantil: Resolución de 2-10-2026 (BOC n.º 209).
+// Universidad: art. 5 del RD 1125/2003.
+function _rubricaEscala(etapa) {
+  const e = String(etapa);
+  if (/Infantil/.test(e))     return { banda: 'inf', niveles: ['Poco adecuado', 'Adecuado', 'Muy adecuado', 'Excelente'] };
+  if (/Primaria/.test(e))     return { banda: 'pri', niveles: ['Insuficiente', 'Suficiente / Bien', 'Notable', 'Sobresaliente'] };
+  if (/Bachillerato/.test(e)) return { banda: 'bac', niveles: ['Insuficiente (menos de 5)', 'Suficiente / Bien (5-6)', 'Notable (7-8)', 'Sobresaliente (9-10)'] };
+  if (/Universidad/.test(e))  return { banda: 'bac', niveles: ['Suspenso (0-4,9)', 'Aprobado (5-6,9)', 'Notable (7-8,9)', 'Sobresaliente (9-10)'] };
+  return { banda: 'eso', niveles: ['Insuficiente', 'Suficiente / Bien', 'Notable', 'Sobresaliente'] };
+}
 
 /**
  * Genera una rúbrica LOMLOE completa en HTML sin necesidad de IA ni red.
@@ -18072,19 +18060,16 @@ function generarRubricaLocal(titulo, etapa, comps) {
   const fuentesNormativas = window.MANGA_CURRICULO_NORMATIVO?.enlacesNormativosHtml(etapa)
     || 'normativa curricular LOMLOE aplicable a la etapa seleccionada';
 
+  const { banda, niveles } = _rubricaEscala(etapa);
   const filas = comps.flatMap(comp => {
     const def = RUBRICA_CRITERIOS[comp];
     if (!def) return [];
-    return def.criterios.map(c => `
+    return def[banda].map(([dimension, ...grados]) => `
       <tr>
-        <td class="rubrica-td-comp">
-          <strong>${def.nombre}</strong><br>
-          <em>${c.dimension}</em>
-        </td>
-        <td class="rubrica-td-n1">${c.inicial}</td>
-        <td class="rubrica-td-n2">${c.proceso}</td>
-        <td class="rubrica-td-n3">${c.alcanzado}</td>
-        <td class="rubrica-td-n4">${c.excelente}</td>
+        <th scope="row" class="rubrica-td-comp">
+          ${dimension}<br><em>${comp} · ${def.nombre}</em>
+        </th>
+        ${grados.map((g, k) => `<td class="rubrica-td-n${k + 1}">${g}</td>`).join('')}
       </tr>`);
   }).join('');
 
@@ -18093,31 +18078,26 @@ function generarRubricaLocal(titulo, etapa, comps) {
   return `
     <div class="rubrica-local-wrap">
       <h3 class="rubrica-local-title">
-        Rúbrica de evaluación — <em>${titulo}</em>
+        Rúbrica de evaluación: <em>${_esc(titulo)}</em>
         <span class="rubrica-local-etapa">${etapa}</span>
       </h3>
       <p class="rubrica-local-src">
-        Criterios adaptados de ${fuentesNormativas} (LOMLOE).
-        Generada sin IA — adapta los descriptores al contexto de tu aula.
+        Criterios de elaboración propia, no oficiales. Normativa de la etapa: ${fuentesNormativas}.
       </p>
-      <div class="rubrica-local-scroll">
-        <table class="rubrica-local-table" role="table">
+      <div class="rubrica-local-scroll" tabindex="0" role="region" aria-label="Tabla de la rúbrica">
+        <table class="rubrica-local-table">
           <thead>
             <tr>
-              <th scope="col" class="rubrica-th-comp">Competencia / Dimensión</th>
-              <th scope="col" class="rubrica-th-n1">Inicial (1)</th>
-              <th scope="col" class="rubrica-th-n2">En proceso (2)</th>
-              <th scope="col" class="rubrica-th-n3">Alcanzado (3)</th>
-              <th scope="col" class="rubrica-th-n4">Excelente (4)</th>
+              <th scope="col" class="rubrica-th-comp">Criterio</th>
+              ${niveles.map((n, k) => `<th scope="col" class="rubrica-th-n${k + 1}">${n}</th>`).join('')}
             </tr>
           </thead>
           <tbody>${filas}</tbody>
         </table>
       </div>
       <p class="rubrica-local-note">
-        ⚠ Esta rúbrica es un punto de partida. Adapta los descriptores al contexto concreto
-        de tu aula y a los criterios de evaluación de tu programación antes de compartirla
-        con el alumnado.
+        Punto de partida: ajústala a los criterios de evaluación de tu programación. Funciona mejor
+        si se explica antes, se aplica a una primera versión y se deja tiempo para revisar.
       </p>
     </div>`;
 }
