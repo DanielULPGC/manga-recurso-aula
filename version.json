@@ -1,7 +1,12 @@
 {
-  "version": "5.84.0",
+  "version": "5.85.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.85.0",
+      "fecha": "2026-12-23",
+      "cambio": "Imagenes mas ligeras y descarga inicial reducida, sin cambios visibles."
+    },
     {
       "version": "5.84.0",
       "fecha": "2026-12-22",
