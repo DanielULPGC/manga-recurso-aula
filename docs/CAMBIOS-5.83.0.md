@@ -1,6 +1,6 @@
 # Cambios 5.83.0 (22-12-2026)
 
-Limpieza del repositorio. No cambia ningún contenido ni función del recurso. Pasa de 40 a 18 MB y de 527 a unos 245 archivos.
+Limpieza del repositorio. No cambia ningún contenido ni función del recurso. Pasa de 40 a 18 MB y de 525 a 245 archivos.
 
 | Qué se retira | Motivo |
 |---|---|
