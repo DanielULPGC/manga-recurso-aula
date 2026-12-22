@@ -25,7 +25,7 @@ Este repositorio contiene una aplicación educativa PWA titulada "El manga como 
 
 ## Comandos esperados
 
-Cuando existan scripts de validación, ejecutar desde `site/`:
+Cuando existan scripts de validación, ejecutar desde la raíz del repositorio (tras `npm ci`):
 
 ```bash
 node tools/build.mjs

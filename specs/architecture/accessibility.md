@@ -1,7 +1,7 @@
 # Arquitectura — Accesibilidad y auditoría UX/UI
 
 **Estado:** auditoría cerrada · v5.10 · 23 / 23 hallazgos resueltos
-**Informe completo:** `site/revision-uxui.html`
+**Informe completo:** `reports/revision-uxui.html`
 
 ## Estándares de referencia
 
