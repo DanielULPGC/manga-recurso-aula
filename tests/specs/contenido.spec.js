@@ -1,0 +1,107 @@
+// @ts-check
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+/**
+ * Contenido y accesibilidad: evita que vuelvan errores ya corregidos
+ * (etapas y avisos, cuestionarios, rúbricas, apoyos, servicios externos).
+ */
+/* global CATALOGO, QUIZ_BANCO, generarRubricaLocal */
+
+const RECURSO = '/recurso.html';
+
+test('ninguna obra con aviso 16+ o 18+ se ofrece antes de Bachillerato', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => CATALOGO
+    .filter(t => /1[68]\+/.test(t.sens_label || '') && /infantil|primaria|secundaria/.test(t.nivel))
+    .map(t => t.titulo));
+  expect(malas).toEqual([]);
+});
+
+test('todas las fichas declaran una fuente externa', async ({ page }) => {
+  await page.goto(RECURSO);
+  const sin = await page.evaluate(() => CATALOGO
+    .filter(t => !/^https?:/.test(t.revision_contenido?.fuente || ''))
+    .map(t => t.titulo));
+  expect(sin).toEqual([]);
+});
+
+test('los cuestionarios tienen cuatro opciones distintas, respuesta y explicación', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    const malas = []; let n = 0;
+    for (const [titulo, q] of Object.entries(QUIZ_BANCO)) {
+      for (const [nivel, preguntas] of Object.entries(q.niveles || {})) {
+        for (const p of preguntas) {
+          n++;
+          const ok = p.opciones?.length === 4 && new Set(p.opciones).size === 4 &&
+            ([0, 1, 2, 3].includes(p.respuesta) || (p.respuesta === null && p.tipo === 'reflexion')) && // null: abierta
+            p.explicacion?.length > 10;
+          if (!ok) malas.push(`${titulo} · ${nivel}: ${p.p}`);
+        }
+      }
+    }
+    return { malas, n };
+  });
+  expect(r.n).toBeGreaterThan(500);
+  expect(r.malas).toEqual([]);
+});
+
+test('cada situación de aprendizaje incluye rúbrica y apoyos', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => [...document.querySelectorAll('.sa-panel')].map(p => ({
+    id: p.id,
+    criterios: p.querySelectorAll('.sa-rubrica tbody tr').length,
+    apoyos: p.querySelectorAll('.sa-apoyos tbody tr').length,
+  })));
+  expect(r).toHaveLength(5);
+  for (const s of r) {
+    expect(s.criterios, s.id).toBe(4);
+    expect(s.apoyos, s.id).toBeGreaterThanOrEqual(6);
+  }
+});
+
+test('el generador de rúbricas usa la escala de cada etapa y no inserta HTML', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => [...document.getElementById('rubricaNivel').options].map(o => {
+    const d = document.createElement('div');
+    d.innerHTML = generarRubricaLocal('<img src=x>', o.value, ['CCL', 'CC']);
+    return { etapa: o.value, base: d.querySelectorAll('thead th')[2].textContent, img: d.querySelectorAll('img').length };
+  }));
+  expect(r.find(x => /Infantil/.test(x.etapa)).base).toBe('Adecuado');
+  expect(r.find(x => /Primaria/.test(x.etapa)).base).toBe('Suficiente / Bien');
+  expect(r.every(x => x.img === 0)).toBe(true);
+});
+
+test('no quedan servicios de IA ni solicitudes de claves', async ({ page }) => {
+  await page.goto(RECURSO);
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  expect(csp).not.toMatch(/anthropic|generativelanguage/);
+  await expect(page.locator('input[type="password"], #asistPanel')).toHaveCount(0);
+});
+
+for (const [nombre, abrir, selector] of [
+  ['rúbrica', "openRubricaFor('Pluto'); generarRubrica()", '#rubricaModal'],
+  ['cuestionario', "openQuizFor('Pluto', 'ciencia', 'bachillerato')", '#quizModal'],
+  ['lectura', "openLecturaFor('Pluto', 'ciencia', 'bachillerato')", '#lecturaModal'],
+]) {
+  test(`ventana de ${nombre}: contraste suficiente también con el sistema en modo oscuro`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(RECURSO);
+    await page.waitForFunction(() => typeof window.openQuizFor === 'function');
+    await page.evaluate(abrir);
+    await expect(page.locator(selector)).toBeVisible();
+    await page.waitForTimeout(600);
+    const { violations } = await new AxeBuilder({ page }).include(selector).withRules(['color-contrast']).analyze();
+    expect(violations.flatMap(v => v.nodes.map(n => n.target.join(' ')))).toEqual([]);
+  });
+}
+
+for (const pagina of ['/index.html', RECURSO, '/manual-docente.html', '/parte-i-marco.html', '/ficha-trabajo-manga.html']) {
+  test(`accesibilidad automática (WCAG 2.1 AA) · ${pagina}`, async ({ page }) => {
+    await page.goto(pagina);
+    await page.waitForTimeout(3000);
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(violations.map(v => `${v.id} (${v.nodes.length})`)).toEqual([]);
+  });
+}

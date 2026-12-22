@@ -24,7 +24,7 @@ for (const p of PAGES) {
           const text = msg.text();
           // Ignorar warnings benignos
           if (text.includes('manifest.json') && text.includes('404')) return;
-          if (text.includes('Failed to load resource') && text.toLowerCase().includes('favicon')) return;
+          if (msg.location().url.includes('favicon')) return;
           consoleErrors.push('console: ' + text);
         }
       });

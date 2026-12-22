@@ -1,5 +1,5 @@
 // Servidor estático mínimo para tests Playwright.
-// Sirve ../site sobre el puerto 4173. Sin dependencias externas.
+// Sirve la raíz del repositorio sobre el puerto 4173. Sin dependencias externas.
 
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..', 'site');
+const ROOT = path.resolve(__dirname, '..');
 const PORT = parseInt(process.env.PORT || '4173', 10);
 
 const MIME = {

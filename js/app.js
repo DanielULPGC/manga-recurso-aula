@@ -326,9 +326,9 @@ const Logger = (() => {
    v1.0 · El manga como recurso didáctico · ULPGC
 
    Problema resuelto:
-     El contenido generado por IA (Claude, Gemini) y los datos de
-     tooltips de datos.js se inyectan via innerHTML. Si una respuesta
-     de IA incluye etiquetas como <script> o <img onerror=...>,
+     Los datos de tooltips de datos.js
+     se inyectan via innerHTML. Si un texto
+     incluye etiquetas como <script> o <img onerror=...>,
      el navegador las ejecuta en el contexto de la página.
 
    Estrategia (sin dependencias externas):
@@ -363,7 +363,7 @@ if (typeof sanitizeHtml !== 'function' || typeof escapeHtml !== 'function') {
      El Service Worker permite usar el recurso sin conexión, pero el
      docente no sabe si está viendo datos en caché o datos actuales.
      En contextos de aula (WiFi inestable, modo avión) esto genera
-     confusión sobre si el IA o las búsquedas funcionarán.
+     confusión sobre si las búsquedas funcionarán.
 
    Comportamiento:
      · Al perder conexión → banner superior azul no intrusivo.
@@ -412,7 +412,7 @@ const NetworkStatus = (() => {
     banner.setAttribute('aria-live', 'polite');
 
     const msg = isOffline
-      ? '📶 Sin conexión — el recurso funciona con datos guardados. El asistente IA no estará disponible.'
+      ? '📶 Sin conexión — el recurso funciona con datos guardados.'
       : '✓ Conexión restaurada — todas las funciones están disponibles.';
 
     banner.innerHTML =
@@ -444,55 +444,16 @@ const NetworkStatus = (() => {
   if (!navigator.onLine) {
     document.addEventListener('DOMContentLoaded', () => {
       _showBanner('offline');
-      _syncIaButtons(false);
     });
   }
 
   // Cambios de estado durante la sesión
   window.addEventListener('offline', () => {
     _showBanner('offline');
-    _syncIaButtons(false);
   });
   window.addEventListener('online', () => {
     _showBanner('online');
-    _syncIaButtons(true);
   });
-
-  /**
-   * Sincroniza el estado enabled/disabled de los botones de envío IA.
-   * No desactiva el botón flotante del asistente (el panel puede abrirse
-   * para ver el historial de la sesión), pero sí el botón de envío.
-   * @param {boolean} online
-   */
-  /**
-   * Sincroniza el estado del asistente según disponibilidad de red.
-   * En modo offline: el botón permanece activo (usa consulta local).
-   * El placeholder del input cambia para informar al docente.
-   * @param {boolean} online
-   */
-  function _syncIaButtons(online) {
-    // El botón de envío NUNCA se deshabilita por falta de red —
-    // el modo offline responde con consulta local al catálogo.
-    const sendIds = ['asist-send', 'asistSendBtn'];
-    sendIds.forEach(id => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.disabled = false;
-      btn.title    = online ? '' : 'Modo sin conexión — consulta el catálogo local';
-    });
-
-    // Actualizar placeholder del input para orientar al docente
-    const input = document.getElementById('asistInput');
-    if (input) {
-      input.placeholder = online
-        ? 'Escribe tu consulta…'
-        : 'Sin conexión — pregunta por nivel, materia u ODS…';
-    }
-
-    // Mostrar/ocultar badge de modo offline en el panel
-    const badge = document.getElementById('asist-offline-badge');
-    if (badge) badge.style.display = online ? 'none' : 'flex';
-  }
 
   return Object.freeze({ isOnline: () => navigator.onLine });
 })();
@@ -1042,88 +1003,6 @@ function _refreshCatalogoEfectivo() {
     CATALOGO_EFECTIVO.__proto__ = CATALOGO.__proto__; // misma interfaz de Array
   }
   Logger.debug('CatalogoLocal', `Catálogo efectivo: ${CATALOGO_EFECTIVO.length} títulos`);
-}
-
-// ── CONSTANTE GLOBAL DE CLAVE API ────────────────────────────────
-// Usada en ambos IIFEs del asistente (líneas ~1861 y ~4360).
-// Si se renombra, cambiar en los dos sitios.
-const MANGA_ASIST_KEY = window.MANGA_APP_CONFIG?.storageKeys?.asistenteApi || 'manga_asist_apikey';
-
-// ══════════════════════════════════════════════════════════════════
-// MOTOR IA DUAL — Claude (artifact) + Gemini (standalone, con clave)
-//
-// Arquitectura de prioridad:
-//   1.º Gemini Flash   — activo si el docente aporta clave de Google AI Studio.
-//   2.º Claude Sonnet  — activo en despliegue como artifact de claude.ai
-//       (el proxy de Anthropic inyecta la clave automáticamente).
-//       En servidor autónomo (ULPGC), Claude requiere clave propia → usa Gemini.
-//
-// Transparencia EU AI Act Art. 13 & 50: todo contenido generado lleva
-// badge visible con el proveedor real utilizado en cada respuesta.
-// ══════════════════════════════════════════════════════════════════
-
-/** Proveedor activo en la última llamada. Usado por los badges de transparencia. */
-let _lastAiProvider = 'Claude';
-
-/**
- * Llama a la API de Anthropic Claude Sonnet.
- * No requiere API key del usuario — disponible sin configuración.
- *
- * @param {string} promptText - Contenido del prompt
- * @returns {Promise<string>} - Texto de respuesta del modelo
- * @throws {Error}            - Si la API no responde o devuelve error
- */
-async function claudeRequest(promptText) {
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 1000,
-      messages: [{ role: 'user', content: promptText }]
-    })
-  });
-
-  if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err?.error?.message || `Error Claude HTTP ${resp.status}`);
-  }
-
-  const data = await resp.json();
-  const text = (data.content || [])
-    .filter(b => b.type === 'text')
-    .map(b => b.text)
-    .join('');
-
-  if (!text) throw new Error('Claude devolvió una respuesta vacía.');
-  _lastAiProvider = 'Claude';
-  return text;
-}
-
-/**
- * Enrutador IA: usa Gemini si hay clave válida disponible; Claude en caso contrario.
- * Si Gemini falla con la clave provista, retrocede a Claude como respaldo silencioso.
- *
- * @param {string} promptText   - Contenido del prompt
- * @param {string} [geminiKey]  - Clave de Google AI Studio (opcional)
- * @returns {Promise<string>}   - Texto de respuesta del proveedor activo
- */
-async function aiRequest(promptText, geminiKey) {
-  if (geminiKey && geminiKey.startsWith('AIza')) {
-    try {
-      const result = await geminiRequest(geminiKey, promptText);
-      _lastAiProvider = 'Gemini';
-      return result;
-    } catch (e) {
-      // Fallback silencioso a Claude si Gemini falla
-      _lastAiProvider = 'Claude';
-    }
-  }
-  return claudeRequest(promptText);
 }
 
 // ── BOTÓN VOLVER ARRIBA ──────────────────────────────────────
@@ -1988,7 +1867,7 @@ function _pdStats(body) {
     ['📋 Fichas de aula abiertas',         s.fichas_abiertas      || 0],
     ['📖 Fichas de lectura abiertas',      s.lecturas_abiertas    || 0],
     ['⚡ Actividades exprés abiertas',     s.expres_abiertas      || 0],
-    ['⭐ Rúbricas IA abiertas',            s.rubricas_abiertas    || 0],
+    ['⭐ Rúbricas abiertas',            s.rubricas_abiertas    || 0],
     ['🧠 Secuencias didácticas generadas', s.secuencias_generadas || 0],
     ['📝 Rúbricas generadas',              s.rubricas_generadas   || 0],
   ];
@@ -2344,153 +2223,6 @@ function _descargarBlob(blob, nombre) {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   _withRetry — Exponential backoff para llamadas a APIs de IA
-   v1.0 · El manga como recurso didáctico · ULPGC
-
-   Problema resuelto:
-     Las llamadas a Claude y Gemini fallan ocasionalmente por saturación
-     de red, rate limiting (429) o timeouts transitorios. Sin reintento
-     el docente ve un error rojo y tiene que pulsar el botón de nuevo
-     manualmente, sin saber si es un fallo permanente o transitorio.
-
-   Estrategia:
-     · Reintentos automáticos con backoff exponencial (1s → 2s → 4s).
-     · Cuenta regresiva visible en el área de resultado.
-     · No reintenta errores permanentes (401, 403, clave inválida).
-     · Si se agotan los reintentos, muestra el botón «↺ Reintentar»
-       para que el docente lance una nueva llamada manualmente.
-
-   API:
-     await _withRetry(asyncFn, { statusEl, maxRetries, baseDelay, isRetryable })
-       · asyncFn     — función async que devuelve el resultado o lanza error
-       · statusEl    — HTMLElement donde mostrar mensajes de progreso
-       · maxRetries  — número máximo de reintentos (default: 3)
-       · baseDelay   — ms del primer espera; duplica en cada intento (default: 1000)
-       · isRetryable — función(error) → boolean (default: clasifica por mensaje)
-       · onRetry     — función() que se llama cuando el usuario pulsa «Reintentar»
-══════════════════════════════════════════════════════════════════ */
-
-/**
- * Clasifica si un error de API es transitorio (reintentar) o permanente (no reintentar).
- * @param {Error} err
- * @returns {boolean}
- */
-function _isRetryableError(err) {
-  const msg = (err?.message || '').toLowerCase();
-  // Errores permanentes — no reintentar
-  if (msg.includes('401') || msg.includes('403')       ||
-      msg.includes('unauthorized') || msg.includes('forbidden') ||
-      msg.includes('invalid api key') || msg.includes('api key') ||
-      msg.includes('clave')) return false;
-  // Todo lo demás (red, timeout, 429, 500, 503…) es transitorio
-  return true;
-}
-
-/**
- * Ejecuta asyncFn con reintentos y backoff exponencial.
- * Muestra el progreso en statusEl si se proporciona.
- *
- * @param {Function} asyncFn            - Función async a ejecutar
- * @param {Object}   opts
- * @param {HTMLElement} [opts.statusEl] - Elemento donde mostrar mensajes
- * @param {number}   [opts.maxRetries=3]
- * @param {number}   [opts.baseDelay=1000]
- * @param {Function} [opts.isRetryable] - fn(err) → boolean
- * @param {Function} [opts.onRetry]     - Callback para el botón manual
- * @returns {Promise<*>} Resultado de asyncFn
- */
-async function _withRetry(asyncFn, opts = {}) {
-  const {
-    statusEl    = null,
-    maxRetries  = 3,
-    baseDelay   = 1000,
-    isRetryable = _isRetryableError,
-    onRetry     = null,
-  } = opts;
-
-  let lastError = null;
-
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      return await asyncFn();
-    } catch (err) {
-      lastError = err;
-      Logger.warn('Retry', `Intento ${attempt + 1}/${maxRetries + 1} fallido:`, err.message);
-
-      // No reintentar si el error es permanente o si ya agotamos los intentos
-      if (!isRetryable(err) || attempt >= maxRetries) break;
-
-      // Calcular espera con jitter (±10%) para evitar thundering herd
-      const delay = baseDelay * Math.pow(2, attempt);
-      const jitter = delay * (0.9 + Math.random() * 0.2);
-      const waitSec = Math.round(jitter / 1000);
-
-      // Mostrar cuenta regresiva en el statusEl
-      if (statusEl) {
-        let remaining = waitSec;
-        statusEl.innerHTML =
-          `<p style="color:#a07000;padding:.6rem .8rem;background:rgba(160,112,0,.08);` +
-          `border-left:3px solid #a07000;border-radius:3px;font-size:.82rem;">` +
-          `⏳ Error transitorio — reintentando en <strong id="_retry_cd">${remaining}</strong>s…` +
-          `<br><small style="opacity:.7">${escapeHtml(err.message)}</small></p>`;
-
-        // Cuenta regresiva visual
-        const cdEl = () => document.getElementById('_retry_cd');
-        const interval = setInterval(() => {
-          remaining--;
-          if (cdEl()) cdEl().textContent = remaining;
-          if (remaining <= 0) clearInterval(interval);
-        }, 1000);
-
-        await new Promise(r => setTimeout(r, Math.round(jitter)));
-        clearInterval(interval);
-      } else {
-        await new Promise(r => setTimeout(r, Math.round(jitter)));
-      }
-    }
-  }
-
-  // Todos los reintentos fallaron — lanzar el error para que el caller lo muestre
-  throw lastError;
-}
-
-/**
- * Genera el HTML del bloque de error con botón de reintento manual.
- * @param {Error}    err
- * @param {Function} onRetry - Función a llamar al pulsar el botón
- * @param {string}   [padding='1rem']
- * @returns {string} HTML listo para innerHTML
- */
-function _errorHtml(err, onRetry, padding = '1rem') {
-  // Registrar función de reintento en window para el onclick inline
-  const cbId = '_retry_cb_' + Date.now();
-  window[cbId] = function() {
-    delete window[cbId];
-    if (typeof onRetry === 'function') onRetry();
-  };
-  const isPermanent = !_isRetryableError(err);
-  const note = isPermanent
-    ? '<br><small style="opacity:.7">Comprueba la clave de API en el panel del asistente.</small>'
-    : '<br><small style="opacity:.7">Si el problema persiste, inténtalo en unos minutos.</small>';
-  return `<div style="padding:${padding};background:rgba(160,0,0,.07);border-left:3px solid #a00;border-radius:3px;">` +
-    `<p style="color:#a00;margin:0 0 .5rem;font-size:.85rem;">` +
-    `<strong>Error:</strong> ${escapeHtml(err.message)}${note}</p>` +
-    (isPermanent ? '' :
-      `<button type="button" data-action="${cbId}" ` +
-      `style="font-family:'Cinzel',serif;font-size:.7rem;padding:.3rem .8rem;` +
-      `background:none;border:1px solid #a00;color:#a00;border-radius:3px;cursor:pointer;">` +
-      `↺ Reintentar</button>`) +
-    `</div>`;
-}
-
-function sanitizeAiHtml(html) {
-  return sanitizeHtml(String(html || '')
-    .replace(/```html?[\r\n]?/g, '')
-    .replace(/```[\r\n]?/g, '')
-    .trim());
-}
-
-/* ══════════════════════════════════════════════════════════════════
    _delegateActions — Sistema de event delegation para handlers inline
    v1.0 · El manga como recurso didáctico · ULPGC
 
@@ -2579,75 +2311,6 @@ function printAll() {
       .forEach(p => p.classList.remove('active'));
   }, 1000);
 }
-
-/**
- * Alterna la visibilidad del área de clave del asistente IA.
- * Reemplaza el handler inline del botón de configuración.
- */
-function toggleAsistKeyWrap() {
-  const wrap = document.getElementById('asistKeyWrap');
-  if (!wrap) return;
-  wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
-}
-
-function syncGeneratorKeyPanels() {
-  const active = !!sessionStorage.getItem(MANGA_ASIST_KEY);
-  document.querySelectorAll('[data-key-status-text]').forEach(el => {
-    el.textContent = active ? 'Gemini activo' : 'Modo local';
-  });
-  document.querySelectorAll('.gen-key-status').forEach(el => {
-    el.textContent = active
-      ? 'Gemini activo. La clave se borrará al cerrar la pestaña.'
-      : 'Sin clave: se usará el modo local.';
-    el.classList.toggle('ok', active);
-    el.classList.remove('err');
-  });
-}
-
-function toggleGeneratorKeyPanel({ target }) {
-  const wrap = target.closest('.gen-key-wrap');
-  const panel = wrap?.querySelector('.gen-key-panel');
-  if (!panel) return;
-  if (!panel.id) panel.id = 'gen-key-panel-' + Math.random().toString(36).slice(2, 8);
-  target.setAttribute('aria-controls', panel.id);
-  const open = panel.hasAttribute('hidden');
-  panel.toggleAttribute('hidden', !open);
-  target.setAttribute('aria-expanded', open ? 'true' : 'false');
-  syncGeneratorKeyPanels();
-  if (open) wrap.querySelector('.gen-key-input')?.focus();
-}
-
-function saveGeneratorKey({ target }) {
-  const wrap = target.closest('.gen-key-wrap');
-  const input = wrap?.querySelector('.gen-key-input');
-  const status = wrap?.querySelector('.gen-key-status');
-  const val = input?.value.trim() || '';
-  if (!val.startsWith('AIza')) {
-    if (status) {
-      status.textContent = 'La clave de Gemini debe empezar por AIza.';
-      status.classList.add('err');
-      status.classList.remove('ok');
-    }
-    input?.focus();
-    return;
-  }
-  sessionStorage.setItem(MANGA_ASIST_KEY, val);
-  if (input) input.value = '';
-  syncGeneratorKeyPanels();
-}
-
-function clearGeneratorKey({ target }) {
-  const wrap = target.closest('.gen-key-wrap');
-  const input = wrap?.querySelector('.gen-key-input');
-  sessionStorage.removeItem(MANGA_ASIST_KEY);
-  if (input) input.value = '';
-  syncGeneratorKeyPanels();
-}
-
-window.toggleGeneratorKeyPanel = toggleGeneratorKeyPanel;
-window.saveGeneratorKey = saveGeneratorKey;
-window.clearGeneratorKey = clearGeneratorKey;
-document.addEventListener('DOMContentLoaded', syncGeneratorKeyPanels);
 
 /**
  * Desplaza suavemente al ancla del inicio.
@@ -2743,16 +2406,6 @@ function _initDirectListeners() {
   // Búsqueda catálogo — input
   document.getElementById('catalogSearch')
     ?.addEventListener('input', e => searchCatalog(e.target.value));
-
-  // Textarea del asistente — auto-resize + keydown
-  const asistTextarea = document.getElementById('asistInput');
-  if (asistTextarea) {
-    asistTextarea.addEventListener('input', function() {
-      this.style.height = 'auto';
-      this.style.height = this.scrollHeight + 'px';
-    });
-    asistTextarea.addEventListener('keydown', e => asistKeydown(e));
-  }
 
   // Filtro de nivel del grafo
   document.getElementById('grafoNivelFilter')
@@ -4346,96 +3999,13 @@ window.openRubricaFor = openRubricaFor;
 
 
 // ══════════════════════════════════════════════════════════════════
-// CONEXIÓN API GEMINI
+// GENERADORES (rúbricas y secuencias): plantillas locales, sin red
 // ══════════════════════════════════════════════════════════════════
-async function geminiRequest(api_key, promptText) {
-  // La URL definitiva que usa Google en producción para Gemini 1.5 Flash
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${api_key}`;
-
-  try {
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: promptText }] }]
-      })
-    });
-    const data = await resp.json();
-    if (resp.ok && data.candidates) {
-      return data.candidates[0].content.parts[0].text;
-    }
-    // Si falla, lanzamos el error que nos diga Google
-    throw new Error(data.error?.message || `Error ${resp.status}`);
-  } catch (e) {
-    Logger.error('Gemini', 'Fallo de API:', e);
-    throw new Error(`Google no responde: ${e.message}`);
-  }
-}
-
-
-// ══════════════════════════════════════════════════════════════════
-// GENERADORES IA (Rúbricas y Secuencias)
-// ══════════════════════════════════════════════════════════════════
-async function generarRubrica() {
-  const apiKey  = sessionStorage.getItem(MANGA_ASIST_KEY) || '';
-  const titulo  = document.getElementById('rubricaTitulo').value.trim();
-  const nivel   = document.getElementById('rubricaNivel').value;
-  const comps   = Array.from(document.querySelectorAll('#rubricaCompChecks input:checked')).map(cb => cb.value);
-  const comp    = comps.length ? comps.join(' · ') : 'CCL';
-  const bodyEl  = document.getElementById('rubricaBody');
-  const btn     = document.getElementById('rubricaGenBtn');
-
-  if (!titulo) {
-    bodyEl.innerHTML = '<p class="rubrica-placeholder">Introduce el título de un manga.</p>';
-    return;
-  }
-
-  const generarLocal = (nota) => {
-    if (typeof generarRubricaLocal !== 'function') return false;
-    bodyEl.innerHTML = generarRubricaLocal(titulo, nivel, comps) +
-      `<p class="rubrica-fallback-note">${nota}</p>`;
-    return true;
-  };
-
-  if (!apiKey && generarLocal('Generada con plantilla local: no hay clave de Gemini activa.')) {
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Generando…';
-  bodyEl.innerHTML = `<p class="rubrica-placeholder">Generando rúbrica${apiKey ? ' con Gemini' : ' con Claude'}…</p>`;
-
-  const _catR = (typeof CATALOGO !== 'undefined')
-    ? CATALOGO.find(t => t.titulo === titulo || titulo.toLowerCase().includes(t.titulo.toLowerCase().substring(0,12)))
-    : null;
-  const _tipR  = _catR?.tip    ? ` Descripción pedagógica del título: "${_catR.tip}".` : '';
-  const _odsR  = _catR?.ods?.length ? ` ODS vinculados: ${_catR.ods.map(n=>'ODS '+n).join(', ')}.` : '';
-  const _sensR = _catR?.sensitive   ? ` Nota: obra con contenido sensible (${_catR.sens_label||'16+'}), adapta los criterios.` : '';
-  const _normativaR = window.MANGA_CURRICULO_NORMATIVO?.textoNormativoEtapa(nivel)
-    || 'Marco general LOMLOE. Selecciona una etapa para concretar normativa estatal y canaria.';
-
-  const prompt = `Actúa como experto en pedagogía LOMLOE. Genera una rúbrica de evaluación detallada para trabajar el manga "${titulo}" en ${nivel}.${_tipR}${_odsR}${_sensR} Marco normativo: ${_normativaR}. Competencias clave: ${comp}. Devuelve SOLO código HTML limpio (sin bloques de código markdown). Incluye un párrafo de contexto y una tabla con cuatro criterios y estos niveles: ${_rubricaEscala(nivel).niveles.join(', ')}. Cada criterio debe graduar el mismo aprendizaje en los cuatro niveles. Para cada criterio indica a qué competencia corresponde.`;
-
-  try {
-    let html = await _withRetry(
-      () => aiRequest(prompt, apiKey),
-      { statusEl: bodyEl, maxRetries: 3, baseDelay: 1000, onRetry: generarRubrica }
-    );
-    html = sanitizeAiHtml(html);
-    if (!html) throw new Error('La IA devolvió una respuesta vacía.');
-    bodyEl.innerHTML =
-      `<div class="rubrica-content">${html}` +
-      `<p class="ia-transparency-note" role="note">` +
-      `✦ Generado con <strong>${_lastAiProvider} IA</strong> · ` +
-      `Revisa y adapta antes de usar en el aula · EU AI Act Art. 50</p></div>`;
-  } catch (e) {
-    if (!generarLocal('La generación con IA no respondió. Se usó la plantilla local.')) {
-      bodyEl.innerHTML = _errorHtml(e, generarRubrica);
-    }
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Generar rúbrica ✦';
-  }
+function generarRubrica() {
+  const titulo = document.getElementById('rubricaTitulo').value.trim();
+  const nivel  = document.getElementById('rubricaNivel').value;
+  const comps  = [...document.querySelectorAll('#rubricaCompChecks input:checked')].map(cb => cb.value);
+  document.getElementById('rubricaBody').innerHTML = generarRubricaLocal(titulo, nivel, comps);
 }
 
 window.generarRubrica = generarRubrica;
@@ -4486,328 +4056,21 @@ function generarSecuenciaLocal(titulo, etapa, sesiones, comps) {
     <p>Lectura guiada, conversación literaria, trabajo cooperativo, modelado docente y cierre metacognitivo. La obra se usa como detonador, no como sustituto del currículo.</p>
     <h4>Evaluación</h4>
     <p>Instrumentos: observación, producto final, breve autoevaluación y rúbrica vinculada a ${escapeHtml(compPrincipal)}.</p>
-    <p class="ia-transparency-note" role="note">Generada con plantilla local sin IA. Revisa y adapta antes de usar en el aula.</p>
+    <p class="ia-transparency-note" role="note">Punto de partida elaborado con una plantilla. Revísala y adáptala a tu programación.</p>
   </div>`;
 }
 
-async function generarSecuencia() {
-  const apiKey   = sessionStorage.getItem(MANGA_ASIST_KEY) || '';
+function generarSecuencia() {
   const titulo   = document.getElementById('secTitulo').value.trim();
   const etapa    = document.getElementById('secEtapa').value;
   const sesiones = document.getElementById('secSesiones').value;
-  const comps    = Array.from(document.querySelectorAll('#secCompChecks input:checked')).map(cb => cb.value);
-  const comp     = comps.length ? comps.join(' · ') : 'CCL';
-  const compPrincipal = comps.length ? comps[0] : 'CCL';
-  const bodyEl   = document.getElementById('secBody');
-  const btn      = document.getElementById('secGenBtn');
-
-  if (!titulo) {
-    bodyEl.innerHTML = '<p class="sec-placeholder">Introduce el título de un manga.</p>';
-    return;
-  }
-
-  const generarLocal = (nota) => {
-    bodyEl.innerHTML = generarSecuenciaLocal(titulo, etapa, sesiones, comps) +
-      `<p class="rubrica-fallback-note">${nota}</p>`;
-  };
-
-  if (!apiKey) {
-    generarLocal('Generada con plantilla local: no hay clave de Gemini activa.');
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Generando…';
-  bodyEl.innerHTML = `<p class="sec-placeholder">Diseñando secuencia didáctica${apiKey ? ' con Gemini' : ' con Claude'}…</p>`;
-
-  // M19: Enriquecer el prompt con los datos del catálogo si el título existe
-  const _catEntry = (typeof CATALOGO !== 'undefined')
-    ? CATALOGO.find(t => t.titulo === titulo || titulo.toLowerCase().includes(t.titulo.toLowerCase().substring(0,12)))
-    : null;
-  const _catTip    = _catEntry?.tip    ? `\nDESCRIPCIÓN PEDAGÓGICA: ${_catEntry.tip}` : '';
-  const _catOds    = _catEntry?.ods?.length ? `\nODS VINCULADOS: ${_catEntry.ods.map(n=>'ODS '+n).join(', ')}` : '';
-  const _catBadges = _catEntry?.badges?.length ? `\nUSO PEDAGÓGICO: ${_catEntry.badges.join(', ')}` : '';
-  const _catNivel  = _catEntry?.nivel  ? `\nNIVEL EN CATÁLOGO: ${_catEntry.nivel}` : '';
-  const _catSens   = _catEntry?.sensitive ? `\nNOTA: Esta obra tiene contenido sensible (${_catEntry.sens_label || '16+'}). Adapta las actividades en consecuencia.` : '';
-  const _normativaContexto = window.MANGA_CURRICULO_NORMATIVO?.textoNormativoEtapa(etapa)
-    || 'Marco general LOMLOE. Selecciona una etapa para concretar normativa estatal y canaria.';
-
-  const prompt = `Eres un experto en didáctica y currículo escolar de Canarias (España).
-Genera una secuencia didáctica completa y aplicable en un aula canaria usando el manga "${titulo}" como recurso principal.
-
-DATOS DEL FONDO ULPGC:${_catTip}${_catBadges}${_catOds}${_catNivel}${_catSens}
-
-CONTEXTO CURRICULAR (${etapa}):
-${_normativaContexto}
-Competencias clave trabajadas: ${comp}. Competencia principal: ${compPrincipal}. Sesiones: ${sesiones} × 50 min.
-
-ESTRUCTURA HTML (sin markdown):
-1. <h3>Título y justificación</h3> — Cita la normativa canaria aplicable.
-2. <h4>Objetivos didácticos</h4> — 4-5 objetivos.
-3. <h4>Competencias clave</h4> — ${comp}. Describe la contribución de cada una.
-4. <h4>Tabla de sesiones</h4> — Sesión|Título|Actividad|Recursos|Indicador evaluación.
-5. <h4>Metodología</h4> — Metodologías activas canarias.
-6. <h4>Evaluación</h4> — Criterios LOMLOE + instrumentos vinculados a ${comp}.
-${etapa.includes('Infantil') ? '7. <h4>Conexión áreas Infantil</h4>' : ''}${etapa.includes('Primaria') ? '7. <h4>Interdisciplinariedad</h4>' : ''}
-Solo HTML: <h3><h4><p><ul><li><table><thead><tbody><tr><th><td>`;
-
-  try {
-    let html = await _withRetry(
-      () => aiRequest(prompt, apiKey),
-      { statusEl: bodyEl, maxRetries: 3, baseDelay: 1000, onRetry: generarSecuencia }
-    );
-    html = sanitizeAiHtml(html);
-    if (!html) throw new Error('La IA devolvió una respuesta vacía.');
-    bodyEl.innerHTML =
-      `<div class="sec-content">${html}` +
-      `<p class="ia-transparency-note" role="note">` +
-      `✦ Generado con <strong>${_lastAiProvider} IA</strong> · ` +
-      `Revisa y adapta antes de usar en el aula · EU AI Act Art. 50</p></div>`;
-  } catch (e) {
-    generarLocal('La generación con IA no respondió. Se usó la plantilla local.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Generar secuencia ✦';
-  }
+  const comps    = [...document.querySelectorAll('#secCompChecks input:checked')].map(cb => cb.value);
+  document.getElementById('secBody').innerHTML = titulo
+    ? generarSecuenciaLocal(titulo, etapa, sesiones, comps)
+    : '<p class="sec-placeholder">Introduce el título de un manga.</p>';
 }
 
 window.generarSecuencia = generarSecuencia;
-
-// ══════════════════════════════════════════════════════════════════
-// ASISTENTE PEDAGÓGICO IA (Chat)
-// ══════════════════════════════════════════════════════════════════
-(function() {
-  const SESS_KEY = MANGA_ASIST_KEY;
-
-  let panel, overlay, messages, input, sendBtn, keyInput, keyStatus, keyArea;
-  let conversationHistory = [];
-  let apiKey = sessionStorage.getItem(SESS_KEY) || '';
-  let hasWelcomed = false;
-
-  function extractCatalogContext(limit = 120) {
-    const cards = Array.from(document.querySelectorAll('.cat-card')).slice(0, limit);
-    if (!cards.length) return '';
-
-    return cards.map(card => {
-      const title = card.querySelector('.cat-title')?.textContent?.trim() || '';
-      const author = card.querySelector('.cat-author')?.textContent?.trim() || '';
-      const usos = Array.from(card.querySelectorAll('.cat-badge')).map(el => el.textContent.trim()).join(', ');
-      const niveles = Array.from(card.querySelectorAll('.niv-badge')).map(el => el.textContent.trim()).join(', ');
-      return `• ${title} — ${author}${usos ? ' — uso: ' + usos : ''}${niveles ? ' — nivel: ' + niveles : ''}`;
-    }).join('\n');
-  }
-
-  function buildSystemPrompt() {
-    const catalogContext = extractCatalogContext();
-    return `Eres el Asistente Pedagógico de la Biblioteca del Campus del Obelisco (ULPGC), especializado en el uso didáctico del manga.
-Tu función es ayudar a docentes y visitantes a:
-- encontrar títulos adecuados para sus necesidades educativas,
-- diseñar actividades, secuencias y situaciones de aprendizaje con manga,
-- conectar títulos con el currículo LOMLOE y las competencias clave,
-- justificar pedagógicamente el uso del manga en el aula.
-
-Responde siempre en español. Sé útil, concreto y profesional. Prioriza títulos reales del fondo mostrado en esta página.
-
-FONDO DISPONIBLE EN ESTA PÁGINA:
-${catalogContext || 'Consulta el catálogo visible de la página para seleccionar títulos reales.'}`;
-  }
-
-  function renderMd(text) {
-    // Nota: el texto viene de la API de IA (fuente externa).
-    // Se sanitiza DESPUÉS del renderizado de Markdown para conservar
-    // el HTML legítimo (<strong>, <em>, <br>) y eliminar etiquetas peligrosas.
-    const rendered = text
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\n/g, '<br>');
-    return sanitizeHtml(rendered);
-  }
-
-  function addMsg(role, text, typing) {
-    const div = document.createElement('div');
-    div.className = 'asist-msg ' + (typing ? 'typing' : role);
-    div.innerHTML = typing ? text : renderMd(text);
-    if (typing) div.id = 'asist-typing';
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-    return div;
-  }
-
-  function removeTyping() {
-    const t = document.getElementById('asist-typing');
-    if (t) t.remove();
-  }
-
-  function addSuggestions(items) {
-    const wrap = document.createElement('div');
-    wrap.style.cssText = 'align-self:flex-start;max-width:92%;margin-top:-.3rem';
-    items.forEach(s => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'asist-suggestion';
-      btn.textContent = s;
-      btn.onclick = () => { wrap.remove(); sendMessage(s); };
-      wrap.appendChild(btn);
-    });
-    messages.appendChild(wrap);
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  function showWelcome() {
-    if (hasWelcomed) return;
-    hasWelcomed = true;
-    addMsg('assistant', '¡Hola! Soy el asistente pedagógico de la **Biblioteca del Campus del Obelisco**. Puedo ayudarte a localizar títulos del fondo, proponer recorridos y diseñar actividades o secuencias alineadas con LOMLOE.');
-    addSuggestions([
-      'Busco manga para Infantil',
-      'Quiero trabajar memoria histórica en ESO',
-      'Recomiéndame algo para Filosofía'
-    ]);
-  }
-
-  async function sendMessage(text) {
-    if (!text.trim()) return;
-
-    input.value = '';
-    input.style.height = 'auto';
-    sendBtn.disabled = true;
-    addMsg('user', text);
-    conversationHistory.push({ role: 'user', content: text });
-    addMsg('assistant', 'Consultando el fondo…', true);
-
-    try {
-      let fullPrompt = buildSystemPrompt() + "\n\nHISTORIAL DE LA CONVERSACIÓN:\n";
-      conversationHistory.forEach(m => {
-        fullPrompt += `${m.role.toUpperCase()}: ${m.content}\n`;
-      });
-      fullPrompt += "\nResponde al último mensaje del usuario de forma útil, precisa y en español.";
-
-      const reply = await aiRequest(fullPrompt, apiKey);
-      removeTyping();
-
-      const finalReply = String(reply || '').trim() || 'No he recibido texto de respuesta de la IA.';
-      conversationHistory.push({ role: 'assistant', content: finalReply });
-      addMsg('assistant', finalReply);
-
-      if (conversationHistory.length === 2) {
-        addSuggestions([
-          'Dame un itinerario para Primaria',
-          'Recomiéndame manga para empatía',
-          '¿Qué puedo usar en la ULPGC?',
-          'Diseña una actividad para ESO'
-        ]);
-      }
-    } catch (e) {
-      removeTyping();
-      const errString = e.message || 'Error desconocido.';
-      addMsg('assistant', `<span style="color:#e06060">Respuesta de Google: ${errString}</span>`);
-    } finally {
-      sendBtn.disabled = false;
-      input.focus();
-    }
-  }
-
-  function saveKey() {
-    const k = keyInput.value.trim();
-    if (!k.startsWith('AIza')) {
-      keyStatus.textContent = 'La clave debe empezar por AIza…';
-      keyStatus.className = 'asist-key-status err';
-      return;
-    }
-
-    apiKey = k;
-    sessionStorage.setItem(SESS_KEY, k);
-    // La clave vive en sessionStorage: persiste mientras la pestaña esté abierta,
-    // pero se elimina al cerrarla. Esto es intencional: protege la clave de otros
-    // usuarios que accedan al mismo equipo en una sesión posterior.
-    keyStatus.textContent = '✓ Gemini activado — la clave se borrará al cerrar la pestaña';
-    keyStatus.className = 'asist-key-status ok';
-    keyInput.value = '';
-
-    setTimeout(() => {
-      keyArea.style.display = 'none';
-      showWelcome();
-    }, 600);
-  }
-
-  function openPanel() {
-    const opener = document.activeElement;
-    overlay.classList.add('open');
-    panel.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    // Claude funciona sin clave — mostrar chat siempre
-    keyArea.style.display = 'none';
-    sendBtn.disabled = false;
-    if (conversationHistory.length === 0) showWelcome();
-    FocusTrap.activate(panel, opener);
-    setTimeout(() => input.focus(), 300);
-  }
-
-  function closePanel() {
-    overlay.classList.remove('open');
-    panel.classList.remove('open');
-    document.body.style.overflow = '';
-    FocusTrap.deactivate();
-  }
-
-  function buildUI() {
-    overlay = document.createElement('div');
-    overlay.id = 'asist-overlay';
-    overlay.onclick = closePanel;
-    document.body.appendChild(overlay);
-
-    panel = document.createElement('div');
-    panel.id = 'asist-panel';
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-    panel.setAttribute('aria-labelledby', 'asist-dialog-title');
-    panel.dataset.closeAction = 'closeLegacyAsistPanel';
-    panel.innerHTML = `
-      <div id="asist-head"><h2 id="asist-dialog-title">✦ Asistente Pedagógico</h2><button type="button" id="asist-close">Cerrar ✕</button></div>
-      <div id="asist-key-area"><p>Clave de <strong>Google AI Studio / Gemini</strong>. <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#7AB4FF">Obtén tu clave →</a></p>
-        <div id="asist-key-row"><input type="password" id="asist-key-input" placeholder="AIzaSy…" aria-label="Clave API Gemini"><button type="button" id="asist-key-save">Activar</button></div>
-        <p id="asist-key-status" class="asist-key-status"></p></div>
-      <div id="asist-messages" role="log" aria-live="polite" aria-label="Conversación del asistente"></div>
-      <div id="asist-input-area"><textarea id="asist-input" placeholder="Escribe tu consulta…" aria-label="Mensaje al asistente"></textarea><button type="button" id="asist-send">Enviar</button></div>`;
-    document.body.appendChild(panel);
-
-    messages = document.getElementById('asist-messages');
-    input = document.getElementById('asist-input');
-    sendBtn = document.getElementById('asist-send');
-    keyInput = document.getElementById('asist-key-input');
-    keyStatus = document.getElementById('asist-key-status');
-    keyArea = document.getElementById('asist-key-area');
-
-    document.getElementById('asist-close').onclick = closePanel;
-    window.closeLegacyAsistPanel = closePanel;
-    document.getElementById('asist-key-save').onclick = saveKey;
-    keyInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveKey(); });
-    input.addEventListener('input', function() {
-      this.style.height = 'auto';
-      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-    });
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage(input.value);
-      }
-    });
-    sendBtn.onclick = () => sendMessage(input.value);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
-    });
-
-    if (apiKey) keyArea.style.display = 'none';
-
-    const fabBtn = document.getElementById('asist-fab');
-    if (fabBtn) fabBtn.onclick = openPanel;
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildUI);
-  } else {
-    buildUI();
-  }
-})();
 
 // ══ MODALES DE CIERRE ════════
 
@@ -7340,24 +6603,6 @@ function openCatDetail(card) {
   if (lecturaBtn) lecturaBtn.onclick = () => { _closeDetail(); openLectura(card); };
   if (expresBtn)  expresBtn.onclick  = () => { _closeDetail(); if(window.openExpres) openExpres(card); };
 
-  // ── Botón "Generar con IA" ────────────────────────────────
-  // Inyectar si no existe ya
-  const actionsDiv = drawer.querySelector('.vitrina-actions');
-  if (actionsDiv && !actionsDiv.querySelector('.vitrina-ia-btn')) {
-    const iaBtn = document.createElement('button');
-    iaBtn.type = 'button';
-    iaBtn.className = 'vitrina-action-btn vitrina-ia-btn';
-    iaBtn.title = 'Generar ficha, SA o rúbrica con IA';
-    iaBtn.textContent = '✦ Generar con IA';
-    iaBtn.style.cssText = 'background:linear-gradient(135deg,rgba(184,134,11,.15),rgba(94,58,138,.15));border-color:rgba(184,134,11,.4);color:var(--gold);font-weight:600;';
-    iaBtn.onclick = () => {
-      if (typeof setAsistContext === 'function')
-        setAsistContext(titleText, authorText, tip, uso);
-      openAsistPanelOnTab('generar');
-    };
-    actionsDiv.insertBefore(iaBtn, actionsDiv.firstChild);
-  }
-
   // ── Build ficha steps (classroom activity) ───────────────
   buildFicha(uso, nivel);
 
@@ -7375,9 +6620,6 @@ function openCatDetail(card) {
   document.addEventListener('keydown', drawer._escH);
   if (typeof logActivity === 'function')
     logActivity('viewed', { title: titleText, section: 'Panel de detalle' });
-  // Inject context into AI assistant
-  if (typeof setAsistContext === 'function')
-    setAsistContext(titleText, authorText, tip, uso);
 }
 
 // ── Google Books cover fetch ─────────────────────────────────
@@ -7912,361 +7154,6 @@ setMapaView = function(view) {
 };
 
 /* ══════════════════════════════════════════════════════════════
-   MEJORA 4 — ASISTENTE IA RENOVADO
-   Panel persistente con transparencia EU AI Act Art. 13 & 50
-   y aviso de supervisión humana Art. 14
-   ══════════════════════════════════════════════════════════════ */
-
-(function initAsistRenovado() {
-  const SESS_KEY   = MANGA_ASIST_KEY;
-  const USO_LABELS_A = {
-    historia:'Historia', filosofia:'Filosofía y Ética',
-    emocional:'Ed. Emocional', lenguas:'Lengua Extranjera',
-    inclusion:'Inclusión', visual:'Alfab. Visual',
-    ciencia:'Ciencia y Tecnología', genero:'Género e Identidad'
-  };
-
-  let _history    = [];
-  let _apiKey     = sessionStorage.getItem(SESS_KEY) || '';
-  let _context    = null;   // { titulo, autor, tip, uso }
-  let _welcomed   = false;
-  let _panelOpen  = false;
-
-
-  /* ── Motor de consulta offline ──────────────────────────────────
-     Cuando NetworkStatus.isOnline() === false, sendAsistMsg() llama
-     a _asistOfflineQuery() en lugar de aiRequest().
-     Cubre cuatro tipos de consulta usando solo CATALOGO[]:
-       1. Nivel educativo → títulos del fondo para ese nivel
-       2. Uso pedagógico → títulos de esa categoría
-       3. ODS → títulos que conectan con ese ODS
-       4. Consulta libre → selección aleatoria con sugerencias
-  ────────────────────────────────────────────────────────────────*/
-
-  /** Palabras clave → nivel educativo */
-  const OFFLINE_NIVEL_KW = {
-    infantil:     ['infantil', 'infant', '3 años', '4 años', '5 años', 'preescolar'],
-    primaria:     ['primaria', 'primario', '6 años', '7 años', '8 años', '9 años', '10 años', '11 años', '12 años'],
-    secundaria:   ['secundaria', 'eso', '12 años', '13 años', '14 años', '15 años', '16 años'],
-    bachillerato: ['bachillerato', 'bachiller', '16 años', '17 años', '18 años', 'bachi'],
-    universidad:  ['universidad', 'universitario', 'grado', 'máster', 'adultos'],
-  };
-
-  /** Palabras clave → uso pedagógico */
-  const OFFLINE_USO_KW = {
-    historia:  ['historia', 'histórico', 'guerra', 'época', 'pasado', 'período', 'sociedad'],
-    emocional: ['emocion', 'emocional', 'sentimiento', 'autoestima', 'mental', 'psicológico', 'wellbeing'],
-    ciencia:   ['ciencia', 'científico', 'tecnología', 'stem', 'biología', 'física', 'medicina', 'robot', 'ia'],
-    filosofia: ['filosofía', 'filosofía', 'ética', 'dilema', 'moral', 'existencial', 'identidad', 'valores'],
-    genero:    ['género', 'genero', 'feminismo', 'lgbtq', 'identidad', 'diversidad', 'igualdad'],
-    visual:    ['visual', 'arte', 'dibujo', 'ilustración', 'imagen', 'alfabetización visual'],
-    lenguas:   ['lengua', 'idioma', 'japonés', 'japonés', 'l2', 'extranjera', 'comunicación'],
-    inclusion: ['inclusión', 'inclusion', 'diversidad funcional', 'discapacidad', 'nee'],
-  };
-
-  /**
-   * Detecta nivel educativo en el mensaje del usuario.
-   * @param {string} msg
-   * @returns {string|null}
-   */
-  function _detectNivel(msg) {
-    const lower = msg.toLowerCase();
-    for (const [nivel, kws] of Object.entries(OFFLINE_NIVEL_KW)) {
-      if (kws.some(kw => lower.includes(kw))) return nivel;
-    }
-    return null;
-  }
-
-  /**
-   * Detecta uso pedagógico en el mensaje del usuario.
-   * @param {string} msg
-   * @returns {string|null}
-   */
-  function _detectUso(msg) {
-    const lower = msg.toLowerCase();
-    for (const [uso, kws] of Object.entries(OFFLINE_USO_KW)) {
-      if (kws.some(kw => lower.includes(kw))) return uso;
-    }
-    return null;
-  }
-
-  /**
-   * Detecta ODS mencionado en el mensaje (número 1-17).
-   * @param {string} msg
-   * @returns {number|null}
-   */
-  function _detectOds(msg) {
-    const m = msg.match(/\bods\s*(\d{1,2})\b/i) || msg.match(/\bobjetivo\s+(\d{1,2})\b/i);
-    return m ? parseInt(m[1], 10) : null;
-  }
-
-  /**
-   * Motor de respuesta offline usando CATALOGO[].
-   * @param {string} msg - Consulta del docente
-   * @returns {string}   - Respuesta en Markdown
-   */
-  function _asistOfflineQuery(msg) {
-    if (typeof CATALOGO === 'undefined' || !CATALOGO.length) {
-      return '⚠️ No tengo acceso al catálogo en este momento. Verifica que `datos.js` está cargado correctamente.';
-    }
-
-    const nivel  = _detectNivel(msg);
-    const uso    = _detectUso(msg);
-    const odsNum = _detectOds(msg);
-
-    // ── Caso 1: Búsqueda por nivel ─────────────────────────────
-    if (nivel && !uso) {
-      const matches = CATALOGO
-        .filter(t => (t.nivel || '').toLowerCase().includes(nivel) || (t.niveles || []).some(n => n.toLowerCase().includes(nivel)))
-        .slice(0, 8);
-
-      if (!matches.length) return `No encuentro títulos específicos para **${nivel}** en el fondo. Prueba con «primaria» o «secundaria».`;
-
-      return `📚 **Títulos del fondo para ${nivel}** (${matches.length} encontrados, modo sin conexión):\n\n` +
-        matches.map(t => `• **${t.titulo}** — ${(t.autor||'').split('·')[0].trim()} · *${USO_LABELS_A[t.uso?.split(' ')[0]] || t.uso}*\n  ${(t.tip||'').slice(0,100)}…`).join('\n\n') +
-        '\n\n*Conecta a internet para recomendaciones personalizadas con IA.*';
-    }
-
-    // ── Caso 2: Búsqueda por uso pedagógico ───────────────────
-    if (uso && !nivel) {
-      const matches = CATALOGO
-        .filter(t => (t.uso||'').split(' ').includes(uso))
-        .slice(0, 8);
-
-      if (!matches.length) return `No encuentro títulos de **${USO_LABELS_A[uso] || uso}** en el fondo.`;
-
-      return `📚 **Fondo de ${USO_LABELS_A[uso] || uso}** (${matches.length} títulos, modo sin conexión):\n\n` +
-        matches.map(t => `• **${t.titulo}** — ${(t.autor||'').split('·')[0].trim()} · ${(t.niveles||[]).join('/')}\n  ${(t.tip||'').slice(0,100)}…`).join('\n\n') +
-        '\n\n*Conecta a internet para actividades y secuencias didácticas personalizadas.*';
-    }
-
-    // ── Caso 3: Búsqueda combinada nivel + uso ─────────────────
-    if (nivel && uso) {
-      const matches = CATALOGO
-        .filter(t =>
-          (t.uso||'').split(' ').includes(uso) &&
-          ((t.nivel||'').includes(nivel) || (t.niveles||[]).some(n => n.toLowerCase().includes(nivel)))
-        )
-        .slice(0, 6);
-
-      const label = `${USO_LABELS_A[uso]||uso} para ${nivel}`;
-      if (!matches.length) return `No encuentro títulos de **${label}** en el fondo. Prueba ampliando la búsqueda.`;
-
-      return `📚 **${label}** (modo sin conexión):\n\n` +
-        matches.map(t => `• **${t.titulo}** — ${(t.autor||'').split('·')[0].trim()}\n  ${(t.tip||'').slice(0,100)}…`).join('\n\n') +
-        '\n\n*Conecta para obtener secuencias didácticas completas con IA.*';
-    }
-
-    // ── Caso 4: Búsqueda por ODS ───────────────────────────────
-    if (odsNum) {
-      const matches = CATALOGO
-        .filter(t => (t.ods||[]).includes(odsNum))
-        .slice(0, 8);
-
-      if (!matches.length) return `No encuentro títulos vinculados al **ODS ${odsNum}** en el fondo.`;
-
-      return `🌍 **Fondo conectado con ODS ${odsNum}** (${matches.length} títulos, modo sin conexión):\n\n` +
-        matches.map(t => `• **${t.titulo}** — ${(t.autor||'').split('·')[0].trim()} · *${USO_LABELS_A[t.uso?.split(' ')[0]]||t.uso}*`).join('\n') +
-        '\n\n*Conecta para diseñar proyectos interdisciplinares con estos títulos.*';
-    }
-
-    // ── Caso 5: Consulta libre → selección aleatoria ───────────
-    const sample = CATALOGO
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 5);
-
-    return `📡 **Sin conexión — catálogo local disponible**\n\n` +
-      `No puedo acceder a la IA ahora mismo, pero puedo buscar en el fondo local. Prueba preguntas como:\n` +
-      `• «Busco manga para secundaria»\n` +
-      `• «Títulos de filosofía»\n` +
-      `• «Manga para ODS 4»\n\n` +
-      `**Selección aleatoria del fondo:**\n\n` +
-      sample.map(t => `• **${t.titulo}** · ${USO_LABELS_A[t.uso?.split(' ')[0]]||t.uso} · ${(t.niveles||[]).join('/')}`).join('\n') +
-      '\n\n*Reconecta para respuestas personalizadas con IA.*';
-  }
-
-  // ── Expose public functions ──────────────────────────────────
-  window.toggleAsistPanel = function() {
-    const panel = document.getElementById('asistPanel');
-    const btn   = document.getElementById('aiFloatingBtn');
-    _panelOpen  = !_panelOpen;
-    panel?.classList.toggle('open', _panelOpen);
-    btn?.setAttribute('aria-expanded', _panelOpen ? 'true' : 'false');
-    if (_panelOpen) {
-      _syncKeyArea();
-      if (!_welcomed) { _welcome(); _welcomed = true; }
-      FocusTrap.activate(panel, btn || document.activeElement);
-      document.getElementById('asistInput')?.focus();
-    } else {
-      FocusTrap.deactivate();
-    }
-  };
-
-  window.saveAsistKey = function() {
-    const val = document.getElementById('asistKeyInput')?.value.trim();
-    if (!val) return;
-    _apiKey = val;
-    // sessionStorage: la clave se borra al cerrar la pestaña (protección de privacidad)
-    sessionStorage.setItem(SESS_KEY, val);
-    const statusEl = document.getElementById('asistKeyStatus');
-    if (statusEl) {
-      statusEl.textContent = val.startsWith('AIza')
-        ? '✓ Gemini activado — la clave se borrará al cerrar la pestaña'
-        : '✓ Clave guardada — la clave se borrará al cerrar la pestaña';
-    }
-    document.getElementById('asistKeyWrap').style.display = 'none';
-    document.getElementById('asistSendBtn').disabled = false;
-    document.getElementById('aiFloatingBtn')?.classList.add('has-key');
-    if (!_welcomed) { _welcome(); _welcomed = true; }
-  };
-
-  window.sendAsistMsg = async function(text) {
-    const input = document.getElementById('asistInput');
-    const msg   = (text || input?.value || '').trim();
-    if (!msg) return;
-    if (input) { input.value = ''; input.style.height = 'auto'; }
-    _addMsg('user', msg);
-    _history.push({ role: 'user', content: msg });
-
-    const sendBtn = document.getElementById('asistSendBtn');
-    if (sendBtn) sendBtn.disabled = true;
-    const typingEl = _addMsg('typing', '…');
-
-    // ── Modo sin conexión: consulta local ─────────────────────
-    if (!NetworkStatus.isOnline()) {
-      typingEl.remove();
-      const offlineReply = _asistOfflineQuery(msg);
-      _addMsg('assistant', offlineReply);
-      _history.push({ role: 'assistant', content: offlineReply });
-      if (sendBtn) sendBtn.disabled = false;
-      return;
-    }
-
-    try {
-      const system = _buildSystem();
-      const fullPrompt = system + '\n\n' +
-        _history.slice(-8).map(m => `${m.role === 'user' ? 'Docente' : 'Asistente'}: ${m.content}`).join('\n') +
-        '\nAsistente:';
-
-      const reply = await aiRequest(fullPrompt, _apiKey);
-      typingEl.remove();
-      const replyText = reply.replace(/```[\s\S]*?```/g, '').trim();
-      _addMsg('assistant', replyText);
-      _history.push({ role: 'assistant', content: replyText });
-    } catch(e) {
-      typingEl.remove();
-      _addMsg('error', 'Error al contactar con la IA: ' + e.message);
-    } finally {
-      if (sendBtn) sendBtn.disabled = false;
-    }
-  };
-
-  window.asistKeydown = function(e) {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAsistMsg(); }
-  };
-
-  window.clearAsistContext = function() {
-    _context = null;
-    document.getElementById('asistContextPill').style.display = 'none';
-    document.getElementById('asistContextTitle').textContent  = '';
-  };
-
-  // ── Called by openCatDetail to inject card context ────────
-  window.setAsistContext = function(titulo, autor, tip, uso) {
-    _context = { titulo, autor, tip, uso };
-    const pill  = document.getElementById('asistContextPill');
-    const label = document.getElementById('asistContextTitle');
-    if (pill && label) {
-      label.textContent = titulo;
-      pill.style.display = 'flex';
-    }
-  };
-
-  // ── Private helpers ──────────────────────────────────────────
-  function _buildSystem() {
-    const ctx = _context
-      ? `\n\nCONTEXTO ACTIVO: El docente está consultando «${_context.titulo}» de ${_context.autor}. Uso pedagógico: ${USO_LABELS_A[_context.uso] || _context.uso}. Descripción: ${_context.tip}`
-      : '';
-    const catalog = (typeof CATALOGO !== 'undefined')
-      ? '\n\nFONDO (muestra):\n' + CATALOGO.slice(0,80).map(t =>
-          `• ${t.titulo} — ${t.autor} — ${USO_LABELS_A[t.uso]||t.uso} — ${t.niveles?.join('/')||''}`
-        ).join('\n')
-      : '';
-    return `Eres el Asistente Pedagógico IA de la Biblioteca del Campus del Obelisco (ULPGC), experto en uso didáctico del manga en Educación.
-Ayudas a docentes a: localizar títulos del fondo, diseñar actividades LOMLOE, crear secuencias didácticas y justificar el manga en el aula.
-Responde siempre en español. Sé concreto, profesional y útil. Prioriza títulos reales del fondo.
-AVISO EU AI Act: Eres un sistema de IA generativa. El docente debe revisar y validar cualquier contenido antes de usarlo en el aula.${ctx}${catalog}`;
-  }
-
-  function _addMsg(role, text) {
-    const msgs = document.getElementById('asistMessages');
-    if (!msgs) return { remove: () => {} };
-    const div = document.createElement('div');
-    div.className = 'asist-msg ' + role;
-    if (role === 'typing') {
-      div.innerHTML = '<span class="asist-dots"><span>.</span><span>.</span><span>.</span></span>';
-    } else if (role === 'assistant') {
-      div.innerHTML = _renderMd(text) + '<div class="ia-oversight-notice">Contenido generado por IA · Revisa y adapta antes de usar en el aula · <span class="ia-badge">' + _lastAiProvider + ' IA</span></div>';
-    } else {
-      div.textContent = text;
-    }
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-    return div;
-  }
-
-  function _renderMd(t) {
-    const rendered = t
-      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g,'<em>$1</em>')
-      .replace(/\n/g,'<br>');
-    return sanitizeHtml(rendered);
-  }
-
-  function _welcome() {
-    const online = NetworkStatus.isOnline();
-
-    if (online) {
-      _addMsg('assistant', '¡Hola! Soy el asistente pedagógico IA de la **Biblioteca del Campus del Obelisco**. Puedo ayudarte a encontrar títulos del fondo manga, diseñar actividades y conectar con el currículo LOMLOE.\n\n*Recuerda revisar cualquier contenido generado antes de llevarlo al aula.*');
-    } else {
-      _addMsg('assistant', '📡 **Modo sin conexión** — Puedo consultar el catálogo local (287 títulos) aunque no tengo acceso a la IA generativa.\n\nPrueba preguntas como:\n• «Busco manga para secundaria»\n• «Títulos de ciencia y tecnología»\n• «Manga conectado con ODS 4»\n\n*Cuando recuperes la conexión, tendré acceso completo a las funciones de IA.*');
-    }
-
-    // Quick suggestions adaptadas al estado de red
-    const msgs = document.getElementById('asistMessages');
-    const wrap = document.createElement('div');
-    wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem';
-
-    const suggestions = online
-      ? ['Busco manga para ESO', 'Propón una SA con manga', 'Recomienda algo de Filosofía']
-      : ['Manga para secundaria', 'Títulos de ciencia', 'Manga ODS 4'];
-
-    suggestions.forEach(s => {
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'asist-suggestion';
-      btn.textContent = s;
-      btn.onclick = () => { wrap.remove(); sendAsistMsg(s); };
-      wrap.appendChild(btn);
-    });
-    msgs?.appendChild(wrap);
-  }
-
-  function _syncKeyArea() {
-    const wrap = document.getElementById('asistKeyWrap');
-    const btn  = document.getElementById('asistSendBtn');
-    const fab  = document.getElementById('aiFloatingBtn');
-    // Claude funciona sin clave: chat siempre disponible
-    if (wrap) wrap.style.display = 'none';
-    if (btn)  btn.disabled = false;
-    // Si hay clave Gemini guardada, marcar botón flotante
-    if (_apiKey) fab?.classList.add('has-key');
-  }
-
-  // Init on DOM ready
-  document.addEventListener('DOMContentLoaded', _syncKeyArea);
-})();
-
-/* ══════════════════════════════════════════════════════════════
    MEJORA 5 — GENERADOR DE GUÍA DIDÁCTICA EXPORTABLE
    EU AI Act: badge de transparencia en todo contenido generado
    ══════════════════════════════════════════════════════════════ */
@@ -8410,7 +7297,6 @@ window.generarGuia = async function() {
   const incLomloe   = document.getElementById('guiaIncLomloe')?.checked;
   const incTip      = document.getElementById('guiaIncTip')?.checked;
   const incOds      = document.getElementById('guiaIncOds')?.checked;
-  const incBadge    = document.getElementById('guiaIncBadge')?.checked;
 
   // Get full data for selected titles from CATALOGO
   const selected = CATALOGO.filter(t => _guiaSelected.has(t.titulo));
@@ -8437,15 +7323,6 @@ window.generarGuia = async function() {
   // Build the guide HTML
   const now  = new Date().toLocaleDateString('es-ES', { year:'numeric', month:'long', day:'numeric' });
   const safeTitulo = escapeHtml(titulo);
-  const badge = incBadge
-    ? `<div style="margin:.8rem 0;padding:.4rem .8rem;border:1px solid rgba(138,43,226,.35);
-                   border-radius:4px;font-size:.75rem;color:rgba(74,42,106,.9);
-                   background:rgba(138,43,226,.07);display:flex;align-items:center;gap:.5rem;">
-         ✦ <strong>Contenido generado con asistencia de IA (Gemini)</strong> ·
-         Revisado y validado por personal docente antes de su uso en el aula ·
-         <em>EU AI Act Art. 13 &amp; 50 — Transparencia de sistemas IA</em>
-       </div>` : '';
-
   const fichas = selected.map(t => {
     const safeTitle = escapeHtml(t.titulo || '');
     const safeAutor = escapeHtml(t.autor || '');
@@ -8510,7 +7387,6 @@ window.generarGuia = async function() {
     <p style="font-size:.82rem;color:#777;margin:0;">
       Biblioteca del Campus del Obelisco · Aula de Cómic · ULPGC · ${now}
     </p>
-    ${badge}
   </div>
   <p style="font-size:.85rem;color:#555;margin-bottom:1.5rem;">
     Selección de <strong>${selected.length} título${selected.length!==1?'s':''}</strong>
@@ -8520,7 +7396,6 @@ window.generarGuia = async function() {
   <footer style="margin-top:2rem;padding-top:.8rem;border-top:1px solid #ddd;
                  font-size:.72rem;color:#999;font-family:'Cinzel',serif;letter-spacing:.05em;">
     ULPGC · Biblioteca Campus del Obelisco · Aula de Cómic
-    ${incBadge ? '· Generado con asistencia IA (Gemini) · EU AI Act Art. 13 & 50' : ''}
   </footer>
 </body>
 </html>`;
@@ -8546,406 +7421,6 @@ window.generarGuia = async function() {
   btn.textContent = '⬇ Generar guía imprimible';
   closeGuia();
 };
-
-/* ══════════════════════════════════════════════════════════════
-   MEJORA 5 — GENERADOR UNIFICADO IA
-   
-   · Tab "Generar" dentro del asistente panel con 4 tipos de doc
-   · Historial de sesión de documentos generados
-   · openAsistPanelOnTab(tab) para abrir en modo concreto
-   · Aviso EU AI Act Art.13 & 50 en cada doc generado
-   ══════════════════════════════════════════════════════════════ */
-
-// Historial de documentos generados en la sesión
-const _iaDocHistory = [];
-
-// ── Open asistente panel on a specific tab ────────────────────
-function openAsistPanelOnTab(tab) {
-  const panel = document.getElementById('asistPanel');
-  if (!panel) return;
-  if (!panel.classList.contains('open')) {
-    if (typeof toggleAsistPanel === 'function') toggleAsistPanel();
-  }
-  // Switch tab
-  setTimeout(() => _asistSwitchTab(tab), 80);
-}
-
-// ── Tab switcher for asistPanel ───────────────────────────────
-function _asistSwitchTab(tab) {
-  const tabs = ['chat', 'generar', 'historial'];
-  tabs.forEach(t => {
-    const btn = document.getElementById('asistTab_' + t);
-    const pane= document.getElementById('asistPane_' + t);
-    if (btn)  btn.classList.toggle('active', t === tab);
-    if (pane) pane.style.display = (t === tab) ? 'flex' : 'none';
-  });
-  if (tab === 'historial') _renderIaHistorial();
-}
-
-// ── Inject tabs into asistPanel on first open ────────────────
-function _ensureAsistTabs() {
-  if (document.getElementById('asistTabBar')) return;
-
-  const panel = document.getElementById('asistPanel');
-  if (!panel) return;
-
-  // Tab bar
-  const tabBar = document.createElement('div');
-  tabBar.id = 'asistTabBar';
-  tabBar.className = 'asist-tab-bar';
-  tabBar.innerHTML = `
-    <button type="button" id="asistTab_chat"
-      class="asist-tab active" data-action="_asistSwitchTab" data-arg="chat">💬 Chat</button>
-    <button type="button" id="asistTab_generar"
-      class="asist-tab" data-action="_asistSwitchTab" data-arg="generar">✦ Generar</button>
-    <button type="button" id="asistTab_historial"
-      class="asist-tab" data-action="_asistSwitchTab" data-arg="historial">🕐 Historial</button>
-  `;
-
-  // Wrap existing content in chat pane
-  const keyWrap   = document.getElementById('asistKeyWrap');
-  const messages  = document.getElementById('asistMessages');
-  const inputRow  = panel.querySelector('.asist-input-row');
-  const ctxPill   = document.getElementById('asistContextPill');
-  const euaiStrip = panel.querySelector('.asist-euai-strip');
-
-  const chatPane = document.createElement('div');
-  chatPane.id = 'asistPane_chat';
-  chatPane.className = 'asist-pane';
-  chatPane.style.cssText = 'display:flex;flex-direction:column;flex:1;overflow:hidden;';
-
-  // Move chat elements into chatPane
-  [euaiStrip, ctxPill, messages, keyWrap, inputRow].forEach(el => {
-    if (el) chatPane.appendChild(el);
-  });
-
-  // Generator pane
-  const genPane = document.createElement('div');
-  genPane.id = 'asistPane_generar';
-  genPane.className = 'asist-pane';
-  genPane.style.cssText = 'display:none;flex-direction:column;flex:1;overflow-y:auto;padding:.75rem;gap:.6rem;';
-  genPane.innerHTML = _buildGenPane();
-
-  // History pane
-  const histPane = document.createElement('div');
-  histPane.id = 'asistPane_historial';
-  histPane.className = 'asist-pane';
-  histPane.style.cssText = 'display:none;flex-direction:column;flex:1;overflow-y:auto;padding:.75rem;';
-  histPane.innerHTML = '<div id="asistHistList" class="asist-hist-list"></div>';
-
-  // Insert after header
-  const hd = panel.querySelector('.asist-hd');
-  hd.after(tabBar);
-  tabBar.after(chatPane);
-  chatPane.after(genPane);
-  genPane.after(histPane);
-}
-
-// ── Generator pane HTML ───────────────────────────────────────
-function _buildGenPane() {
-  return `
-  <div class="asist-gen-context" id="asistGenContext" style="display:none">
-    <span class="asist-gen-ctx-label">Título activo:</span>
-    <strong id="asistGenCtxTitle"></strong>
-  </div>
-
-  <div class="asist-gen-type-grid">
-    <button type="button" class="asist-gen-type-btn" id="genType_ficha"
-      data-action="selectGenType" data-arg="ficha" title="Ficha de aula LOMLOE">
-      📋 Ficha de aula
-    </button>
-    <button type="button" class="asist-gen-type-btn" id="genType_sa"
-      data-action="selectGenType" data-arg="sa" title="Situación de aprendizaje LOMLOE">
-      🎯 Situación de aprendizaje
-    </button>
-    <button type="button" class="asist-gen-type-btn" id="genType_rubrica"
-      data-action="selectGenType" data-arg="rubrica" title="Rúbrica de evaluación">
-      ⭐ Rúbrica
-    </button>
-    <button type="button" class="asist-gen-type-btn" id="genType_expres"
-      data-action="selectGenType" data-arg="expres" title="Actividad exprés (20 min)">
-      ⚡ Actividad exprés
-    </button>
-  </div>
-
-  <div id="asistGenForm" class="asist-gen-form">
-    <div class="asist-gen-row">
-      <label class="asist-gen-label">Título manga</label>
-      <input type="text" id="genTitulo" class="asist-gen-input"
-             placeholder="Escribe o selecciona un título…"
-             data-input-action="filterGenSuggestions">
-      <div id="genSuggestions" class="asist-gen-suggestions"></div>
-    </div>
-    <div class="asist-gen-row">
-      <label class="asist-gen-label">Etapa educativa</label>
-      <select id="genEtapa" class="asist-gen-select">
-        <option value="Educación Infantil (2.º ciclo)">Infantil</option>
-        <option value="Educación Primaria">Primaria</option>
-        <option value="ESO / Secundaria" selected>Secundaria (ESO)</option>
-        <option value="Bachillerato">Bachillerato</option>
-        <option value="Educación universitaria">Universidad</option>
-      </select>
-    </div>
-    <div class="asist-gen-row" id="genCompRow">
-      <label class="asist-gen-label">Competencias clave</label>
-      <div class="asist-gen-comps">
-        ${['CCL','CP','STEM','CD','CPSAA','CC','CE','CCEC'].map(c =>
-          `<label class="asist-gen-comp-item">
-             <input type="checkbox" value="${c}" ${c==='CCL'?'checked':''}>
-             <span>${c}</span>
-           </label>`
-        ).join('')}
-      </div>
-    </div>
-    <button type="button" class="asist-gen-submit" id="asistGenBtn"
-            data-action="runGenerar">
-      ✦ Generar con Gemini
-    </button>
-  </div>
-
-  <div id="asistGenOutput" class="asist-gen-output" style="display:none">
-    <div class="asist-gen-output-toolbar">
-      <span class="asist-gen-output-label" id="asistGenOutputLabel"></span>
-      <button type="button" class="asist-gen-output-copy" data-action="copyGenOutput" title="Copiar texto">⎘ Copiar</button>
-      <button type="button" class="asist-gen-output-copy" data-action="printGenOutput" title="Imprimir / PDF">⎙ Imprimir</button>
-      <button type="button" class="asist-gen-output-close" data-action="closeGenOutput" title="Nuevo documento">← Nuevo</button>
-    </div>
-    <div class="ia-oversight-notice" style="margin:.5rem 0;">
-      Contenido generado por IA · Revisa y adapta antes de usar en el aula ·
-      <span class="ia-badge">Gemini IA</span> · EU AI Act Art. 13 &amp; 50
-    </div>
-    <div id="asistGenContent" class="asist-gen-content"></div>
-  </div>
-  `;
-}
-
-// ── State ─────────────────────────────────────────────────────
-let _genType    = 'ficha';
-let _genContext = null;   // { titulo, autor, tip, uso }
-
-function selectGenType(type) {
-  _genType = type;
-  document.querySelectorAll('.asist-gen-type-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('genType_' + type)?.classList.add('active');
-}
-
-// ── Pre-fill from catalog context ─────────────────────────────
-// Called from setAsistContext (override extension)
-const _origSetAsistContext = window.setAsistContext;
-window.setAsistContext = function(titulo, autor, tip, uso) {
-  if (typeof _origSetAsistContext === 'function') _origSetAsistContext(titulo, autor, tip, uso);
-  _genContext = { titulo, autor, tip, uso };
-  // Pre-fill genTitulo
-  const inp = document.getElementById('genTitulo');
-  if (inp && titulo) inp.value = titulo;
-  // Show context pill in genPane
-  const ctx = document.getElementById('asistGenContext');
-  const lbl = document.getElementById('asistGenCtxTitle');
-  if (ctx && lbl) { lbl.textContent = titulo; ctx.style.display = 'flex'; }
-};
-
-// ── Title autocomplete ─────────────────────────────────────────
-function filterGenSuggestions(q) {
-  const box = document.getElementById('genSuggestions');
-  if (!box || !q || q.length < 2 || typeof CATALOGO === 'undefined') {
-    if (box) box.style.display = 'none';
-    return;
-  }
-  const words = q.toLowerCase().split(/\s+/);
-  const matches = CATALOGO.filter(t =>
-    words.every(w => t.titulo.toLowerCase().includes(w))
-  ).slice(0, 6);
-
-  if (!matches.length) { box.style.display = 'none'; return; }
-
-  box.innerHTML = matches.map(t =>
-    `<div class="asist-gen-sugg-item" data-action="pickGenTitle" data-arg="${escapeHtml(t.titulo)}" data-arg2="${escapeHtml(t.autor||'')}" data-arg3="${escapeHtml(t.uso||'')}">
-       <span class="asist-gen-sugg-dot" style="background:${t.color}"></span>
-       <span>${t.titulo}</span>
-       <span class="asist-gen-sugg-author">${t.autor}</span>
-     </div>`
-  ).join('');
-  box.style.display = 'block';
-}
-
-function pickGenTitle(titulo, autor, uso) {
-  const inp = document.getElementById('genTitulo');
-  if (inp) inp.value = titulo;
-  document.getElementById('genSuggestions').style.display = 'none';
-  _genContext = { titulo, autor, uso };
-}
-
-// ── Main generator ────────────────────────────────────────────
-async function runGenerar() {
-  const apiKey = sessionStorage.getItem(MANGA_ASIST_KEY) || '';
-  const titulo = document.getElementById('genTitulo')?.value.trim();
-  const etapa  = document.getElementById('genEtapa')?.value;
-  const comps  = Array.from(document.querySelectorAll('.asist-gen-comps input:checked'))
-                      .map(c => c.value).join(' · ') || 'CCL';
-  const output = document.getElementById('asistGenOutput');
-  const content= document.getElementById('asistGenContent');
-  const btn    = document.getElementById('asistGenBtn');
-  const label  = document.getElementById('asistGenOutputLabel');
-
-  if (!titulo) { alert('Introduce un título de manga.'); return; }
-  if (!apiKey) {
-    content.innerHTML = '<p style="color:#a00">Introduce tu clave API en el chat para usar el generador.</p>';
-    output.style.display = 'block';
-    return;
-  }
-
-  const typeLabels = {
-    ficha: '📋 Ficha de aula', sa: '🎯 Situación de aprendizaje',
-    rubrica: '⭐ Rúbrica',    expres: '⚡ Actividad exprés'
-  };
-
-  btn.disabled = true;
-  btn.textContent = 'Generando…';
-  output.style.display = 'none';
-
-  const normativa = window.MANGA_CURRICULO_NORMATIVO?.textoNormativoEtapa(etapa)
-    || 'Marco general LOMLOE. Selecciona una etapa para concretar normativa estatal y canaria.';
-
-  const prompts = {
-    ficha: `Actúa como experto en pedagogía LOMLOE. Genera una ficha de aula completa para trabajar el manga «${titulo}» en ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Incluye: objetivo, actividades secuenciadas, rol del docente, evaluación. Solo HTML limpio (sin markdown).`,
-
-    sa: `Eres experto en didáctica y currículo LOMLOE. Genera una situación de aprendizaje para «${titulo}» en ${etapa} con ${comps}. Marco normativo: ${normativa}. Incluye: situación inicial, reto, actividades, metodología, evaluación con indicadores. Cita la normativa estatal y canaria aplicable desde el marco normativo indicado. Solo HTML limpio.`,
-
-    rubrica: `Actúa como experto en evaluación LOMLOE. Genera una rúbrica de evaluación 4×4 para «${titulo}» en ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Niveles: ${_rubricaEscala(etapa).niveles.join(' · ')}. Incluye contexto pedagógico. Solo HTML limpio con tabla.`,
-
-    expres: `Diseña una actividad exprés de 20 minutos con el manga «${titulo}» para ${etapa}. Marco normativo: ${normativa}. Competencias: ${comps}. Estructura: arranque (3 min) · desarrollo (14 min) · cierre (3 min). Materiales mínimos. Solo HTML limpio.`
-  };
-
-  try {
-    let html = await _withRetry(
-      () => geminiRequest(apiKey, prompts[_genType]),
-      { statusEl: content, maxRetries: 3, baseDelay: 1000, onRetry: runGenerar }
-    );
-    html = sanitizeAiHtml(html);
-
-    content.innerHTML =
-      `<div class="gen-doc-content">${html}` +
-      `<p class="ia-transparency-note" role="note">` +
-      `✦ Generado con <strong>Gemini IA</strong> · ` +
-      `Revisa y adapta antes de usar en el aula · EU AI Act Art. 50</p></div>`;
-    if (label) label.textContent = `${typeLabels[_genType]} · ${titulo} · ${etapa}`;
-    output.style.display = 'block';
-
-    // Log to session history
-    _iaDocHistory.push({
-      time:   new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}),
-      type:   _genType,
-      label:  typeLabels[_genType],
-      titulo, etapa, comps,
-      html:   content.innerHTML
-    });
-
-    // Also log to main session log
-    if (typeof logActivity === 'function')
-      logActivity('ai', { title: titulo, type: typeLabels[_genType] });
-
-  } catch(e) {
-    content.innerHTML = _errorHtml(e, runGenerar, '.5rem');
-    output.style.display = 'block';
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '✦ Generar con Gemini';
-  }
-}
-
-function copyGenOutput() {
-  const html = document.getElementById('asistGenContent')?.innerHTML || '';
-  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  navigator.clipboard?.writeText(text).then(() => {
-    const btn = document.querySelector('.asist-gen-output-copy');
-    if (btn) { btn.textContent = '✓ Copiado'; setTimeout(() => btn.textContent = '⎘ Copiar', 1800); }
-  });
-}
-
-function printGenOutput() {
-  const label   = document.getElementById('asistGenOutputLabel')?.textContent || 'Documento IA';
-  const content = document.getElementById('asistGenContent')?.innerHTML || '';
-  const w = window.open('', '_blank', 'width=800,height=700');
-  w.document.write(`<!DOCTYPE html><html lang="es"><head>
-    <meta charset="UTF-8">
-    <title>${label}</title>
-    <style>
-      body { font-family: Georgia, serif; max-width: 780px; margin: 2cm auto; color: #1a1008; line-height: 1.65; }
-      h3, h4 { font-family: 'Palatino', Georgia, serif; color: #2a1a08; margin-top: 1.2em; }
-      table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .9em; }
-      th { background: #f0ebe0; padding: .4em .7em; border: 1px solid #ccc; font-weight: 700; text-align: left; }
-      td { padding: .4em .7em; border: 1px solid #ccc; vertical-align: top; }
-      .ia-notice { margin-top: 2em; padding: .5em; border-top: 1px solid #ccc;
-        font-size: .75em; color: #666; font-style: italic; }
-      @media print { .ia-notice { page-break-inside: avoid; } }
-    </style>
-  </head><body>
-    <h2 style="font-size:1.1em;color:#5a3a1a;border-bottom:2px solid #c8b89a;padding-bottom:.4em">${label}</h2>
-    ${content}
-    <div class="ia-notice">⚠ Contenido generado por IA (Gemini). Revisa y adapta antes de usar en el aula. EU AI Act Art. 13 &amp; 50.</div>
-  </body></html>`);
-  w.document.close();
-  setTimeout(() => w.print(), 400);
-}
-
-function closeGenOutput() {
-  document.getElementById('asistGenOutput').style.display = 'none';
-}
-
-// ── Render IA document history ────────────────────────────────
-function _renderIaHistorial() {
-  const list = document.getElementById('asistHistList');
-  if (!list) return;
-
-  if (_iaDocHistory.length === 0) {
-    list.innerHTML = '<p class="asist-hist-empty">Aún no has generado ningún documento en esta sesión.</p>';
-    return;
-  }
-
-  list.innerHTML = _iaDocHistory.slice().reverse().map((doc, i) => `
-    <div class="asist-hist-item">
-      <div class="asist-hist-item-hd">
-        <span class="asist-hist-item-type">${doc.label}</span>
-        <span class="asist-hist-item-time">${doc.time}</span>
-      </div>
-      <div class="asist-hist-item-meta">${doc.titulo} · ${doc.etapa}</div>
-      <details class="asist-hist-details">
-        <summary>Ver documento</summary>
-        <div class="asist-hist-doc-wrap">${doc.html}</div>
-      </details>
-      <button type="button" class="asist-hist-copy"
-        data-action="copyFromHistory" data-arg="${_iaDocHistory.length - 1 - i}">⎘ Copiar</button>
-    </div>
-  `).join('');
-}
-
-function copyFromHistory(idx) {
-  const doc = _iaDocHistory[idx];
-  if (!doc) return;
-  const text = doc.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  navigator.clipboard?.writeText(text).then(() => {
-    const btns = document.querySelectorAll('.asist-hist-copy');
-    const btn  = btns[_iaDocHistory.length - 1 - idx];
-    if (btn) { btn.textContent = '✓ Copiado'; setTimeout(() => btn.textContent = '⎘ Copiar', 1800); }
-  });
-}
-
-// ── Hook: inject tabs when panel first opens ──────────────────
-const _origToggleAsistPanel = window.toggleAsistPanel;
-window.toggleAsistPanel = function() {
-  _origToggleAsistPanel?.();
-  // Inject tabs after the panel is open
-  const panel = document.getElementById('asistPanel');
-  if (panel?.classList.contains('open')) {
-    _ensureAsistTabs();
-    // Default to chat tab
-    if (!document.getElementById('asistTabBar')?.dataset.inited) {
-      _asistSwitchTab('chat');
-      document.getElementById('asistTabBar').dataset.inited = '1';
-    }
-  }
-};
-
 
 // ══════════════════════════════════════════════════════════════════
 // MEJORA 7 — PRONUNCIADOR DE TÉRMINOS JAPONESES
@@ -18101,55 +16576,6 @@ function generarRubricaLocal(titulo, etapa, comps) {
       </p>
     </div>`;
 }
-
-// ── Integración con el modal de rúbricas existente ───────────────
-// Añadir botón «Sin IA» junto al botón principal y activar fallback por timeout.
-document.addEventListener('DOMContentLoaded', function() {
-  const genBtn = document.getElementById('rubricaGenBtn');
-  if (!genBtn) return;
-
-  // Insertar botón «Generar sin IA» justo después del botón principal
-  const sinIaBtn = document.createElement('button');
-  sinIaBtn.type = 'button';
-  sinIaBtn.id   = 'rubricaLocalBtn';
-  sinIaBtn.className = 'rubrica-gen-btn rubrica-local-btn';
-  sinIaBtn.textContent = '⊡ Sin IA (offline)';
-  sinIaBtn.title = 'Genera la rúbrica con plantillas locales, sin necesidad de red ni API key';
-  sinIaBtn.addEventListener('click', () => {
-    const titulo = (document.getElementById('rubricaTitulo')?.value || '').trim();
-    const etapa  = document.getElementById('rubricaNivel')?.value || 'ESO';
-    const comps  = [...document.querySelectorAll('#rubricaCompChecks input:checked')]
-                    .map(cb => cb.value);
-    const body   = document.getElementById('rubricaBody');
-    if (body) body.innerHTML = generarRubricaLocal(titulo, etapa, comps);
-  });
-  genBtn.insertAdjacentElement('afterend', sinIaBtn);
-
-  // Fallback automático: si la IA no responde en 14s, mostrar rúbrica local
-  const _origGenerarRubrica = window.generarRubrica || function(){};
-  window.generarRubrica = async function() {
-    const titulo = (document.getElementById('rubricaTitulo')?.value || '').trim();
-    const etapa  = document.getElementById('rubricaNivel')?.value || 'ESO';
-    const comps  = [...document.querySelectorAll('#rubricaCompChecks input:checked')]
-                    .map(cb => cb.value);
-    const body   = document.getElementById('rubricaBody');
-
-    // Iniciar temporizador de fallback
-    const fallbackTimer = setTimeout(() => {
-      if (body && body.querySelector('.rubrica-placeholder, .rubrica-loading')) {
-        body.innerHTML = generarRubricaLocal(titulo, etapa, comps) +
-          '<p class="rubrica-fallback-note">⚠ La generación con IA tardó demasiado. Se usó la plantilla local.</p>';
-      }
-    }, 14000);
-
-    try {
-      await _origGenerarRubrica();
-    } finally {
-      clearTimeout(fallbackTimer);
-    }
-  };
-});
-
 
 // ══════════════════════════════════════════════════════════════════
 // MEJORA 4 — CRONOLOGÍA COMPARADA JAPÓN–CANARIAS

@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Configuración de tests de regresión.
- * Arranca un servidor estático en ../site sobre el puerto 4173 antes de
+ * Arranca un servidor estático de la raíz sobre el puerto 4173 antes de
  * correr las suites. Para correr contra deploy real, exportar BASE_URL.
  */
 export default defineConfig({
@@ -20,6 +20,9 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'http://127.0.0.1:4173',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    serviceWorkers: 'block',
+    // PW_CHANNEL=chrome usa el Chrome instalado en lugar del Chromium descargado
+    channel: process.env.PW_CHANNEL || undefined,
     locale: 'es-ES',
     timezoneId: 'Atlantic/Canary',
   },
@@ -34,6 +37,7 @@ export default defineConfig({
     },
     {
       name: 'chromium-mobile',
+      testMatch: /(smoke|contenido)\.spec\.js/,
       use: {
         ...devices['Pixel 5'],
       },

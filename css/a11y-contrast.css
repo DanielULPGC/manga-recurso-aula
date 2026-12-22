@@ -33,13 +33,6 @@
 
 /* — Re-iluminado por cascada: oro claro para TEXTO sobre fondos oscuros — */
 /* (cabeceras de modal, botones primarios, paneles, línea de tiempo, vitrina) */
-#aiFloatingBtn,
-#aiFloatingBtn .ai-pulse,
-#asist-key-save,
-#asist-send,
-#asist-send:disabled,
-#asistPanel .asist-hd,
-#asistProviderBadge,
 #catalogo-novedad-banner,
 #compDrawer,
 #compModal .comp-header,
@@ -61,7 +54,6 @@
 #tools-fab-toggle.open,
 .alumno-btn-pri,
 .alumno-modal,
-.asist-gen-submit,
 .cat-card,
 .cat-card .sens-badge,
 .cat-card .sens-badge.orange,
@@ -79,7 +71,6 @@
 .guia-header,
 .hist-export-btn,
 .hist-header,
-.ia-badge[data-provider="Claude"],
 .itin-card .itin-titles,
 .itin-card.itin-done .itin-progress-btn,
 .itin-progress-fill,
@@ -121,7 +112,6 @@ body.modo-proyeccion header {
 
 /* — Reasignación de texto-oro a token accesible — */
 /* Generado automáticamente: 94 selectores extraídos con PostCSS */
-#asistPanel .asist-hd-title,
 #compModal .comp-header h2,
 #compModal .comp-modal-header h2,
 #eraDiscExit:hover,
@@ -142,8 +132,6 @@ body.modo-proyeccion header {
 .alumno-btn-pri,
 .alumno-paso-title,
 .alumno-step.active,
-.asist-gen-submit,
-.asist-tab.active,
 .autocheck-title,
 .card[data-vitrina]::after,
 .cn-label,
