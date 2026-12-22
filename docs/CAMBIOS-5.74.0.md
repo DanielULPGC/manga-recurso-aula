@@ -24,6 +24,13 @@ Contraste con fuentes externas de otras veinte fichas de Bachillerato. Se rehace
 
 Avisos de contenido: 125 títulos (antes, 124). Fichas aún sin fuente: 59.
 
+## Datos confirmados por la responsable del fondo
+
+- **Punto 12.** El título correcto es *Bajo un nuevo cielo* (Ponent Mon, ISBN 978-84-17318-52-9). Se corrige en la ficha, la guía, el cuestionario y el enlace al catálogo, y se añade al guionista, Kei Fujii. La página de la editorial no indica el año; se mantiene 2019.
+- **Punto 13.** Se confirman y anotan los ISBN de Norma: *Las aventuras de Tom Sawyer* (978-84-679-4060-2), *Romeo y Julieta*, 2020 (978-84-679-4105-0) y *El conde de Montecristo* (978-84-679-3196-9).
+- **Punto 19.** *Gorda* es de 2017 (Ponent Mon). El ISBN anotado, 978-1-910856-79-6, procede de la edición localizada de ese año.
+- Se reformulan las dos preguntas de debate que aún se dirigían al profesorado.
+
 ## Referencia académica
 
 Keller, Z. (2025). Ainu representation in the world of Japanese comics: *Shumari* and *Golden Kamuy* take on the ruling narratives of Hokkaidō history. ISSN 2786-2976. https://real.mtak.hu/212942/1/06-Keller_TKT_2025-1_web.pdf (consultado el resumen; DOI no localizado).

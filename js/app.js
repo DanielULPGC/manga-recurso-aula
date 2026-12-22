@@ -3823,7 +3823,7 @@ function generateQuestions(tip, uso, title) {
     'Dentro de los yokais.': [
       '¿Qué función social cumplían los yokai en el Japón preindustrial? ¿A qué figuras del folklore canario o español se parecen?',
       '¿Por qué Mizuki dedicó décadas a catalogar y ilustrar estas criaturas? ¿Qué dice eso de su relación con la cultura popular?',
-      '¿Cómo puede una enciclopedia de folklore ser un recurso para trabajar mitología comparada en clase?'
+      '¿Qué seres de esta enciclopedia se parecen a los de la mitología griega o a los de las leyendas canarias?'
     ],
     'Usagi Yojimbo : la colección Fantagraphics': [
       '¿Qué significa que un autor americano (Stan Sakai) lleve 40 años creando un manga sobre el Japón feudal? ¿Es apropiación cultural o homenaje?',
@@ -3843,7 +3843,7 @@ function generateQuestions(tip, uso, title) {
       '¿Qué presiones del trabajo de dibujante aparecen y cuáles existen en otros oficios?'
     ],
     'Tengo cáncer terminal, pero estoy bien': [
-      '¿Qué función tiene el humor en esta autobiografía sobre el cáncer terminal? ¿Cómo lo usaría en un aula para trabajar el duelo?',
+      '¿Qué función tiene el humor en esta autobiografía sobre el cáncer terminal? ¿Ayuda a hablar de la muerte?',
       '¿Qué significa "vivir con plenitud" para Hilnama? ¿Cómo conecta esta obra con la educación para la muerte y la bioética?',
       'La obra nació como viñetas publicadas en redes sociales. ¿Qué cambia respecto a una novela o un blog?'
     ],
@@ -12467,7 +12467,7 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Bajo un cielo nuevo': {
+  'Bajo un nuevo cielo': {
     lomloe: ['CPSAA', 'CCL'],
     nota_docente: 'Cuatro relatos realistas de Kei Fujii (guion) y Cocoro Hirai (dibujo) sobre la pérdida, la enfermedad, la familia y la escuela. El que da título al libro sigue a unos ancianos que se trasladan a Tokio para criar a sus nietos huérfanos. Trata la muerte: lectura previa y mediación, sobre todo si hay alumnado en duelo.',
     niveles: { secundaria: {
@@ -16913,14 +16913,14 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Bajo un cielo nuevo': {
+  'Bajo un nuevo cielo': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'¿Qué ocurre en el relato que da título a Bajo un cielo nuevo?',
+        p:'¿Qué ocurre en el relato que da título a Bajo un nuevo cielo?',
         opciones:['Unos jóvenes abandonan el pueblo para abrir un restaurante en Tokio', 'Unos ancianos dejan su pueblo para criar a sus nietos en Tokio', 'Unos hermanos buscan a sus abuelos en un pueblo del norte', 'Unos vecinos se unen para evitar el cierre de su escuela'],
         respuesta:1, explicacion:'Tras perder a su hijo y a su nuera en un accidente, un matrimonio anciano se traslada a Tokio para cuidar de sus nietos y hacerse cargo de la cafetería familiar. El libro reúne otros tres relatos, entre ellos el de un profesor enfermo que da su última clase.' },
       { tipo:'curriculo',
-        p:'¿Qué idea comparten los relatos de Bajo un cielo nuevo?',
+        p:'¿Qué idea comparten los relatos de Bajo un nuevo cielo?',
         opciones:['Que las pérdidas pueden unir a las personas y dejar una enseñanza', 'Que los problemas se resuelven solos si se espera bastante tiempo', 'Que las personas mayores no pueden adaptarse a la vida en la ciudad', 'Que es preferible ocultar las malas noticias a quienes nos rodean'],
         respuesta:0, explicacion:'Los personajes afrontan la muerte, la enfermedad o el engaño, y encuentran apoyo y sentido en la relación con los demás. Es una interpretación: conviene pedir al alumnado que la defienda con escenas concretas.' }
     ]}

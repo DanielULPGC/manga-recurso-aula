@@ -677,7 +677,7 @@ const CATALOGO = [
   },
   {
     titulo:    'Gorda',
-    autor:     'Moyoko Anno · 2002',
+    autor:     'Moyoko Anno · 2017',
     uso:       'genero',
     nivel:     'bachillerato',
     color:     '#8B1A4A',
@@ -690,6 +690,7 @@ const CATALOGO = [
     sensitive: true,
     sens_label:'⚠ 16+ · Imagen corporal',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://kodansha.us/volume/in-clothes-called-fat' },
+    bibliografia: { editorial: 'Ponent Mon', anio: 2017, isbn: ['978-1-910856-79-6'] },
   },
   {
     titulo:    'Venecia',
@@ -1096,6 +1097,7 @@ const CATALOGO = [
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DEl+conde+de+Montecristo',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.normaeditorial.com/ficha/manga/clasicos-manga/clasicos-manga/el-conde-de-montecristo' },
+    bibliografia: { editorial: 'Norma Editorial', anio: 2018, isbn: ['978-84-679-3196-9'] },
   },
   {
     titulo:    'IM. El sumo sacerdote Imhotep',
@@ -1798,6 +1800,7 @@ const CATALOGO = [
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DLas+aventuras+de+Tom+Sawyer.',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.normaeditorial.com/ficha/manga/clasicos-manga/clasicos-manga/las-aventuras-de-tom-sawyer' },
+    bibliografia: { editorial: 'Norma Editorial', anio: 2020, isbn: ['978-84-679-4060-2'] },
   },
   {
     titulo:    'Kei: crónica de una juventud',
@@ -1862,6 +1865,7 @@ const CATALOGO = [
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DRomeo+y+Julieta.',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.normaeditorial.com/ficha/manga/clasicos-manga/clasicos-manga/romeo-y-julieta' },
+    bibliografia: { editorial: 'Norma Editorial', anio: 2020, isbn: ['978-84-679-4105-0'] },
   },
   {
     titulo:    'Golden Kamuy',
@@ -2352,18 +2356,19 @@ const CATALOGO = [
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://satoriediciones.com/libros/la-casa-de-los-insectos/' },
   },
   {
-    titulo:    'Bajo un cielo nuevo',
-    autor:     'Cocoro Hirai · 2019',
+    titulo:    'Bajo un nuevo cielo',
+    autor:     'Kei Fujii y Cocoro Hirai · 2019',
     uso:       'emocional',
     nivel:     'secundaria bachillerato',
     color:     '#7A5A0A',
-    tip:       'Cuatro relatos realistas sobre la pérdida, la familia y la escuela, con guion de Kei Fujii. En el principal, dos ancianos se trasladan a Tokio para criar a sus nietos huérfanos. Trata la muerte y la enfermedad: requiere mediación.',
+    tip:       'Cuatro relatos realistas sobre la pérdida, la familia y la escuela. En el principal, dos ancianos se trasladan a Tokio para criar a sus nietos huérfanos. Trata la muerte y la enfermedad: requiere mediación.',
     periodo:   'Siglo XXI',
     badges:    ["Educación emocional"],
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [3, 4],
-    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DBajo+un+cielo+nuevo',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.whakoom.com/ediciones/564681/bajo_un_nuevo_cielo-cartone_240_pp' },
+    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DBajo+un+nuevo+cielo',
+    revision_contenido: { fecha: '2026-12-22', fuente: 'https://ponentmon.es/producto/bajo-un-nuevo-cielo' },
+    bibliografia: { editorial: 'Ponent Mon', isbn: ['978-84-17318-52-9'] },
   },
   {
     titulo:    '¡Kota, ven!',
