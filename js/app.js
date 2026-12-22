@@ -3915,8 +3915,8 @@ function generateQuestions(tip, uso, title) {
     ],
     'Las flores del mar Egeo': [
       '¿Qué obstáculos concretos impiden a Lisa viajar sola en el siglo XV? ¿Qué estrategias usa para sortearlos? ¿Cuánto han cambiado esas barreras?',
-      '¿Cómo usa la autora los mapas, la gastronomía y la arquitectura mediterránea para hacer verosímil el mundo del siglo XV?',
-      '¿Por qué crees que una autora japonesa eligió el Mediterráneo del Renacimiento como escenario? ¿Qué dice eso del alcance del manga como forma narrativa?'
+      '¿Cómo usa la obra los mapas, la gastronomía y la arquitectura mediterránea para hacer verosímil el mundo del siglo XV?',
+      '¿Por qué crees que una obra japonesa elige el Mediterráneo del Renacimiento como escenario? ¿Qué dice eso del alcance del manga como forma narrativa?'
     ],
     'Mujeres del Zodíaco': [
       '¿Qué dice sobre la representación de género en la cultura popular que sea necesario crear una "reinterpretación femenina" de los signos del zodíaco?',
@@ -11834,7 +11834,17 @@ const LECTURA_TITULOS = {
   'Antología de Tezuka': {lomloe:['CCEC','CCL'],nota_docente:'Visión panorámica de la evolución de Tezuka. Seleccionar relatos según el tema de clase.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Osamu Tezuka?','¿Puedes ver una evolución en un artista comparando obras de distintas épocas?'],durante:['Elige dos relatos de épocas diferentes. ¿Qué diferencias de estilo identificas?','¿Qué temas se repiten? ¿Qué obsesiones?','¿Hay relatos que te sorprendan viniendo de Tezuka?'],despues:['¿Qué convenciones del manga contemporáneo inventó Tezuka?','Crea tu propia "antología imaginaria" de cinco relatos sobre un tema específico.'],visual:'Compara el trazo de un relato de los 50 con uno de los 80.'}}},
   'Shingen Takeda : el tigre de Kai': {lomloe:['CC','CCL'],nota_docente:'Manga histórico sobre el período Sengoku. Útil para Historia de Japón medieval y feudalismo comparado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes del período Sengoku (1467-1615)? ¿Con qué período europeo es contemporáneo?','¿Qué es un daimio?'],durante:['¿Cómo toma decisiones Takeda Shingen?','¿El código de honor entra en conflicto con la efectividad militar?','¿Cómo retrata la relación señor-vasallos?'],despues:['¿En qué se parece y diferencia el feudalismo japonés del europeo?','Busca las batallas de Kawanakajima.'],visual:'¿Son históricamente precisas las armaduras del período Sengoku?'}}},
   'El Viaje De Shuna': {lomloe:['CCEC','CCL','CC'],nota_docente:'Relato ilustrado en acuarela (emonogatari) de 1983, anterior a la película de Nausicaä, aunque posterior al inicio de su manga. Trata la esclavitud y el hambre: conviene prever una mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la estructura del Viaje del Héroe de Campbell?','¿Qué es una obra en acuarela?'],durante:['¿Qué busca Shuna? ¿Lo consigue exactamente como esperaba?','¿Qué precio paga?','¿Reconoces etapas del Viaje del Héroe?'],despues:['Compara con Nausicaä: ¿qué temas comparte este libro?','¿Qué hace universal una historia de búsqueda?'],visual:'¿Cómo usa el color para diferenciar estados emocionales?'}}},
-  'IM. El sumo sacerdote Imhotep': {lomloe:['CC','CCL','STEM'],nota_docente:'Manga de aventuras en el Egipto del Imperio Antiguo. Imhotep es el primer genio polímata documentado.',niveles:{secundaria:{label:'Secundaria',antes:['¿Cuándo fue el Imperio Antiguo de Egipto?','¿Qué es un sumo sacerdote?'],durante:['¿Qué habilidades tiene el Imhotep del manga? ¿Cuáles son históricamente verificables?','¿Cómo representa la religión y la magia egipcia?','¿Quiénes son los antagonistas y cuáles son sus motivaciones?'],despues:['¿Por qué fue divinizado el Imhotep histórico?','¿Qué conocimientos científicos tenían los médicos del Imperio Antiguo?'],visual:'¿Cómo recrea el manga la arquitectura y el arte del Antiguo Egipto?'}}},
+  'IM. El sumo sacerdote Imhotep': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Aventura fantástica: el sacerdote Imhotep despierta en la actualidad y captura en Japón a los magai, seres que se hacen pasar por dioses. No recrea el Imperio Antiguo, sino que reinterpreta personajes y dioses egipcios con humor y acción. Útil para separar personaje histórico, mito y ficción.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué sabes del Imhotep histórico y del faraón Dyeser (Zoser)?', '¿Por qué crees que tantas ficciones traen el Antiguo Egipto al presente?'],
+      durante: ['¿Qué busca Imhotep en el Japón actual y cómo cambia la vida de Hinome?', '¿Qué dioses egipcios reconoces? ¿Qué rasgos conserva o modifica el manga?', '¿Qué culpa arrastra Imhotep de su pasado?'],
+      despues: ['Haz una tabla con tres columnas: dato histórico, mito egipcio e invención del manga.', 'Investiga por qué el Imhotep histórico llegó a ser venerado como un dios.'],
+      visual: '¿Qué elementos del arte egipcio aparecen en el vestuario, los símbolos y los seres fantásticos?',
+    }}
+  },
   '3, calle de los misterios': {
     lomloe: ['CCEC', 'CCL', 'CC'],
     nota_docente: 'Relatos inquietantes de Mizuki que combinan humor negro, drama y moraleja. No debe confundirse con sus obras autobiográficas, como NonNonBa. Útil para el cuento fantástico y de terror. Conviene seleccionar los relatos antes de usarlos en clase.',
@@ -11850,11 +11860,11 @@ const LECTURA_TITULOS = {
   'El País de Tanabata': {lomloe:['CCEC','CCL','STEM'],nota_docente:'El festival de las estrellas y el folklore astronómico japonés. Útil para Historia del folklore y para Astronomía.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es el festival de Tanabata? ¿Cuándo se celebra?','¿Conoces leyendas relacionadas con estrellas?'],durante:['¿Qué leyenda de las estrellas Vega y Altair describe Tanabata?','¿Cómo se celebra el festival según la obra?','¿Hay conexión entre el folklore y los fenómenos astronómicos reales?'],despues:['¿Dónde puedes ver Vega y Altair en el cielo de verano?','Compara con leyendas de constelaciones de otras culturas (griega, maya, aborigen).'],visual:'¿Cómo representa el manga el cielo estrellado y las constelaciones?'}}},
   'Black box Integral': {lomloe:['CC','CCL'],nota_docente:'Thriller político sobre la corrupción y los poderes ocultos. Función cívica del género policial.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la corrupción política? ¿Qué mecanismos la facilitan?','¿Puede el entretenimiento de thriller tener función cívica?'],durante:['¿Qué "caja negra" del poder político desenmascara la obra?','¿Cómo usa el manga los recursos del género negro?','¿Qué dice sobre la transparencia democrática?'],despues:['¿Conoces casos reales de corrupción política que recuerde la trama?','¿Cómo pueden los ciudadanos controlar el ejercicio del poder?'],visual:'¿Cómo crea el thriller político tensión visual sin acción física?'}}},
   'Shinobino': {lomloe:['CC','CCL'],nota_docente:'El ninja histórico, no el sobrenatural. Útil para Historia Cultural de Japón.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué imagen tienes de los ninjas? ¿De dónde viene?','¿Qué diferencia hay entre el ninja del entretenimiento y el histórico?'],durante:['¿Qué técnicas concretas describe la obra?','¿Tienen los shinobi de la obra poderes sobrenaturales o solo habilidades?','¿Cómo vivían y se entrenaban según la obra?'],despues:['¿Existían los ninjas realmente? ¿Qué manuales históricos los documentan?','Compara con la imagen del ninja en el cine occidental.'],visual:'¿Cómo representa el manga el movimiento y el sigilo?'}}},
-  'Cuentos de un pasado lejano : konjaku monogatari': {lomloe:['CCL','CCEC','CC'],nota_docente:'Adaptación de los Konjaku Monogatari (s.XII). La cultura letrada del Japón medieval y su apertura a China e India.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué son los Konjaku Monogatari originales?','¿Cómo describe el folklore el mundo sobrenatural en el Japón medieval?'],durante:['¿Qué tipos de historias hay en la colección?','¿Hay influencia budista en los cuentos? ¿Cómo se nota?','¿Cómo adapta Mizuki el material medieval a su estilo visual?'],despues:['Compara un cuento de la colección con un cuento europeo medieval (Decamerón, Canterbury Tales).','¿Qué dice la coexistencia de historias de India, China y Japón sobre la cultura Heian?'],visual:'¿Cambia el estilo de Mizuki para adaptarse al período histórico medieval?'}}},
+  'Cuentos de un pasado lejano : konjaku monogatari': {lomloe:['CCL','CCEC','CC'],nota_docente:'Adaptación de los Konjaku Monogatari (s. XII). Algunos cuentos tienen contenido sexual explícito en su argumento: lectura previa y selección. La cultura letrada del Japón medieval y su apertura a China e India.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué son los Konjaku Monogatari originales?','¿Cómo describe el folklore el mundo sobrenatural en el Japón medieval?'],durante:['¿Qué tipos de historias hay en la colección?','¿Hay influencia budista en los cuentos? ¿Cómo se nota?','¿Cómo adapta Mizuki el material medieval a su estilo visual?'],despues:['Compara un cuento de la colección con un cuento europeo medieval (Decamerón, Canterbury Tales).','¿Qué dice la coexistencia de historias de India, China y Japón sobre la cultura Heian?'],visual:'¿Cambia el estilo de Mizuki para adaptarse al período histórico medieval?'}}},
 
 
-  'Dentro de los yokais': {lomloe:['CCEC','CCL','CP'],nota_docente:'Enciclopedia visual del folklore sobrenatural japonés. Útil para Cultura Japonesa y Patrimonio Cultural Inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué son los yōkai? ¿De dónde vienen?','¿Conoces enciclopedias de seres mitológicos de otras culturas?'],durante:['¿Qué criterios usa el autor para clasificar los yōkai?','¿Hay yōkai benévolos, malignos, o ambivalentes?','¿Qué relación tienen con el entorno natural japonés?'],despues:['Compara el tratamiento de los yōkai con el de los monstruos en el folklore europeo.','¿Cómo han evolucionado los yōkai en el manga y anime contemporáneos?'],virtual:'¿Qué diferencia hay en el diseño visual de los yōkai amistosos y los peligrosos?'}}},
-  'Son Goku, el héroe de la ruta de la seda': {lomloe:['CCL','CC','CP'],nota_docente:'Adaptación del Viaje al Oeste, uno de los cuatro clásicos de la literatura china. La Ruta de la Seda como canal cultural.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la historia de Viaje al Oeste? ¿O a Dragon Ball?','¿Qué es la Ruta de la Seda?'],durante:['¿Cómo adapta Koike al rey mono y al monje Xuanzang?','¿Qué aventuras y pruebas enfrenta el grupo?','¿Qué culturas atraviesan en la Ruta de la Seda?'],despues:['¿Cómo influyó Viaje al Oeste en Dragon Ball de Toriyama?','¿Qué religiones y filosofías transmitió la Ruta de la Seda?'],visual:'¿Cómo representa el manga los paisajes de Asia Central?'}}},
+  'Dentro de los yokais': {lomloe:['CCEC','CCL','CP'],nota_docente:'Láminas de más de ochenta yokais en corte anatómico, con textos de Mizuki. La anatomía es una invención humorística del autor. Útil para Cultura Japonesa y Patrimonio Cultural Inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué son los yōkai? ¿De dónde vienen?','¿Conoces enciclopedias de seres mitológicos de otras culturas?'],durante:['¿Qué criterios usa el autor para clasificar los yōkai?','¿Hay yōkai benévolos, malignos, o ambivalentes?','¿Qué relación tienen con el entorno natural japonés?'],despues:['Compara el tratamiento de los yōkai con el de los monstruos en el folklore europeo.','¿Cómo han evolucionado los yōkai en el manga y anime contemporáneos?'],virtual:'¿Qué diferencia hay en el diseño visual de los yōkai amistosos y los peligrosos?'}}},
+  'Son Goku, el héroe de la ruta de la seda': {lomloe:['CCL','CC','CP'],nota_docente:'Adaptación libre del Viaje al Oeste, uno de los cuatro clásicos de la literatura china, con guion de Kazuo Koike y dibujo de Goseki Kojima. La diosa Kannon, convertida en humana, se hace pasar por el monje. La Ruta de la Seda como canal cultural.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la historia de Viaje al Oeste? ¿O a Dragon Ball?','¿Qué es la Ruta de la Seda?'],durante:['¿Cómo adaptan Koike y Kojima al rey mono? ¿Quién ocupa el lugar del monje del relato clásico?','¿Qué aventuras y pruebas enfrenta el grupo?','¿Qué culturas atraviesan en la Ruta de la Seda?'],despues:['¿Cómo influyó Viaje al Oeste en Dragon Ball de Toriyama?','¿Qué religiones y filosofías transmitió la Ruta de la Seda?'],visual:'¿Cómo representa el manga los paisajes de Asia Central?'}}},
   'El ojo azul de Horus': {lomloe:['CC','CCL','CCEC'],nota_docente:'Hatshepsut, la gran faraona, en manga. Útil para Historia Antigua y estudios de género.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Hatshepsut? ¿Por qué es histórica y políticamente excepcional?','¿Cómo se representaba el poder en el Antiguo Egipto?'],durante:['¿Cómo justifica la protagonista su derecho a gobernar?','¿Qué resistencias encuentra de los hombres de la corte?','¿Qué simboliza el nemes y la barba postiza que usa?'],despues:['Investiga a Hatshepsut histórica: ¿cómo borró su sucesor su memoria?','¿Qué dice el caso de Hatshepsut sobre el género y el poder?'],visual:'¿Cómo representa el manga la iconografía del Antiguo Egipto?'}}},
   'Guardianes de la noche': {lomloe:['CCL','CCEC','CC'],nota_docente:'Manga de acción sobrenatural ambientado en la Era Taishō. Útil para Cultura Japonesa y folklore.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es la Era Taishō? ¿Con qué período europeo coincide?','¿Qué son los Oni (demonios) del folklore japonés?'],durante:['¿Cómo mezcla la obra modernidad y tradición?','¿Qué técnicas usan los Guardianes para combatir a los Oni?','¿Hay personajes que empatizan con los demonios?'],despues:['¿Por qué el período Taishō es frecuente en el manga sobrenatural?','Compara los Oni del manga con los demonios del folklore europeo.'],visual:'¿Cómo diferencia visualmente el mundo moderno de los seres sobrenaturales?'}}},
   'Tokio día a día': {lomloe:['CC','CCL','CCEC'],nota_docente:'La ciudad como palimpsesto histórico. Útil para Historia Urbana y para trabajar la memoria de los espacios.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es un palimpsesto? ¿Cómo aplica ese concepto a una ciudad?','¿Qué catástrofes destruyeron y reconstruyeron Tokio en el s.XX?'],durante:['¿Cómo hace visible Matsumoto las capas históricas de la ciudad?','¿Hay personajes que recuerdan el Tokio anterior?','¿Qué dicen los espacios sobre su historia?'],despues:['¿Qué fue la burbuja inmobiliaria de Tokio (1986-1991)?','¿Tiene tu ciudad o pueblo capas históricas visibles?'],visual:'¿Cómo representa el manga la superposición de épocas en un mismo espacio?'}}},
@@ -12417,7 +12427,7 @@ const LECTURA_TITULOS = {
 
   'Dentro de los yokais.': {
     lomloe: ['CCEC', 'CCL', 'CC'],
-    nota_docente: 'Enciclopedia visual del folklore sobrenatural japonés. Usar como herramienta de comparación cultural: los yokai japoneses vs. seres míticos de otras culturas. Conectar con Mitología Comparada.',
+    nota_docente: 'Láminas de más de ochenta yokais en corte anatómico, con textos de Mizuki. La anatomía es una invención humorística del autor, no parte de la tradición. Usar como herramienta de comparación cultural: los yokai japoneses vs. seres míticos de otras culturas. Conectar con Mitología Comparada.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Conoces algún ser sobrenatural del folklore canario o español? ¿Qué hace? ¿Qué representa?', '¿Por qué crees que todas las culturas inventan criaturas sobrenaturales?'],
@@ -12454,14 +12464,14 @@ const LECTURA_TITULOS = {
   },
 
   'Cráter': {
-    lomloe: ['STEM', 'CCL', 'CC'],
-    nota_docente: 'Relatos cortos de ciencia ficción de Tezuka: cada uno puede leerse independientemente. Perfectos para trabajar el cuento de CF como género y las implicaciones éticas del progreso tecnológico.',
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Puede la tecnología crear problemas que no se pueden resolver con más tecnología?', '¿Qué responsabilidad tiene el científico sobre las consecuencias de su trabajo?'],
-      durante: ['¿Qué "premisa extrapolada" tiene el relato que elegiste? ¿Qué pasaría si...?', '¿Cómo desarrolla Tezuka las consecuencias de esa premisa hasta su límite lógico?', '¿El final es optimista, pesimista, o ambiguo?'],
-      despues: ['Conecta con la ciencia actual: ¿hay alguna tecnología en desarrollo hoy que plantee preguntas similares a las del relato?', 'Escribe la "premisa extrapolada" de un relato de ciencia ficción propio: elige una tecnología actual y llévala a su extremo.', 'Reflexión: ¿hay alguna tecnología que crees que no debería desarrollarse? ¿En qué te basas?'],
-      visual: 'El blanco y negro de Tezuka en los años 60 es muy diferente del manga digital actual. ¿Qué tiene el trazo de esa época que se ha perdido?',
+      antes: ['¿Qué necesita un relato breve para inquietar a quien lo lee?', '¿Qué diferencias hay entre terror, misterio y ciencia ficción?'],
+      durante: ['¿A qué género pertenece el relato elegido? ¿Qué rasgos lo demuestran?', '¿Qué decisión del personaje desencadena el conflicto?', '¿El final es cerrado o abierto? ¿Qué efecto produce?'],
+      despues: ['Compara dos relatos de géneros distintos: narrador, ritmo y desenlace.', 'Escribe el guion de un relato de cuatro páginas con un giro final.'],
+      visual: '¿Cómo usa Tezuka el encuadre y las sombras para crear tensión?',
     }}
   },
 
@@ -12479,13 +12489,13 @@ const LECTURA_TITULOS = {
 
   '3 x 3 eyes': {
     lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Manga de los 90 con mitología asiática. Accesible para ESO. Útil para comparar la representación de la mitología asiática en el manga con la representación de la mitología griega en la literatura occidental.',
-    niveles: { secundaria: {
-      label: 'Secundaria',
-      antes: ['¿Conoces algún personaje de mitología asiática (japonesa, china, india)? ¿Qué diferencias hay con la griega?', '¿Qué pasaría si tuvieras un "tercer ojo" que pudiera ver cosas que otros no ven?'],
-      durante: ['¿Por qué Pai quiere ser humana si es inmortal? ¿Qué le falta siendo lo que es?', '¿Cómo cambia Yakumo al vincularse con Pai? ¿Pierde o gana algo?', '¿Qué elementos del folklore tibetano o chino reconoces en la obra?'],
-      despues: ['Investiga el significado del tercer ojo en el hinduismo y el budismo tibetano. ¿Cómo lo usa Ito Yuzo en la obra?', 'Compara la figura de Pai con algún personaje de la mitología griega que quiera ser humano (Galatea, alguna ninfa). ¿Qué tienen en común?', 'Reflexión: ¿qué significa "querer ser humano" en una obra de ficción? ¿Qué es lo que los personajes no-humanos envidian de la humanidad?'],
-      visual: '¿Cómo diseña el manga visualmente a Pai en sus dos estados (con el tercer ojo y sin él)? ¿Qué cambios hay?',
+    nota_docente: 'Aventura de terror y fantasía de Yuzo Takada, publicada entre 1987 y 2002 en revistas para público adulto. Combina referencias a mitologías y tradiciones de Asia con violencia explícita: la edición estadounidense se recomienda a partir de 16 años. Lectura previa y mediación. Permite comparar los mitos con su uso en la ficción.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué personajes de las mitologías de la India, el Tíbet o China conoces?', '¿Por qué tantas ficciones presentan la inmortalidad como una carga?'],
+      durante: ['¿Por qué quiere Pai ser humana si es inmortal?', '¿Qué gana y qué pierde Yakumo al vincularse con ella?', '¿Qué imagen ofrece la obra de los lugares de Asia que recorren? ¿Hay estereotipos?'],
+      despues: ['Investiga qué significa el tercer ojo en el hinduismo o en el budismo tibetano y compáralo con el uso que hace Yuzo Takada.', 'Compara a Pai con otro ser fantástico que desee ser humano. ¿Qué envidian de nosotros?'],
+      visual: '¿Cómo distingue el dibujo a Pai cuando abre el tercer ojo?',
     }}
   },
 
@@ -12495,7 +12505,7 @@ const LECTURA_TITULOS = {
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué sabes de los experimentos médicos nazis? ¿Cuándo ocurrieron y qué consecuencias tuvieron?', '¿Puede alguien ser responsable de algo que le dieron sin pedirlo?'],
-      durante: ['¿Cómo reacciona Akira al descubrir el origen del suero? ¿Qué hace con ese poder heredado?', '¿Quién intenta controlar a Akira y por qué? ¿Qué dicen esos personajes sobre el poder?', '¿Hay diferencia entre usar el poder para el bien con un origen malo?'],
+      durante: ['¿Cómo reacciona Akira al descubrir el origen del Big X? ¿Qué hace con ese poder heredado?', '¿Quién intenta controlar a Akira y por qué? ¿Qué dicen esos personajes sobre el poder?', '¿Hay diferencia entre usar el poder para el bien con un origen malo?'],
       despues: ['Conecta con la WWII: ¿cuándo terminó la ocupación americana de Japón? ¿Cómo vivía el público japonés de 1963 esa herencia?', 'Reflexión: ¿puede algo con origen en el mal ser usado para el bien? ¿Eso lo legitima?', 'Compara Big X con Astroboy: dos obras de Tezuka del mismo período con personajes que tienen poderes no elegidos. ¿Qué temas comparten?'],
       visual: 'Big X usa el recurso del tamaño variable: Akira se convierte en gigante. ¿Cómo gestiona el manga el cambio de escala? ¿Qué dice eso del poder?',
     }}
@@ -12503,13 +12513,13 @@ const LECTURA_TITULOS = {
 
   'Queen Emeraldas': {
     lomloe: ['CCEC', 'CC', 'CCL'],
-    nota_docente: 'Una de las primeras protagonistas femeninas activas del manga de ciencia ficción. Usar para el análisis de la representación de género en el manga histórico y para comparar con protagonistas femeninas del manga contemporáneo.',
+    nota_docente: 'Emeraldas, pirata espacial, comparte protagonismo con Hiroshi Umino, un chico que huye de la Tierra en una nave construida por él. Usar para el análisis de la representación de género en el manga histórico y para comparar con protagonistas femeninas del manga contemporáneo.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Conoces heroínas de ciencia ficción que no sean "princesas que hay que rescatar"? ¿Cuántas?', '¿Qué hace que un personaje sea "activo" en lugar de "pasivo" en una historia?'],
       durante: ['¿Qué decisiones toma Emeraldas por sí misma? ¿Hay alguien que le diga qué hacer?', '¿Cómo trata Matsumoto el pasado trágico de Emeraldas? ¿La hace víctima o superviviente?', '¿Hay diferencias entre cómo Matsumoto dibuja a Emeraldas y cómo dibuja a los personajes masculinos?'],
-      despues: ['Compara Emeraldas con una heroína del manga actual (Nami de One Piece, Erza de Fairy Tail). ¿Ha progresado la representación femenina en el manga de acción?', 'Conecta con el movimiento Women in Refrigerators: ¿qué critica ese concepto sobre los personajes femeninos en el cómic?', 'Reflexión: ¿qué características necesita un personaje femenino para considerarse "bien representado"?'],
-      visual: 'Matsumoto tiene un estilo visual muy característico: figuras alargadas, ojos de flechas, atmósferas espaciales. ¿Cómo diseña visualmente a Emeraldas para comunicar fuerza e independencia?',
+      despues: ['Compara Emeraldas con una heroína del manga actual (Nami de One Piece, Erza de Fairy Tail). ¿Ha progresado la representación femenina en el manga de acción?', 'Investiga la expresión Women in Refrigerators, de Gail Simone: ¿qué critica sobre los personajes femeninos en el cómic?', 'Reflexión: ¿qué características necesita un personaje femenino para considerarse "bien representado"?'],
+      visual: 'Matsumoto tiene un estilo visual muy característico: figuras alargadas, melenas largas, atmósferas espaciales. ¿Cómo diseña visualmente a Emeraldas para comunicar fuerza e independencia?',
     }}
   },
 
@@ -15713,10 +15723,9 @@ bachillerato: [
 
   'IM. El sumo sacerdote Imhotep': {
     niveles: { secundaria: [
-      { tipo:'comprension', p:'¿Quién es Imhotep históricamente y qué hecho singular lo vincula con la arquitectura?',
+      { tipo:'comprension', p:'¿Quién fue el Imhotep histórico en el que se inspira el personaje?',
         opciones:['El faraón que mandó construir la gran pirámide de Guiza para su enterramiento', 'Un alto cargo del faraón Dyeser, vinculado a la pirámide escalonada de Saqqara', 'Un sacerdote de Amón que gobernó Egipto durante el período de Amarna', 'El constructor de los grandes templos de Karnak durante el Imperio Nuevo'],
-        respuesta:1,
-        explicacion:'Imhotep (c. 2650 a.C.) es el primer genio polímata documentado de la historia: arquitecto de la pirámide escalonada de Saqqara, médico, escriba y astrónomo. Fue divinizado tras su muerte, lo que es excepcional para un no-faraón. El manga usa ese personaje histórico real.' },
+        respuesta:1, explicacion:'Imhotep (siglo XXVII a. C.) fue un alto dignatario de Dyeser. La tradición le atribuye la pirámide escalonada de Saqqara y, mucho después de su muerte, fue venerado como un dios de la medicina. El manga toma el nombre y algunos datos, pero sitúa su aventura en el Japón actual: es una ficción fantástica.' },
       { tipo:'curriculo', p:'¿Por qué el Antiguo Egipto es un escenario tan frecuente en el manga japonés y en la cultura popular global?',
         opciones:['Porque Egipto y Japón mantuvieron una alianza desde la Antigüedad', 'Porque el gobierno egipcio financia los mangas sobre su historia', 'Porque sus monumentos, ritos y escritura tienen mucha fuerza visual', 'Porque es la única civilización antigua que dejó textos escritos'],
         respuesta:2,
@@ -15768,7 +15777,7 @@ bachillerato: [
       { tipo:'comprension', p:'¿Cuál es el elemento histórico real que usa El ojo azul de Horus como motor narrativo?',
         opciones:['Un general griego que conquistó Egipto, como Alejandro Magno', 'Un arquitecto que levantó una pirámide, como hizo Imhotep', 'Un rey niño que murió muy joven, como le ocurrió a Tutankamón', 'Una mujer que gobernó como faraón, como hizo Hatshepsut'],
         respuesta:3,
-        explicacion:'Hatshepsut (reinó 1479-1458 a.C.) fue una de las faraónas más poderosas de la historia de Egipto: hija de Tutmosis I, esposa de Tutmosis II, luego regente de Tutmosis III al que desplazó para reinar ella sola durante 20 años. Se representaba con la barba postiza y el nemes de los faraones masculinos.' },
+        explicacion:'Hatshepsut (reinó 1479-1458 a.C.) fue una de las faraónas más poderosas de la historia de Egipto: hija de Tutmosis I, esposa de Tutmosis II, y después regente de Tutmosis III. Se proclamó faraón y reinó durante unas dos décadas, con Tutmosis III como corregente. Se representaba con la barba postiza y el nemes de los faraones masculinos.' },
       { tipo:'curriculo', p:'¿Qué dice el caso de Hatshepsut sobre el género en el poder en el Antiguo Egipto?',
         opciones:['Que una mujer podía reinar, pero adoptando símbolos masculinos', 'Que mujeres y hombres accedían al trono en igualdad de condiciones', 'Que las mujeres tenían prohibido participar en ceremonias religiosas', 'Que el trono de Egipto se heredaba siempre de madres a hijas'],
         respuesta:0,
@@ -17232,15 +17241,13 @@ bachillerato: [
   'Cráter': {
     niveles: { bachillerato: [
       { tipo:'comprension',
-        p:'¿Qué tipo de obras recoge la antología Cráter de Osamu Tezuka?',
-        opciones:['Sus primeros shōnen manga de los años 50','Historias cortas de ciencia ficción de Tezuka donde explora la brevedad de la vida, el precio del progreso tecnológico y los límites entre humanidad y máquina, con finales frecuentemente amargos','Sus autobiografías gráficas sobre la experiencia de la WWII','Sus adaptaciones de clásicos de la literatura occidental'],
-        respuesta:1,
-        explicacion:'Cráter recoge relatos cortos donde Tezuka experimenta con la ciencia ficción como herramienta filosófica. A diferencia de Astroboy, el optimismo aquí es menor: las máquinas fallan, los experimentos tienen consecuencias no previstas, la humanidad tropieza con los límites de su propio progreso.' },
+        p:'¿Qué reúne Cráter, de Osamu Tezuka?',
+        opciones:['Las primeras tiras cómicas que publicó en la prensa de posguerra', 'Relatos independientes de terror, misterio y ciencia ficción', 'Capítulos autobiográficos sobre su infancia durante la guerra', 'Adaptaciones al manga de novelas clásicas de Europa y América'],
+        respuesta:1, explicacion:'Son diecisiete relatos autoconclusivos publicados en 1969 y 1970 en una revista juvenil. Alternan el terror, el misterio y la ciencia ficción, y su tono es más sombrío que el de Astroboy.' },
       { tipo:'curriculo',
-        p:'¿Por qué el relato corto de ciencia ficción es un género pedagógicamente eficaz?',
-        opciones:['Porque es más corto que una novela y requiere menos tiempo de lectura','Porque condensa una extrapolación científica o tecnológica en pocas páginas, permitiendo analizar sus implicaciones éticas y sociales de forma compacta, sin la extensión de una novela','Porque no requiere conocimientos científicos previos para entenderse','Porque es siempre más optimista que la novela larga de ciencia ficción'],
-        respuesta:1,
-        explicacion:'El cuento de ciencia ficción (Bradbury, Dick, Asimov) plantea una premisa tecnológica y extrae sus consecuencias hasta el límite. Esa estructura compacta hace visible la cadena causa-efecto entre invención y consecuencia humana, que es exactamente lo que necesita el pensamiento científico y ético.' }
+        p:'¿Qué ventaja ofrece una antología de relatos breves para trabajar en el aula?',
+        opciones:['Que todos los relatos tienen los mismos personajes y un único desenlace', 'Que permite prescindir del análisis porque los argumentos son sencillos', 'Que cada relato puede leerse y analizarse completo en una sola sesión', 'Que garantiza que el contenido es adecuado para cualquier edad lectora'],
+        respuesta:2, explicacion:'La unidad de cada relato permite estudiar planteamiento, giro y desenlace en poco tiempo, y comparar géneros. La brevedad no exime de la lectura previa: algunos relatos son duros.' }
     ]}
   },
 
@@ -17260,17 +17267,16 @@ bachillerato: [
   },
 
   '3 x 3 eyes': {
-    niveles: { secundaria: [
+    niveles: { bachillerato: [
       { tipo:'comprension',
         p:'¿Cuál es el conflicto central de 3x3 Eyes?',
         opciones:['Pai, una joven humana, quiere vengarse de quien mató a su maestro', 'Yakumo, un ladrón, roba un tesoro y huye de tres clanes rivales', 'Pai, un ser inmortal, busca convertirse en humana junto a Yakumo', 'Yakumo, un estudiante, ingresa en una escuela para magos y brujas'],
-        respuesta:2,
-        explicacion:'La premisa es rica: una inmortal que quiere ser mortal, un humano que se vuelve inmortal involuntariamente, y la búsqueda de la humanidad como algo que puede ganarse. Ito Yuzo mezcla mitología tibetana, china y japonesa con comedia de situación y acción.' },
+        respuesta:2, explicacion:'Pai es la última superviviente de una raza inmortal de tres ojos y quiere ser humana. Yakumo queda unido a ella: mientras Pai viva, él tampoco puede morir. Yuzo Takada combina referencias a varias tradiciones asiáticas con terror, acción y romance.' },
       { tipo:'curriculo',
         p:'¿Qué elemento del folklore y la mitología asiática usa 3x3 Eyes como base?',
         opciones:['La figura de un zorro de nueve colas, símbolo de astucia y engaño', 'La figura de un dragón de tres cabezas, símbolo del poder imperial', 'La figura de un gigante de un solo ojo, símbolo de la fuerza bruta', 'La figura de un ser con un tercer ojo, símbolo de visión espiritual'],
         respuesta:3,
-        explicacion:'El "tercer ojo" como símbolo de visión espiritual y poder sobrenatural aparece en el hinduismo (Shiva), el budismo tibetano y el folklore chino. 3x3 Eyes toma ese simbolismo y lo desarrolla en una narrativa de acción y comedia, siendo uno de los primeros mangas en incorporar mitología asiática no japonesa.' }
+        explicacion:'El "tercer ojo" como símbolo de visión espiritual y poder sobrenatural aparece en el hinduismo (Shiva), el budismo tibetano y el folklore chino. 3x3 Eyes toma ese símbolo con mucha libertad: es una ficción fantástica, no una fuente sobre esas religiones.' }
     ]}
   },
 
@@ -17280,12 +17286,12 @@ bachillerato: [
         p:'¿Cuál es la premisa y el contexto histórico de Big X de Tezuka?',
         opciones:['Un suero ideado para los nazis llega a manos de un niño japonés', 'Un robot gigante defiende Japón de una invasión extraterrestre', 'Un boxeador gigante lucha por el título mundial en los años veinte', 'Un samurái del futuro viaja al pasado para impedir una guerra'],
         respuesta:0,
-        explicacion:'Tezuka (1963) conecta la ciencia alemana nazi con el Japón de posguerra a través del suero X. El niño Akira hereda el secreto de un científico que trabajó para los nazis: ese origen moralmente contaminado es el corazón de la obra, que usa la acción para trabajar la responsabilidad histórica.' },
+        explicacion:'Tezuka (1963) conecta la ciencia alemana nazi con el Japón de posguerra a través del Big X, una sustancia que agranda el cuerpo. El niño Akira hereda el secreto de su abuelo, un científico al que los nazis hicieron trabajar en el proyecto y que lo retrasó a propósito: ese origen moralmente contaminado es el corazón de la obra, que usa la acción para trabajar la responsabilidad histórica.' },
       { tipo:'curriculo',
         p:'¿Por qué es relevante que Tezuka ambientara Big X en el contexto de la WWII y los experimentos nazis?',
         opciones:['Porque el gobierno japonés pedía a los autores que elogiaran la guerra', 'Porque la guerra era reciente y permitía plantear los límites de la ciencia', 'Porque el público infantil desconocía por completo que hubiera existido la guerra', 'Porque los hechos narrados ocurrieron tal como aparecen en la obra'],
         respuesta:1,
-        explicacion:'Tezuka publicó Big X para niños en 1963, cuando la memoria de la WWII era muy reciente en Japón. Al usar el legado nazi, introduce preguntas sobre ciencia, poder y responsabilidad en un género de entretenimiento. Es la misma estrategia que usaría décadas después con Fénix y Adolf.' }
+        explicacion:'Tezuka publicó Big X para niños en 1963, cuando la memoria de la WWII era muy reciente en Japón. Al usar el legado nazi, introduce preguntas sobre ciencia, poder y responsabilidad en un género de entretenimiento. Volvería sobre el nazismo en los años ochenta con Adolf.' }
     ]}
   },
 
@@ -17322,15 +17328,15 @@ bachillerato: [
   'Queen Emeraldas': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'¿Quién es Emeraldas y qué la convierte en un personaje pionero?',
-        opciones:['Una princesa cautiva que espera el rescate del capitán Harlock', 'Una ingeniera espacial que diseña en secreto las armas de una nave rival', 'Una pirata espacial independiente que protagoniza su propia historia', 'Una reina que renuncia al trono para firmar la paz galáctica'],
+        p:'¿Quién es Emeraldas?',
+        opciones:['Una princesa cautiva que espera el rescate del capitán Harlock', 'Una ingeniera espacial que diseña en secreto las armas de una nave rival', 'Una pirata espacial que recorre la galaxia sola, al mando de su nave', 'Una reina que renuncia al trono para firmar la paz galáctica'],
         respuesta:2,
-        explicacion:'Emeraldas (1978) de Leiji Matsumoto fue pionera: una mujer que pilota su nave sola, toma decisiones propias, no necesita ser rescatada y tiene un pasado trágico y complejo. En el universo Matsumoto, junto a Maetel (Galaxy Express), representa una visión de la feminidad independiente rara en el manga de los 70.' },
+        explicacion:'Emeraldas, creada por Leiji Matsumoto en los años setenta, es una mujer que pilota su nave sola, toma decisiones propias, no necesita ser rescatada y tiene un pasado trágico y complejo. En el universo Matsumoto, junto a Maetel (Galaxy Express), permite analizar cómo representaba el manga de esa época a las mujeres independientes. Comparte la historia con el joven Hiroshi Umino.' },
       { tipo:'curriculo',
         p:'¿Con qué debate sobre representación de género en los medios conecta la figura de Emeraldas?',
         opciones:['Con el número de mujeres que han viajado al espacio', 'Con la ausencia de lectoras en la historia del manga', 'Con la prohibición de dibujar mujeres en el cómic', 'Con el papel activo o pasivo de los personajes femeninos'],
         respuesta:3,
-        explicacion:'La "prueba de Bechdel" (¿hay dos personajes femeninos que hablen entre sí de algo que no sea un hombre?) y el análisis de agencia femenina en la ficción son herramientas críticas actuales. Emeraldas pasa esas pruebas en el contexto del manga de ciencia ficción de los 70, lo que la hace relevante históricamente.' }
+        explicacion:'La "prueba de Bechdel" (¿hay dos personajes femeninos que hablen entre sí de algo que no sea un hombre?) y el análisis de agencia femenina en la ficción son herramientas críticas actuales. Aplicarlas a esta obra, capítulo a capítulo, es un buen ejercicio: el resultado no debe darse por supuesto.' }
     ]}
   },
 

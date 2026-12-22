@@ -1,7 +1,12 @@
 {
-  "version": "5.65.0",
+  "version": "5.66.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.66.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de diecisiete fichas de Secundaria. IM. El sumo sacerdote Imhotep se situa en el Japon actual; 3 x 3 eyes corrige autoria y pasa a Bachillerato; Crater se describe como antologia de terror, misterio y ciencia ficcion. El chico de los ojos de gato y Cuentos de un pasado lejano pasan a Bachillerato. Advertencia nueva en Crater, 3 x 3 eyes, Cuentos de un pasado lejano y Dororo. Precisiones en Son Goku, Big X, Kamen Rider, Fireworks, Dentro de los yokais, Queen Emeraldas, El ojo azul de Horus, La hora del te y Las flores del mar Egeo."
+    },
     {
       "version": "5.65.0",
       "fecha": "2026-12-22",
