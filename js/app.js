@@ -3848,9 +3848,9 @@ function generateQuestions(tip, uso, title) {
       'La obra nació como viñetas publicadas en redes sociales. ¿Qué cambia respecto a una novela o un blog?'
     ],
     'Mi vida en barco': [
-      '¿Qué revela la crónica de viaje de Tsuge sobre la vida marginal en el Japón contemporáneo que una fotografía o documental no podría revelar?',
-      '¿Qué tradición de crónica de viaje y observación social conecta con esta obra en la literatura occidental?',
-      '¿Cómo usa Tsuge el tiempo narrativo lento para mostrar la cotidianidad de personas invisibles para el sistema?'
+      '¿Qué encuentra Tsuda en el río que le falta en su casa y en su trabajo?',
+      '¿Qué semejanzas ves entre esta obra y la literatura que busca en la naturaleza otra forma de vivir?',
+      '¿Cómo usa Tsuge el tiempo lento para mostrar lo cotidiano y a personas que pasan inadvertidas?'
     ],
     'Gorda': [
       '¿Cómo representa Anno la presión estética desde dentro, es decir, desde la perspectiva de quien la padece y no desde fuera?',
@@ -5797,7 +5797,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Frankenstein':                      [3,9],   // ética científica, vida
     'I am a hero':                       [3,16],  // pandemia, supervivencia
     'Gantz':                             [16,9],  // violencia, ética ciencia ficción
-    'Gyo':                               [13,3],  // horror ambiental marino
+    'Gyo':                               [16,3],  // armas, salud
     'La invasión de los hongos del espacio': [13,15], // ecología, amenaza natural
     'La casa de los insectos':           [5,16],  // violencia en la pareja
     'Les envahisseurs':                  [10,11], // desigualdad campo-ciudad
@@ -10355,27 +10355,14 @@ const LECTURA_TITULOS = {
 
   'Barrio lejano': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Obra extraordinaria de Taniguchi para trabajar el arrepentimiento, la memoria y la identidad masculina. Muy útil en tutoría de bachillerato y en orientación vocacional universitaria. La pregunta "¿qué harías diferente?" conecta directamente con la autoexploración adolescente.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Hay alguna decisión de tu vida que cambiarías si pudieras? ¿Cuál y por qué?',
-          'Hiroshi es un hombre de mediana edad insatisfecho con sus decisiones. ¿Puede uno saber a los 38 años lo que debería haber hecho a los 14?',
-        ],
-        durante: [
-          'Hiroshi tiene la memoria de adulto pero el cuerpo de adolescente. ¿Qué puede cambiar y qué no puede cambiar?',
-          '¿Qué decide cambiar respecto a su madre? ¿Es posible ese cambio?',
-          '¿Cómo representa Taniguchi visualmente el contraste entre el tiempo presente (adulto dentro) y el pasado (adolescente fuera)?',
-        ],
-        despues: [
-          'La obra plantea que algunas decisiones no pueden cambiarse aunque tengas la información del futuro. ¿Estás de acuerdo?',
-          'Reflexión: ¿qué consejo te darías a ti mismo con 5 años menos? ¿Crees que te lo harías caso?',
-          'Conecta con Filosofía: ¿qué dice Bergson sobre la memoria? ¿Y Proust? ¿Cómo dialoga Barrio lejano con esas ideas?',
-        ],
-        visual: 'El Japón rural de los años 60 está dibujado con extraordinario detalle. Elige una página de "fondo" (calle, casa, escuela) y analiza qué dice de la época sin que ningún personaje hable.',
-      },
-    },
+    nota_docente: 'Hiroshi, de 48 años, vuelve a tener 14 con su memoria de adulto e intenta evitar que su padre abandone a la familia. Almazán Tomás (2019, doi: 10.21789/24223158.1528) la estudia como relato semiautobiográfico sobre la memoria. Trata el abandono familiar.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué momento de tu vida te gustaría volver a vivir? ¿Para cambiarlo o para disfrutarlo?', '¿Cómo era la vida en una ciudad pequeña en los años sesenta?'],
+      durante: ['¿Qué puede cambiar Hiroshi y qué no?', '¿Qué descubre sobre las razones de su padre?', '¿Qué aprende sobre su propia vida como marido y padre?'],
+      despues: ['Compara la obra con El almanaque de mi padre: ¿cómo se recupera el pasado en cada una?', 'Busca otra historia de viaje en el tiempo y compara sus reglas.', 'Escribe la conversación que Hiroshi podría tener con su familia al volver.'],
+      visual: 'Elige una viñeta de calle o de escuela y explica qué dice de la época.',
+    }}
   },
 
   'La cumbre de los dioses': {
@@ -10575,27 +10562,14 @@ const LECTURA_TITULOS = {
 
   'Innocent': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Los Sanson fueron la familia de verdugos hereditarios de París durante la Revolución Francesa. Charles-Henri Sanson ejecutó a Luis XVI y a miles de personas durante el Terror. Sakamoto usa ese material histórico para explorar la violencia institucional del Estado. Documentar históricamente antes del aula.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la violencia institucional? ¿Puede el Estado delegar en una familia la responsabilidad de matar?',
-          '¿Qué sabes de la Revolución Francesa y el Terror (1793-1794)? ¿Cuántas personas murieron en la guillotina?',
-        ],
-        durante: [
-          'Los Sanson heredan su oficio como si fuera un trabajo artesanal. ¿Qué dice eso sobre la naturaleza de la violencia institucionalizada?',
-          'Charles-Henri Sanson es el verdugo de Luis XVI. ¿Cómo representa Sakamoto ese momento históricamente decisivo?',
-          '¿Quién tiene más poder en la obra: el rey, el juez, o el verdugo? ¿Por qué?',
-        ],
-        despues: [
-          'Conecta con Filosofía: Foucault analiza la transición de la ejecución pública espectacular a la prisión disciplinaria. ¿Cómo refleja Innocent ese cambio histórico?',
-          'La guillotina fue diseñada para ser "igualitaria": la misma muerte para el noble y el plebeyo. ¿Es eso justicia?',
-          'Investiga: ¿cuándo abolió Francia la pena de muerte? ¿Y España? ¿Qué países la mantienen hoy?',
-        ],
-        visual: 'Sakamoto tiene un estilo barroco, detallista, con mucho claroscuro. Conecta esa elección estética con el período histórico que retrata. ¿Por qué ese estilo y no un trazo limpio y moderno?',
-      },
-    },
+    nota_docente: 'Inspirada en un ensayo de Masakatsu Adachi sobre los Sanson, verdugos de París. Este primer título se sitúa antes de la Revolución y sigue a los hermanos Charles-Henri y Marie-Josèphe. Tortura y sexo explícitos: reservar al profesorado o a páginas muy elegidas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quién ejecutaba las penas en el Antiguo Régimen y cómo se le veía?', '¿Eran iguales ante la ley un noble y un campesino en la Francia de 1760?'],
+      durante: ['¿Por qué no puede Charles-Henri elegir su oficio?', '¿En qué se diferencian las posturas de los dos hermanos?', '¿Qué función política tiene una ejecución pública?'],
+      despues: ['Relaciona la obra con el comienzo de Vigilar y castigar, de Michel Foucault.', 'Busca datos históricos sobre Charles-Henri Sanson y compáralos con el personaje.', 'Investiga cuándo se abolió la pena de muerte en Francia y en España.'],
+      visual: '¿Qué efecto produce la belleza del dibujo al mostrar escenas atroces?',
+    }}
   },
 
   'Ghost in the Shell': {
@@ -11040,28 +11014,15 @@ const LECTURA_TITULOS = {
   },
 
   'Furari': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Taniguchi reconstruye el Edo del período 1800-1818 con un rigor arqueológico extraordinario. Ino Tadataka completó la primera cartografía científica de Japón a pie, empezando a los 55 años. La obra es un documento visual de historia urbana y una meditación sobre la observación como práctica intelectual.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué herramientas usaban los cartógrafos antes de los satélites GPS? ¿Cómo se medía la distancia recorriéndola a pie?',
-          'Ino Tadataka empezó a estudiar astronomía a los 50 años. ¿Qué dice eso sobre el aprendizaje y la edad?',
-        ],
-        durante: [
-          'Ino camina con atención plena: observa el sonido, el olor, la textura del suelo. ¿Qué práctica intelectual o filosófica recuerda eso?',
-          '¿Cómo representa Taniguchi el Edo del siglo XIX? ¿Qué detalles te resultan más sorprendentes?',
-          '¿Qué dice la obra sobre la relación entre el movimiento físico (caminar) y el conocimiento?',
-        ],
-        despues: [
-          'Conecta con Historia: ¿en qué período estaba Japón bajo el shogunato Tokugawa? ¿Qué restricciones existían para los viajes?',
-          'La cartografía de Ino fue tan precisa que el ejército americano la usó en 1945. ¿Qué dice eso sobre la ciencia como bien público?',
-          'Reflexión: ¿caminas alguna vez sin destino, solo por observar? ¿Qué percibes que normalmente no ves?',
-        ],
-        visual: 'Taniguchi es famoso por sus "páginas silenciosas": secuencias sin texto donde solo el ambiente visual narra. Busca una de esas secuencias en Furari y analiza qué información transmite sin palabras.',
-      },
-    },
+    lomloe: ['CC', 'CCL', 'STEM'],
+    nota_docente: 'Un hombre retirado pasea por Edo contando sus pasos para medir la ciudad. No se da su nombre, pero se inspira en el cartógrafo Inō Tadataka (1745-1818). Relato pausado, útil para tratar la medida, la cartografía y la vida urbana antes de la era Meiji.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo se podía medir una distancia sin instrumentos modernos?', '¿Qué nombre tenía Tokio antes de 1868?'],
+      durante: ['¿Qué mide el protagonista y cómo lo hace?', '¿Qué oficios, fiestas y animales encuentra en sus paseos?', '¿En qué momentos deja de medir para imaginar?'],
+      despues: ['Mide con tus pasos un recorrido del centro y calcula el error respecto a un mapa digital.', 'Busca un mapa de Inō Tadataka y compáralo con uno actual.', 'Compara la obra con El caminante, del mismo autor.'],
+      visual: 'Elige una secuencia sin texto y explica qué cuenta solo con la imagen.',
+    }}
   },
 
   'Flores rojas': {
@@ -11116,52 +11077,26 @@ const LECTURA_TITULOS = {
 
   'Innocent rouge': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Secuela directa de Innocent, centrada en Marie-Josèphe Sanson durante el Terror (1793-1794). Sakamoto profundiza en el uso del cuerpo femenino en el espacio público violento de la Revolución. Obra madura — contenido adulto. Muy útil en Bachillerato para Historia de la Revolución Francesa y Filosofía política.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue el Terror (1793-1794)? ¿Cuántas personas ejecutó Robespierre en nombre de la Revolución?',
-          'Una mujer verdugo en el siglo XVIII es una imposibilidad histórica. ¿Qué te dice ese anacronismo sobre las intenciones de Sakamoto?',
-        ],
-        durante: [
-          'Marie-Josèphe ocupa un espacio imposible: es mujer, verdugo y personaje público en una sociedad que no permitía ninguna de esas tres cosas. ¿Cómo gestiona esa contradicción?',
-          'La guillotina se presentó como igualitaria: la misma muerte para el noble y el plebeyo. ¿Es eso justicia o una parodia de la justicia?',
-          'La Revolución devora a sus propios hijos. ¿En qué momento la obra muestra que los revolucionarios reproducen la violencia que criticaban?',
-        ],
-        despues: [
-          'Conecta con Filosofía: Hannah Arendt y la "banalidad del mal". ¿Cómo aplica a los ejecutores del Terror?',
-          'El período del Terror terminó con la ejecución del propio Robespierre. ¿Qué dice eso sobre la naturaleza de la violencia revolucionaria?',
-          'Redacta: ¿puede una revolución ser justa si usa la violencia masiva para defender sus ideales?',
-        ],
-        visual: 'Sakamoto tiene un estilo barroco y detallista. Compara una página de ejecución con una página de baile o fiesta. ¿Cómo cambia la composición, el uso del negro y el ritmo? ¿Qué dice ese contraste sobre la Revolución?',
-      },
-    },
+    nota_docente: 'Continuación de Innocent, desde 1772. Enfrenta a Charles-Henri Sanson, fiel al rey, con su hermana menor Marie-Josèphe, que desea el cambio, y llega a la Revolución. Violencia y sexo explícitos: reservar al profesorado o a páginas muy elegidas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué problemas tenía la monarquía francesa hacia 1772?', '¿Qué oficios estaban vedados a las mujeres en el siglo XVIII?'],
+      durante: ['¿Qué defiende cada hermano y por qué?', '¿Cómo rompe Marie-Josèphe con lo que se espera de una mujer?', '¿Cómo se retrata a María Antonieta y a la corte?'],
+      despues: ['Separa en una tabla hechos documentados, dudosos e inventados.', 'Lee la Declaración de Olympe de Gouges (1791) y relaciónala con Marie-Josèphe.', 'Debate: ¿puede una causa justa defenderse con la violencia?'],
+      visual: 'Compara una página de ejecución con una de baile en Versalles: ¿qué comparten?',
+    }}
   },
 
   'NeuN': {
-    lomloe: ['CC', 'CCL', 'STEM'],
-    nota_docente: 'Manga histórico-fantástico sobre los experimentos nazis en Auschwitz y sus consecuencias en el presente. Conectar con la Declaración de Helsinki (1964) sobre ética en investigación médica, que surgió directamente de los juicios de Nuremberg. Usar con mucha sensibilidad: el contexto del Holocausto requiere preparación previa.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fueron los experimentos de Mengele en Auschwitz? ¿Qué consecuencias jurídicas tuvieron para la ética médica?',
-          '¿Qué principios establece el Código de Nuremberg (1947)? ¿Siguen vigentes hoy?',
-        ],
-        durante: [
-          'NeuN es el resultado de un experimento que nunca debería haber existido. ¿Tiene él alguna responsabilidad por su propio origen?',
-          '¿Cómo representa la obra el peso psicológico de ser el producto de una atrocidad histórica?',
-          '¿Qué actores del presente intentan usar a NeuN y para qué? ¿Qué dice eso sobre cómo perduran las ideologías?',
-        ],
-        despues: [
-          'Conecta con Bioética: ¿se pueden usar datos obtenidos en experimentos no éticos? ¿Cómo resolvió la ciencia esa pregunta tras la WWII?',
-          'El debate sobre la edición genética (CRISPR) tiene ecos de NeuN. ¿Qué principios éticos debería cumplir la manipulación genética de embriones?',
-          'Redacta: ¿puede la ciencia ser neutral? ¿O siempre está cargada de valores éticos y políticos?',
-        ],
-        visual: 'La obra mezcla imágenes del pasado (Auschwitz en blanco y negro) con el presente (color). ¿Qué dice esa diferencia visual sobre la relación entre historia y memoria?',
-      },
-    },
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Ficción ambientada en la Alemania nazi desde 1940. El régimen ordena matar a trece niños creados con el ADN de Hitler; Neun, el noveno, huye con su guardián, Theo Becker. Los niños son un invento de la obra: conviene separarlos de los crímenes reales del nazismo. Violencia muy cruda.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era la eugenesia y qué crímenes cometió el nazismo en su nombre?', '¿Qué diferencia hay entre una ficción histórica y un documento?'],
+      durante: ['¿Por qué quiere el régimen eliminar a los niños?', '¿Qué lleva a Theo a desobedecer?', '¿Es Neun responsable de su origen? ¿Cómo lo tratan los demás?'],
+      despues: ['Investiga el programa Aktion T4 y compáralo con lo que inventa la obra.', 'Lee el Código de Núremberg (1947): ¿qué prácticas quería impedir?', 'Debate: ¿qué riesgos tiene usar el nazismo como escenario de aventuras?'],
+      visual: '¿Qué transmite el trazo sucio y muy contrastado de Takahashi?',
+    }}
   },
 
   'Okinawa': {
@@ -11765,7 +11700,17 @@ const LECTURA_TITULOS = {
 
 
   'Master Keaton': {lomloe:['CCL','CC','CCEC'],nota_docente:'Cada capítulo es autónomo y abarca un tema histórico diferente. Ideal en fragmentos según el tema de clase.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tiene de especial que un arqueólogo trabaje como agente de seguros?','¿Qué es la arqueología como disciplina? ¿Qué métodos usa?'],durante:['¿Cómo aplica Keaton su conocimiento académico al caso práctico del capítulo?','¿Qué dice la obra sobre el valor del conocimiento humanístico?','¿Qué contexto histórico trabaja el capítulo elegido?'],despues:['¿Qué conocimientos de historia o arte aplicarías tú a un problema cotidiano?','Compara el estilo de Urasawa aquí con Monster o Pluto.'],virtual:'¿Cómo se diferencia el estilo visual de Keaton del de otras obras de Urasawa?'}}},
-  'Eagle': {lomloe:['CC','CCL'],nota_docente:'Recurso excepcional para trabajar el sistema político americano. Usar para Ciudadanía de bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo funciona el sistema electoral de EEUU? ¿En qué se diferencia del español?','¿Puede un candidato de origen inmigrante llegar a la presidencia americana?'],durante:['¿Qué obstáculos enfrenta Yamaoka que no enfrentaría un candidato angloamericano?','¿Cómo explica el manga las primarias y el Colegio Electoral?','¿Qué papel tiene el dinero en las campañas?'],despues:['Contrasta el sistema americano con el español.','Busca candidatos reales de origen asiático en las elecciones americanas.'],visual:'¿Cómo representa el manga la escala de las campañas americanas?'}}},
+  'Eagle': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Publicada entre 1997 y 2001. El periodista Takashi Jo cubre la campaña del senador demócrata Kenneth Yamaoka en unas elecciones del año 2000 ficticias, y descubre que es su padre. Útil para explicar primarias y campañas; los datos deben actualizarse.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo se elige al presidente de Estados Unidos? ¿Y al del Gobierno en España?', '¿Qué papel tiene un periodista en una campaña electoral?'],
+      durante: ['¿Qué obstáculos encuentra Yamaoka por su origen?', '¿Puede Takashi informar con imparcialidad sobre su propio padre?', '¿Qué está dispuesto a hacer Yamaoka para ganar?'],
+      despues: ['Dibuja un esquema del proceso: primarias, convención, elecciones y Colegio Electoral.', 'Compara la ficción con las elecciones reales del año 2000.', 'Debate: ¿justifica un buen fin el uso de medios dudosos en política?'],
+      visual: '¿Cómo muestra Kawaguchi la tensión de un debate o de un discurso?',
+    }}
+  },
   'El arte de la guerra : el manga': {lomloe:['CC','CCL'],nota_docente:'Conectar con pensamiento estratégico contemporáneo (negociación, gestión). El texto original tiene solo 6.000 caracteres chinos.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre estrategia y táctica?','Sun Tzu dice que vencer sin combatir es la victoria más alta. ¿Conoces ejemplos?'],durante:['¿Cuáles son los cinco factores de evaluación de Sun Tzu?','¿Cómo aplica el principio "conoce al enemigo y conócete a ti mismo"?','¿Hay principios aplicables a contextos no militares?'],despues:['¿En qué batallas históricas reconoces principios de Sun Tzu?','¿Es ético aplicar principios bélicos a los negocios?'],visual:'¿Cómo ilustra el manga conceptos abstractos como "engaño" o "vacío"?'}}},
   'Tomoji': {lomloe:['CC','CCEC','CCL'],nota_docente:'Relato inspirado en la vida de Tomoji Uchida: su infancia y adolescencia en el Japón rural de la era Taishō, hasta su matrimonio con Fumiaki Itō. No trata sobre la posguerra ni sobre una empresaria. Útil para la vida campesina y la situación de las mujeres.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la era Taishō?','¿Cómo era la vida de una niña en el campo a comienzos del siglo XX?'],durante:['¿Qué pérdidas marcan la infancia de Tomoji?','¿Qué papel tienen el trabajo y la escuela en su vida?','¿Cómo se representan las costumbres del pueblo?'],despues:['Compara la infancia de Tomoji con la de una persona mayor de tu entorno.','¿Qué diferencia una biografía de una ficción inspirada en una vida real?'],visual:'¿Cómo muestra Taniguchi el paso de las estaciones?'}}},
   'Venecia': {
@@ -11779,7 +11724,17 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo emplea Taniguchi la acuarela para representar la luz y el agua?',
     }}
   },
-  'Los guardianes del Louvre': {lomloe:['CCEC','CCL','CP'],nota_docente:'Encargada por el Louvre. La fiebre como metáfora del viaje entre presente y pasado del arte europeo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué obras del Louvre conoces? ¿Cuáles te gustaría ver?','¿Puede el manga japonés hablar del arte europeo sin apropiárselo?'],durante:['¿Qué obras del Louvre aparecen? Identifícalas.','¿Qué dice la obra sobre la universalidad del arte?','¿Cómo dialoga Taniguchi con las tradiciones artísticas europeas?'],despues:['Busca una obra que aparezca y profundiza en su contexto.','¿Puede un japonés "entender" a Vermeer igual que un neerlandés?'],visual:'¿Qué se pierde y qué se gana al reproducir pintura en formato manga?'}}},
+  'Los guardianes del Louvre': {
+    lomloe: ['CCEC', 'CCL', 'CP'],
+    nota_docente: 'Coeditada con el Museo del Louvre. Un dibujante japonés, con fiebre, visita el museo durante varios días y se encuentra con su guardiana, la Victoria de Samotracia, y con pintores como Corot, Asai Chū y Van Gogh. A color.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué obras del Louvre conoces? ¿Dónde las has visto?', '¿Quién decide qué se conserva en un museo?'],
+      durante: ['¿Qué parte de lo que ocurre es sueño, fiebre o realidad?', '¿Qué obras aparecen? Haz una lista y busca sus datos.', '¿Qué relación muestra el libro entre el arte japonés y el europeo?'],
+      despues: ['Investiga cómo se protegieron las obras del Louvre durante la Segunda Guerra Mundial.', 'Busca quién fue Asai Chū y qué aprendió de la pintura europea.', 'Elige una obra de un museo canario e inventa a su guardián.'],
+      visual: '¿Cómo integra Taniguchi los cuadros reales en sus viñetas?',
+    }}
+  },
   'Sky Hawk': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Wéstern de ficción con base histórica: dos samuráis exiliados tras la guerra Boshin (1868) conviven con los oglala de Caballo Loco y combaten junto a ellos en Little Bighorn (1876). Útil para la expansión de Estados Unidos hacia el Oeste y la modernización Meiji. Separar siempre los hechos documentados de la invención del autor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la guerra Boshin y qué supuso para los samuráis?','¿Qué sabes de la expansión de Estados Unidos hacia el Oeste y de sus efectos en los pueblos indígenas?'],durante:['¿Qué valores comparten los samuráis y los oglala según la obra?','¿Qué personajes son históricos y cuáles inventados?','¿Desde qué punto de vista se narra el conflicto?'],despues:['Contrasta la batalla de Little Bighorn de la obra con una fuente histórica: ¿qué coincide y qué no?','¿Qué aporta y qué riesgos tiene que un autor japonés narre la historia de los lakota?'],visual:'¿Cómo utiliza Taniguchi el paisaje para situar a los personajes y el conflicto?'}}},
   'Una mujer de la era Shôwa': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -11793,7 +11748,17 @@ const LECTURA_TITULOS = {
     }}
   },
   'Pescadores de medianoche': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra fundacional del Gekiga. Trabajadores ordinarios del Japón de posguerra. Usar para Historia Social y el manga como documento sociológico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el Gekiga? ¿Por qué surge en los años 50?','¿Cómo vivían los trabajadores del Japón de posguerra?'],durante:['Elige un relato. ¿Qué problema social retrata?','¿Tatsumi juzga a sus personajes o solo los muestra?','¿Hay salida para los personajes?'],despues:['¿Qué transformaciones económicas vivió Japón en los 50-60?','Compara con Mizuki sobre el mismo período.'],visual:'¿Qué dice el trazo expresionista y oscuro sobre el contenido?'}}},
-  'Historia de una geisha': {lomloe:['CC','CCL','CCEC'],nota_docente:'Retrato documental del mundo de las geishas en la posguerra. Combinar con fuentes históricas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuál es la diferencia entre geisha y maiko?','¿Por qué declina el número de geishas en Japón?'],durante:['¿Qué dice la obra sobre el proceso de formación?','¿Qué grado de agencia tiene la protagonista?','¿Cómo retrata la relación con los clientes?'],despues:['¿Puede preservarse una forma cultural cuando el sistema social que la sostenía ha cambiado?','¿Es el mundo de las geishas arte o explotación?'],visual:'¿Cómo representa el manga los kimonos y la ceremonia del té?'}}},
+  'Historia de una geisha': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Tsuru es vendida de niña a una casa de geishas. La obra abarca desde los años anteriores a la guerra de Manchuria hasta la penuria de la posguerra. Trata la compraventa de menores y el sexo en el oficio: lectura previa y contraste con fuentes históricas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre una aprendiz y una geisha?', '¿Por qué una familia podía llegar a vender a una hija?'],
+      durante: ['¿Qué aprende Tsuru en la casa y qué precio paga por ello?', '¿Qué puede decidir por sí misma, de niña y de adulta?', '¿Cómo llegan la guerra y la crisis al barrio?'],
+      despues: ['Compara la obra con Una mujer de la era Shôwa, del mismo dibujante.', 'Busca un estudio histórico sobre las geishas y señala qué confirma y qué matiza.', 'Debate: ¿puede conservarse un arte nacido en condiciones injustas?'],
+      visual: '¿Cómo usa Kamimura el paisaje y las estaciones para expresar lo que Tsuru calla?',
+    }}
+  },
   'Kitaro': {lomloe:['CCEC','CCL','CP'],nota_docente:'Kitaro es un personaje del manga de Mizuki, no de la tradición oral, aunque la mayoría de los yokais que encuentra sí proceden de ella: distinguirlos es una buena actividad. Útil para cultura japonesa, literatura comparada y patrimonio cultural inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces criaturas del folklore de tu región?','¿En qué se parecen los yōkai a las criaturas del folklore europeo?'],durante:['Identifica tres yōkai. ¿Qué poderes tienen? ¿De qué son símbolo?','¿Cómo resuelve Kitaro los conflictos?','¿Qué dice Mizuki sobre la coexistencia entre humanos y yōkai?'],despues:['Busca el catálogo de yōkai de Mizuki. ¿Cuántas criaturas documentó?','¿Cómo se recoge y preserva el folklore oral?'],visual:'¿Hay reglas visuales para distinguir lo bueno de lo malo en la obra?'}}},
   'La cruzada de los inocentes': {
     lomloe: ['CC', 'CCL'],
@@ -11811,7 +11776,17 @@ const LECTURA_TITULOS = {
   'La leyenda de madre Sarah': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Ciencia ficción social de Otomo. Protagonista materna en un género dominado por héroes de acción. Útil para Filosofía Política.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué expectativas tienes del género postapocalíptico?','¿Qué hace diferente a una protagonista materna en ese género?'],durante:['¿Cómo se organiza el poder político en el mundo postapocalíptico?','¿Qué dice la obra sobre la violencia como herramienta de poder?','¿Sarah actúa como "heroína" convencional?'],despues:['Compara con Nausicaä: dos protagonistas femeninas en mundos postapocalípticos.','¿Qué tipo de contrato social emerge en los mundos postapocalípticos de ficción?'],visual:'¿Qué diferencias hay entre el estilo de Nagayasu y el de Otomo en Akira?'}}},
   'Gericault': {lomloe:['CCEC','CC','CCL'],nota_docente:'El proceso de creación de La balsa de la Medusa. Extraordinario para Historia del Arte y el arte como compromiso político.',niveles:{bachillerato:{label:'Bachillerato',antes:['Busca una imagen de La balsa de la Medusa. ¿Qué ves? ¿Qué emociones produce?','¿Puede el arte cambiar algo políticamente?'],durante:['¿Qué investigación hace Géricault antes de pintar?','¿Cómo afecta esa investigación al resultado final?','¿Hay tensión entre arte político y arte estético?'],despues:['Analiza el cuadro real: composición, luz, escala.','¿Por qué el cuadro era políticamente peligroso?'],visual:'¿Cómo representa el manga el proceso de pintar? ¿Cuadro y realidad se superponen?'}}},
   'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
-  'Operación muerte': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Mizuki en la guerra, con el mismo enfoque que en su Autobiografía pero en historias cortas. Sin glorificación.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo se diferencia el testimonio del soldado raso del parte oficial?','Mizuki sobrevivió perdiendo un brazo. ¿Qué dice eso sobre cómo mira la guerra?'],durante:['¿Hay humor en cómo Mizuki retrata la guerra? ¿Por qué?','¿Cómo son los mandos militares?','¿Hay momentos de humanidad?'],despues:['¿Fue el ejército japonés competente en la WWII? ¿Qué dicen los historiadores?','Compara con Sin novedad en el frente de Remarque.'],visual:'¿Cómo representa los bombardeos y la muerte: realismo o abstracción?'}}},
+  'Operación muerte': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Relato largo de 1973, basado en la experiencia de Mizuki en Rabaul (Nueva Bretaña). El soldado Maruyama es su trasunto. A los hombres se les ordena morir y se les prohíbe volver con vida. Muestra heridas y muertes con detalle.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era el gyokusai, la orden de morir antes que rendirse?', '¿En qué se diferencian un testimonio y un parte militar?'],
+      durante: ['¿Cómo tratan los oficiales a los soldados?', '¿Para qué sirve el humor en una historia tan dura?', '¿Qué ocurre con los que sobreviven al ataque?'],
+      despues: ['Sitúa Rabaul en un mapa e investiga qué ocurrió allí entre 1942 y 1945.', 'Compárala con Sin novedad en el frente, de Erich Maria Remarque.', 'Debate: ¿puede un soldado negarse a cumplir una orden absurda?'],
+      visual: '¿Qué efecto crea el contraste entre personajes caricaturescos y fondos realistas?',
+    }}
+  },
   'La fortaleza de papel': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Relato de inspiración autobiográfica: un estudiante movilizado en un arsenal de Osaka dibuja a escondidas durante los bombardeos de 1944-1945. Tezuka advirtió de que contiene bastante ficción. Útil para la memoria de la guerra y para trabajar el testimonio como fuente. Incluye imágenes duras de los bombardeos.',
@@ -11869,7 +11844,17 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo contrasta Mizuki los personajes caricaturescos con los fondos detallados?',
     }}
   },
-  'Mi vida en barco': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'Crónica autobiográfica de Tsuge Tadao por los canales de Japón. El barco como hogar itinerante.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tradición literaria del viaje conoces?','¿Qué es la "marginalidad elegida"?'],durante:['¿Por qué vive Tsuge en un barco? ¿Es una elección o una circunstancia?','¿Qué observa en su recorrido por los ríos y canales?','¿Hay reflexión filosófica o solo observación?'],despues:['Conecta con Bashō (Oku no hosomichi): el viaje como autoconocimiento.','¿Qué dice la obra sobre vivir al margen del sistema económico?'],visual:'¿Cómo representa el agua como espacio de contemplación?'}}},
+  'Mi vida en barco': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Tsuda, escritor de mediana edad que trabaja en una tienda de vaqueros, compra una barca para pescar en el río Tone. Ficción de fondo muy autobiográfico, publicada entre 1997 y 2001. Tadao Tsuge es hermano de Yoshiharu Tsuge. Más de seiscientas páginas: mejor por capítulos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Tienes un lugar donde puedas desconectar? ¿Qué te aporta?', '¿Qué es la autoficción?'],
+      durante: ['¿Qué busca Tsuda en el río y de qué se aleja?', '¿A quién encuentra allí y qué tienen en común esas personas?', '¿Cómo aparece el recuerdo de la guerra y de la posguerra?'],
+      despues: ['Compara a Tsuda con el protagonista de El hombre sin talento, de Yoshiharu Tsuge.', 'Lee un fragmento de Walden, de Thoreau, y busca semejanzas y diferencias.', 'Escribe una página de diario sobre una tarde sin pantallas.'],
+      visual: '¿Cómo cambia el ritmo de las viñetas cuando Tsuda está en el agua?',
+    }}
+  },
   'El País de Tanabata': {lomloe:['CCEC','CCL','STEM'],nota_docente:'El festival de las estrellas y el folklore astronómico japonés. Útil para Historia del folklore y para Astronomía.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es el festival de Tanabata? ¿Cuándo se celebra?','¿Conoces leyendas relacionadas con estrellas?'],durante:['¿Qué leyenda de las estrellas Vega y Altair describe Tanabata?','¿Cómo se celebra el festival según la obra?','¿Hay conexión entre el folklore y los fenómenos astronómicos reales?'],despues:['¿Dónde puedes ver Vega y Altair en el cielo de verano?','Compara con leyendas de constelaciones de otras culturas (griega, maya, aborigen).'],visual:'¿Cómo representa el manga el cielo estrellado y las constelaciones?'}}},
   'Black box Integral': {lomloe:['CC','CCL'],nota_docente:'Thriller político sobre la corrupción y los poderes ocultos. Función cívica del género policial.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la corrupción política? ¿Qué mecanismos la facilitan?','¿Puede el entretenimiento de thriller tener función cívica?'],durante:['¿Qué "caja negra" del poder político desenmascara la obra?','¿Cómo usa el manga los recursos del género negro?','¿Qué dice sobre la transparencia democrática?'],despues:['¿Conoces casos reales de corrupción política que recuerde la trama?','¿Cómo pueden los ciudadanos controlar el ejercicio del poder?'],visual:'¿Cómo crea el thriller político tensión visual sin acción física?'}}},
   'Shinobino': {lomloe:['CC','CCL'],nota_docente:'El ninja histórico, no el sobrenatural. Útil para Historia Cultural de Japón.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué imagen tienes de los ninjas? ¿De dónde viene?','¿Qué diferencia hay entre el ninja del entretenimiento y el histórico?'],durante:['¿Qué técnicas concretas describe la obra?','¿Tienen los shinobi de la obra poderes sobrenaturales o solo habilidades?','¿Cómo vivían y se entrenaban según la obra?'],despues:['¿Existían los ninjas realmente? ¿Qué manuales históricos los documentan?','Compara con la imagen del ninja en el cine occidental.'],visual:'¿Cómo representa el manga el movimiento y el sigilo?'}}},
@@ -11881,7 +11866,17 @@ const LECTURA_TITULOS = {
   'El ojo azul de Horus': {lomloe:['CC','CCL','CCEC'],nota_docente:'Hatshepsut, la gran faraona, en manga. Útil para Historia Antigua y estudios de género.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Hatshepsut? ¿Por qué es histórica y políticamente excepcional?','¿Cómo se representaba el poder en el Antiguo Egipto?'],durante:['¿Cómo justifica la protagonista su derecho a gobernar?','¿Qué resistencias encuentra de los hombres de la corte?','¿Qué simboliza el nemes y la barba postiza que usa?'],despues:['Investiga a Hatshepsut histórica: ¿cómo borró su sucesor su memoria?','¿Qué dice el caso de Hatshepsut sobre el género y el poder?'],visual:'¿Cómo representa el manga la iconografía del Antiguo Egipto?'}}},
   'Guardianes de la noche': {lomloe:['CCL','CCEC','CC'],nota_docente:'Acción sobrenatural ambientada en la era Taishō: Tanjirō se une a un cuerpo de cazadores para curar a su hermana, convertida en demonio. Violencia frecuente, con sangre y amputaciones: seleccionar fragmentos. La época es un marco de ficción, no una reconstrucción histórica. Útil para Cultura Japonesa y folklore.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es la Era Taishō? ¿Con qué período europeo coincide?','¿Qué son los Oni (demonios) del folklore japonés?'],durante:['¿Cómo mezcla la obra modernidad y tradición?','¿Qué técnicas usan los Guardianes para combatir a los Oni?','¿Hay personajes que empatizan con los demonios?'],despues:['¿Por qué el período Taishō es frecuente en el manga sobrenatural?','Compara los Oni del manga con los demonios del folklore europeo.'],visual:'¿Cómo diferencia visualmente el mundo moderno de los seres sobrenaturales?'}}},
   'Tokio día a día': {lomloe:['CC','CCL','CCEC'],nota_docente:'La ciudad como palimpsesto histórico. Útil para Historia Urbana y para trabajar la memoria de los espacios.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es un palimpsesto? ¿Cómo aplica ese concepto a una ciudad?','¿Qué catástrofes destruyeron y reconstruyeron Tokio en el s.XX?'],durante:['¿Cómo hace visible Matsumoto las capas históricas de la ciudad?','¿Hay personajes que recuerdan el Tokio anterior?','¿Qué dicen los espacios sobre su historia?'],despues:['¿Qué fue la burbuja inmobiliaria de Tokio (1986-1991)?','¿Tiene tu ciudad o pueblo capas históricas visibles?'],visual:'¿Cómo representa el manga la superposición de épocas en un mismo espacio?'}}},
-  'Ciudad de Yotsuya, Barrio de Hanazono': {lomloe:['CC','CCL','CCEC'],nota_docente:'Arqueología urbana de los barrios de Tokio. La ciudad como texto estratificado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la burbuja inmobiliaria? ¿Cómo afectó a Tokio?','¿Qué fue el primer terremoto de Kanto (1923)?'],durante:['¿Qué capas históricas identifica Takahama en el barrio?','¿Hay personajes que recuerdan el barrio anterior?','¿Cómo convive el presente y el pasado en los mismos espacios?'],despues:['Investiga el barrio de Yotsuya histórico.','¿Cómo se preserva la memoria histórica de un barrio cuando se derriba para construir?'],visual:'¿Cómo diferencia el manga visualmente el pasado del presente en las páginas?'}}},
+  'Ciudad de Yotsuya, Barrio de Hanazono': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Tokio, desde 1926. Ishin escribe relatos eróticos y se enamora de Aki, hija de un español, mientras crece el militarismo. Contiene escenas de sexo explícito: no apta para lectura en grupo. Páginas elegidas para tratar la censura y la libertad de expresión.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cambios políticos vivió Japón entre 1926 y 1945?', '¿Qué es la censura y a quién suele afectar primero?'],
+      durante: ['¿Por qué escribe Ishin lo que escribe?', '¿Cómo cambia el ambiente de la ciudad a medida que avanza el militarismo?', '¿Qué debe decidir el protagonista entre su oficio, el amor y sus principios?'],
+      despues: ['Investiga cómo actuaba la censura en el Japón de entreguerras.', 'Compara ese clima con el de otro país europeo en los mismos años.', 'Debate: ¿debe tener límites la libertad de expresión en la ficción?'],
+      visual: '¿Qué detalles de ropa, calles y locales sitúan la historia en su época?',
+    }}
+  },
   'Regreso al mar': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Primeros trabajos de Satoshi Kon. La transición entre realidad y fantasía como semilla de su obra cinematográfica.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Conoces las películas de Satoshi Kon (Perfect Blue, Millennium Actress)?','¿Qué caracteriza su visión de la realidad y la ficción?'],durante:['¿En qué momento cambia la realidad en cada relato?','¿Qué emociones produce ese cambio brusco?','¿Qué temas de sus películas reconoces en estos relatos?'],despues:['Compara con una película de Kon: ¿qué semillas de sus temas ya están en el manga?','¿Qué es el cine de autor y cómo se manifiesta en el manga también?'],visual:'¿Cómo usa Kon la composición de página para crear esa sensación de inestabilidad?'}}},
 
   // ── Emocional batch ────────────────────────────────────────────
@@ -11926,7 +11921,17 @@ const LECTURA_TITULOS = {
 
   // ── Ciencia batch ─────────────────────────────────────────────
 
-  'Alabaster': {lomloe:['CC','CCL','CCEC'],nota_docente:'La invisibilidad como metáfora de la marginación racial. Tezuka y el racismo en 1970.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la invisibilidad social? ¿A quién se hace invisible en tu sociedad?','¿Cómo se llama la novela de Ralph Ellison sobre la invisibilidad racial?'],durante:['¿Cuándo decide James Block hacerse invisible? ¿Qué le ha ocurrido?','¿La invisibilidad le da poder o le aisla más?','¿Cómo reacciona la sociedad ante su presencia invisible?'],despues:['Compara con El hombre invisible de Ellison: invisibilidades paralelas desde culturas distintas.','¿Qué grupos sociales son "invisibles" en el Japón contemporáneo?'],visual:'¿Cómo representa gráficamente la invisibilidad? ¿Qué recursos usa Tezuka?'}}},
+  'Alabaster': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Publicada entre 1970 y 1971. James Block, atleta negro rechazado por el color de su piel, se convierte en un criminal que odia todo lo bello. Obra muy violenta, con agresiones sexuales y suicidio. El tratamiento del racismo es discutible y debe analizarse, no darse por ejemplar.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes del movimiento por los derechos civiles en Estados Unidos?', '¿Puede un relato contra el racismo repetir estereotipos racistas?'],
+      durante: ['¿Qué humillación sufre James Block y cómo responde?', '¿Contra quién dirige su odio? ¿Tiene sentido esa venganza?', '¿Qué papel desempeñan Ami, la joven invisible, y el agente Rock?'],
+      despues: ['Compara la obra con El hombre invisible, de Ralph Ellison (1952).', 'Analiza el dibujo de los personajes negros en el manga de la época.', 'Debate: ¿denuncia Tezuka el racismo o lo usa como motivo de la trama?'],
+      visual: '¿Cómo dibuja Tezuka la invisibilidad y qué emoción produce?',
+    }}
+  },
   'Crónicas de la era glacial': {lomloe:['STEM','CCL','CC'],nota_docente:'Ciencia ficción: en un futuro indeterminado, la humanidad sobrevive a duras penas en una nueva glaciación. No es una obra sobre el Paleolítico. Útil para clima, recursos y supervivencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una glaciación y qué factores influyen en el clima a largo plazo?','¿Qué necesitaría una sociedad para sobrevivir en un planeta helado?'],durante:['¿Cómo se organiza el trabajo y quién controla los recursos?','¿Qué cambia en Takeru a lo largo del viaje?','¿Qué relación se plantea entre humanidad y naturaleza?'],despues:['¿Qué aspectos del mundo de la obra son científicamente plausibles?','Compara este futuro helado con los escenarios actuales de calentamiento global.'],visual:'¿Cómo contrasta el dibujo la maquinaria con los paisajes naturales?'}}},
   'I am a hero': {lomloe:['CCL','CC','CPSAA'],nota_docente:'El zombie como metáfora social. El antihéroe inadecuado como protagonista. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué esperarías del protagonista de un manga zombie?','¿Qué dice de una sociedad que produce como héroe a alguien como Hideo?'],durante:['¿En qué situaciones Hideo demuestra que es incapaz de actuar como héroe convencional?','¿Qué hace de todas formas a pesar de sus limitaciones?','¿Qué dice la obra sobre la masculinidad y el fracaso?'],despues:['¿Qué crítica social hace el género zombie? ¿Qué dice I am a hero específicamente?','Compara con Resident Evil: ¿qué tipo de protagonistas domina cada obra?'],visual:'¿Cómo representa el manga el horror de los zombis para que sea perturbador?'}}},
   'Capitán Harlock': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Harlock, pirata espacial, defiende la Tierra de las invasoras mazonas mientras sus gobernantes ignoran la amenaza. Héroe de corte byrónico: libertad, soledad y rebelión.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es un pirata? ¿Por qué el pirata es un arquetipo de rebelde romántico?','¿Conoces otros "héroes rebeldes" en la cultura popular?'],durante:['¿Por qué Harlock defiende la Tierra si desprecia a quienes la gobiernan?','¿Qué defiende en cambio?','¿El Arcadia (su nave) es un hogar o una prisión?'],despues:['Conecta con el héroe romántico byrónico. ¿Qué tienen en común Harlock y Lord Byron?','¿Es Harlock un modelo de conducta positivo o negativo?'],visual:'¿Cómo diseña Matsumoto el Arcadia para transmitir la soledad y la grandeza?'}}},
@@ -11945,7 +11950,17 @@ const LECTURA_TITULOS = {
 
   // ── Filosofia batch ────────────────────────────────────────────
 
-  'El libro de los insectos humanos': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Tezuka sobre la identidad vacía. Pregunta filosófica central: ¿puede haber identidad sin "interior" propio?',niveles:{bachillerato:{label:'Bachillerato',antes:['¿La identidad es algo dado e interior o algo que construimos en relación?','¿Puedes imitar tan bien a alguien que ya no sabes quién eres tú?'],durante:['¿Cuándo empieza a preocuparte la falta de identidad de Tomoko?','¿Hay algo que genuinamente sea de ella?','¿Otros personajes se dan cuenta de lo que hace?'],despues:['Conecta con Butler: la identidad como performatividad.','¿Cuál sería el "insecto" que te describiría a ti por imitación?'],visual:'¿Cómo representa Tezuka visualmente el vacío interior de Tomoko?'}}},
+  'El libro de los insectos humanos': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Toshiko Tomura, cuyo nombre real es Kageri Usuba, triunfa como actriz, diseñadora y escritora apropiándose del talento de otras personas. Intriga para público adulto, con asesinato y sexo. Tezuka quiso retratar a una mujer fuerte y maquiavélica en los años setenta.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre inspirarse, imitar y plagiar?', '¿Qué insectos cambian de forma a lo largo de su vida?'],
+      durante: ['¿Qué consigue Toshiko de cada persona y qué ocurre después con ella?', '¿Es solo culpable o también fruto de la sociedad en que vive?', '¿Qué sabemos de su pasado?'],
+      despues: ['Debate sobre un caso real de plagio en el arte, la música o la ciencia.', 'Compárala con Zephyrus, de Devorar la tierra: ¿qué mujeres crea Tezuka?', 'Relaciona la obra con la imagen que se construye en las redes sociales.'],
+      visual: '¿Cómo usa Tezuka los insectos en las portadillas y en la composición?',
+    }}
+  },
   'La tragedia de P': {lomloe:['CCL','CCEC'],nota_docente:'Antología de relatos cortos, entre la comedia y lo cotidiano. En el que da título al libro, una familia esconde un pingüino en un edificio donde no se admiten mascotas. No es un thriller. Útil para el relato breve y la vida urbana japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace que una situación cotidiana resulte cómica?','¿Qué normas de convivencia hay en tu edificio?'],durante:['¿Qué problema desencadena cada relato?','¿Cómo se comportan los vecinos?','¿Qué cambia al final?'],despues:['Elige un relato y resume su estructura en tres frases.','Escribe el argumento de un relato breve a partir de una norma de convivencia.'],visual:'¿Qué gestos y pausas utiliza Takahashi para crear humor?'}}},
   'MW': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Uno de los mangas más oscuros de Tezuka. El mal como consecuencia de la violencia sufrida. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede una persona ser "irremediablemente mala"? ¿O el mal siempre tiene causas?','¿Conoces el historial de armas químicas en el siglo XX?'],durante:['¿Hay algún momento en que sientes empatía por Michio a pesar de sus actos?','¿El arma química que lo corrompió lo convierte en víctima además de villano?','¿Hay personajes que podrían haberle salvado?'],despues:['Conecta con el debate sobre el determinismo: ¿tiene Michio responsabilidad moral?','¿Qué Convención Internacional prohíbe las armas químicas?'],visual:'¿Cómo diferencia el manga visualmente el "antes" y el "después" del contagio?'}}},
   'Mujirushi : el signo de los sueños': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Encargada por el Louvre. El símbolo vacío como motor de búsqueda. París como espacio de tránsito.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede existir un símbolo sin significado?','¿Qué relación tienen padre e hija al inicio de la obra?'],durante:['¿Qué busca realmente el padre en París (más allá del símbolo)?','¿Encuentran lo que buscaban o algo diferente?','¿El mujirushi tiene significado al final o sigue siendo vacío?'],despues:['Conecta con la narratología: ¿qué es un MacGuffin? ¿Mujirushi es uno?','¿Qué dice la obra sobre la búsqueda como proceso más que como resultado?'],visual:'¿Cómo usa el blanco y el espacio vacío para representar el "sin sentido"?'}}},
@@ -11969,7 +11984,17 @@ const LECTURA_TITULOS = {
 
   // ── Genero batch ──────────────────────────────────────────────
 
-  'El club del divorcio': {lomloe:['CC','CCL','CPSAA'],nota_docente:'El divorcio en el Japón contemporáneo. Asimetrías de género en el proceso. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo se legalizó el divorcio en Japón? ¿Y en España?','¿Qué consecuencias económicas tiene el divorcio para hombres y mujeres diferentemente?'],durante:['¿Qué razones llevan a los personajes a divorciarse?','¿Hay asimetría en las consecuencias económicas y sociales para ellos?','¿Qué actitud tiene la sociedad representada ante el divorcio?'],despues:['¿Qué ha cambiado en el sistema legal japonés sobre el divorcio desde los años 70?','Conecta con el debate sobre el trabajo doméstico no remunerado como activo económico.'],visual:'¿Cómo representa el manga el malestar de los personajes sin escenas de conflicto directo?'}}},
+  'El club del divorcio': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Publicada en 1974 y 1975. Yūko, divorciada de veinticinco años y madre de una niña, regenta un bar de Ginza donde trabajan otras mujeres divorciadas. No retrata el Japón actual, sino el estigma del divorcio en los años setenta.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Desde cuándo es legal el divorcio en España? ¿Y en Japón?', '¿Qué opinión tenía la sociedad de los años setenta de una mujer divorciada?'],
+      durante: ['¿Con qué dificultades económicas y familiares se encuentra Yūko?', '¿Qué historias traen las mujeres que trabajan en el bar?', '¿Cómo tratan los clientes a las trabajadoras?'],
+      despues: ['Compara la situación de Yūko con la de una mujer divorciada en la España de los años ochenta.', 'Busca datos actuales sobre divorcio y custodia en Japón.', 'Debate: ¿qué prejuicios sobre el divorcio han desaparecido y cuáles quedan?'],
+      visual: '¿Cómo representa Kamimura la soledad en medio del bullicio nocturno?',
+    }}
+  },
   'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Comedia de artes marciales de 1987-1996. El cambio de sexo es un recurso cómico que permite analizar estereotipos; no es un relato sobre identidad trans. Incluye desnudos cómicos y bromas de acoso que conviene contextualizar: lectura previa.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del género contrario?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Lee la idea de Butler sobre el género como performatividad. ¿Cómo aplica a Ranma?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas en 2025?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
   'La verdad sobre las brujas': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
@@ -12484,13 +12509,13 @@ const LECTURA_TITULOS = {
 
   'Gyo': {
     lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'Horror histórico de Ito sobre el Japón de posguerra. Usar para el análisis del horror como alegoría histórica. La conexión con las armas biológicas japonesas de la WWII hace necesaria preparación histórica previa.',
+    nota_docente: 'Tadashi y Kaori, de vacaciones en Okinawa, ven salir del mar peces con patas mecánicas y un hedor insoportable. La trama remite a un arma ideada por el ejército japonés durante la guerra. Horror corporal muy gráfico. La lectura histórica es una interpretación, no un hecho.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué son los experimentos de la Unidad 731? Investiga brevemente antes de leer.', '¿Puede el horror funcionar como crítica histórica? ¿Conoces ejemplos?'],
-      durante: ['¿Cuándo exactamente insinúa Ito la conexión entre los "peces mecánicos" y las armas biológicas japonesas de la WWII?', '¿Qué representa el hecho de que la amenaza venga del mar?', '¿Cómo usa Ito el asco y el horror físico para algo que va más allá del entretenimiento?'],
-      despues: ['Investiga la Unidad 731: experimentos biológicos del ejército japonés en prisioneros chinos. ¿Cómo se trató ese tema en el Japón de posguerra?', 'Conecta con otros casos de "retorno del pasado no reconocido" en la historia. ¿Hay paralelos?', 'Debate: ¿tiene la ficción de horror responsabilidad hacia la historia que usa como material?'],
-      visual: 'Ito representa el horror biológico con detalle muy explícito. ¿Dónde está el límite entre el horror que comunica algo y el gore que solo impacta visualmente?',
+      antes: ['¿Qué diferencia hay entre el miedo y el asco? ¿Qué obras juegan con el asco?', '¿Qué son las armas biológicas y qué tratado las prohíbe?'],
+      durante: ['¿Cómo dosifica Ito la información sobre el origen de los seres?', '¿Qué papel tiene el olor, algo que un cómic no puede reproducir?', '¿Qué cuenta la obra sobre el origen militar de las máquinas?'],
+      despues: ['Investiga la Convención sobre Armas Biológicas (1972).', 'Compara el recurso con Godzilla: ¿qué miedos históricos hay detrás?', 'Debate: ¿dónde está el límite entre el horror que hace pensar y el que solo repugna?'],
+      visual: '¿Cómo consigue Ito que una imagen fija sugiera olor y movimiento?',
     }}
   },
 
@@ -12570,13 +12595,13 @@ const LECTURA_TITULOS = {
 
   'Kiss Of Fire': {
     lomloe: ['CC', 'CPSAA'],
-    nota_docente: 'Manga yaoi: usar el género como objeto de análisis cultural (no el contenido explícito). El análisis del género boys love como fenómeno sociocultural es pedagógicamente valioso. Orientación previa al grupo es recomendable.',
+    nota_docente: 'Es un libro de ilustraciones, no una historia: reúne imágenes de Youka Nitta sobre su serie Embracing Love. La editorial lo recomienda a partir de 17 años y tiene contenido erótico. Reservar al profesorado, como documento para estudiar el género boys\' love; no entregar a menores.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué es el manga yaoi (boys love)? ¿Qué sabes de su historia y su audiencia?', '¿Puede un género creado por mujeres para mujeres que representa relaciones homosexuales masculinas ser un texto feminista?'],
-      durante: ['¿Qué estereotipos de roles masculinos utiliza la obra? ¿Los refuerza o los cuestiona?', '¿Cómo representa la obra las relaciones de poder dentro de la pareja?', '¿Cuál crees que es el atractivo del género yaoi para su audiencia mayoritaria (mujeres)?'],
-      despues: ['Investiga el debate académico sobre el yaoi: ¿es progresista (permite explorar relaciones fuera de las normas heterosexuales) o problemático (fetichiza relaciones homosexuales desde fuera)?', 'Conecta con la teoría queer: ¿qué dice Judith Butler sobre la representación del género en la ficción?', 'Reflexión: ¿puede una representación ser simultáneamente problemática y valiosa?'],
-      visual: '¿Cómo diseña el manga visualmente los personajes masculinos del yaoi? ¿Se parecen al diseño convencional masculino del manga shōnen?',
+      antes: ['¿Qué es el boys\' love y quiénes son sus autoras y lectoras habituales?', '¿Qué diferencia hay entre representar a un colectivo y convertirlo en fantasía?'],
+      durante: ['¿Cómo se representan los cuerpos y los gestos de los personajes?', '¿Qué recursos comparten estas imágenes con la publicidad o la moda?', '¿Qué información falta al ver ilustraciones sin su relato?'],
+      despues: ['Busca un estudio académico sobre el boys\' love y resume su argumento.', 'Compara esta representación con la de El marido de mi hermano, de Gengoroh Tagame.', 'Debate: ¿importa quién crea la representación de un grupo?'],
+      visual: '¿Qué función cumplen el color, el encuadre y la mirada en estas ilustraciones?',
     }}
   },
 
@@ -12729,13 +12754,13 @@ const LECTURA_TITULOS = {
 
   'Avatares de una espada memorable': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Hiroshi Hirata y la ética del samurái: uno de los autores más importantes del manga histórico japonés. Usar para el análisis del bushido y sus contradicciones en el período Edo tardío.',
+    nota_docente: 'El tomo reúne dos historias, esta y Partitura para un castillo caído, unidas por una espada. En la primera, un hombre pierde a su prometida por las reglas de un torneo entre maestros espaderos. Hirata critica la injusticia de la sociedad feudal más que exaltar al samurái.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué es el Hagakure y qué dice sobre la muerte? ¿Es un texto ético o un manual de violencia?', '¿Puede un código de honor ser simultáneamente noble en sus principios y brutal en su práctica?'],
-      durante: ['¿Qué dilemas éticos enfrenta el protagonista en su camino del samurái?', '¿La espada es solo un arma o tiene un significado simbólico más profundo en la obra?', '¿Hirata romantiza el bushido o también muestra sus contradicciones?'],
-      despues: ['Conecta con Filosofía: ¿qué tiene en común el bushido con el estoicismo romano?', 'Compara la representación del samurái en Hirata con la de Inoue (Vagabond). ¿Qué visiones del bushido tienen cada uno?', 'Redacta: ¿puede un código de honor absoluto ser compatible con el pensamiento ético contemporáneo?'],
-      visual: 'Hirata tiene un trazo muy preciso, casi caligráfico. ¿Cómo representa la acción del combate? ¿Qué diferencia hay entre su estilo y el de Kojima (Lobo solitario)?',
+      antes: ['¿Cómo se organizaba la sociedad del período Edo?', '¿Qué valor podía tener una espada, además de servir de arma?'],
+      durante: ['¿Qué regla provoca la injusticia y a quién beneficia?', '¿Cómo se rebela cada protagonista?', '¿Qué une las dos historias del tomo?'],
+      despues: ['Compara la visión del samurái de Hirata con la de Vagabond.', 'Busca cómo se forjaba una espada japonesa y relaciónalo con la obra.', 'Debate: ¿hay que obedecer una norma injusta?'],
+      visual: '¿Cómo representa Hirata la fuerza y el movimiento con el trazo del pincel?',
     }}
   },
 
@@ -12974,13 +12999,13 @@ const LECTURA_TITULOS = {
 
   'El sabueso': {
     lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Taniguchi en el género negro. Usar para el análisis del género del detective noir y para la comparación entre la novela negra americana y su adaptación al manga japonés.',
+    nota_docente: 'Basada en las novelas de Itsura Inami. Taku Ryūmon vive en la montaña con su perro Joe y se gana la vida buscando perros de caza perdidos o robados. No es una novela negra urbana, aunque usa la estructura del relato de detectives.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué es el noir como género? ¿Qué características tiene?', '¿Qué diferencias esperas entre un detective americano (Chandler) y uno japonés (Taniguchi)?'],
-      durante: ['¿Qué casos investiga el sabueso? ¿Son casos "pequeños" o con implicaciones más grandes?', '¿Cómo usa Taniguchi el ritmo pausado para construir el tono noir?', '¿El protagonista tiene un código ético claro? ¿Cuál?'],
-      despues: ['Lee un fragmento de El largo adiós de Chandler y compara con El sabueso. ¿Qué elementos del noir están en ambos? ¿Qué adapta Taniguchi al contexto japonés?', 'Analiza: ¿hay algo en el Tokio de Taniguchi que corresponda a la Los Angeles corrupta de Chandler?', 'Escribe la primera página de un relato de detective noir ambientado en Las Palmas de Gran Canaria.'],
-      visual: '¿Cómo construye Taniguchi la atmósfera noir visualmente? ¿Qué papel juegan la lluvia, la noche, las sombras?',
+      antes: ['¿Qué rasgos tiene un detective de ficción? Haz una lista.', '¿Qué perros trabajan con personas y en qué tareas?'],
+      durante: ['¿Qué rasgos del detective clásico tiene Ryūmon y cuáles no?', '¿Qué encargos acepta y cuáles rechaza?', '¿Qué cambia cuando busca a un perro de asistencia?'],
+      despues: ['Compara a Ryūmon con Philip Marlowe o con otro detective que conozcas.', 'Investiga la labor de los perros guía en Canarias.', 'Escribe el comienzo de un caso en el que haya que encontrar a un animal.'],
+      visual: '¿Cómo muestra Taniguchi el vínculo entre el hombre y el perro sin usar palabras?',
     }}
   },
 
@@ -14318,16 +14343,16 @@ const QUIZ_BANCO = {
   },
 
   'Innocent': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Cuál es el trabajo de la familia Sanson en Innocent?',
-          opciones:['Son médicos reales de la corte francesa','Son los verdugos oficiales del Ancien Régime francés','Son diplomáticos de Versailles','Son jueces del Tribunal Revolucionario'],
-          respuesta:1, explicacion:'Los Sanson son la familia de verdugos hereditarios de París durante la Revolución Francesa, responsables de ejecutar miles de personas, incluido Luis XVI. Sakamoto explora la psicología de quienes ejercen la violencia institucional del Estado.' },
-        { tipo:'curriculo', p:'¿Con qué período histórico y proceso conecta Innocent?',
-          opciones:['La Ilustración y la Revolución Francesa (1789-1799)','La Primera Guerra Mundial','El Renacimiento italiano','La Revolución Industrial inglesa'],
-          respuesta:0, explicacion:'La obra transcurre durante la Revolución Francesa y el Terror. Sakamoto documenta el sistema judicial del Ancien Régime, la guillotina como símbolo de la justicia igualitaria (y su perversión) y las tensiones sociales que llevaron a la Revolución.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A qué se dedica la familia Sanson?',
+        opciones:['Es una familia de verdugos', 'Es la familia de médicos del rey', 'Es una familia de jueces de Ruan', 'Es una familia de sastres reales'],
+        respuesta:0,
+        explicacion:'El oficio pasa de padres a hijos. Charles-Henri lo hereda contra su voluntad, y su hermana Marie-Josèphe quiere ejercerlo.' },
+      { tipo:'curriculo', p:'¿En qué contexto histórico se sitúa Innocent?',
+        opciones:['En la Francia de las guerras de religión', 'En la Francia ocupada por Alemania', 'En el imperio de Napoleón Bonaparte', 'En la Francia anterior a la Revolución'],
+        respuesta:3,
+        explicacion:'La obra muestra la justicia desigual del Antiguo Régimen. La historia continúa en Innocent rouge, que avanza hacia la Revolución.' }
+    ]}
   },
 
   'Kanikosen': {
@@ -14477,20 +14502,16 @@ const QUIZ_BANCO = {
   // ── FIX 3: 20 títulos del currículo sin cobertura previa ─────────
 
   'Barrio lejano': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Por qué el protagonista de Barrio lejano viaja al pasado?',
-          opciones:['Para cambiar el resultado de un examen','Por un accidente fortuito: se equivoca de tren y aparece en su pueblo natal de joven','Para rescatar a su madre de un accidente','Para conocer a su padre de joven'],
-          respuesta:1,
-          explicacion:'Hiroshi Nakahara sube por error al tren equivocado y despierta en su ciudad natal siendo adolescente, con la memoria intacta de adulto. Taniguchi usa ese error como dispositivo para explorar el arrepentimiento y las decisiones no tomadas.' },
-        { tipo:'reflexion',
-          p:'Hiroshi tiene la oportunidad de cambiar una decisión de su pasado. Si pudieras volver a un momento de tu vida, ¿cambiarías algo o dejarías que todo ocurriera igual?',
-          opciones:['Cambiaría algo que lamento','No cambiaría nada: todo me ha llevado a quien soy','Depende de si el cambio afecta solo a mí o también a otros','No lo sé, y esa incertidumbre ya dice algo de mí'],
-          respuesta:null,
-          explicacion:'Reflexión sobre el arrepentimiento, la identidad y el valor de los errores. Conecta con orientación vital en tutoría de bachillerato.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué quiere impedir Hiroshi al volver a los 14 años?',
+        opciones:['Que su familia tenga que emigrar', 'Que su padre abandone la casa', 'Que cierren la escuela del pueblo', 'Que su hermana deje los estudios'],
+        respuesta:1,
+        explicacion:'Hiroshi toma un tren equivocado, llega a su ciudad natal y, ante la tumba de su madre, regresa a la adolescencia. Sabe que ese verano su padre desapareció.' },
+      { tipo:'reflexion', p:'Si pudieras volver a un momento de tu vida, ¿qué harías?',
+        opciones:['Cambiaría algo que lamento', 'Lo dejaría todo como ocurrió', 'Cambiaría solo lo que me afecte a mí', 'Preguntaría lo que entonces no pregunté'],
+        respuesta:null,
+        explicacion:'No hay una respuesta correcta. Relaciona la tuya con una decisión de Hiroshi.' }
+    ]}
   },
 
   'La pequeña forastera': {
@@ -15074,20 +15095,16 @@ const QUIZ_BANCO = {
   },
 
   'Furari': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Quién es el protagonista de Furari y cuál es su ocupación?',
-          opciones:['Un samurái retirado que recorre el Japón del shogunato','Ino Tadataka, un cartógrafo del período Edo que midió y cartografió Japón a pie por primera vez','Un mercader de sedas que viaja entre las ciudades del shogunato','Un médico que visita pacientes en todo el país'],
-          respuesta:1,
-          explicacion:'Ino Tadataka (1745-1818) empezó a aprender astronomía a los 50 años y cartografió todo Japón a pie entre 1800 y 1816. El manga de Taniguchi retrata sus paseos por el Edo histórico con extraordinaria reconstrucción de la ciudad del período.' },
-        { tipo:'curriculo',
-          p:'¿Qué dimensión pedagógica tiene el detalle histórico de la reconstrucción del Edo de Taniguchi?',
-          opciones:['Que los estudiantes pueden usar el manga como guía turística de Tokio actual','Que el manga puede ser un documento visual de historia urbana, mostrando arquitectura, vida cotidiana y espacio público de un período que no tenemos fotografiado','Que Taniguchi era historiador profesional','Que el Japón Edo no ha cambiado nada desde entonces'],
-          respuesta:1,
-          explicacion:'No tenemos fotografías del Edo del siglo XVIII. Taniguchi investigó grabados, planos y documentos de la época para reconstruir visualmente la ciudad. Eso convierte Furari en un documento visual de historia urbana única.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hace el protagonista de Furari?',
+        opciones:['Vende sedas de casa en casa por Edo', 'Busca a un samurái que le debe dinero', 'Pasea por Edo y mide la ciudad a pasos', 'Dibuja retratos de actores de kabuki'],
+        respuesta:2,
+        explicacion:'Es un hombre ya retirado, sin nombre en la obra e inspirado en Inō Tadataka, el cartógrafo que elaboró el primer mapa moderno de Japón.' },
+      { tipo:'curriculo', p:'¿Qué valor tiene la obra para estudiar la ciudad de Edo?',
+        opciones:['Recrea su vida cotidiana y su espacio urbano', 'Reproduce documentos oficiales del sogunato', 'Demuestra que la ciudad apenas ha cambiado', 'Explica las causas de la restauración Meiji'],
+        respuesta:0,
+        explicacion:'Taniguchi recrea calles, oficios y paisajes de una ciudad que no llegó a fotografiarse en esa época. Es una reconstrucción artística, que puede compararse con grabados y planos.' }
+    ]}
   },
 
   'Usagi Yojimbo': {
@@ -15108,37 +15125,29 @@ const QUIZ_BANCO = {
   },
 
   'Innocent rouge': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Quién es Marie-Josèphe Sanson en Innocent rouge y qué la convierte en un personaje histórico excepcional?',
-          opciones:['La esposa del verdugo de París','La hija del verdugo Charles-Henri Sanson, que se convierte en la primera mujer verdugo de la historia de Francia','Una revolucionaria que ayudó a los presos a escapar durante el Terror','La médica personal de María Antonieta'],
-          respuesta:1,
-          explicacion:'Marie-Josèphe es la hija de Charles-Henri Sanson (protagonista de Innocent). Sakamoto la convierte en la primera verdugo mujer, lo que le permite explorar la intersección entre género, violencia institucional y el período del Terror desde una perspectiva nueva.' },
-        { tipo:'curriculo',
-          p:'Innocent rouge está ambientado durante el Terror (1793-1794). ¿Qué caracterizó ese período de la Revolución Francesa?',
-          opciones:['El período de paz y estabilidad que siguió al derrocamiento del rey','El gobierno del Comité de Salvación Pública (Robespierre) que ejecutó a miles de personas acusadas de ser enemigas de la Revolución','La invasión de Francia por las potencias europeas','El período en que Napoleón toma el poder'],
-          respuesta:1,
-          explicacion:'El Terror (septiembre 1793 - julio 1794) fue el período más violento de la Revolución Francesa: el Comité de Salvación Pública ejecutó entre 17.000 y 40.000 personas. Terminó con la caída y ejecución del propio Robespierre (Thermidor, 1794).' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién es Marie-Josèphe Sanson en la obra?',
+        opciones:['La hija mayor de Charles-Henri Sanson', 'La hermana menor de Charles-Henri', 'La esposa de Charles-Henri Sanson', 'La criada de los hermanos Sanson'],
+        respuesta:1,
+        explicacion:'Ejerce como verdugo en Versalles y mantiene con su hermano una lucha soterrada: él obedece al rey y ella desea la libertad y la igualdad.' },
+      { tipo:'curriculo', p:'¿Qué fue el Terror en la Revolución francesa?',
+        opciones:['La represión que siguió a la Comuna de París', 'El régimen de excepción de 1793 y 1794', 'La hambruna anterior a la toma de la Bastilla', 'El golpe que llevó a Napoleón al poder'],
+        respuesta:1,
+        explicacion:'El gobierno revolucionario persiguió y ejecutó a quienes consideraba enemigos. Terminó con la caída de Robespierre en julio de 1794.' }
+    ]}
   },
 
   'NeuN': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el punto de partida histórico-ficticio de NeuN?',
-          opciones:['Un espía nazi que traiciona a Hitler en 1944','Un niño creado en secreto por los nazis mediante experimentos genéticos que sobrevive hasta el presente','Los últimos soldados japoneses que no sabían que la guerra había terminado','Una unidad secreta de la SS descubierta en los archivos rusos'],
-          respuesta:1,
-          explicacion:'NeuN parte de los experimentos de Josef Mengele en Auschwitz: ¿y si los nazis hubieran conseguido crear un "ser superior"? El niño resultante (NeuN, "nueve" en alemán) sobrevive y tiene que lidiar en el presente con el peso de su origen.' },
-        { tipo:'curriculo',
-          p:'¿Con qué debate ético actual sobre la ciencia conecta la premisa de NeuN?',
-          opciones:['El debate sobre la energía nuclear como fuente de energía','El debate sobre la edición genética de embriones humanos (CRISPR) y sus implicaciones éticas','El debate sobre la inteligencia artificial como amenaza','El debate sobre los trasplantes de órganos'],
-          respuesta:1,
-          explicacion:'La creación de seres humanos con características diseñadas genéticamente ya no es ciencia ficción: CRISPR permite editar el genoma humano. NeuN plantea la misma pregunta que los biotecnólogos actuales: ¿qué responsabilidades tenemos sobre los seres que creamos?' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién es Franz Neun?',
+        opciones:['Un niño creado con el ADN de Hitler', 'Un soldado alemán que deserta en 1944', 'Un espía británico oculto en Berlín', 'Un médico que salva a unos presos'],
+        respuesta:0,
+        explicacion:'Es el noveno de trece niños creados por el régimen. Cuando se ordena eliminarlos, escapa por Alemania con Theo Becker, encargado de protegerlo.' },
+      { tipo:'curriculo', p:'¿Cómo conviene leer la obra en clase de Historia?',
+        opciones:['Como un testimonio directo de la guerra', 'Como ficción que debe contrastarse', 'Como una biografía de Adolf Hitler', 'Como un manual sobre el Holocausto'],
+        respuesta:1,
+        explicacion:'El escenario es histórico, pero los niños y la persecución son inventados. Sirve para preguntar por la eugenesia y la obediencia, siempre con fuentes históricas al lado.' }
+    ]}
   },
 
   'Oen': {
@@ -15447,14 +15456,14 @@ bachillerato: [
 
   'Eagle': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué hecho político central narra Eagle?',
-        opciones:['La revolución cubana narrada por un periodista japonés','La campaña presidencial de Ken Yamaoka, el primer candidato de origen asiático a la presidencia de EEUU','La ocupación americana de Japón contada desde Washington','Un escándalo de corrupción en el gobierno japonés expuesto por un periodista americano'],
-        respuesta:1,
-        explicacion:'Eagle (1997-2000) sigue la campaña de Ken Yamaoka, senador americano de madre japonesa, en su carrera hacia la Casa Blanca. Es una obra de divulgación política y cultural sobre el sistema electoral americano.' },
-      { tipo:'curriculo', p:'¿Cómo funciona el sistema de primarias en Estados Unidos que describe Eagle?',
-        opciones:['Los ciudadanos votan directamente al presidente en noviembre','Primero los partidos eligen a su candidato mediante primarias estado por estado; luego ese candidato se enfrenta al del otro partido en las elecciones generales','El Congreso elige al candidato de cada partido','El presidente lo elige directamente el Senado'],
-        respuesta:1,
-        explicacion:'Las primarias americanas son un proceso complejo: cada estado celebra su votación en fechas distintas, con sistemas diferentes (primarias abiertas/cerradas, caucus). Eagle explica ese sistema con rigor pedagógico excepcional.' }
+      { tipo:'comprension', p:'¿Quién cuenta la campaña de Kenneth Yamaoka?',
+        opciones:['Su principal rival en las primarias', 'El jefe de policía de Nueva York', 'Un periodista japonés que es su hijo', 'Una historiadora de Washington'],
+        respuesta:2,
+        explicacion:'Takashi Jo recibe el encargo de seguir la campaña y descubre pronto que el senador es el padre al que no conoció.' },
+      { tipo:'curriculo', p:'¿Qué se decide en las primarias de Estados Unidos?',
+        opciones:['El candidato que presentará cada partido', 'El número de escaños que tendrá cada estado', 'El presidente que ocupará la Casa Blanca', 'El juez que dirigirá el Tribunal Supremo'],
+        respuesta:0,
+        explicacion:'Cada partido elige a su candidato mediante votaciones celebradas estado por estado. En noviembre se celebran las elecciones generales, que se resuelven en el Colegio Electoral.' }
     ]}
   },
 
@@ -15499,14 +15508,14 @@ bachillerato: [
 
   'Los guardianes del Louvre': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué premisa narrativa usa Taniguchi en Los guardianes del Louvre?',
-        opciones:['Un ladró que roba obras del Louvre','Un mangaka japonés con fiebre que pasa una noche en el Louvre y dialoga con los espíritus de los artistas cuyas obras custodia el museo','Un guarda de seguridad que descubre una conspiración','Un estudiante de arte que vive ilegalmente dentro del museo'],
+      { tipo:'comprension', p:'¿Quién guía al protagonista por el museo?',
+        opciones:['Un vigilante nocturno ya jubilado', 'La Victoria de Samotracia', 'Una estudiante de restauración', 'El fantasma de Napoleón'],
         respuesta:1,
-        explicacion:'La fiebre del protagonista le permite moverse entre el presente y el pasado del arte: conversa con Vermeer, con un modelo de Delacroix, con personajes de cuadros. La obra es un diálogo amoroso entre el manga japonés y el patrimonio artístico occidental.' },
-      { tipo:'curriculo', p:'La obra pone en diálogo la estética japonesa con la occidental. ¿Qué dice ese encuentro sobre la globalización cultural?',
-        opciones:['Que la cultura japonesa imita la occidental','Que el manga puede ser un medio de apropiación y reinterpretación creativa de cualquier tradición cultural, generando algo nuevo','Que el arte occidental es superior al japonés','Que los museos occidentales deben devolver sus obras a Japón'],
-        respuesta:1,
-        explicacion:'Taniguchi no copia sino que dialoga: usa el lenguaje visual del manga para aproximarse a obras que pertenecen a una tradición completamente diferente. Ese diálogo intercultural es en sí mismo un argumento sobre la universalidad del arte.' }
+        explicacion:'La escultura toma forma de mujer y se presenta como una de las guardianas del Louvre. El dibujante japonés la conoce mientras visita el museo con fiebre.' },
+      { tipo:'curriculo', p:'¿Con qué pintores se encuentra el protagonista?',
+        opciones:['Corot, Asai Chū y Van Gogh', 'Vermeer, Rubens y Durero', 'Goya, Velázquez y El Greco', 'Hokusai, Utamaro y Sharaku'],
+        respuesta:0,
+        explicacion:'El encuentro con Van Gogh sucede en Auvers-sur-Oise, donde está enterrado. Asai Chū fue un pintor japonés que trabajó a la manera occidental, lo que permite hablar de intercambios culturales.' }
     ]}
   },
 
@@ -15551,14 +15560,14 @@ bachillerato: [
 
   'Historia de una geisha': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué distingue una geisha de una prostituta, diferencia fundamental que muchos occidentales confunden?',
-        opciones:['No hay diferencia: geisha era el término educado para denominar una prostituta','Las geishas son artistas de entretenimiento (música, danza, conversación) que no tienen relación sexual con sus clientes por definición; su formación artística ocupa años de aprendizaje','Las geishas son mujeres de clase alta que entretienen a la aristocracia','Las geishas son servidoras domésticas de las casas tradicionales japonesas'],
+      { tipo:'comprension', p:'¿Cómo entra Tsuru en el mundo de las geishas?',
+        opciones:['Huye de su casa para aprender danza', 'Es vendida de niña a una casa de geishas', 'Hereda la casa de té que tenía su madre', 'Gana un concurso de música tradicional'],
         respuesta:1,
-        explicacion:'La confusión occidental entre geisha y prostituta proviene de la presencia de "geishas de atrezzo" durante la ocupación americana (1945-1952) que usaban el término para atraer a soldados. Las geishas tradicionales son artistas con años de formación en música, danza, ceremonia del té y conversación.' },
-      { tipo:'curriculo', p:'El mundo de las geishas está desapareciendo. ¿Qué dilema cultural plantea esa desaparición?',
-        opciones:['Que Japón está perdiendo una tradición sin valor en el mundo actual','La tensión entre preservar una forma artística tradicional y reconocer que esa forma estaba construida sobre la subordinación de las mujeres','Que el turismo cultural puede sustituir completamente a la práctica real','Que las geishas deberían modernizarse y usar tecnología'],
-        respuesta:1,
-        explicacion:'El declive de las geishas plantea una pregunta genuinamente difícil: ¿cómo preservar formas artísticas tradicionales cuyo origen histórico implica restricciones a la libertad de las mujeres? No hay respuesta sencilla.' }
+        explicacion:'Comienza como niña de los recados y aprendiz, y con los años llega a ser la geisha más solicitada de la casa.' },
+      { tipo:'curriculo', p:'¿Qué época recorre la obra?',
+        opciones:['Los años de la guerra y la posguerra', 'Los siglos de paz del sogunato Tokugawa', 'Las décadas de apertura de la era Meiji', 'Los años de la burbuja económica de Tokio'],
+        respuesta:0,
+        explicacion:'El relato va de la prosperidad previa a la guerra de Manchuria a la penuria que siguió a la Segunda Guerra Mundial. El oficio era artístico y no equivalía a la prostitución, pero la obra muestra también la venta de niñas y la presión de los clientes.' }
     ]}
   },
 
@@ -15655,14 +15664,14 @@ bachillerato: [
 
   'Operación muerte': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Desde qué perspectiva narra Shigeru Mizuki la guerra en "Operación muerte"?',
-        opciones:['Desde la perspectiva de los generales japoneses','Desde la perspectiva del soldado raso: el hombre ordinario que vive el absurdo, el miedo y el sinsentido de la guerra sin poder entender las decisiones que lo ponen en peligro','Desde la perspectiva del gobierno americano durante la ocupación','Desde la perspectiva de las víctimas civiles japonesas'],
+      { tipo:'comprension', p:'¿Qué orden reciben los soldados en la obra?',
+        opciones:['Retirarse a Japón antes del invierno', 'Morir en combate y no volver con vida', 'Negociar la rendición de toda la isla', 'Proteger a la población de Hiroshima'],
         respuesta:1,
-        explicacion:'Como en su Autobiografía, Mizuki retrata la guerra desde abajo: sin glorificación, sin heroísmo convencional, con el humor negro que usa como mecanismo de supervivencia. Sus soldados rasos son personas ordinarias aplastadas por una maquinaria bélica que no comprenden.' },
-      { tipo:'curriculo', p:'¿Por qué la perspectiva del soldado raso es históricamente valiosa como fuente?',
-        opciones:['Porque los soldados rasos tenían acceso a información estratégica que los generales ocultaban','Porque documenta la experiencia vivida de la guerra que las fuentes oficiales (partes militares, discursos políticos) sistemáticamente omiten o distorsionan','Porque los soldados rasos siempre dicen la verdad y los generales mienten','Porque es más entretenida que las fuentes académicas'],
-        respuesta:1,
-        explicacion:'La historia militar convencional privilegia las decisiones estratégicas, las batallas decisivas y los líderes. El testimonio del soldado raso documenta lo que esa historia borra: el miedo, el hambre, las muertes absurdas, la incompetencia de los mandos, la dehumanización.' }
+        explicacion:'Los mandos los envían a un ataque sin valor estratégico y castigan a quien sobrevive. Mizuki combatió en la zona y perdió allí un brazo.' },
+      { tipo:'curriculo', p:'¿Qué aporta esta obra como fuente para la Historia?',
+        opciones:['El punto de vista del soldado raso', 'Las cifras oficiales de las bajas', 'Los planes secretos de los aliados', 'La postura oficial del emperador'],
+        respuesta:0,
+        explicacion:'Es una ficción de base autobiográfica: permite conocer el miedo, el hambre y el maltrato que los partes omitían. Como todo testimonio, hay que contrastarlo.' }
     ]}
   },
 
@@ -15835,14 +15844,14 @@ bachillerato: [
 
   'Ciudad de Yotsuya, Barrio de Hanazono': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué documenta Kan Takahama en Ciudad de Yotsuya, Barrio de Hanazono?',
-        opciones:['Una historia de amor en el Tokio contemporáneo de moda','Los barrios de Tokio como espacios de memoria histórica: el presente coexistiendo con las capas del pasado urbano de la ciudad','Una historia de yakuza en los barrios bajos de Tokio','Un documental visual sobre la arquitectura moderna de Tokio'],
+      { tipo:'comprension', p:'¿A qué se dedica Ishin, el protagonista?',
+        opciones:['Diseña planos para reconstruir un barrio', 'Escribe relatos eróticos en Tokio', 'Dirige un cine en el barrio de Shinjuku', 'Enseña dibujo en una escuela de arte'],
         respuesta:1,
-        explicacion:'Takahama hace arqueología urbana en Tokio: sus barrios guardan capas históricas visibles para quien sabe leerlas. El barrio de Yotsuya, con su historia de los años de burbuja económica, los barrios de posguerra y la reconstrucción de Tokio, es el personaje central.' },
-      { tipo:'curriculo', p:'¿Qué fue la burbuja económica japonesa y por qué es relevante para entender Tokio?',
-        opciones:['Un desastre natural que destruyó partes de Tokio en los años 80','El período de especulación inmobiliaria y bursátil de los años 80 que transformó Tokio en la ciudad más cara del mundo y su colapso en los 90 que dejó cicatrices físicas y económicas visibles hoy','Un proyecto de modernización urbana financiado por el gobierno','El período de reconstrucción tras el terremoto de 1923'],
-        respuesta:1,
-        explicacion:'La burbuja japonesa (1986-1991) infló los precios del suelo de Tokio a niveles absurdos: en el pico, el suelo del Palacio Imperial valía teóricamente más que todo el estado de California. Su colapso en 1991 dejó edificios vacíos, bancos quebrados y una "década perdida" cuyas huellas aún son visibles.' }
+        explicacion:'Ishin es un joven de provincias que vive de esa escritura en el Tokio de 1926. Kan Takahama rinde homenaje en la obra a sus propios antepasados.' },
+      { tipo:'curriculo', p:'¿Qué proceso histórico amenaza la vida de los personajes?',
+        opciones:['El auge del militarismo japonés', 'La apertura de los puertos en 1854', 'El estallido de la burbuja en 1991', 'La abolición de la clase samurái'],
+        respuesta:0,
+        explicacion:'La obra transcurre entre el final de la era Taishō y los primeros años de la era Shōwa. A medida que crece el militarismo se estrecha la libertad de expresión.' }
     ]}
   },
 
@@ -15851,14 +15860,14 @@ bachillerato: [
 
   'Avatares de una espada memorable': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué temática central trabaja Hiroshi Hirata en sus obras de samuráis?',
-        opciones:['El entretenimiento puro de aventuras de samuráis sin dimensión filosófica','La ética del samurái: el choque entre el deber (giri) y el sentimiento humano (ninjō), y el coste de vivir según el bushido','La historia política de los shogunatos japoneses','La rivalidad entre clanes samurái por el poder'],
+      { tipo:'comprension', p:'¿Qué origina el conflicto de la primera historia?',
+        opciones:['Un torneo de maestros espaderos', 'Un naufragio frente a la costa del sur', 'Un robo en el palacio imperial', 'Un terremoto que arrasa la aldea'],
+        respuesta:0,
+        explicacion:'Según las reglas de la competición, el protagonista pierde a su prometida. De ahí nace un enfrentamiento entre dos familias.' },
+      { tipo:'curriculo', p:'¿Qué actitud adopta la obra ante la sociedad feudal?',
+        opciones:['La presenta como un modelo que debe imitarse', 'La critica a través de personajes rebeldes', 'La utiliza solo como un decorado neutro', 'La ridiculiza con un tono de comedia'],
         respuesta:1,
-        explicacion:'Hirata es el gran dibujante del bushido como tragedia: sus samuráis son esclavos de un código que les exige reprimir toda emoción humana. El choque entre giri (obligación) y ninjō (sentimiento) es el motor de sus historias, siempre con finales que subvierten el heroísmo convencional.' },
-      { tipo:'curriculo', p:'El concepto de giri (obligación) vs. ninjō (sentimiento humano) es central en la cultura japonesa. ¿Tiene equivalente en la ética occidental?',
-        opciones:['No, es un concepto exclusivamente japonés sin paralelos','El deber kantiano (hacer lo correcto independientemente de los sentimientos) vs. la virtud aristotélica (que incluye emociones apropiadas): un debate similar aunque con raíces culturales diferentes','El pragmatismo americano (lo correcto es lo que funciona)','El hedonismo (seguir siempre los propios deseos'],
-        respuesta:1,
-        explicacion:'La tensión giri/ninjō tiene ecos en el debate occidental entre deontología (cumplir el deber independientemente de las consecuencias o sentimientos, como Kant) y ética de la virtud (que incluye emociones apropiadas, como Aristóteles). Los paralelos permiten una discusión de ética comparada muy productiva.' }
+        explicacion:'Los protagonistas se enfrentan a normas injustas para defender su libertad. Permite discutir la imagen idealizada del samurái.' }
     ]}
   },
 
@@ -15929,14 +15938,14 @@ bachillerato: [
 
   'Mi vida en barco': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué tipo de obra es "Mi vida en barco" de Tsuge Tadao?',
-        opciones:['Un manga de aventuras marinas en el Japón contemporáneo','Una crónica de viaje autobiográfica por los canales y ríos de Japón: el barco como hogar itinerante y el agua como metáfora de la vida que fluye sin destino fijo','Un thriller de espionaje ambientado en los puertos japoneses','Una historia de piratas en el Japón feudal'],
+      { tipo:'comprension', p:'¿Por qué compra Tsuda una barca?',
+        opciones:['Para transportar mercancías por el mar', 'Para pescar y buscar inspiración', 'Para competir en una regata anual', 'Para mudarse con toda su familia'],
         respuesta:1,
-        explicacion:'Tsuge Tadao (hermano menor de Yoshiharu Tsuge) tiene un estilo más narrativo y menos onírico que su hermano. Mi vida en barco es una crónica real de sus años viviendo y viajando en barco por los ríos japoneses: una obra sobre la marginalidad elegida y la libertad de los sin-lugar.' },
-      { tipo:'curriculo', p:'¿Qué tradición literaria del viaje conecta con "Mi vida en barco"?',
-        opciones:['El thriller de viajes sin reflexión existencial','La literatura de viaje como forma de exploración interior: desde Bashō (haiku del siglo XVII viajando por Japón) hasta Thoreau (Walden) o Kerouac (En el camino): el desplazamiento como forma de conocimiento de uno mismo','El manual de viaje turístico sin dimensión literaria','La tradición del viaje como conquista y dominación territorial'],
-        respuesta:1,
-        explicacion:'El viaje como autoconocimiento es una de las grandes tradiciones de la literatura universal. Matsuo Bashō (Oku no hosomichi, 1689) convirtió el haiku del viaje en forma filosófica. Tsuge Tadao actualiza esa tradición: el barco como espacio de contemplación y el río como metaphora de la vida.' }
+        explicacion:'Tsuda es un escritor en crisis. Lo que iba a ser un pasatiempo en el río Tone acaba ocupando el centro de su vida.' },
+      { tipo:'curriculo', p:'¿A qué género se acerca la obra?',
+        opciones:['A la ficción de fondo autobiográfico', 'Al relato de piratas y de aventuras', 'Al manual técnico de pesca fluvial', 'Al reportaje de denuncia periodística'],
+        respuesta:0,
+        explicacion:'Se inscribe en el watakushi manga, el manga del yo: el protagonista no es el autor, pero comparte con él oficio, recuerdos y aficiones.' }
     ]}
   },
 
@@ -16196,14 +16205,14 @@ bachillerato: [
 
   'Alabaster': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué metáfora usa Tezuka en Alabaster para explorar la marginación racial?',
-        opciones:['Un hombre de color extraordinario que es admirado por todos','Un atleta negro que, humillado por el racismo, usa un rayo de invisiblidad para volverse transparente; la transparencia como metáfora de la invisibilidad a la que el racismo condena a las personas negras','Un científico blanco que estudia la biología racial','Una historia de ciencia ficción sin dimensión racial'],
-        respuesta:1,
-        explicacion:'Alabaster (1970) es una de las obras más directas de Tezuka sobre el racismo: James Block, humillado por la discriminación racial, usa la tecnología para hacerse invisible. La invisibilidad es tanto poder como condena: es también la invisibilidad que el racismo impone a quienes discrimina.' },
-      { tipo:'curriculo', p:'¿Qué conexión tiene el argumento de Alabaster con el concepto de "invisibilidad social" de Ralph Ellison?',
-        opciones:['Ninguna: Tezuka no conocía la literatura negra americana','Ralph Ellison escribió El hombre invisible (1952) sobre un hombre negro cuya identidad la sociedad blanca se niega a ver. Tezuka, publicando 18 años después, literaliza esa invisibilidad como poder-castigo en una reflexión paralela aunque independiente','El hombre invisible de Ellison es una influencia directa documentada de Alabaster','Ellison y Tezuka colaboraron en la obra'],
-        respuesta:1,
-        explicacion:'El "hombre invisible" de Ellison (metafórico) y el "hombre invisible" de Tezuka (literal) son reflexiones paralelas sobre el mismo fenómeno desde culturas y medios diferentes. Compararlos es un ejercicio productivo de literatura comparada intercultural.' }
+      { tipo:'comprension', p:'¿Qué lleva a James Block a convertirse en Alabaster?',
+        opciones:['El rechazo racista y el odio que nace de él', 'La ambición de dominar el comercio del arte', 'El deseo de vengar la muerte de su hermano', 'El encargo secreto de un gobierno extranjero'],
+        respuesta:0,
+        explicacion:'Tras ser rechazado por el color de su piel, acaba en la cárcel. Allí un anciano le habla de un rayo que vuelve invisible, y con él emprende su venganza.' },
+      { tipo:'curriculo', p:'¿Qué sentido tiene la invisibilidad en la novela de Ralph Ellison?',
+        opciones:['Es el efecto de una fórmula química secreta', 'Es un poder que el héroe usa contra el crimen', 'Es una metáfora de cómo la sociedad ignora', 'Es una enfermedad hereditaria y contagiosa'],
+        respuesta:2,
+        explicacion:'En El hombre invisible (1952), los demás se niegan a ver al protagonista por ser negro. En Alabaster la invisibilidad es literal, lo que permite comparar ambas obras. No consta una influencia directa.' }
     ]}
   },
 
@@ -16276,14 +16285,14 @@ bachillerato: [
 
   'El libro de los insectos humanos': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué es el "libro de los insectos humanos" que da título a la obra de Tezuka?',
-        opciones:['Un libro de biología sobre insectos con conductas humanas','La metáfora de Tezuka sobre una mujer que actúa como un insecto palo: imita perfectamente a cada persona con la que se relaciona, absorbiendo su talento y su identidad, sin identidad propia','Un libro filosófico sobre la naturaleza humana como animal social','Un catálogo de tipos humanos clasificados como insectos'],
+      { tipo:'comprension', p:'¿Cómo logra sus éxitos Toshiko Tomura?',
+        opciones:['Estudia en secreto durante varios años', 'Se apropia del talento de otras personas', 'Compra los premios con dinero familiar', 'Recibe la ayuda de un inventor extranjero'],
         respuesta:1,
-        explicacion:'Tomoko Tsugawa es una mujer capaz de imitar perfectamente a cualquiera: actriz, escritora, diseñadora, según lo que necesita. Tezuka usa esa capacidad de imitación perfecta para explorar la pregunta: ¿qué queda de una persona que solo sabe ser lo que los demás quieren que sea?' },
-      { tipo:'curriculo', p:'¿Con qué debate filosófico sobre la identidad conecta la protagonista de El libro de los insectos humanos?',
-        opciones:['Con el debate sobre la identidad genética','Con el debate sobre si la identidad es esencia (algo dado, interior, estable) o construcción (algo que hacemos en relación con los demás): si Tomoko no tiene "interior" propio, ¿tiene identidad?','Con el debate sobre la inteligencia artificial como simulación de la identidad','Con el debate sobre la identidad nacional'],
-        respuesta:1,
-        explicacion:'El debate entre esencialismo (la identidad como algo dado, interior) y constructivismo (la identidad como algo construido en relación) es central en filosofía contemporánea. Tomoko lleva el constructivismo al límite: si la identidad es solo el resultado de la relación con los demás, y ella puede adaptar perfectamente esa relación, ¿qué queda?' }
+        explicacion:'Actriz, diseñadora y escritora, cambia de vida como un insecto en metamorfosis y deja víctimas a su paso.' },
+      { tipo:'curriculo', p:'¿Qué debate ético plantea la obra?',
+        opciones:['La propiedad de las ideas y el plagio', 'El uso de insectos en la agricultura', 'La conservación de especies en peligro', 'El trabajo de menores en el teatro'],
+        respuesta:0,
+        explicacion:'Toshiko imita hasta suplantar a otros. El caso sirve para hablar de autoría, identidad y éxito.' }
     ]}
   },
 
@@ -16488,14 +16497,14 @@ bachillerato: [
 
   'El club del divorcio': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué aspecto de la sociedad japonesa contemporánea documenta El club del divorcio?',
-        opciones:['El auge del matrimonio gay en Japón','Las dinámicas del divorcio en el Japón contemporáneo: las razones por las que las parejas se separan, el proceso legal, las consecuencias económicas y emocionales, y cómo afecta especialmente a las mujeres que dejaron de trabajar','La infidelidad en el matrimonio como tema cómico sin consecuencias','La adopción en Japón como alternativa al matrimonio'],
-        respuesta:1,
-        explicacion:'El divorcio en Japón aumentó significativamente desde los años 90: las mujeres que se incorporaron masivamente al mercado laboral tienen más autonomía económica para separarse. La obra documenta esas transformaciones sociales con enfoque en el impacto sobre las mujeres.' },
-      { tipo:'curriculo', p:'¿Qué asimetrías de género en el divorcio japonés documenta la obra?',
-        opciones:['No hay asimetrías: el divorcio afecta igual a hombres y mujeres','Las mujeres que dejaron de trabajar para cuidar hijos quedan en posición de vulnerabilidad económica tras el divorcio; el sistema legal japonés ha tardado en reconocer el trabajo doméstico como contribución económica equivalente al salario','Las mujeres siempre salen beneficiadas del divorcio en Japón','Los hombres son siempre los perjudicados en el divorcio japonés'],
-        respuesta:1,
-        explicacion:'En Japón, hasta 2023, una mujer divorciada debía esperar 100 días antes de volver a casarse (para "verificar la paternidad"), una restricción que no existía para los hombres. El trabajo doméstico no remunerado ha sido históricamente subvalorado en los acuerdos de divorcio. La obra documenta esas asimetrías reales.' }
+      { tipo:'comprension', p:'¿Qué es el club del divorcio?',
+        opciones:['Un bar atendido por mujeres divorciadas', 'Un bufete que tramita las separaciones', 'Una revista que da consejos a parejas', 'Una asociación que organiza las citas'],
+        respuesta:0,
+        explicacion:'Lo regenta Yūko en Ginza, el barrio nocturno de Tokio, para mantener a su hija. Kamimura publicó la obra en 1974 y 1975.' },
+      { tipo:'curriculo', p:'¿Qué problema social muestra la obra?',
+        opciones:['El trabajo infantil en las fábricas textiles', 'La emigración masiva del campo a la ciudad', 'El estigma que pesaba sobre las divorciadas', 'La falta de viviendas durante la posguerra'],
+        respuesta:2,
+        explicacion:'Las protagonistas intentan salir adelante en una sociedad que las juzga por su estado civil. Es una mirada a los años setenta, no al Japón de hoy.' }
     ]}
   },
 
@@ -17228,16 +17237,14 @@ bachillerato: [
 
   'Gyo': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la premisa central del horror de Gyo de Junji Ito?',
-        opciones:['Tiburones gigantes que atacan ciudades costeras','Peces que salen del mar con máquinas mecánicas como patas, invadiendo tierra firme y propagando una infección que descompone los cuerpos mientras las máquinas los mantienen en movimiento','Una pandemia que convierte a los humanos en peces','Robots militares experimentales que escapan al control'],
-        respuesta:1,
-        explicacion:'Gyo usa la maquinaria de guerra japonesa de la WWII (alusión explícita en la obra) como metáfora del trauma histórico no procesado. Los "peces con patas" son el pasado militar que regresa desde las profundidades, combinando horror biológico con horror histórico.' },
-      { tipo:'curriculo',
-        p:'¿Con qué trauma histórico japonés se relaciona simbólicamente la amenaza que viene del mar en Gyo?',
-        opciones:['La contaminación nuclear de Fukushima (2011)','El legado de las armas biológicas y mecánicas del ejército japonés de la WWII, que regresa desde el fondo del mar donde fue hundido','El miedo al tsunami tras el terremoto de 2011','La contaminación de los océanos por la industria pesquera japonesa'],
-        respuesta:1,
-        explicacion:'Ito incluye referencias explícitas a experimentos militares japoneses de la WWII. Las máquinas que emergen del mar son ese pasado no reconocido que regresa para destruir. Es horror como metáfora histórica: lo que una nación hunde en el olvido vuelve.' }
+      { tipo:'comprension', p:'¿Qué sale del mar en Gyo?',
+        opciones:['Peces con patas mecánicas', 'Marineros muertos en guerra', 'Un submarino extraterrestre', 'Una ola de petróleo ardiente'],
+        respuesta:0,
+        explicacion:'Los peces, impulsados por unas extrañas máquinas, invaden tierra firme entre un hedor a muerte que lo impregna todo.' },
+      { tipo:'curriculo', p:'¿Con qué tema histórico se ha relacionado la obra?',
+        opciones:['Con la apertura comercial de Japón en 1854', 'Con las protestas estudiantiles de los sesenta', 'Con las armas creadas durante la guerra mundial', 'Con la llegada del cristianismo a Nagasaki'],
+        respuesta:2,
+        explicacion:'La crítica la ha leído como una fantasía sobre las armas de destrucción masiva. Es una interpretación posible, no la única.' }
     ]}
   },
 
@@ -17360,16 +17367,14 @@ bachillerato: [
 
   'Kiss Of Fire': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es el manga yaoi y qué función puede tener pedagógicamente?',
-        opciones:['Un género de manga de acción protagonizado por samuráis','Un género de manga que retrata relaciones románticas y sexuales entre hombres, creado principalmente por mujeres y para mujeres, con una larga tradición en el manga shōjo','Un género de manga de comedia protagonizado por personajes masculinos','Un término para describir el manga para adultos en general'],
-        respuesta:1,
-        explicacion:'El yaoi (boys\' love) es un género específico del manga creado principalmente por autoras mujeres. Su estudio pedagógico permite explorar: la creación de fantasías de género, la representación de la homosexualidad masculina por y para mujeres, y los debates sobre la autoría, el mercado y la identidad en la ficción.' },
-      { tipo:'curriculo',
-        p:'¿Qué debate sobre representación e identidad permite abrir una obra como Kiss of Fire en el aula?',
-        opciones:['Solo puede usarse para hablar de sexualidad explícita, que no es tema escolar','La representación de relaciones homosexuales en la ficción, la distinción entre fantasía y realidad en la narrativa de género, y el debate sobre el mercado de contenido LGBTQ+ creado por y para audiencias diversas','Solo es útil como ejemplo de lo que no debe hacerse en el manga','La historia de la censura del manga en Japón'],
-        respuesta:1,
-        explicacion:'El yaoi genera debates pedagógicos ricos: ¿quién crea representación LGBTQ+ y para quién? ¿Qué diferencia hay entre representación y fetichización? ¿Cómo reciben estas obras los lectores gays reales? Son preguntas de estudios de género, de teoría de la recepción y de política cultural.' }
+      { tipo:'comprension', p:'¿Qué tipo de libro es Kiss of Fire?',
+        opciones:['Una colección de ilustraciones', 'Una novela gráfica policíaca', 'Un manual para aprender dibujo', 'Una serie de aventuras en tomos'],
+        respuesta:0,
+        explicacion:'Reúne imágenes a color de Youka Nitta relacionadas con su serie Embracing Love. No desarrolla un relato propio.' },
+      { tipo:'curriculo', p:'¿Qué es el boys\' love o yaoi?',
+        opciones:['Un género de acción con samuráis y guerreros', 'Un género deportivo creado para adolescentes', 'Un género sobre relaciones entre hombres', 'Un género humorístico de cuatro viñetas'],
+        respuesta:2,
+        explicacion:'Lo crean sobre todo mujeres y se dirige principalmente a lectoras. Los estudios de género debaten si amplía la representación o la idealiza.' }
     ]}
   },
 
@@ -17530,16 +17535,14 @@ bachillerato: [
 
   '1 or W': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el rasgo distintivo de los relatos cortos de Rumiko Takahashi en 1 or W?',
-        opciones:['Son relatos de horror sobrenatural al estilo de Junji Ito','Son historias breves que mezclan comedia de situación con reflexiones sorprendentemente hondas sobre el amor, la vida cotidiana y los malentendidos humanos','Son relatos de ciencia ficción dura sobre el futuro de Japón','Son fábulas morales sin humor'],
+      { tipo:'comprension', p:'¿Qué es 1 or W?',
+        opciones:['Una serie deportiva sobre un equipo de kendo', 'Una antología de nueve historias cortas', 'Una novela larga de ciencia ficción espacial', 'Una biografía de la autora en cuatro tomos'],
         respuesta:1,
-        explicacion:'Takahashi domina la comedia de situación que de repente abre una ventana emocional inesperada. Esa mezcla — lo cómico y lo hondo en el mismo relato — es su firma.' },
-      { tipo:'curriculo',
-        p:'¿Qué habilidad narrativa trabaja especialmente la lectura de los relatos cortos de Takahashi?',
-        opciones:['La capacidad de seguir tramas históricas complejas','La detección del tono: cómo un texto puede ser simultáneamente cómico y emocionalmente verdadero, y cómo el escritor gestiona esa doble cuerda','El análisis de estructuras poéticas formales','La comprensión del léxico técnico científico'],
-        respuesta:1,
-        explicacion:'El tono como recurso narrativo (irony, understatement, black humor) es una competencia de lectura literaria avanzada. Los relatos de Takahashi son un laboratorio ideal: en muy pocas páginas trabaja cambios de tono que en una novela ocuparían capítulos.' }
+        explicacion:'Reúne relatos de distintos momentos de la carrera de Rumiko Takahashi. En el que da título al libro, un suceso paranormal hace volver al kendo a un alumno que quería dejarlo.' },
+      { tipo:'curriculo', p:'¿Qué permite trabajar esta antología en Lengua?',
+        opciones:['El relato breve de humor y sus cambios de tono', 'La épica medieval y sus fórmulas repetidas', 'El ensayo histórico y el uso de las fuentes', 'El teatro clásico y la regla de tres unidades'],
+        respuesta:0,
+        explicacion:'En pocas páginas la autora presenta una situación, la complica y la resuelve, casi siempre con humor. Es un buen modelo para escribir relatos propios.' }
     ]}
   },
 
@@ -17779,16 +17782,14 @@ bachillerato: [
 
   'El sabueso': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el tipo de historia que cuenta El sabueso de Jiro Taniguchi?',
-        opciones:['Una historia de samuráis del período Edo','Una historia de detective contemporáneo donde Taniguchi adapta el género noir al contexto japonés, con su trazo realista y su ritmo pausado y cinematográfico','Una historia de horror sobrenatural en el Tokio contemporáneo','Una historia de deporte (boxeo) en el Japón de posguerra'],
+      { tipo:'comprension', p:'¿En qué casos está especializado Taku Ryūmon?',
+        opciones:['En robos de cuadros de museos', 'En perros de caza desaparecidos', 'En fraudes de grandes empresas', 'En crímenes de la mafia japonesa'],
         respuesta:1,
-        explicacion:'Taniguchi adapta el género del detective privado (muy influenciado por Chandler y Hammett) al contexto japonés. El detective de Taniguchi es un observador melancólico de la ciudad, más que un héroe de acción.' },
-      { tipo:'curriculo',
-        p:'¿Con qué tradición literaria occidental conecta el detective de Taniguchi?',
-        opciones:['Con el detective razonador de Agatha Christie (Poirot): frío, intelectual, sin emociones','Con el detective noir de Chandler y Hammett: cínico, solitario, con código ético propio, en una ciudad corrupta que refleja la corrupción de la sociedad','Con el detective aficionado de Arthur Conan Doyle (Holmes): brillante amateur que resuelve misterios por diversión','Con el detective policial de la novela escandinava (Stieg Larsson): con acceso a bases de datos y tecnología'],
-        respuesta:1,
-        explicacion:'El detective de Chandler (Philip Marlowe) es el arquetipo del noir: solo contra un mundo corrupto, con su propio código de honor, usando la observación más que la deducción pura. Taniguchi transpone ese modelo al Tokio contemporáneo con fidelidad al espíritu y adaptación al contexto japonés.' }
+        explicacion:'Vive en la montaña con Joe, su perro, y solo acepta los encargos que encajan con su ética. En el primer tomo busca un perro muy distinto de los habituales.' },
+      { tipo:'curriculo', p:'¿De dónde procede la historia?',
+        opciones:['De las novelas de Itsura Inami', 'De un cuento de Edgar Allan Poe', 'De una leyenda del período Edo', 'De una película estadounidense'],
+        respuesta:0,
+        explicacion:'Taniguchi adapta al manga la obra de un novelista japonés. Es un buen caso para estudiar cómo cambia un relato de detectives al pasar a la imagen.' }
     ]}
   },
 
