@@ -3838,9 +3838,9 @@ function generateQuestions(tip, uso, title) {
       '¿Qué responsabilidad tiene un superviviente de guerra al narrar su experiencia? ¿Cómo equilibra Mizuki la verdad y la distancia artística?'
     ],
     'Diario de una desaparición': [
-      '¿Qué significa que Azuma use el humor y el dibujo para narrar su adicción al alcohol y su desaparición? ¿Es una forma de protegerse o de ser más honesto?',
-      '¿Cómo se relaciona la creatividad artística con la vulnerabilidad y el autodestructividad en esta obra?',
-      '¿Qué nos dice esta autobiografía sobre las condiciones de trabajo de los mangaka y la presión de publicar semanalmente?'
+      '¿Por qué elige Azuma el humor para contar etapas tan duras?',
+      '¿Qué tópicos sobre las personas sin hogar pone en duda la obra?',
+      '¿Qué presiones del trabajo de dibujante aparecen y cuáles existen en otros oficios?'
     ],
     'Tengo cáncer terminal, pero estoy bien': [
       '¿Qué función tiene el humor en esta autobiografía sobre el cáncer terminal? ¿Cómo lo usaría en un aula para trabajar el duelo?',
@@ -5836,7 +5836,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'La cruzada de los inocentes':       [16,3],  // Cruzadas, violencia
     'Nieve roja':                        [16,5],  // guerra, género
     'Flores de piedra':                  [16,3],  // guerra, memoria
-    'Golden Kamuy':                      [15,16], // naturaleza, pueblos indígenas
+    'Golden Kamuy':                      [10,16], // pueblos indígenas, desigualdad
     'Venecia':                           [11,16], // patrimonio, ciudad
     'Los guardianes del Louvre':         [11,4],  // arte, patrimonio
     'Mujirushi : el signo de los sueños':[11,4],  // arte, ciudad
@@ -9339,6 +9339,248 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'La barca de los cinco colores': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Yoko Kondo adapta un relato de Yasumi Tsuhara. Durante la Segunda Guerra Mundial, cinco personas que se ganan la vida exhibiendo sus cuerpos en ferias viven como una familia en una barca y buscan al kudan, criatura que anuncia desgracias. Gran premio del Japan Media Arts Festival en 2014. Obliga a cuidar el lenguaje sobre la discapacidad y a pensar en quién mira.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué eran los espectáculos ambulantes de «fenómenos»?', '¿Qué hace que un grupo de personas sea una familia?'],
+      durante: ['¿Cómo se cuidan entre sí los cinco?', '¿Cómo los miran los demás y cómo se ven ellos?', '¿Qué anuncia el kudan?'],
+      despues: ['Investiga la leyenda del kudan y compárala con la obra.', 'Revisa las palabras con que se habla de la discapacidad en un texto antiguo y propón otras.', 'Debate: ¿mirar una diferencia es siempre una falta de respeto?'],
+      visual: '¿Qué se expresa sin palabras en la vida dentro de la barca?',
+    }}
+  },
+  'Neo Fausto': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Última de las tres versiones del Fausto que hizo Osamu Tezuka, publicada en 1988 e interrumpida por su muerte. Tokio, 1970: el anciano profesor Ichinoseki, desesperado por no haber hallado el secreto de la vida, está a punto de quitarse la vida cuando Mefisto le ofrece un pacto. Revueltas estudiantiles e ingeniería genética. La edición estadounidense se dirige a mayores de 16 años. Avisar del comienzo.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué pacto hace Fausto en la obra de Goethe?', '¿Por qué protestaban los estudiantes japoneses hacia 1970?'],
+      durante: ['¿Qué quiere saber Ichinoseki?', '¿Qué pierde al recuperar la juventud?', '¿Qué cambia al trasladar el mito al siglo XX?'],
+      despues: ['Compara la escena del pacto con la de Goethe.', 'Averigua qué límites legales tiene la manipulación genética humana en España.', 'Debate: ¿todo lo que puede investigarse debe investigarse?'],
+      visual: '¿Qué aspecto tienen las últimas páginas y qué nos dicen del trabajo del autor?',
+    }}
+  },
+  'Pescadores de medianoche': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Nueve relatos de 1972 y 1973 elegidos por el propio Yoshihiro Tatsumi. Jóvenes llegados a la gran ciudad durante el crecimiento económico, con trabajos precarios, soledad y deseos frustrados. Tono oscuro, con sexualidad y violencia. No tratan de la posguerra inmediata. Elegir los relatos después de una lectura completa.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Por qué se fueron tantos jóvenes del campo a las ciudades?', '¿Qué se esperaba de un joven en el Japón de los años setenta?'],
+      durante: ['¿De qué vive el protagonista?', '¿Qué deseaba y qué ha conseguido?', '¿Cómo se representa a las mujeres?'],
+      despues: ['Compara el éxodo rural japonés con el de Canarias o el de la península en los años sesenta.', 'Relaciona un relato con una noticia actual sobre empleo juvenil o vivienda.', 'Debate: ¿mide el crecimiento económico la calidad de vida?'],
+      visual: '¿Qué ambientes nocturnos aparecen y cómo se iluminan?',
+    }}
+  },
+  'Lady Snowblood': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Kazuo Kamimura (1972-1973), publicado en una revista para hombres. Yuki nace en la cárcel para vengar a su madre, violada por quienes mataron a su familia. Ambientada en la era Meiji. Violencia, violación y desnudos dibujados para agradar al lector masculino. Reservada al profesorado, para analizar esa mirada.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cambió en Japón durante la era Meiji?', '¿Qué personajes femeninos vengativos conoces?'],
+      durante: ['¿Elige Yuki su destino?', '¿Qué aspectos de la modernización de Japón aparecen?', '¿Desde qué mirada se dibuja su cuerpo?'],
+      despues: ['Compara a Yuki con la protagonista de Kill Bill, que se inspira en esta obra.', 'Averigua qué derechos tenían las mujeres con el Código Civil japonés de 1898.', 'Debate: ¿puede una obra dar poder a un personaje y a la vez tratarlo como objeto?'],
+      visual: '¿Cómo usa Kamimura la nieve y el vacío?',
+    }}
+  },
+  'Historias de Edgar Allan Poe': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Adaptación de Stacy King con cinco dibujantes. No es un manga japonés: procede de la colección norteamericana Manga Classics. Reúne El corazón delator, El barril de amontillado, El cuervo, La máscara de la Muerte Roja y La caída de la casa Usher. El cuervo es un poema, no un cuento. Permite comparar cinco estilos y contrastar cada versión con el texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cuentos de Poe has leído?', '¿Qué es un narrador poco fiable?'],
+      durante: ['¿Quién cuenta la historia? ¿Le crees?', '¿Qué detalles anuncian el final?', '¿Qué estilo de dibujo encaja mejor con su texto?'],
+      despues: ['Lee El corazón delator y señala qué ha cambiado la adaptación.', 'Explica con un ejemplo qué quería decir Poe con la unidad de efecto.', 'Convierte una estrofa de El cuervo en tres viñetas.'],
+      visual: '¿Cómo se dibuja un sonido, como el latido del corazón?',
+    }}
+  },
+  'Historias cortas de Naoki Urasawa': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Veintisiete historias de los comienzos de Naoki Urasawa, en su mayoría de la primera mitad de los años ochenta, algunas con guionistas distintos. Domina el tono ligero: comedia, casos policiales, ciencia ficción. Incluye Beta!!, su debut. No tienen la complejidad de Monster: su interés está en mostrar cómo aprende un autor.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué obras de Urasawa conoces?', '¿Se nota cuándo un autor está empezando? ¿En qué?'],
+      durante: ['¿Qué recurso cómico sostiene el relato?', '¿Qué historias comparten protagonista?', '¿Qué rasgos del dibujo cambian de unas a otras?'],
+      despues: ['Ordena tres relatos según te parezcan más o menos logrados y razona el orden.', 'Compara una página con otra de Monster o de Pluto.', 'Escribe una historia de ocho páginas a partir de una sola idea absurda.'],
+      visual: '¿A qué otros dibujantes te recuerda el estilo?',
+    }}
+  },
+  'Mermaid Saga': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Tres tomos de Rumiko Takahashi. Quien come carne de sirena suele morir o transformarse en monstruo; muy pocos se vuelven inmortales. Yuta vive desde hace quinientos años y busca la manera de volver a envejecer; Mana, inmortal como él, lo acompaña. Terror con escenas violentas y muertes de menores.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sirenas de la literatura o del cine conoces?', '¿Aceptarías no morir nunca? ¿Con qué condiciones?'],
+      durante: ['¿Por qué quiere Yuta dejar de ser inmortal?', '¿Qué hace cada personaje para conseguir la carne de sirena?', '¿Qué cambia para Yuta al conocer a Mana?'],
+      despues: ['Compara estas sirenas con las de la Odisea.', 'Busca la leyenda japonesa de Yao Bikuni y compárala con la obra.', 'Debate: ¿qué daría sentido a una vida sin final?'],
+      visual: '¿Cómo se representa a las sirenas? ¿Qué tienen de humano?',
+    }}
+  },
+  'Fragmentos del Mal': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Ocho relatos de Junji Ito reunidos en 2014: Futón, Espectros de madera, Tomio y el jersey rojo de cuello alto, Una separación lenta, Miss Disección, El ave negra, Magami Nanakuse y La mujer que susurra. Horror corporal en casi todos; Una separación lenta, sobre el duelo, es el más contenido.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre el miedo y el asco?', '¿Qué objetos de tu casa podrían dar miedo en un cuento?'],
+      durante: ['¿Qué obsesión mueve a cada personaje?', '¿Qué queda sin explicar?', '¿Qué emoción domina en Una separación lenta?'],
+      despues: ['Compara Una separación lenta con otro relato del libro.', 'Escribe la primera página de un relato de terror sin mostrar la amenaza.', 'Debate: ¿es necesario mostrarlo todo para dar miedo?'],
+      visual: '¿Dónde coloca Ito la imagen más impactante de cada relato?',
+    }}
+  },
+  'Diario de una desaparición': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Autobiografía de Hideo Azuma (2005), gran premio cultural Osamu Tezuka en 2006. En 1989 abandona casa y trabajo y vive en la calle; más tarde vuelve a marcharse y trabaja en la instalación de tuberías de gas; por último, ingresa para tratar su alcoholismo. Menciona un intento de suicidio. El tono de humor no resta gravedad: coordinar con orientación y no pedir relatos personales.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué ideas previas tenemos sobre las personas sin hogar?', '¿Por qué alguien contaría con humor la peor época de su vida?'],
+      durante: ['¿Qué necesita Azuma cada día para vivir en la calle?', '¿Qué parte de su historia decide no contar en serio?', '¿Qué muestra del trabajo en la industria del manga?'],
+      despues: ['Busca datos recientes sobre sinhogarismo en España y contrástalos con un tópico.', 'Averigua qué recursos públicos atienden las adicciones en Canarias.', 'Debate: ¿el humor ayuda a comprender o quita importancia?'],
+      visual: '¿Qué efecto produce un dibujo redondo y amable en situaciones duras?',
+    }}
+  },
+  'Tombs': {
+    lomloe: ['CCL', 'CCEC', 'CP'],
+    nota_docente: 'Edición en inglés de nueve relatos de Junji Ito. El que da título al libro se sitúa en un pueblo donde cada persona recibe una lápida en el lugar exacto en que muere. Los demás no tratan de cementerios: hay túneles, vecinas inquietantes y sueños sin fin. Horror corporal. Relatos independientes, útiles para el género y para la lectura en inglés.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué normas sobre los muertos conoces en distintas culturas?', '¿Qué te inquieta más: un monstruo o una norma extraña?'],
+      durante: ['¿Qué regla absurda acepta todo el mundo en el relato?', '¿Qué intenta ocultar el protagonista?', '¿En qué momento lo cotidiano se vuelve amenazante?'],
+      despues: ['Resume un relato en español en diez líneas.', 'Compáralo con El corazón delator, de Poe: ¿qué papel tiene la culpa?', 'Escribe el reglamento de un pueblo inquietante.'],
+      visual: '¿Cómo prepara Ito la imagen que aparece al pasar la página?',
+    }}
+  },
+  'MW': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Publicada entre 1976 y 1978. Michio Yuki y Iwao Garai sobrevivieron a una fuga de gas en una isla donde un ejército extranjero lo almacenaba en secreto. Quince años después, Yuki comete crímenes y Garai, sacerdote, lo encubre. Violencia, sexo y una relación entre ambos marcada por el abuso y la culpa. La homosexualidad aparece asociada al crimen: es un tópico que hay que discutir. Uso reservado al profesorado o a páginas elegidas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué prohíbe la Convención sobre las armas químicas?', '¿Quién debe responder cuando un Gobierno oculta un desastre?'],
+      durante: ['¿Qué quiere Yuki y qué intenta Garai?', '¿Qué oculta el Gobierno y por qué?', '¿Se explica la maldad de Yuki solo por el gas?'],
+      despues: ['Investiga un caso real de contaminación o ensayo militar ocultado a la población.', 'Busca cómo se representaba la homosexualidad en el cine de los años setenta y compáralo.', 'Debate: ¿es cómplice quien calla para salvar a otro?'],
+      visual: '¿Cómo muestra Tezuka lo que quedó en la isla?',
+    }}
+  },
+  'Plinivs': {
+    lomloe: ['CC', 'CCL', 'STEM'],
+    nota_docente: 'Obra de Mari Yamazaki y Tori Miki (2013-2023). En español aparecieron tres tomos de los doce de la serie, de modo que la historia queda incompleta. Plinio el Viejo recorre el Imperio con su escribano Eucles y dicta cuanto observa; Nerón reclama su presencia. Sigue la Historia natural sin corregir sus errores ni sus seres fabulosos: hay que contrastarlos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una enciclopedia y quién la escribe?', '¿Cómo se estudiaba la naturaleza sin instrumentos modernos?'],
+      durante: ['¿Qué observa Plinio por sí mismo y qué repite de otros?', '¿Qué relación tiene con Eucles?', '¿Qué poder tiene Nerón sobre los sabios?'],
+      despues: ['Elige una afirmación de Plinio y compruébala con una fuente científica actual.', 'Lee la carta de Plinio el Joven sobre la muerte de su tío.', 'Investiga qué escribió Plinio sobre las islas Afortunadas y valora su fiabilidad.'],
+      visual: '¿Cómo se reparten los dos autores personajes y escenarios?',
+    }}
+  },
+  'Paseos de un gourmet solitario': {
+    lomloe: ['CPSAA', 'CCEC', 'CCL'],
+    nota_docente: 'Guion de Masayuki Kusumi y dibujo de Jiro Taniguchi. Continuación de El gourmet solitario. Goro Inokashira, comerciante, come solo en barrios de Tokio, en Shizuoka, en Tottori y en París. Buen modelo para la descripción sensorial y el monólogo interior.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Comes igual cuando estás solo que cuando estás acompañado?', '¿Qué cuenta un restaurante del barrio en el que está?'],
+      durante: ['¿Cómo elige Goro dónde comer?', '¿Qué recuerdos despierta la comida?', '¿Qué ocurre alrededor mientras come?'],
+      despues: ['Escribe una crónica de 200 palabras sobre un plato canario.', 'Marca en un mapa los lugares que visita.', 'Debate: ¿por qué incomoda a algunas personas comer solas en público?'],
+      visual: '¿Cuánto espacio ocupa la comida en cada página?',
+    }}
+  },
+  'La cantina de medianoche : Tokyo stories': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Relatos breves de Yaro Abe. Una taberna de Shinjuku abre desde las doce de la noche hasta las siete de la mañana. En la carta solo hay sopa con cerdo, pero el dueño prepara lo que le pidan si tiene ingredientes. Entre la clientela hay boxeadores, policías, yakuzas y trabajadores sexuales: conviene elegir los episodios.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué trabajos se hacen de noche en tu ciudad?', '¿Qué plato te recuerda a una persona?'],
+      durante: ['¿Qué pide cada cliente y qué cuenta ese plato de su vida?', '¿Qué sabemos del dueño?', '¿Cómo tratan los clientes a quien es distinto?'],
+      despues: ['Escribe un episodio en un local nocturno de Canarias.', 'Compara la estructura con la de un libro de cuentos con marco, como El conde Lucanor.', 'Debate: ¿puede un bar ser una comunidad?'],
+      visual: '¿Qué aporta un dibujo tan sencillo?',
+    }}
+  },
+  'Death Note Edición integral': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Guion de Tsugumi Ohba y dibujo de Takeshi Obata (2003-2006). Light Yagami, estudiante brillante, halla un cuaderno que mata a la persona cuyo nombre se escribe en él y se erige en juez del mundo. La edición integral reúne toda la serie en un tomo de 2400 páginas. Muy útil para la ética. Hay muertes por suicidio provocado: leer antes los capítulos elegidos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué garantías tiene una persona acusada de un delito?', '¿Qué diferencia hay entre justicia y venganza?'],
+      durante: ['¿Cómo justifica Light la primera muerte? ¿Y las siguientes?', '¿Qué métodos discutibles usa L?', '¿Qué opina la población de Kira?'],
+      despues: ['Analiza una decisión de Light desde el utilitarismo y desde la ética de Kant.', 'Busca qué dice la Constitución española sobre la pena de muerte.', 'Debate: ¿quién debe controlar a quien tiene el poder de castigar?'],
+      visual: '¿Cómo cambia la expresión de Light cuando está solo?',
+    }}
+  },
+  'Death Note': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Guion de Tsugumi Ohba y dibujo de Takeshi Obata (2003-2006). Light Yagami, estudiante brillante, halla un cuaderno que mata a la persona cuyo nombre se escribe en él y se erige en juez del mundo. La edición integral reúne toda la serie en un tomo de 2400 páginas. Muy útil para la ética. Hay muertes por suicidio provocado: leer antes los capítulos elegidos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué garantías tiene una persona acusada de un delito?', '¿Qué diferencia hay entre justicia y venganza?'],
+      durante: ['¿Cómo justifica Light la primera muerte? ¿Y las siguientes?', '¿Qué métodos discutibles usa L?', '¿Qué opina la población de Kira?'],
+      despues: ['Analiza una decisión de Light desde el utilitarismo y desde la ética de Kant.', 'Busca qué dice la Constitución española sobre la pena de muerte.', 'Debate: ¿quién debe controlar a quien tiene el poder de castigar?'],
+      visual: '¿Cómo cambia la expresión de Light cuando está solo?',
+    }}
+  },
+  'Golden Kamuy': {
+    lomloe: ['CC', 'CCL', 'CCEC', 'STEM'],
+    nota_docente: 'Aventura de Satoru Noda (2014-2022). Tras la guerra ruso-japonesa, el veterano Sugimoto y Asirpa, una joven ainu, buscan en Hokkaidō un oro robado a los ainu. El lingüista Hiroshi Nakagawa asesoró sobre la lengua. La crítica académica (Keller, 2025) valora la imagen viva de la cultura ainu, pero advierte de que deja en segundo plano las injusticias de la colonización. Completar siempre con historia. Violencia explícita.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quiénes son los ainu y dónde viven?', '¿Qué cambió en Hokkaidō desde 1869?'],
+      durante: ['¿Qué aprende Sugimoto de Asirpa?', '¿Qué usos de animales y plantas se explican?', '¿Qué se cuenta de la pérdida de tierras y qué se calla?'],
+      despues: ['Contrasta un episodio con un texto de historia sobre la colonización de Hokkaidō.', 'Busca materiales elaborados por personas ainu y compara su punto de vista.', 'Debate: ¿puede una aventura divertida ocultar una injusticia?'],
+      visual: '¿Cómo se dibujan los objetos y la ropa ainu?',
+    }}
+  },
+  'Hanzô : el camino del asesino.': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima (1978-1984). Hattori Hanzō protege al joven Tokugawa Ieyasu en su camino hacia el poder, antes del período Edo. Mezcla personajes históricos y episodios inventados. Violencia y escenas sexuales, con recomendación de 18 años en la edición estadounidense. Reservada al profesorado o a páginas elegidas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quién fue Tokugawa Ieyasu?', '¿Qué era el período de los Estados en guerra?'],
+      durante: ['¿Qué relación tienen Hanzō e Ieyasu?', '¿Qué tareas cumple Hanzō que un samurái no podría admitir?', '¿Qué papel se da a las mujeres?'],
+      despues: ['Haz una línea del tiempo de la vida de Ieyasu y sitúa en ella el episodio.', 'Separa en una tabla lo documentado y lo inventado.', 'Debate: ¿puede separarse la lealtad de la obediencia ciega?'],
+      visual: '¿Cómo dibuja Kojima el sigilo?',
+    }}
+  },
+  'Ikigami : Comunicado de muerte': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Obra de Motoro Mase (2005-2012). La ley de un Estado ficticio hace que unos pocos jóvenes mueran entre los 18 y los 24 años para que la población valore la vida. Kengo Fujimoto les entrega el aviso con un día de antelación. Cada historia sigue a una persona distinta. Trata la muerte de jóvenes y la desesperación: lectura previa y mediación.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué límites debe tener el poder del Estado sobre la vida de las personas?', '¿Has leído alguna distopía? ¿Qué criticaba?'],
+      durante: ['¿Cómo justifica el Gobierno la ley?', '¿Qué hace cada persona con el tiempo que le queda?', '¿Qué responsabilidad tiene Fujimoto?'],
+      despues: ['Compara la ley con los derechos reconocidos en la Constitución española.', 'Relaciona a Fujimoto con la reflexión de Hannah Arendt sobre la obediencia.', 'Debate: ¿es posible cumplir una orden injusta y seguir siendo inocente?'],
+      visual: '¿Cómo se dibuja el momento en que se entrega el aviso?',
+    }}
+  },
+  'Ikigami': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Obra de Motoro Mase (2005-2012). La ley de un Estado ficticio hace que unos pocos jóvenes mueran entre los 18 y los 24 años para que la población valore la vida. Kengo Fujimoto les entrega el aviso con un día de antelación. Cada historia sigue a una persona distinta. Trata la muerte de jóvenes y la desesperación: lectura previa y mediación.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué límites debe tener el poder del Estado sobre la vida de las personas?', '¿Has leído alguna distopía? ¿Qué criticaba?'],
+      durante: ['¿Cómo justifica el Gobierno la ley?', '¿Qué hace cada persona con el tiempo que le queda?', '¿Qué responsabilidad tiene Fujimoto?'],
+      despues: ['Compara la ley con los derechos reconocidos en la Constitución española.', 'Relaciona a Fujimoto con la reflexión de Hannah Arendt sobre la obediencia.', 'Debate: ¿es posible cumplir una orden injusta y seguir siendo inocente?'],
+      visual: '¿Cómo se dibuja el momento en que se entrega el aviso?',
+    }}
+  },
+  'I am a hero': {
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'Veintidós tomos (2009-2017). Hideo Suzuki, de 35 años, ayudante de otros dibujantes tras el fracaso de su serie, sufre alucinaciones y duda de lo que ve cuando comienza una epidemia que vuelve violentas a las personas. Violencia y horror explícitos. Atender al modo en que se representa la salud mental: las alucinaciones no hacen peligrosa a una persona.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué rasgos suele tener el protagonista de una historia de zombis?', '¿Qué significa para ti ser un héroe?'],
+      durante: ['¿Cómo es la vida de Hideo antes de la epidemia?', '¿Cuándo dudas de que sea real lo que él ve?', '¿Qué normas sigue cumpliendo cuando ya nadie las cumple?'],
+      despues: ['Compara a Hideo con el protagonista de otra obra de supervivencia.', 'Busca información fiable sobre las alucinaciones y contrasta los tópicos.', 'Debate: ¿qué normas mantendrías en una emergencia?'],
+      visual: '¿Cómo pasa el dibujo de la rutina al horror?',
+    }}
+  },
+  'Gantz': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Serie de Hiroya Oku (2000-2013). Kei Kurono y Masaru Kato mueren arrollados al salvar a un hombre caído en la vía del metro y reaparecen en una habitación con una esfera negra que les ordena cazar extraterrestres. Violencia extrema y escenas sexuales. Reservada al profesorado o a páginas elegidas sobre la identidad personal.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué te hace ser la misma persona que hace diez años?', 'Si existiera una copia exacta de ti, ¿sería otra persona?'],
+      durante: ['¿Por qué bajan Kurono y Kato a la vía?', '¿Qué margen tienen para negarse a participar?', '¿Cómo cambia Kurono a lo largo del episodio?'],
+      despues: ['Lee un fragmento de Locke sobre la identidad personal y aplícalo a Kurono.', 'Compara la esfera con otra ficción en la que se obligue a jugar.', 'Debate: ¿es responsable de sus actos quien obedece bajo amenaza?'],
+      visual: '¿Qué contraste hay entre la habitación vacía y las escenas de combate?',
+    }}
+  },
   'Historias cortas de Satoshi Kon': {
     lomloe: ['CCEC', 'CCL'],
     nota_docente: 'Quince relatos de los años ochenta, anteriores a la carrera de Satoshi Kon como director de cine. Hay ciencia ficción, comedia, deporte, misterio y recreación histórica. Sirven para comparar los comienzos de un autor con su obra madura, sin dar por hecho que todo estaba ya anunciado.',
@@ -9813,47 +10055,6 @@ const LECTURA_TITULOS = {
 
   // ── Bachillerato ──────────────────────────────────────────────
 
-  'Death Note': {
-    lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'Ideal como punto de partida para la unidad de ética y filosofía moral. El dilema de Light Yagami es accesible e inmediatamente generador de debate. Conectar con el utilitarismo (Bentham/Mill), el deontologismo (Kant) y la teoría de la justicia (Rawls).',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Existe la justicia perfecta? ¿Quién debería tener el poder de aplicarla?',
-          'Si pudieras eliminar a personas que consideras malvadas sin consecuencias legales, ¿lo harías? ¿Bajo qué condiciones?',
-          '¿Qué diferencia hay entre "justicia" y "legalidad"? ¿Pueden contradecirse?',
-        ],
-        durante: [
-          '¿En qué momento Light deja de ser un "héroe" y se convierte en algo distinto? ¿Qué provoca ese cambio?',
-          'Light justifica sus acciones con el argumento de que el mundo será mejor. ¿Es eso un argumento utilitarista? ¿Tiene límites?',
-          '¿Por qué Light necesita ser adorado como "dios"? ¿Qué dice eso sobre el poder y la corrupción?',
-        ],
-        despues: [
-          'Aplica el imperativo categórico de Kant a las acciones de Light: ¿podría universalizarse su máxima?',
-          'Conecta con el "dilema del tranvía" de Philippa Foot (1967): ¿en qué se parece y en qué se diferencia el dilema de Light?',
-          'Debate: ¿puede existir un sistema de justicia sin un poder humano falible detrás? Argumenta con ejemplos reales.',
-        ],
-        visual: 'Analiza la composición visual de las escenas donde Light escribe en el Death Note: planos, iluminación, expresión. ¿Cómo muestra el dibujante la dualidad moral del personaje?',
-      },
-      universidad: {
-        label: 'Universidad',
-        antes: [
-          'Lee el prólogo de "Vigilar y castigar" de Foucault (1975). ¿Qué conexiones encuentras con el universo de Death Note?',
-          '¿En qué tradición filosófica situarías el planteamiento ético de la obra?',
-        ],
-        durante: [
-          'Analiza la estructura narrativa dual (Light/L): ¿qué representa cada personaje desde la filosofía política?',
-          '¿Cómo funciona el poder en Death Note? ¿Es un análisis consistente con la teoría política de Weber o de Arendt?',
-        ],
-        despues: [
-          'Redacta un ensayo académico (1500 palabras) sobre la representación del poder y la justicia en Death Note, con referencias filosóficas primarias.',
-          '¿Puede el manga ser una fuente legítima para la filosofía? Argumenta epistemológicamente.',
-        ],
-        visual: 'Realiza un análisis semiótico de la cubierta del volumen 1: símbolos, composición, paleta cromática. ¿Qué hipótesis de lectura genera en el espectador?',
-      },
-    },
-  },
 
   'Uzumaki': {
     lomloe: ['CCL', 'CCEC', 'CD'],
@@ -10639,30 +10840,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Golden Kamuy': {
-    lomloe: ['CC', 'CCL', 'CCEC', 'STEM'],
-    nota_docente: 'Golden Kamuy es la obra más completa del catálogo sobre la cultura ainu y el colonialismo japonés en Hokkaido. Ha sido elogiada por académicos ainu como representación cuidadosa. Usar para trabajar pueblos indígenas, colonialismo tardío y memoria histórica. El detalle etnográfico es extraordinario y verificable.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el colonialismo interno? ¿Puede un Estado colonizar a un pueblo dentro de sus propias fronteras?',
-          'El pueblo ainu habitó Hokkaido durante milenios antes de la colonización Meiji. ¿Qué sabes de ellos? ¿Por qué son poco conocidos fuera de Japón?',
-        ],
-        durante: [
-          'La obra documenta costumbres ainu con precisión: caza, gastronomía, lengua, rituales. ¿Cómo integra Noda ese contenido etnográfico en la narración sin que se sienta como un manual?',
-          'El protagonista Sugimoto y Asirpa (ainu) forman una pareja narrativa. ¿Cómo representa la obra la diferencia cultural entre ellos?',
-          '¿Qué dice la obra sobre el proceso de asimilación forzosa que vivió el pueblo ainu?',
-        ],
-        despues: [
-          'Investiga: ¿cuántos hablantes de ainu quedan hoy? ¿Qué hace el gobierno japonés para preservar la lengua?',
-          'Conecta con Historia: el proceso de colonización de Hokkaido bajo el gobierno Meiji es paralelo a la colonización de los pueblos indígenas americanos en el mismo período. ¿Qué tienen en común?',
-          'Reflexión: ¿tiene Japón una "deuda colonial" con el pueblo ainu? ¿Qué formas de reparación serían posibles?',
-        ],
-        visual: 'Noda alterna secuencias de acción con páginas de documentación cultural. Compara el ritmo visual de ambas: ¿cómo cambia el tamaño de viñeta, el encuadre y el espacio vacío?',
-      },
-    },
-  },
 
   'Innocent': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -11194,30 +11371,6 @@ const LECTURA_TITULOS = {
 
   'Bestiarius': {lomloe:['CC','CCL','CCEC'],nota_docente:'Fantasía histórica en la Roma del siglo I: gladiadores obligados a luchar contra fieras y criaturas fantásticas del bando de los vencidos. No trata sobre los bestiarios medievales. Útil para los espectáculos romanos y para separar historia y fantasía. Contiene violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Quiénes eran los gladiadores y los bestiarios en Roma?','¿Qué función política tenían los espectáculos del anfiteatro?'],durante:['¿Qué elementos son históricos y cuáles fantásticos?','¿Cómo se representa el poder imperial?','¿Qué vínculo une a humanos y criaturas?'],despues:['Contrasta la arena de la obra con una fuente sobre los espectáculos romanos.','¿Qué dice la obra sobre los pueblos conquistados?'],visual:'¿Qué recursos toma el dibujo del cine histórico?'}}},
 
-  'Historias cortas de Naoki Urasawa': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Los relatos cortos de Urasawa son el mejor complemento a sus series largas para trabajar el cuento como género. Cada historia es autónoma y puede leerse en clase. Permiten trabajar la economía narrativa: cómo construir un personaje complejo y un giro emocional en muy pocas páginas.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué diferencias hay entre un cuento y una novela? ¿Puede un cuento ser tan profundo como una novela?',
-          'Urasawa es conocido por sus series largas (Monster, 20th Century Boys). ¿Qué cambia cuando trabaja el relato corto?',
-        ],
-        durante: [
-          'Elige un relato. ¿Cuál es el "único efecto" al que apunta (la emoción o revelación central)?',
-          '¿En qué momento del relato comprendes hacia dónde va? ¿Cómo construye Urasawa el suspense en tan poco espacio?',
-          '¿Qué información queda fuera del relato? ¿Qué no se cuenta? ¿Por qué esa elipsis?',
-        ],
-        despues: [
-          'Conecta con Poe: ¿qué decía sobre la teoría del cuento? ¿Cumple Urasawa esos principios?',
-          'Compara un relato corto de Urasawa con uno de Carver o Borges: ¿qué estrategias narrativas comparten?',
-          'Escribe el primer párrafo de un cuento que use la misma estructura de apertura que el relato de Urasawa que elegiste.',
-        ],
-        visual: 'El relato corto de Urasawa usa pocas viñetas pero cada una carga mucho. Elige una página y analiza: ¿qué elige mostrar y qué no? ¿Qué dice esa selección sobre la narración visual eficiente?',
-      },
-    },
-  },
 
   'La época de Botchan': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -11256,30 +11409,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Plinivs': {
-    lomloe: ['CC', 'CCL', 'STEM'],
-    nota_docente: 'Yamazaki usa el mismo humor y el mismo rigor documental que en Thermae Romae para retratar a Plinio el Viejo y la catástrofe del Vesubio (79 d.C.). Muy útil para Historia Antigua y para Historia de la Ciencia (la Naturalis Historia como primera enciclopedia). Los dos volúmenes son autocontenidos.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          'Plinio el Viejo murió intentando acercarse al Vesubio para observarlo. ¿Qué dice eso sobre su concepción de la ciencia?',
-          '¿Qué es una enciclopedia? ¿Cuál fue la primera enciclopedia del mundo moderno? ¿Y la primera de la Antigüedad?',
-        ],
-        durante: [
-          'La Naturalis Historia de Plinio mezclaba hechos verificables con leyendas. ¿Cómo muestra la obra esa mezcla sin juzgarla?',
-          '¿Cómo reacciona Plinio ante el Vesubio? ¿Es valor, temeridad, o curiosidad científica?',
-          '¿Qué dice la obra sobre la relación entre observación y escritura como práctica científica?',
-        ],
-        despues: [
-          'Las cartas de Plinio el Joven sobre la erupción son los primeros testimonios científicos de una catástrofe volcánica. Búscalas y compáralas con la representación del manga.',
-          'Conecta con Ciencias de la Tierra: ¿qué tipo de erupción fue la del Vesubio? ¿Cómo afecta eso a la rapidez de la catástrofe?',
-          'Reflexión: ¿la curiosidad científica justifica arriesgar la propia vida? ¿Dónde está el límite?',
-        ],
-        visual: 'La erupción del Vesubio es uno de los eventos históricos más retratados del arte occidental. ¿Cómo lo representa Yamazaki en manga? ¿Qué tiene de diferente a la representación pictórica clásica (Karl Brüllov)?',
-      },
-    },
-  },
 
   'Team Medical Dragon': {
     lomloe: ['STEM', 'CC', 'CPSAA'],
@@ -11550,30 +11679,6 @@ const LECTURA_TITULOS = {
 
   'Cielos radiantes': {lomloe:['CPSAA','CCL'],nota_docente:'Drama fantástico: tras un accidente de tráfico, la conciencia de Kazuhiro Kubota, padre de familia de 42 años fallecido, despierta en el cuerpo de Takuya, el joven motorista. Útil para hablar de prioridades, familia y duelo. Consultar con orientación si hay pérdidas recientes en el grupo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué te gustaría haber dicho a alguien y no dijiste?','¿Cómo influye el exceso de trabajo en la vida familiar?'],durante:['¿Qué comprende Kubota sobre la vida que llevaba?','¿Qué conflicto crea que dos personas compartan un cuerpo?','¿Cómo reacciona la familia?'],despues:['¿Qué función cumple el elemento fantástico en una historia tan cotidiana?','Compara la obra con Barrio lejano: ¿qué segunda oportunidad recibe cada protagonista?'],visual:'¿Cómo distingue el dibujo a Kubota de Takuya cuando comparten el mismo cuerpo?'}}},
 
-  'Diario de una desaparición': {
-    lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Obra autobiográfica de Hideo Azuma sobre su propio derrumbe con el alcoholismo. El tono es de humor negro pero el contenido es extremadamente serio. Usar con sensibilidad en contextos donde pueda haber alumnado con experiencias de adicción propia o familiar. El humor como estrategia narrativa ante el sufrimiento es el elemento más valioso pedagógicamente.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Puede alguien "desaparecer" de su propia vida? ¿Qué formas puede tomar esa desaparición?',
-          '¿Qué sabes sobre el alcoholismo como enfermedad? ¿Qué lo diferencia del consumo problemático no dependiente?',
-        ],
-        durante: [
-          'Azuma narra su propio derrumbe con humor. ¿Por qué esa estrategia? ¿La encuentras efectiva o perturbadora?',
-          '¿Hay momentos donde el humor cede y la obra se vuelve directamente trágica? ¿Cuáles?',
-          '¿Qué dice la obra sobre las relaciones con las personas que te quieren cuando estás en un proceso de autodestrucción?',
-        ],
-        despues: [
-          'Conecta con Psicología: ¿qué es el "rock bottom" en el proceso de recuperación de adicciones? ¿Aparece en la obra?',
-          'La autobiografía en cómic tiene una tradición importante (Maus, Persépolis, Fun Home). ¿Qué añade la imagen al relato autobiográfico?',
-          'Reflexión: ¿qué nos hace más empáticos con el sufrimiento ajeno: verlo representado con gravedad o con humor?',
-        ],
-        visual: 'Azuma se dibuja a sí mismo de forma poco favorecedora y a veces animalesca. ¿Qué dice esa elección de auto-representación sobre su relación consigo mismo durante ese período?',
-      },
-    },
-  },
 
   'El bosque milenario': {
     lomloe: ['CPSAA', 'CCEC', 'STEM'],
@@ -11663,30 +11768,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Ikigami': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Ikigami es uno de los mejores mangas de ciencia ficción social del catálogo. Cada capítulo presenta a una persona diferente que recibe su ikigami (notificación de muerte inminente) y muestra qué hace con las horas que le quedan. Sin personaje central fijo: el protagonista cambia en cada historia. Usar capítulos sueltos según el tema.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué harías si supieras que tienes 24 horas de vida? ¿A quién llamarías? ¿Qué dirías?',
-          'La Ley de Prosperidad Nacional inyecta una cápsula mortal a 1 de cada 1000 ciudadanos. ¿Qué objetivo dice tener? ¿Es legítimo?',
-        ],
-        durante: [
-          'Cada capítulo tiene un protagonista diferente que recibe su ikigami. ¿Qué decisiones toman? ¿Hay un patrón?',
-          'El mensajero que entrega el ikigami también sufre. ¿Por qué incluye Furuya esa perspectiva?',
-          '¿Es la Ley de Prosperidad Nacional una forma de tiranía, o hay algún argumento a su favor?',
-        ],
-        despues: [
-          'Conecta con Filosofía: la pregunta "¿qué harías si supieras que vas a morir mañana?" es una variante del "vivir como si fuera el último día". ¿Qué dice el estoicismo sobre eso?',
-          'La obra critica un Estado que controla la vida y la muerte de sus ciudadanos. Conecta con Foucault: biopolítica y biopoder.',
-          'Redacta: ¿qué condiciones tendría que cumplir un Estado para que fuera legítimo decidir quién vive y quién muere?',
-        ],
-        visual: 'El ikigami es un sobre físico. ¿Qué carga visual tiene ese objeto mundano convertido en sentencia de muerte? ¿Cómo muestra el manga el momento en que alguien lo abre?',
-      },
-    },
-  },
 
   'La pequeña forastera': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
 
@@ -11738,7 +11819,6 @@ const LECTURA_TITULOS = {
       visual: '¿Qué efecto produce el dibujo elegante de Kamimura al mostrar situaciones muy duras?',
     }}
   },
-  'Pescadores de medianoche': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra fundacional del Gekiga. Trabajadores ordinarios del Japón de posguerra. Usar para Historia Social y el manga como documento sociológico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el Gekiga? ¿Por qué surge en los años 50?','¿Cómo vivían los trabajadores del Japón de posguerra?'],durante:['Elige un relato. ¿Qué problema social retrata?','¿Tatsumi juzga a sus personajes o solo los muestra?','¿Hay salida para los personajes?'],despues:['¿Qué transformaciones económicas vivió Japón en los 50-60?','Compara con Mizuki sobre el mismo período.'],visual:'¿Qué dice el trazo expresionista y oscuro sobre el contenido?'}}},
   'Historia de una geisha': {
     lomloe: ['CC', 'CCL', 'CCEC'],
     nota_docente: 'Tsuru es vendida de niña a una casa de geishas. La obra abarca desde los años anteriores a la guerra de Manchuria hasta la penuria de la posguerra. Trata la compraventa de menores y el sexo en el oficio: lectura previa y contraste con fuentes históricas.',
@@ -11775,7 +11855,6 @@ const LECTURA_TITULOS = {
       visual: '¿Qué diferencias ves entre el dibujo de Nagayasu y el de Otomo en Akira?',
     }}
   },
-  'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
   'Operación muerte': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Relato largo de 1973, basado en la experiencia de Mizuki en Rabaul (Nueva Bretaña). El soldado Maruyama es su trasunto. A los hombres se les ordena morir y se les prohíbe volver con vida. Muestra heridas y muertes con detalle.',
@@ -11942,7 +12021,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo usa Asano la luz y la sombra de los edificios?',
     }}
   },
-  'Mermaid Saga': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'La inmortalidad como maldición. La tradición del inmortal-maldito en la literatura universal.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tradiciones literarias tratan la inmortalidad como maldición?','¿Querrías ser inmortal? ¿A qué precio?'],durante:['¿Qué ha perdido Yuta en 500 años de inmortalidad?','¿Qué busca realmente?','¿Cómo muestra la obra que la mortalidad es lo que da valor a la vida?'],despues:['Compara con Dorian Gray (Oscar Wilde): dos inmortales con distintas formas de maldición.','¿Qué dice Takahashi sobre el amor cuando uno de los dos envejece y el otro no?'],visual:'¿Cómo representa el manga el paso del tiempo en los rostros?'}}},
   'Las penas del joven Werther : el manga': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Usar con sensibilidad por el tema del suicidio. Activar protocolos de bienestar si hay alumnado vulnerable. El "efecto Werther" es obligatorio trabajarlo antes de la lectura.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el "efecto Werther"? ¿Por qué el libro original causó suicidios en Europa?','¿Qué es el Romanticismo como movimiento cultural?'],durante:['¿Qué hace Werther diferente al héroe neoclásico anterior?','¿Cómo se relaciona el entorno natural con el estado emocional de Werther?','¿La obra presenta su suicidio como heroico o como tragedia?'],despues:['Lee el protocolo de prevención de suicidios en medios (Guía de buenas prácticas de AFESBE).','¿Qué le diría hoy un psicólogo a Werther?'],visual:'¿Cómo representa el manga la naturaleza romántica como espejo del estado interior?'}}},
   'Saint Seiya : los caballeros del Zodíaco': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Jóvenes guerreros con armaduras inspiradas en las constelaciones protegen a la reencarnación de Atenea. Usa la mitología griega con mucha libertad y muestra combates con sangre. Útil para Cultura Clásica y para trabajar valores.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la mitología griega? ¿Qué dioses reconoces?','¿Cuáles de las constelaciones de los caballeros conoces?'],durante:['¿Qué dioses y figuras mitológicas aparecen? ¿Son fieles a la mitología original?','¿Qué valores trabaja la obra sistemáticamente?','¿Por qué la amistad es la fuente del poder más alto?'],despues:['Investiga las constelaciones de los caballeros (Pegaso, Andrómeda, Dragón). ¿Qué mitos griegos les corresponden?','¿Por qué conectó Saint Seiya con audiencias tan diferentes globalmente?'],visual:'¿Cómo diseña las armaduras combinando estética griega y japonesa?'}}},
   'Tokyo revengers': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Viaje temporal y violencia juvenil. La edición digital en inglés se recomienda a partir de 17 años. Útil para CPSAA y para trabajar el bullying y los ciclos de violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Si pudieras volver al pasado para cambiar algo, qué cambiarías?','¿Qué sabes sobre las pandillas juveniles en Japón?'],durante:['¿Qué aprende Takemichi cada vez que viaja al pasado?','¿Qué dice la obra sobre las causas de la violencia en las pandillas?','¿Hay personajes que te generen empatía aunque hagan cosas malas?'],despues:['Conecta con Psicología: ¿qué factores llevan a los jóvenes a unirse a pandillas?','¿Puede alguien "elegir" no ser violento cuando creció en un entorno violento?'],visual:'¿Cómo representa el manga la tensión y el miedo sin necesariamente mostrar la violencia explícita?'}}},
@@ -11997,7 +12075,6 @@ const LECTURA_TITULOS = {
     }}
   },
   'Crónicas de la era glacial': {lomloe:['STEM','CCL','CC'],nota_docente:'Ciencia ficción: en un futuro indeterminado, la humanidad sobrevive a duras penas en una nueva glaciación. No es una obra sobre el Paleolítico. Útil para clima, recursos y supervivencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una glaciación y qué factores influyen en el clima a largo plazo?','¿Qué necesitaría una sociedad para sobrevivir en un planeta helado?'],durante:['¿Cómo se organiza el trabajo y quién controla los recursos?','¿Qué cambia en Takeru a lo largo del viaje?','¿Qué relación se plantea entre humanidad y naturaleza?'],despues:['¿Qué aspectos del mundo de la obra son científicamente plausibles?','Compara este futuro helado con los escenarios actuales de calentamiento global.'],visual:'¿Cómo contrasta el dibujo la maquinaria con los paisajes naturales?'}}},
-  'I am a hero': {lomloe:['CCL','CC','CPSAA'],nota_docente:'El zombie como metáfora social. El antihéroe inadecuado como protagonista. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué esperarías del protagonista de un manga zombie?','¿Qué dice de una sociedad que produce como héroe a alguien como Hideo?'],durante:['¿En qué situaciones Hideo demuestra que es incapaz de actuar como héroe convencional?','¿Qué hace de todas formas a pesar de sus limitaciones?','¿Qué dice la obra sobre la masculinidad y el fracaso?'],despues:['¿Qué crítica social hace el género zombie? ¿Qué dice I am a hero específicamente?','Compara con Resident Evil: ¿qué tipo de protagonistas domina cada obra?'],visual:'¿Cómo representa el manga el horror de los zombis para que sea perturbador?'}}},
   'Capitán Harlock': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Harlock, pirata espacial, defiende la Tierra de las invasoras mazonas mientras sus gobernantes ignoran la amenaza. Héroe de corte byrónico: libertad, soledad y rebelión.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es un pirata? ¿Por qué el pirata es un arquetipo de rebelde romántico?','¿Conoces otros "héroes rebeldes" en la cultura popular?'],durante:['¿Por qué Harlock defiende la Tierra si desprecia a quienes la gobiernan?','¿Qué defiende en cambio?','¿El Arcadia (su nave) es un hogar o una prisión?'],despues:['Conecta con el héroe romántico byrónico. ¿Qué tienen en común Harlock y Lord Byron?','¿Es Harlock un modelo de conducta positivo o negativo?'],visual:'¿Cómo diseña Matsumoto el Arcadia para transmitir la soledad y la grandeza?'}}},
   'Mundo salvaje': {
     lomloe: ['STEM', 'CCL', 'CC'],
@@ -12010,7 +12087,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo muestra Taniguchi el tamaño y la fuerza del animal frente a la figura humana?',
     }}
   },
-  'Gantz': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Dispositivo filosófico sobre la identidad personal y la autonomía. Para bachillerato con madurez. Contiene violencia y desnudez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué te hace "tú mismo"? ¿Tu cuerpo, tus recuerdos, tu conciencia?','Si murieras y alguien te hiciera una copia perfecta, ¿sería esa copia "tú"?'],durante:['¿Cómo reaccionan los protagonistas al descubrir que están muertos y copiados?','¿La esfera de Gantz tiene alguna explicación o permanece como misterio?','¿Qué dice la obra sobre la autonomía: ¿pueden elegir no participar?'],despues:['Conecta con Locke y la identidad como continuidad de conciencia.','¿Qué implicaciones tendría la teletransportación para la identidad personal?'],visual:'¿Cómo representa el manga la transición entre la muerte y la resurrección?'}}},
 
   // ── Filosofia batch ────────────────────────────────────────────
 
@@ -12026,7 +12102,6 @@ const LECTURA_TITULOS = {
     }}
   },
   'La tragedia de P': {lomloe:['CCL','CCEC'],nota_docente:'Antología de relatos cortos, entre la comedia y lo cotidiano. En el que da título al libro, una familia esconde un pingüino en un edificio donde no se admiten mascotas. No es un thriller. Útil para el relato breve y la vida urbana japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace que una situación cotidiana resulte cómica?','¿Qué normas de convivencia hay en tu edificio?'],durante:['¿Qué problema desencadena cada relato?','¿Cómo se comportan los vecinos?','¿Qué cambia al final?'],despues:['Elige un relato y resume su estructura en tres frases.','Escribe el argumento de un relato breve a partir de una norma de convivencia.'],visual:'¿Qué gestos y pausas utiliza Takahashi para crear humor?'}}},
-  'MW': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Uno de los mangas más oscuros de Tezuka. El mal como consecuencia de la violencia sufrida. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede una persona ser "irremediablemente mala"? ¿O el mal siempre tiene causas?','¿Conoces el historial de armas químicas en el siglo XX?'],durante:['¿Hay algún momento en que sientes empatía por Michio a pesar de sus actos?','¿El arma química que lo corrompió lo convierte en víctima además de villano?','¿Hay personajes que podrían haberle salvado?'],despues:['Conecta con el debate sobre el determinismo: ¿tiene Michio responsabilidad moral?','¿Qué Convención Internacional prohíbe las armas químicas?'],visual:'¿Cómo diferencia el manga visualmente el "antes" y el "después" del contagio?'}}},
   'El precio de mi vida': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
     nota_docente: 'Shōichi Taguchi adapta una novela de Sugaru Miaki. Kusunoki, de veinte años y sin dinero, vende los años que le quedan y conserva solo tres meses, vigilado por Miyagi. Trata la desesperanza y la muerte próxima: lectura previa y coordinación con orientación si hay alumnado vulnerable.',
@@ -12038,7 +12113,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo muestra el dibujo que solo Kusunoki ve a Miyagi?',
     }}
   },
-  'Neo Fausto': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'El último manga de Tezuka, inacabado. El fragmento como forma artística.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes del Fausto de Goethe?','¿Cambia algo leer una obra sabiendo que está inacabada?'],durante:['¿En qué se diferencia la reinterpretación de Tezuka del Fausto original?','¿Qué elementos propios de Tezuka identificas?','¿Hay indicios de hacia dónde iba a ir la historia?'],despues:['¿Puede una obra inacabada ser valiosa? ¿Qué otras obras importantes quedaron sin terminar?','¿Qué significa que el último proyecto de Tezuka fuera sobre el pacto con el diablo?'],visual:'¿Cómo se nota que es una obra temprana en proceso frente a obras acabadas de Tezuka?'}}},
 
   // ── Lenguas batch ─────────────────────────────────────────────
 
@@ -12046,7 +12120,6 @@ const LECTURA_TITULOS = {
   'Ilíada y Odisea : el manga': {lomloe:['CCL','CC','CCEC'],nota_docente:'Versión muy condensada de las dos epopeyas, del estudio Variety Art Works. Según reseñas de lectores, omite episodios de la Odisea como los de Circe y las sirenas: cotejar qué falta es una buena actividad. Útil para Cultura Clásica y Literatura Universal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué diferencia hay entre la Ilíada y la Odisea?','¿Qué personajes conoces de la guerra de Troya?'],durante:['¿Cómo trata el manga la violencia de la Ilíada?','¿Qué aventuras de la Odisea aparecen y cuáles faltan?','¿Cómo representa a los dioses interviniendo en los asuntos humanos?'],despues:['¿Existió realmente Troya? ¿Qué dice la arqueología?','Conecta con Historia: ¿qué período histórico reflejan los poemas homéricos?'],visual:'¿Cómo diseña el manga la estética griega antigua (vestuario, arquitectura, armas)?'}}},
   'Don Quijote de la Mancha : el manga': {lomloe:['CCL','CCEC'],nota_docente:'Adaptación muy condensada del estudio japonés Variety Art Works. La investigación ha analizado cómo acerca la novela a las convenciones del manga (Monzó, Dialnet). Usar el manga primero, luego fragmentos del original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Don Quijote? ¿Por qué es tan famoso?','¿Qué es una novela de caballerías? ¿Por qué Cervantes las parodia?'],durante:['¿En qué situaciones Don Quijote confunde la realidad con la ficción?','¿Sancho Panza es solo un personaje cómico?','¿Hay momentos en que Don Quijote tiene razón y los demás están equivocados?'],despues:['Lee el primer capítulo del texto original. ¿Qué pierde el manga del lenguaje de Cervantes?','¿Por qué el Quijote es "la primera novela moderna"?'],visual:'¿Cómo representa el manga la diferencia entre lo que ve Don Quijote y la realidad?'}}},
   'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre justicia retributiva vs. restaurativa.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
-  'Historias de Edgar Allan Poe': {lomloe:['CCL','CCEC'],nota_docente:'Poe como inventor del cuento de terror moderno. Útil para Literatura Comparada y narratología.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuáles son los recursos del cuento de terror clásico?','¿Qué dice Poe sobre el cuento como género en su teoría del "único efecto"?'],durante:['Elige un relato. ¿Cuál es el "único efecto" al que apunta todo?','¿El narrador es fiable? ¿Cómo lo determinas?','¿Qué recurso genera más miedo: el monstruo visible o la insinuación?'],despues:['Conecta con el cuento de Borges o Cortázar: ¿qué heredan de Poe?','Escribe el primer párrafo de un cuento de terror usando el mismo tipo de narrador que Poe.'],visual:'¿Cómo adapta el manga la atmósfera opresiva de Poe a imágenes?'}}},
   'Grandes esperanzas': {lomloe:['CCL','CC'],nota_docente:'Dickens y el snobismo de clase. La movilidad social como ilusión que corrompe. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el snobismo? ¿Conoces algún caso real o ficticio?','¿Es posible la movilidad social sin cambiar de valores?'],durante:['¿Cuándo empieza Pip a avergonzarse de Joe? ¿Qué lo provoca?','¿Miss Havisham y Estella son víctimas o agentes del daño que causan?','¿Cuál es la "gran expectativa" de Pip y qué resulta ser realmente?'],despues:['Conecta con Historia: ¿cómo era la movilidad social en la Inglaterra victoriana?','¿Qué crítica hace Dickens al "gentleman ideal"?'],visual:'¿Cómo representa el manga el contraste entre la pobreza rural de Pip y la riqueza urbana de Londres?'}}},
   'Las aventuras de Tom Sawyer': {lomloe:['CCL','CC'],nota_docente:'Twain y la América pre-Civil War desde la perspectiva infantil. Puerta de entrada a Huckleberry Finn.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabe Tom sobre la esclavitud que le rodea? ¿Cómo reacciona ante ella?','¿Cuándo se situaría históricamente la novela?'],durante:['¿Qué aventuras de Tom tienen consecuencias reales?','¿Huck Finn es más libre que Tom? ¿Por qué?','¿Hay adultos en la obra que sirvan de modelo positivo?'],despues:['¿En qué se diferencia Tom Sawyer de Huckleberry Finn?','Conecta con la América del s.XIX: ¿qué era la vida en el Mississippi?'],visual:'¿Cómo representa el manga el río Mississippi como espacio narrativo?'}}},
   'Romeo y Julieta.': {lomloe:['CCL','CCEC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Julien Choy. Usar antes del texto original. Trata el suicidio de los protagonistas: requiere mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Romeo y Julieta? ¿Es solo una historia de amor?','¿Por qué los Montesco y los Capuleto se odian?'],durante:['¿Qué impide a los protagonistas pedir ayuda a sus familias?','¿La tragedia era evitable? ¿Qué hubiera cambiado el final?','¿Hay personajes que intentan detener el conflicto?'],despues:['Lee el balcón (Acto II, Escena 2) en el texto original. ¿Qué pierde el manga del verso shakespeariano?','¿Por qué esta historia sigue siendo universal 400 años después?'],visual:'¿Cómo adapta el manga el formato teatral original?'}}},
@@ -12278,31 +12351,9 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Ikigami : Comunicado de muerte': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Ikigami es el mejor manga del catálogo para trabajar la bioética y la pregunta filosófica sobre el valor de la vida. Cada capítulo es autónomo y puede usarse por separado. Los protagonistas cambian en cada historia, lo que permite trabajar múltiples perspectivas.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Cambia saber que vas a morir la forma en que vives? ¿Debería cambiarla?', '¿Tiene el Estado derecho a decidir cuándo muere un ciudadano si el propósito es "el bien común"?'],
-      durante: ['¿Qué hace cada protagonista con las 24 horas que le quedan? ¿Hay un patrón?', '¿El funcionario que entrega el ikigami es culpable? ¿Tiene responsabilidad moral?', '¿Es la Ley de Prosperidad Nacional una forma de tiranía o tiene algún argumento filosófico defendible?'],
-      despues: ['Conecta con Biopolítica (Foucault): ¿cómo gestiona el Estado la vida y la muerte en democracias reales? ¿Hay ejemplos actuales?', 'Conecta con el estoicismo: "practica la muerte" (melete thanatou) como forma de vivir mejor. ¿Qué tiene en común con la lección de Ikigami?', 'Redacta: ¿qué dirías si supieras que tienes 24 horas? ¿A quién? ¿Qué cambiarías?'],
-      visual: '¿Cómo muestra el manga el momento en que alguien abre el sobre del ikigami? ¿Qué técnicas visuales usa para ese instante de revelación?',
-    }}
-  },
 
   // ── Fichas emocional + visual + historia + ciencia + genero (40) ──
 
-  'Paseos de un gourmet solitario': {
-    lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Continuación directa de El gourmet solitario. Usar exactamente igual: escritura descriptiva, atención plena, contemplación de la gastronomía como práctica cultural. Ideal para trabajar la descripción sensorial en Lengua.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué diferencia hay entre comer en Tokio y comer en Osaka? ¿Puede la geografía cambiar la experiencia gastronómica?', '¿Hay algún restaurante, comida o lugar que identifiques con tu infancia o con un momento especial?'],
-      durante: ['¿Cómo adapta Gorō su mirada cuando come fuera de Tokio? ¿Qué le sorprende? ¿Qué le resulta familiar?', '¿La soledad de Gorō es la misma en todas partes o cambia según el lugar?', '¿Hay alguna escena donde el espacio del restaurante sea más importante que la comida?'],
-      despues: ['Escribe una crónica gastronómica de 200 palabras sobre un plato o restaurante que conozcas, usando la misma técnica de Taniguchi: atención al espacio, al olor, a la textura, al contexto.', 'Conecta con la geografía cultural: ¿qué dice la gastronomía de una región sobre su historia, su clima, su posición económica?', 'Reflexión: ¿hay algo que hagas habitualmente y que podrías hacer con mucha más atención de lo que haces ahora?'],
-      visual: 'Compara una página de comida en Tokio con una en Osaka o en el campo. ¿Cambia el estilo visual de Taniguchi? ¿Cómo?',
-    }}
-  },
 
 
   'Regreso al mar.': {
@@ -12317,17 +12368,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'La cantina de medianoche : Tokyo stories': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Formato perfecto para clase: cada capítulo es una historia completa. Usar para el análisis del cuento marco como estructura, para la escritura creativa y para la reflexión sobre qué une a personas muy distintas en una ciudad.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Hay algún lugar en tu ciudad o barrio donde personas muy distintas se encuentren? ¿Qué tienen en común?', '¿Qué comen las personas que no pueden dormir a las 2 de la mañana en Tokio? ¿Y en tu ciudad?'],
-      durante: ['¿Qué tienen en común los clientes de la cantina? ¿Qué los lleva allí a esa hora?', '¿El cocinero es un personaje o es más bien un espacio narrativo — el que permite que otras historias se cuenten?', 'Elige una historia de la antología. ¿Cuál es su "único efecto" (Poe) al que apunta?'],
-      despues: ['Escribe un relato breve que tenga lugar en un espacio nocturno donde personas distintas se encuentran. ¿Qué las une?', 'Conecta con la literatura de la ciudad nocturna: ¿conoces otras obras que usen la noche y los espacios nocturnos como escenario?', 'Reflexión: ¿a qué hora del día o de la noche serías más auténtico en una conversación con un desconocido?'],
-      visual: 'La cantina tiene siempre el mismo aspecto visual. ¿Por qué esa consistencia? ¿Qué comunica la familiaridad del espacio al lector?',
-    }}
-  },
 
   'Romeo y Julieta': {
     lomloe: ['CCL', 'CCEC'],
@@ -12439,17 +12479,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Fragmentos del Mal': {
-    lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Antología de Junji Ito: usar para el análisis del relato de horror como género. Cada historia es autónoma. Advertir del contenido perturbador: seleccionar los relatos más apropiados para el nivel.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué tipo de horror te parece más efectivo: el que muestra explícitamente el monstruo o el que lo sugiere?', '¿Cuáles son las diferencias entre el horror y el suspense? ¿Necesitas ver el monstruo para tener miedo?'],
-      durante: ['Elige un relato de la antología. ¿Qué es lo que genera horror? ¿El monstruo, la situación, lo que no se muestra?', '¿Cómo construye Ito la tensión antes de la revelación? ¿Qué recursos usa?', '¿Hay un tema recurrente que conecte los diferentes relatos?'],
-      despues: ['Conecta con Lovecraft: ¿qué tipo de horror comparten Ito y Lovecraft? ¿En qué se diferencian?', 'Analiza la estructura del relato de horror: ¿hay una estructura narrativa identificable (situación normal → perturbación → horror → resolución/no resolución)?', 'Escribe la primera página de un relato de horror que use un objeto cotidiano como elemento perturbador.'],
-      visual: 'Ito tiene un trazo muy reconocible. Analiza una página: ¿cómo crea atmósfera antes de mostrar nada explícitamente terrible?',
-    }}
-  },
 
   'Las Montañas de la Locura': {
     lomloe: ['CCL', 'CCEC'],
@@ -12464,17 +12493,6 @@ const LECTURA_TITULOS = {
   },
 
 
-  'Tombs': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Ito explora el espacio funerario como metáfora y como escenario del horror. Usar para el análisis del género de horror y para reflexionar sobre cómo las culturas gestionan la muerte.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Cómo gestiona tu familia o tu cultura la muerte y los rituales funerarios? ¿Qué sentido tienen esos rituales?', '¿Los cementerios te dan miedo? ¿Por qué crees que son un escenario recurrente del horror?'],
-      durante: ['¿Qué tiene la tumba como objeto que la convierte en fuente de horror en los relatos?', '¿Hay algo en los relatos que haga visible el miedo específicamente japonés a los muertos?', '¿Cómo usa Ito el ritual funerario para crear inquietud?'],
-      despues: ['Conecta con la Antropología: ¿qué función tienen los rituales funerarios en distintas culturas? ¿Qué pasa en las culturas donde no se cumplen esos rituales?', 'Compara el horror de los muertos en Ito con el de una cultura occidental (Poe, El cuervo negro). ¿Qué diferencias hay?', 'Reflexión: ¿qué rituales funerarios te parecen más significativos? ¿Por qué?'],
-      visual: '¿Cómo representa Ito la tumba visualmente? ¿Qué rasgos la hacen amenazante desde la primera página?',
-    }}
-  },
 
   'Arte': {lomloe:['CCEC','CC','CPSAA'],nota_docente:'Relato de aprendizaje situado en la Florencia de comienzos del siglo XVI: Arte, joven de familia aristocrática, quiere ser pintora en un oficio reservado a los hombres. Útil para el Renacimiento, el funcionamiento de los talleres y la historia de las mujeres artistas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué era un taller de pintura en el Renacimiento y quién podía entrar en él?','¿A cuántas pintoras de los siglos XV a XVII puedes nombrar?'],durante:['¿Qué obstáculos encuentra Arte por ser mujer y cuáles por su origen social?','¿Qué aprende del oficio, además de pintar?','¿Qué detalles de la ciudad y del vestuario sitúan la acción?'],despues:['Investiga a una pintora real, como Sofonisba Anguissola o Artemisia Gentileschi, y compárala con el personaje.','¿Qué hay de histórico y qué de ficción en la obra?'],visual:'¿Cómo muestra el dibujo los materiales y las técnicas de la pintura renacentista?'}}},
 
@@ -12704,17 +12722,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Hanzô : el camino del asesino.': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Koike y el camino del ninja histórico. Usar para el análisis del período Edo y la figura del shinobi real frente al ninja del imaginario popular. Conectar con Vagabond y Lobo solitario para una visión compleja del Japón feudal.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué diferencias hay entre el ninja del imaginario popular (traje negro, shurikens) y el shinobi histórico?', '¿Qué función tenían los ninjas en la estructura política del shogunato Tokugawa?'],
-      durante: ['¿Cómo retrata Koike el entrenamiento del ninja? ¿Qué aspectos históricos documenta?', '¿El protagonista tiene un código ético? ¿En qué se diferencia del bushido samurái?', '¿Qué dice la obra sobre la lealtad y el precio de servirla?'],
-      despues: ['Investiga la escuela Iga-ryū de ninjutsu: ¿existió? ¿Qué técnicas desarrolló?', 'Compara la figura del shinobi con la del espía moderno. ¿Qué función política tienen en común?', 'Reflexión: ¿hay diferencia moral entre matar como samurái (en combate honorable) y matar como ninja (en secreto, por encargo)?'],
-      visual: 'Koike trabaja el movimiento del ninja en espacios oscuros. ¿Qué recursos visuales usa para representar el sigilo y la velocidad?',
-    }}
-  },
 
   'Usagi Yojimbo: saga': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -12955,17 +12962,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Death Note Edición integral': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'La edición integral de Death Note. Mismo tratamiento pedagógico que la edición estándar. Esta ficha cubre la variante de título.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puedes hacer el bien de forma que sea también un crimen? ¿Cuándo?', '¿El fin justifica los medios? ¿Siempre? ¿Nunca?'],
-      durante: ['¿En qué momento Light deja de actuar por el bien común y empieza a actuar por el poder?', '¿L es un héroe? ¿Tiene un código ético claro?', '¿La obra te hace simpatizar con Light en algún momento? ¿Cuándo y por qué?'],
-      despues: ['Conecta con el utilitarismo de Bentham: ¿justificaría esa filosofía el método de Light?', 'Conecta con el imperativo categórico de Kant: ¿qué diría sobre matar incluso culpables?', 'Debate: ¿sería justificable un sistema como el Death Note si solo matara a personas condenadas por crímenes probados?'],
-      visual: '¿Cómo muestra el manga la transformación de Light de estudiante brillante a "Dios del nuevo mundo"? ¿Hay cambios visuales en el personaje?',
-    }}
-  },
 
   'Grand dolls': {
     lomloe: ['CCL', 'CPSAA', 'CC'],
@@ -13762,6 +13758,270 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'La barca de los cinco colores': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué une a los cinco protagonistas?',
+        opciones:['Forman una familia que ellos han elegido', 'Son hermanos a los que separó la guerra', 'Pertenecen a un mismo grupo de soldados', 'Heredaron juntos una compañía naviera'],
+        respuesta:0,
+        explicacion:'Trabajan en espectáculos ambulantes. Fuera los señalan; en la barca encuentran respeto y compañía.' },
+      { tipo:'curriculo', p:'¿Qué es un kudan en la tradición japonesa?',
+        opciones:['Un ser fantástico que anuncia el futuro', 'Un barco sagrado de los antiguos pescadores', 'Un instrumento usado en el teatro', 'Un monje que recorre las aldeas'],
+        respuesta:0,
+        explicacion:'Suele describirse como un ternero con rostro humano. En la obra, su profecía se une al temor por la guerra.' }
+    ]}
+  },
+  'Neo Fausto': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde y cuándo empieza Neo Fausto?',
+        opciones:['En el Tokio de las protestas de 1970', 'En la Alemania del siglo XVI', 'En una estación espacial del futuro', 'En el Kioto del período Heian'],
+        respuesta:0,
+        explicacion:'Ichinoseki es un profesor universitario. Alrededor de su laboratorio, los estudiantes se enfrentan a las autoridades.' },
+      { tipo:'reflexion', p:'La obra quedó interrumpida por la muerte de Tezuka. ¿Cómo influye eso en la lectura?',
+        opciones:['Invita a imaginar varios finales', 'Hace pensar en la vida del autor', 'Deja sin resolver la pregunta central', 'Permite observar cómo trabajaba'],
+        respuesta:null,
+        explicacion:'Todas las respuestas son compatibles. Elige una y explica qué detalle de la obra te lleva a ella.' }
+    ]}
+  },
+  'Pescadores de medianoche': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quiénes protagonizan estos relatos?',
+        opciones:['Jóvenes frustrados en la gran ciudad', 'Marineros que pescan de noche en alta mar', 'Soldados que regresan del frente', 'Niños de una aldea de montaña'],
+        respuesta:0,
+        explicacion:'El título es una metáfora: deambulan de noche por la ciudad en busca de una oportunidad que no llega.' },
+      { tipo:'curriculo', p:'¿Qué contraste histórico muestra la obra?',
+        opciones:['La prosperidad del país y la vida precaria', 'La llegada del budismo y del cristianismo', 'El final de los samuráis y el ferrocarril', 'La derrota militar y la bomba atómica'],
+        respuesta:0,
+        explicacion:'Japón crecía con rapidez a comienzos de los años setenta. Tatsumi mira a quienes hicieron posible ese crecimiento y recibieron poco a cambio.' }
+    ]}
+  },
+  'Lady Snowblood': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Para qué fue concebida Yuki?',
+        opciones:['Para cumplir la venganza de su madre', 'Para heredar el negocio de su padre', 'Para casarse con un noble de Tokio', 'Para dirigir una escuela de esgrima'],
+        respuesta:0,
+        explicacion:'Su madre, condenada de por vida, no podía terminar la venganza. Yuki carga desde que nace con un fin que no ha elegido.' },
+      { tipo:'curriculo', p:'¿Qué pregunta plantea el tipo de revista en que se publicó?',
+        opciones:['Para qué lector se dibuja a la protagonista', 'Cuántas páginas tenía cada capítulo', 'Qué tinta se usaba en los años setenta', 'Por qué el manga se lee de derecha a izquierda'],
+        respuesta:0,
+        explicacion:'Apareció en una publicación para hombres adultos. El público previsto ayuda a explicar cómo se muestran el cuerpo y la violencia.' }
+    ]}
+  },
+  'Historias de Edgar Allan Poe': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cuál de estas obras de Poe es un poema?',
+        opciones:['El cuervo', 'El corazón delator', 'El barril de amontillado', 'La casa Usher'],
+        respuesta:0,
+        explicacion:'Se publicó en 1845. Las demás son cuentos, aunque todas buscan producir una emoción intensa.' },
+      { tipo:'curriculo', p:'¿Qué pretendía Poe con la «unidad de efecto»?',
+        opciones:['Que cada detalle contribuya a una impresión', 'Que haya un narrador en cada capítulo', 'Que el relato contenga una enseñanza moral', 'Que el lector pueda elegir el desenlace'],
+        respuesta:0,
+        explicacion:'Para Poe, un cuento debía leerse de una vez y no contener nada superfluo. Explicó su método en La filosofía de la composición.' }
+    ]}
+  },
+  'Historias cortas de Naoki Urasawa': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿De qué época son la mayoría de estas historias?',
+        opciones:['De los comienzos del autor', 'De después de terminar Monster', 'De su infancia en la escuela', 'De su etapa como profesor'],
+        respuesta:0,
+        explicacion:'Son anteriores a su primera serie larga, Pineapple Army. Permiten ver qué probaba antes de encontrar su estilo.' },
+      { tipo:'curriculo', p:'¿Qué tono predomina en el libro?',
+        opciones:['Ligero y con frecuencia humorístico', 'Solemne, como el de una gran tragedia', 'Didáctico, como el de un manual', 'Poético y casi sin personajes'],
+        respuesta:0,
+        explicacion:'Hay también policías y ciencia ficción. Quien espere un suspense como el de Monster encontrará algo bastante distinto.' }
+    ]}
+  },
+  'Mermaid Saga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué busca Yuta?',
+        opciones:['Volver a ser una persona mortal', 'Encontrar un tesoro en el fondo del mar', 'Casarse con una sirena de sangre real', 'Convertirse en el jefe de su aldea'],
+        respuesta:0,
+        explicacion:'Ha visto morir a quienes quería. Espera que otra sirena pueda devolverle la capacidad de envejecer.' },
+      { tipo:'curriculo', p:'¿Qué hay en común con el mito griego de Titono?',
+        opciones:['La inmortalidad resulta ser una carga', 'La sirena canta para hundir los barcos', 'El héroe vence a un monstruo marino', 'Los dioses castigan a toda una ciudad'],
+        respuesta:0,
+        explicacion:'Titono recibió la vida eterna, pero no la juventud. Las dos historias advierten de que vivir siempre no equivale a vivir bien.' }
+    ]}
+  },
+  'Fragmentos del Mal': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cómo es el relato Una separación lenta?',
+        opciones:['Una historia de fantasmas y de duelo', 'Una persecución entre bandas rivales', 'Una comedia sobre un viaje escolar', 'Una crónica de un juicio famoso'],
+        respuesta:0,
+        explicacion:'Una familia puede alargar la presencia de sus muertos para despedirse poco a poco. Es un relato más melancólico que los demás.' },
+      { tipo:'curriculo', p:'¿Qué diferencia un libro de relatos de una novela?',
+        opciones:['Que cada historia plantea y cierra su conflicto', 'Que todos los personajes tienen el mismo nombre', 'Que solo puede tratar de hechos reales', 'Que siempre ha de leerse en orden'],
+        respuesta:0,
+        explicacion:'Los ocho relatos son independientes. Eso permite elegir uno, analizarlo completo y compararlo con otro.' }
+    ]}
+  },
+  'Diario de una desaparición': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué cuenta Hideo Azuma en esta obra?',
+        opciones:['Etapas difíciles de su propia vida', 'La biografía de un vagabundo famoso', 'Un viaje de vacaciones por la costa', 'La investigación de un secuestro'],
+        respuesta:0,
+        explicacion:'Relata dos huidas, el trabajo como obrero y el tratamiento de su dependencia del alcohol. Es una selección: él mismo avisa de que ha buscado un tono positivo.' },
+      { tipo:'curriculo', p:'¿Qué hay que tener presente al leer una autobiografía?',
+        opciones:['Que el autor elige qué cuenta y cómo', 'Que todo lo narrado es siempre inventado', 'Que debe escribirla un historiador', 'Que nunca puede incluir el humor'],
+        respuesta:0,
+        explicacion:'Azuma reduce el realismo a propósito. Lo que omite o suaviza también forma parte de su manera de contarse.' }
+    ]}
+  },
+  'Tombs': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué ocurre en el pueblo del relato que da título al libro?',
+        opciones:['Hay una lápida donde murió cada persona', 'Los relojes se detienen siempre a medianoche', 'Nadie recuerda el nombre de sus vecinos', 'Las casas cambian de sitio por la noche'],
+        respuesta:0,
+        explicacion:'La norma parece respetuosa, pero transforma el pueblo entero. El conflicto nace cuando alguien quiere ocultar una muerte.' },
+      { tipo:'curriculo', p:'¿Cómo está organizado el libro?',
+        opciones:['En nueve relatos independientes', 'En una novela con un solo caso', 'En cartas entre dos hermanos', 'En un diario ordenado por fechas'],
+        respuesta:0,
+        explicacion:'Solo el primero gira en torno a las tumbas. Cada relato tiene personajes y conflicto propios.' }
+    ]}
+  },
+  'MW': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué comparten Yuki y Garai?',
+        opciones:['Sobrevivieron a una fuga de gas tóxico', 'Trabajaron juntos en una comisaría local', 'Heredaron el banco de su familia', 'Estudiaron medicina en el extranjero'],
+        respuesta:0,
+        explicacion:'Tomaron caminos opuestos: uno se hizo criminal y el otro sacerdote. El secreto de lo ocurrido los mantiene unidos.' },
+      { tipo:'curriculo', p:'¿Qué tratado internacional prohíbe hoy las armas químicas?',
+        opciones:['La Convención de 1993', 'El Tratado de Versalles', 'La Carta de Atenas de 1933', 'El Tratado de Tordesillas'],
+        respuesta:0,
+        explicacion:'La Convención prohíbe desarrollarlas, producirlas, almacenarlas y emplearlas. Se firmó en 1993 y entró en vigor en 1997.' }
+    ]}
+  },
+  'Plinivs': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién acompaña a Plinio y anota sus palabras?',
+        opciones:['Eucles, su escribano', 'Séneca, viejo maestro', 'Galeno, su médico', 'Livia, su hermana'],
+        respuesta:0,
+        explicacion:'Se conocen en Sicilia, durante una erupción del Etna. Eucles es un personaje de la ficción que hace de mirada del lector.' },
+      { tipo:'curriculo', p:'¿Cómo hay que leer la Historia natural de Plinio?',
+        opciones:['Como una ciencia ya superada y sin interés', 'Como un manual vigente de biología', 'Como un testimonio del saber de su tiempo', 'Como una novela de aventuras romana'],
+        respuesta:2,
+        explicacion:'Reúne observaciones valiosas, noticias de otros autores y creencias erróneas. Informa tanto sobre la naturaleza como sobre la mentalidad romana.' }
+    ]}
+  },
+  'Paseos de un gourmet solitario': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué lugar fuera de Japón visita Goro en este libro?',
+        opciones:['París', 'Lisboa', 'Nueva York', 'Seúl'],
+        respuesta:0,
+        explicacion:'El resto de los episodios transcurre en Tokio y en otras zonas de Japón. En París prueba también platos de otras cocinas.' },
+      { tipo:'curriculo', p:'¿Quién escribió el guion de la obra?',
+        opciones:['Masayuki Kusumi', 'Natsuo Sekikawa', 'Hiromi Kawakami', 'Baku Yumemakura'],
+        respuesta:0,
+        explicacion:'Taniguchi es el dibujante. Distinguir guion y dibujo ayuda a valorar el trabajo de cada autor.' }
+    ]}
+  },
+  'La cantina de medianoche : Tokyo stories': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué se puede comer en la cantina?',
+        opciones:['Lo que pida el cliente, si hay ingredientes', 'Solo los platos de una carta muy extensa', 'Un menú secreto que cambia cada semana', 'Únicamente comida preparada en otro local'],
+        respuesta:0,
+        explicacion:'La carta ofrece una sola sopa. Lo demás depende de la petición y de la despensa, y cada plato abre una historia.' },
+      { tipo:'curriculo', p:'¿Qué une los relatos de la obra?',
+        opciones:['Un mismo lugar por el que pasan muchas vidas', 'Un crimen que se resuelve en el último tomo', 'Un viaje por las provincias del norte', 'Un concurso de cocina entre dos rivales'],
+        respuesta:0,
+        explicacion:'El local funciona como marco. Es un recurso antiguo: también El conde Lucanor o el Decamerón reúnen relatos dentro de una situación común.' }
+    ]}
+  },
+  'Death Note Edición integral': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué quiere conseguir Light con el cuaderno?',
+        opciones:['Vengar la muerte de sus padres', 'Un mundo sin delincuentes según su ley', 'Ganar mucho dinero con apuestas ilegales', 'Demostrar que los dioses no existen'],
+        respuesta:1,
+        explicacion:'Empieza por criminales y acaba matando a quien lo investiga. Su idea de justicia elimina el juicio, la defensa y el error.' },
+      { tipo:'curriculo', p:'¿Qué objeción haría Kant a Light?',
+        opciones:['Que usa a las personas como simples medios', 'Que no calcula bien el número de víctimas', 'Que debería repartir el cuaderno con otros', 'Que actúa sin el permiso de su familia'],
+        respuesta:0,
+        explicacion:'Para Kant, toda persona tiene dignidad y no puede ser un mero instrumento. El cálculo de consecuencias es propio del utilitarismo.' }
+    ]}
+  },
+  'Death Note': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué quiere conseguir Light con el cuaderno?',
+        opciones:['Vengar la muerte de sus padres', 'Un mundo sin delincuentes según su ley', 'Ganar mucho dinero con apuestas ilegales', 'Demostrar que los dioses no existen'],
+        respuesta:1,
+        explicacion:'Empieza por criminales y acaba matando a quien lo investiga. Su idea de justicia elimina el juicio, la defensa y el error.' },
+      { tipo:'curriculo', p:'¿Qué objeción haría Kant a Light?',
+        opciones:['Que usa a las personas como simples medios', 'Que no calcula bien el número de víctimas', 'Que debería repartir el cuaderno con otros', 'Que actúa sin el permiso de su familia'],
+        respuesta:0,
+        explicacion:'Para Kant, toda persona tiene dignidad y no puede ser un mero instrumento. El cálculo de consecuencias es propio del utilitarismo.' }
+    ]}
+  },
+  'Golden Kamuy': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué buscan Sugimoto y Asirpa?',
+        opciones:['Un oro que fue robado a los ainu', 'Un barco ruso hundido en la costa', 'Una planta que cura la tuberculosis', 'Un mapa del palacio de Tokio'],
+        respuesta:0,
+        explicacion:'Él quiere ayudar a la viuda de un compañero; ella, saber qué pasó con su padre. El mapa del oro está repartido en los tatuajes de unos presos.' },
+      { tipo:'curriculo', p:'¿Qué limitación se ha señalado en la obra?',
+        opciones:['Que presenta a los ainu como un pueblo extinguido', 'Que apenas trata las injusticias que sufrieron', 'Que confunde Hokkaidō con otra isla de Japón', 'Que no contó con ningún asesor lingüístico'],
+        respuesta:1,
+        explicacion:'Un estudio de Zsófia Keller (2025) reconoce que rompe con el tópico del pueblo desaparecido, pero considera superficial su visión de la historia ainu.' }
+    ]}
+  },
+  'Hanzô : el camino del asesino.': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A quién protege Hattori Hanzō?',
+        opciones:['A Ieyasu Tokugawa, futuro sogún', 'Al emperador de la China en el exilio', 'A un comerciante portugués de Nagasaki', 'A los monjes de un templo de Nara'],
+        respuesta:0,
+        explicacion:'Ambos existieron. La obra imagina su relación desde la juventud y la sigue mientras Ieyasu gana poder.' },
+      { tipo:'curriculo', p:'¿En qué momento histórico se sitúa la obra?',
+        opciones:['En las guerras previas al período Edo', 'En la modernización de la era Meiji', 'En la ocupación posterior a 1945', 'En la corte del período Heian'],
+        respuesta:0,
+        explicacion:'Ieyasu fue nombrado sogún en 1603, inicio habitual del período Edo. La obra cuenta los conflictos anteriores del siglo XVI.' }
+    ]}
+  },
+  'Ikigami : Comunicado de muerte': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué consiste el trabajo de Fujimoto?',
+        opciones:['En entregar avisos de muerte a jóvenes', 'En investigar delitos contra el Estado', 'En vacunar a los niños de las escuelas', 'En redactar las leyes del Gobierno'],
+        respuesta:0,
+        explicacion:'Quien recibe el ikigami sabe que morirá en 24 horas. Fujimoto cumple su tarea, pero cada entrega le crea más dudas.' },
+      { tipo:'curriculo', p:'¿Qué principio incumple la ley de la obra?',
+        opciones:['Que toda persona tiene derecho a la vida', 'Que los impuestos han de ser progresivos', 'Que las lenguas oficiales deben enseñarse', 'Que el voto tiene que ser siempre secreto'],
+        respuesta:0,
+        explicacion:'El Estado usa a unas personas como medio para influir en las demás. La Declaración Universal de Derechos Humanos reconoce el derecho a la vida en su artículo 3.' }
+    ]}
+  },
+  'Ikigami': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué consiste el trabajo de Fujimoto?',
+        opciones:['En entregar avisos de muerte a jóvenes', 'En investigar delitos contra el Estado', 'En vacunar a los niños de las escuelas', 'En redactar las leyes del Gobierno'],
+        respuesta:0,
+        explicacion:'Quien recibe el ikigami sabe que morirá en 24 horas. Fujimoto cumple su tarea, pero cada entrega le crea más dudas.' },
+      { tipo:'curriculo', p:'¿Qué principio incumple la ley de la obra?',
+        opciones:['Que toda persona tiene derecho a la vida', 'Que los impuestos han de ser progresivos', 'Que las lenguas oficiales deben enseñarse', 'Que el voto tiene que ser siempre secreto'],
+        respuesta:0,
+        explicacion:'El Estado usa a unas personas como medio para influir en las demás. La Declaración Universal de Derechos Humanos reconoce el derecho a la vida en su artículo 3.' }
+    ]}
+  },
+  'I am a hero': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién es Hideo Suzuki?',
+        opciones:['Un ayudante de dibujo con una carrera frustrada', 'Un soldado de élite que dirige la evacuación', 'Un científico que busca la cura en su laboratorio', 'Un político que quiere cerrar las fronteras'],
+        respuesta:0,
+        explicacion:'Su serie fue cancelada y volvió a trabajar para otros autores. No tiene madera de héroe, y ahí está buena parte de la ironía del título.' },
+      { tipo:'curriculo', p:'¿Qué efecto tiene que Hideo sufra alucinaciones?',
+        opciones:['Convierte la obra en un relato para niños', 'Demuestra que la epidemia no existe', 'Hace dudar al lector de lo que está viendo', 'Permite conocer el futuro de los personajes'],
+        respuesta:2,
+        explicacion:'La narración queda ligada a una mirada poco segura. La salud mental sirve aquí como recurso narrativo: no describe con rigor ningún trastorno.' }
+    ]}
+  },
+  'Gantz': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué les ocurre a Kurono y a Kato al comienzo?',
+        opciones:['Mueren al ayudar a un desconocido', 'Ganan un premio en un concurso', 'Descubren una nave en el instituto', 'Ingresan en una academia militar'],
+        respuesta:0,
+        explicacion:'Un tren los arrolla después de rescatar a un hombre. Despiertan en un piso con otras personas y una esfera negra que les da órdenes.' },
+      { tipo:'curriculo', p:'¿Qué problema filosófico plantean las copias de Gantz?',
+        opciones:['Qué hace que alguien siga siendo el mismo', 'Qué origen tuvieron las lenguas del mundo', 'Qué diferencia hay entre lo bello y lo útil', 'Qué forma de gobierno resulta más estable'],
+        respuesta:0,
+        explicacion:'Si el cuerpo es una copia, ¿basta con conservar los recuerdos? John Locke relacionó la identidad personal con la continuidad de la conciencia.' }
+    ]}
+  },
   'Historias cortas de Satoshi Kon': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿De qué etapa de Satoshi Kon son estos relatos?',
@@ -14110,40 +14370,6 @@ const QUIZ_BANCO = {
     },
   },
 
-  'Death Note': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿Cuál es el poder del Death Note que encuentra Light Yagami?',
-          opciones: ['Permite ver el futuro de cualquier persona', 'Mata a cualquier persona cuyo nombre se escriba en él', 'Concede un deseo a cambio de años de vida', 'Permite controlar la mente de otras personas'],
-          respuesta: 1,
-          explicacion: 'El Death Note es un cuaderno sobrenatural: basta escribir el nombre de una persona pensando en su rostro para que muera. Esta premisa es el motor ético de toda la obra.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'Light empieza eliminando criminales convictos. ¿En qué momento su razonamiento deja de ser defensible éticamente?',
-          opciones: ['Desde el primer uso: matar sin proceso judicial nunca es defendible', 'Cuando empieza a eliminar a investigadores que lo persiguen', 'Cuando declara públicamente su identidad como "Kira"', 'Cuando elimina a personas inocentes para proteger su secreto'],
-          respuesta: 3,
-          explicacion: 'Aunque hay debate desde el primer uso, el momento en que Light elimina a personas inocentes (no criminales) para protegerse a sí mismo es el punto de quiebre ético más claro: el fin ya no justifica los medios ni siquiera en términos utilitaristas.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'El argumento de Light ("el mundo será mejor sin criminales") es un ejemplo de razonamiento...',
-          opciones: ['Deontológico: se basa en el deber universal de eliminar el mal', 'Utilitarista: busca la mayor felicidad para el mayor número', 'Aristotélico: persigue la virtud personal del agente', 'Estoico: acepta lo que no puede cambiarse'],
-          respuesta: 1,
-          explicacion: 'Light razona en términos de consecuencias globales (mundo más seguro = mayor bienestar colectivo). Eso es utilitarismo clásico (Bentham/Mill). El problema es que ignora los derechos individuales, lo que es la crítica deontológica clásica al utilitarismo.'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'Si el utilitarismo de Light fuera consistente —y el mundo fuera estadísticamente más seguro— ¿estaría moralmente justificado?',
-          opciones: ['Sí: si los resultados son verificablemente mejores, el método queda justificado', 'No: los medios importan moralmente independientemente de los fines', 'Depende: hay umbrales de daño que invalidan cualquier fin', 'La pregunta no tiene respuesta porque los datos son hipotéticos'],
-          respuesta: null,
-          explicacion: 'El núcleo del debate ético de la obra. Conecta con el dilema del tranvía (Foot, 1967) y con la crítica de Rawls al utilitarismo. No hay respuesta única.'
-        },
-      ],
-    },
-  },
 
 
 
@@ -14444,18 +14670,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Golden Kamuy': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Qué pueblo indígena aparece en el centro de la trama de Golden Kamuy?',
-          opciones:['Los inuit de Canadá','El pueblo ainu de Hokkaido (Japón)','Los mayas de Mesoamérica','Los aborígenes australianos'],
-          respuesta:1, explicacion:'Golden Kamuy documenta con extraordinario detalle la cultura ainu: lengua, gastronomía, rituales, conocimiento del territorio y cosmovisión. El manga ha sido elogiado por académicos ainu como representación cuidadosa de su cultura.' },
-        { tipo:'curriculo', p:'¿Qué proceso histórico real hacia el pueblo ainu refleja la obra?',
-          opciones:['La colonización y asimilación forzosa de un pueblo indígena por el Estado japonés','La conquista de Japón por China','La expansión vikinga en Asia','La industrialización de Hokkaido sin conflictos'],
-          respuesta:0, explicacion:'El pueblo ainu fue sometido a un proceso de colonización por el Estado Meiji desde el siglo XIX: despojo de tierras, prohibición de lengua y costumbres, asimilación forzosa. Golden Kamuy trabaja este proceso histórico como trasfondo narrativo.' }
-      ]
-    }
-  },
 
   'Planetes': {
     niveles: { bachillerato: [
@@ -14509,18 +14723,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Ikigami': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿En qué consiste la "Ley de Prosperidad Nacional" de Ikigami?',
-          opciones:['Obliga a todos los ciudadanos a trabajar 60 horas semanales','Inyecta a una pequeña fracción de ciudadanos una cápsula que les matará entre los 18 y los 24 años','Permite al gobierno ejecutar a criminales sin juicio','Prohíbe la medicina privada'],
-          respuesta:1, explicacion:'La ley inyecta en la vacuna infantil una cápsula mortal a una pequeña fracción de ciudadanos. El objetivo declarado es que la población valore la vida al saber que cualquiera puede morir joven. El manga usa esta premisa para explorar qué hace el ser humano cuando sabe que le queda poco tiempo.' },
-        { tipo:'curriculo', p:'Ikigami trabaja la relación entre el Estado y la vida individual. ¿Con qué concepto filosófico-político conecta directamente?',
-          opciones:['El liberalismo de John Locke','El biopolítica de Foucault: el Estado que gestiona la vida y la muerte','El existencialismo de Sartre','La teoría de juegos de Nash'],
-          respuesta:1, explicacion:'Foucault definió la biopolítica como el poder del Estado sobre la vida y la muerte de sus ciudadanos. Ikigami es una ilustración narrativa extrema de este concepto.' }
-      ]
-    }
-  },
 
   'Innocent': {
     niveles: { bachillerato: [
@@ -14842,22 +15044,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Historias cortas de Naoki Urasawa': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué característica común tienen los relatos breves de Urasawa respecto a sus series largas?',
-          opciones:['Son más ligeros y sin tensión narrativa','Concentran el mismo nivel de complejidad psicológica y giro narrativo en un espacio muy reducido','Son historias de humor sin profundidad','Son borradores de ideas que luego desarrolló en Monster o Pluto'],
-          respuesta:1,
-          explicacion:'Los relatos de Urasawa demuestran su maestría en la economía narrativa: construye personajes complejos y giros emocionales en muy pocas páginas, sin la acumulación gradual que tienen sus series.' },
-        { tipo:'curriculo',
-          p:'El cuento como género literario tiene convenciones propias. ¿Cuál de estas es característica del relato breve bien construido?',
-          opciones:['El relato breve puede tener tantos personajes como una novela','El relato breve construye hacia un único efecto o revelación central','El relato breve siempre termina con una moraleja explícita','El relato breve no puede tener conflicto interno'],
-          respuesta:1,
-          explicacion:'Poe definió el cuento como una forma diseñada para producir "un único efecto preestablecido". Esa economía — todo debe contribuir al efecto final — es lo que lo diferencia de la novela.' }
-      ]
-    }
-  },
 
   'La época de Botchan': {
     niveles: { bachillerato: [
@@ -15056,22 +15242,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Plinivs': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Quién es el protagonista histórico de Plinivs y por qué es relevante para la historia del conocimiento?',
-          opciones:['Julio César, fundador del Imperio Romano','Plinio el Viejo, naturalista romano que compiló la Naturalis Historia, la primera enciclopedia del mundo antiguo','Marco Aurelio, filósofo estoico','Tácito, historiador del período imperial'],
-          respuesta:1,
-          explicacion:'Plinio el Viejo (23-79 d.C.) compiló la Naturalis Historia en 37 volúmenes, la obra enciclopédica más completa del mundo antiguo. Murió durante la erupción del Vesubio intentando acercarse a observarla. Yamazaki lo retrata como el primer científico-explorador.' },
-        { tipo:'curriculo',
-          p:'La erupción del Vesubio (79 d.C.) que aparece en la obra es famosa por haber destruido Pompeya. ¿Qué aprendemos de esa catástrofe?',
-          opciones:['Que los romanos no sabían lo que era un volcán','Que el Vesubio destruyó Pompeya preservando simultáneamente para la arqueología una instantánea del mundo romano cotidiano','Que Plinio el Joven inventó los informes científicos para describir la erupción','Que las erupciones volcánicas eran frecuentes en todo el Imperio Romano'],
-          respuesta:1,
-          explicacion:'Pompeya fue destruida pero simultáneamente preservada bajo las cenizas. Su redescubrimiento en el siglo XVIII reveló una ciudad romana prácticamente intacta, con sus casas, tiendas, inscripciones y víctimas. Es el yacimiento arqueológico más importante del mundo romano.' }
-      ]
-    }
-  },
 
   'Bestiarius': {
     niveles: { bachillerato: [
@@ -15264,22 +15434,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Diario de una desaparición': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué autobiografía narra Hideo Azuma en esta obra?',
-          opciones:['Su experiencia como refugiado climático en el norte de Japón','Su desaparición voluntaria del mundo del manga durante meses, relacionada con el alcoholismo, y su posterior internamiento','Su historia de vida como mangaka de ciencia ficción de los años 70','Su experiencia como voluntario durante el terremoto de Kobe (1995)'],
-          respuesta:1,
-          explicacion:'Azuma desapareció literalmente: abandonó su trabajo, su familia y su vida sin avisar. Vagó durante meses en un estado de deterioro relacionado con el alcoholismo. Esta obra autobiográfica narra esa desaparición con humor negro y sin autocompasión.' },
-        { tipo:'curriculo',
-          p:'Azuma usa el humor para narrar su propio derrumbe personal. ¿Qué dice esa estrategia sobre el manga como medio?',
-          opciones:['Que el manga no puede tomarse en serio como medio autobiográfico','Que el humor en la narrativa personal permite crear distancia emocional y hablar de lo insoportable sin hundirse en él','Que Azuma no reconocía la gravedad de su situación','Que el género autobiográfico en manga siempre usa el humor'],
-          respuesta:1,
-          explicacion:'El humor como estrategia de distanciamiento en la autobiografía (lo que los críticos llaman "humor negro" o "comedy of suffering") permite al autor y al lector abordar material extremadamente doloroso sin que el peso se vuelva insoportable. Es una estrategia literaria y de supervivencia.' }
-      ]
-    }
-  },
 
   'El bosque milenario': {
     niveles: {
@@ -15528,18 +15682,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Pescadores de medianoche': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quién es Yoshihiro Tatsumi y cuál es su importancia en la historia del manga?',
-        opciones:['El creador del manga shōnen moderno','El padre del Gekiga: el manga adulto y alternativo que rompió con la tradición de entretenimiento infantil dominante en los años 50','El primer mangaka japonés publicado en Occidente','El creador del sistema de serialización en revistas semanales'],
-        respuesta:1,
-        explicacion:'Tatsumi acuñó el término "Gekiga" (imagen dramática) para distinguir su trabajo del manga convencional. Sus historias de trabajadores, marginados y gente ordinaria en el Japón de posguerra son documentos sociales de primer orden.' },
-      { tipo:'curriculo', p:'¿Qué grupo social retrata Tatsumi en sus historias?',
-        opciones:['La nobleza y las familias de la corte imperial', 'La gente corriente y los marginados de la ciudad', 'Los oficiales del ejército durante la guerra', 'Los empresarios que dirigen grandes fábricas'],
-        respuesta:1,
-        explicacion:'Tatsumi se fija en trabajadores y personas solitarias que no se benefician del crecimiento económico. El resultado contrasta con la imagen de prosperidad de aquellos años.' }
-    ]}
-  },
 
   'Historia de una geisha': {
     niveles: { bachillerato: [
@@ -15620,18 +15762,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Lady Snowblood': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el origen y el propósito narrativo de Lady Snowblood?',
-        opciones:['Una ninja del período Edo que protege a los débiles','Una mujer concebida y criada con el único propósito de vengar los crímenes cometidos contra su madre durante la Era Meiji','Una geisha convertida en asesina por su señor feudal','Una aristócrata que aprende a combatir tras la muerte de su familia'],
-        respuesta:1,
-        explicacion:'Yuki Kashima es hija de una mujer condenada a prisión por matar a uno de los hombres que asesinaron a su familia. Su madre la concibió en prisión para que Yuki completara la venganza que ella no pudo terminar. Es una obra sobre la herencia del trauma y el coste de la venganza como propósito de vida.' },
-      { tipo:'curriculo', p:'¿Qué dice Lady Snowblood sobre el papel de las mujeres en el Japón Meiji (1868-1912)?',
-        opciones:['Que las mujeres tenían plena igualdad legal','Que la mujer Meiji, fuera del papel de esposa y madre, no tenía existencia social reconocida; la violencia contra ellas era sistemática y escasamente penalizada','Que el Japón Meiji era más igualitario que la Europa contemporánea','Que las mujeres ninja tenían un estatus especial en el sistema legal Meiji'],
-        respuesta:1,
-        explicacion:'El contexto histórico de Lady Snowblood muestra la vulnerabilidad sistemática de las mujeres en el período Meiji: podían ser vendidas, violadas y asesinadas con escasas consecuencias legales para sus agresores. La obra usa la violencia extrema para denunciar esa violencia estructural.' }
-    ]}
-  },
 
   'Operación muerte': {
     niveles: { bachillerato: [
@@ -15992,18 +16122,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Mermaid Saga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la premisa central de Mermaid Saga de Rumiko Takahashi?',
-        opciones:['Una sirena que quiere convertirse en humana','Comer carne de sirena otorga inmortalidad — pero el precio es altísimo: la mayoría muere o se convierte en monstruo; solo un hombre ha sobrevivido y lleva siglos buscando la muerte','Un romance entre un marinero y una sirena que cruza el tiempo','Sirenas que buscan controlar la humanidad desde el mar'],
-        respuesta:1,
-        explicacion:'Mermaid Saga (1984) explora la inmortalidad como maldición: Yuta lleva 500 años buscando la muerte que la carne de sirena le robó. Es un giro radical en el mito de la sirena: no como tentación romántica sino como horror existencial.' },
-      { tipo:'curriculo', p:'¿Qué tradición filosófica y literaria conecta con la inmortalidad como maldición en Mermaid Saga?',
-        opciones:['La tradición del superhéroe inmortal sin consecuencias negativas','La tradición del immortal-maldito: desde Tithono (griego, condenado a envejecer eternamente), Dorian Gray (Oscar Wilde), hasta el Judío Errante; la inmortalidad como pérdida de lo que hace valiosa la vida','El transhumanismo que celebra la extensión máxima de la vida','La tradición japonesa que valora la longevidad sobre todo'],
-        respuesta:1,
-        explicacion:'El mito del inmortal-maldito recorre la literatura universal: Tithono pide inmortalidad pero olvida pedir eterna juventud; Dorian Gray compra la inmortalidad de su imagen a costa de su alma; el Judío Errante no puede morir como castigo divino. Takahashi se inscribe en esa tradición.' }
-    ]}
-  },
 
   'Las penas del joven Werther : el manga': {
     niveles: { bachillerato: [
@@ -16128,18 +16246,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'I am a hero': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cómo subvierte I am a hero los clichés del género zombie?',
-        opciones:['Usando zombis con poderes especiales que el género nunca había visto','Eligiendo como protagonista a Hideo Suzuki, un mangaka de segunda fila, mediocre, asustadizo y fracasado: el opuesto al héroe de acción convencional del género zombie','Ambientando la historia en el espacio exterior','Haciendo que los zombis sean simpáticos y moralmente complejos'],
-        respuesta:1,
-        explicacion:'El género zombie suele tener protagonistas competentes y líderes naturales. I am a hero invierte eso: Hideo es incapaz de tomar decisiones, tiene delirios de grandeza sin fundamento real, y su única habilidad útil (el tiro al blanco) es casi accidental. La obra usa el género para explorar la inadecuación.' },
-      { tipo:'curriculo', p:'¿Qué crítica social hace el género zombie en general y I am a hero en particular?',
-        opciones:['El género zombie no tiene dimensión de crítica social','El género zombie generalmente critica la sociedad de masas (los zombis como metáfora de la alienación consumista); I am a hero añade una crítica específica a la cultura del fracaso y la mediocridad en el Japón contemporáneo','El género zombie critica exclusivamente el miedo a la muerte','I am a hero no tiene dimensión de crítica social: es solo un thriller de supervivencia'],
-        respuesta:1,
-        explicacion:'George Romero estableció el género zombie como crítica social: en Night of the Living Dead (1968), los zombis son consumidores en centros comerciales. I am a hero añade una capa específica: Hideo es el salaryman fracasado del Japón post-burbuja, y su inadecuación como héroe es una reflexión sobre qué tipo de persona produce la sociedad contemporánea.' }
-    ]}
-  },
 
   'Capitán Harlock': {
     niveles: { secundaria: [
@@ -16167,18 +16273,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Gantz': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el dispositivo narrativo central de Gantz y qué preguntas filosóficas plantea?',
-        opciones:['Seres humanos que luchan en guerras galácticas','Personas recién muertas son resucitadas por una esfera misteriosa (Gantz) para cazar alienígenas: ¿qué son ahora? ¿Están vivos? ¿Tienen los mismos derechos que antes de morir? ¿Quién tiene derecho a disponer de sus vidas?','Una sociedad futura donde los muertos son resucitados sistemáticamente','Superhéroes que combaten a alienígenas en el Tokio contemporáneo'],
-        respuesta:1,
-        explicacion:'Gantz plantea preguntas filosóficas sobre la identidad personal (¿soy el mismo antes y después de morir?), la autonomía (¿puede alguien disponer de mi vida sin mi consentimiento?), y el valor de la vida humana (¿el ser humano puede ser instrumentalizado como herramienta?). Lo hace desde el género de acción sin by-pasar las preguntas.' },
-      { tipo:'curriculo', p:'¿Con qué problema filosófico clásico conecta la pregunta de si los resucitados de Gantz son "la misma persona"?',
-        opciones:['Con el argumento ontológico de Anselmo sobre la existencia de Dios','Con el problema de la identidad personal a lo largo del tiempo: si soy materialmente diferente (nuevo cuerpo) pero tengo los mismos recuerdos, ¿soy la misma persona? Conecta con el barco de Teseo y con Locke (identidad como continuidad de conciencia)','Con el dualismo cartesiano entre mente y cuerpo','Con el determinismo y el libre albedrío'],
-        respuesta:1,
-        explicacion:'John Locke propuso que la identidad personal depende de la continuidad de la conciencia (memoria), no del cuerpo físico. Si los "nuevos" cuerpos de Gantz tienen los mismos recuerdos, son la misma persona según Locke. Pero si el proceso de copiado es imperfecto, ¿qué ocurre? Es la pregunta del teletransportador de Parfit.' }
-    ]}
-  },
 
   // ── FILOSOFIA batch ────────────────────────────────────────────
 
@@ -16208,18 +16302,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'MW': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué obra perturbadora es MW de Tezuka y qué la hace singular en su catálogo?',
-        opciones:['Un manga de acción sobre un superhéroe que combate el crimen organizado','Un thriller sobre un hombre que fue víctima de un arma química de destrucción masiva en su infancia y que, corrompido moralmente por esa experiencia, planea repetir la masacre a mayor escala','Una historia de samurái del período Edo con elementos de thriller','Una obra de ciencia ficción sobre el control mental'],
-        respuesta:1,
-        explicacion:'MW (1976) es uno de los mangas más oscuros de Tezuka: Michio Yuki, expuesto de niño a un gas tóxico (MW) que destruyó a toda una población de una isla, creció psicópata. La obra es una reflexión sobre el mal como consecuencia de la violencia sufrida, con un personaje que no puede redimirse.' },
-      { tipo:'curriculo', p:'¿Qué debates reales sobre armas químicas y responsabilidad histórica evoca MW?',
-        opciones:['Las armas químicas son solo ficción sin paralelo real','El uso de armas químicas en el siglo XX: el gas mostaza en la Primera Guerra Mundial, los bombardeos de Guernica, el agente naranja en Vietnam y los ataques con sarin en Siria (2013). La Convención de Armas Químicas (1993) las prohíbe internacionalmente','Las armas biológicas pero no las químicas','Solo el programa nuclear japonés durante la WWII'],
-        respuesta:1,
-        explicacion:'MW fue publicado un año después del fin de la guerra de Vietnam, donde EEUU usó el agente naranja (herbicida tóxico) con consecuencias devastadoras para la población civil. Tezuka, con su sensibilidad ante el trauma de Hiroshima, conectó con ese debate desde el manga.' }
-    ]}
-  },
 
 
   'El precio de mi vida': {
@@ -16235,18 +16317,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Neo Fausto': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la característica singular de Neo Fausto en el catálogo de Tezuka?',
-        opciones:['Es su obra más comercialmente exitosa','Es el último manga que Tezuka comenzó antes de morir en 1989, inacabado: solo existen los primeros capítulos de una reinterpretación del Fausto de Goethe que nunca pudo completar','Es la primera obra manga que adapta la mitología griega','Es una continuación directa de Fénix'],
-        respuesta:1,
-        explicacion:'Neo Fausto es un fragmento: Tezuka murió con la obra iniciada pero no completada. Leerlo sabiendo eso cambia la experiencia: es el inicio de algo que nunca tendrá continuación, lo que añade una melancolía especial a la contemplación del genio creativo interrumpido.' },
-      { tipo:'reflexion', p:'¿Qué significa leer una obra inacabada de su creador? ¿Le resta valor o le añade algo diferente?',
-        opciones:['Le resta valor definitivamente: una obra inacabada es un fracaso','Una obra inacabada es un fragmento que abre preguntas que nunca se responderán, lo que puede ser tan poderoso como una obra terminada: el espectador completa la obra imaginariamente','Solo tiene valor histórico y documental, no artístico','Una obra inacabada nunca debe publicarse'],
-        respuesta:null,
-        explicacion:'Reflexión sobre el fragmento como forma artística. La Sinfonía Inacabada de Schubert, el Castillo de Kafka, el Fausto de Tezuka: el fragmento tiene su propia estética. La pregunta de qué hubiera sido es parte de la experiencia de la obra.' }
-    ]}
-  },
 
   // ── LENGUAS batch ──────────────────────────────────────────────
 
@@ -16302,18 +16372,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Historias de Edgar Allan Poe': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuáles son los recursos narrativos más característicos que Poe sistematizó en el cuento de terror?',
-        opciones:['El humor, la sorpresa cómica y los personajes heroicos','El narrador en primera persona que participa en los hechos y cuya fiabilidad es cuestionable; la atmósfera opresiva construida desde el principio; el horror psicológico más que el físico; el giro final que recontextualiza todo lo anterior','Los monstruos visibles y la acción continua','El narrador omnisciente impersonal que describe los hechos sin implicarse'],
-        respuesta:1,
-        explicacion:'Poe inventó o sistematizó las convenciones del cuento de terror moderno: el narrador participante y potencialmente no fiable (El corazón delator, El barril de amontillado), la atmósfera como personaje (La caída de la casa Usher), el horror de la propia mente. Esas convenciones siguen vigentes.' },
-      { tipo:'curriculo', p:'¿Qué teoría literaria formuló Poe sobre el cuento como género?',
-        opciones:['Que el cuento debe tener múltiples tramas paralelas','Que el cuento debe construirse hacia un único efecto emocional preestablecido: toda palabra, imagen y giro debe servir a ese efecto; esa economía narrativa es lo que distingue el cuento de la novela','Que el cuento debe ser siempre más corto que un capítulo de novela','Que el cuento de terror no puede terminar con el protagonista vivo'],
-        respuesta:1,
-        explicacion:'Poe formuló su teoría del cuento en una reseña de 1842: el cuento busca un "único efecto preestablecido" al que subordina todos sus elementos. Esa teoría influyó en toda la escritura de cuentos posterior, desde Chéjov hasta Carver, y sigue siendo el modelo pedagógico estándar.' }
-    ]}
-  },
 
   'Grandes esperanzas': {
     niveles: { bachillerato: [
@@ -16705,38 +16763,10 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Ikigami : Comunicado de muerte': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cómo justifica el Estado de la obra la Ley de Prosperidad Nacional?',
-        opciones:['Para reducir el gasto en pensiones y sanidad','Para que los ciudadanos valoren la vida al saber que cualquiera puede morir joven, generando mayor productividad y cohesión social','Para controlar el crecimiento demográfico excesivo','Para seleccionar a los ciudadanos más productivos y eliminar los menos capaces'],
-        respuesta:1,
-        explicacion:'El Estado argumenta que la amenaza aleatoria de muerte joven hace que los ciudadanos vivan con más propósito y agradecimiento. Es una perversión del argumento estoico "memento mori": en lugar de recordar voluntariamente la muerte para vivir mejor, el Estado la impone coercitivamente.' },
-      { tipo:'curriculo',
-        p:'¿Con qué concepto de Hannah Arendt conecta la Ley de Prosperidad Nacional de Ikigami?',
-        opciones:['La banalidad del mal: el funcionario que ejecuta órdenes sin pensar en sus consecuencias morales','La autoridad: el derecho a mandar basado en la tradición y la legitimidad','El espacio público: la esfera donde los ciudadanos actúan y deliberan juntos','La revolución: la acción colectiva que crea nuevos principios políticos'],
-        respuesta:0,
-        explicacion:'Los funcionarios que entregan los ikigami simplemente ejecutan el protocolo. No se cuestionan si la ley es justa: siguen el procedimiento. Esto es exactamente lo que Arendt llama "banalidad del mal": la monstruosidad que resulta de seguir órdenes sin pensamiento moral.' }
-    ]}
-  },
 
 
   // ── Emocional: 15 títulos ───────────────────────────────────────
 
-  'Paseos de un gourmet solitario': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿En qué se diferencia Paseos de un gourmet solitario de El gourmet solitario original?',
-        opciones:['Es una secuela con personajes nuevos','Gorō visita restaurantes de otras ciudades japonesas fuera de Tokio, manteniendo el mismo formato de reflexión solitaria','Es una parodia cómica del original','Se convierte en un guía gastronómico profesional y pierde su carácter íntimo'],
-        respuesta:1,
-        explicacion:'Paseos amplía el radio geográfico: Gorō come en Osaka, Kioto, regiones rurales. El formato permanece idéntico (monólogo interior, soledad elegida, presencia plena) pero el mapa de Japón se expande, convirtiendo la obra también en un viaje cultural.' },
-      { tipo:'reflexion',
-        p:'El gourmet solitario y sus paseos han inspirado una serie de televisión muy popular en Japón. ¿Qué dice ese éxito sobre la sociedad japonesa contemporánea?',
-        opciones:['Que los japoneses son los mejores cocineros del mundo','Que hay una necesidad cultural de reivindicar la soledad tranquila y el placer sin prisa en una sociedad de alta presión laboral','Que la comida es más importante que las relaciones personales en Japón','Que el manga como medio solo funciona cuando se adapta a la televisión'],
-        respuesta:1,
-        explicacion:'El éxito de la serie en una sociedad marcada por el karoshi (muerte por exceso de trabajo) y la presión de rendimiento señala una necesidad colectiva: ver a alguien comer tranquilo, sin agenda, sin prisa, es casi utópico. Taniguchi y Kusumi respondieron a esa necesidad sin haberlo planeado.' }
-    ]}
-  },
 
 
   'Regreso al mar.': {
@@ -16752,20 +16782,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'La cantina de medianoche : Tokyo stories': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el concepto narrativo central de La cantina de medianoche?',
-        opciones:['Un detective que investiga crímenes cometidos en bares nocturnos de Tokio','Un restaurante que solo abre de medianoche al amanecer y cuyo menú secreto da pie a una historia diferente por capítulo, protagonizada por un cliente diferente','Un chef que compite en un torneo culinario extremo','Una historia de amor entre el cocinero y una clienta habitual'],
-        respuesta:1,
-        explicacion:'Cada capítulo es una historia autónoma protagonizada por un cliente diferente. El plato que pide es la excusa narrativa para explorar su vida. La cantina es un microcosmos de Tokio nocturno: personas que no encajan en el Tokio diurno encuentran allí un espacio propio.' },
-      { tipo:'curriculo',
-        p:'¿Con qué género literario clásico conecta la estructura narrativa de La cantina de medianoche?',
-        opciones:['El bildungsroman: novela de formación con un protagonista central','El cuento marco: como El Decamerón o Las mil y una noches, una situación compartida que da pie a historias independientes','La novela policiaca: cada capítulo resuelve un misterio','La tragedia griega: cada historia acaba con la muerte del protagonista'],
-        respuesta:1,
-        explicacion:'El cuento marco (cornice narrativa) es una estructura clásica: Boccaccio, Chaucer, Scheherazade. La cantina de medianoche actualiza esa tradición: el restaurante nocturno es la cornice, cada cliente trae su historia. La estructura permite la variedad temática sin sacrificar la coherencia tonal.' }
-    ]}
-  },
 
   'Romeo y Julieta': {
     niveles: { secundaria: [
@@ -16912,20 +16928,6 @@ const QUIZ_BANCO = {
 
   // ── Visual: 8 títulos ───────────────────────────────────────────
 
-  'Fragmentos del Mal': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cómo funciona el horror en los relatos de Junji Ito?',
-        opciones:['Con personajes monstruosos de gran tamaño que atacan físicamente','Principalmente con la perturbación de lo cotidiano: algo familiar (espirales, agujeros, redes) se convierte en fuente de terror irracional e inexplicable','Con narrativas de ciencia ficción sobre invasiones alienígenas','Con sustos visuales convencionales y persecuciones'],
-        respuesta:1,
-        explicacion:'El horror de Ito es lovecraftiano: no el monstruo que te ataca sino el horror que proviene de algo que no puedes comprender ni controlar. Una espiral, una red de agujeros, un sonido que se repite — lo familiar se vuelve amenazante sin explicación racional.' },
-      { tipo:'curriculo',
-        p:'¿Con qué género literario y con qué autor conecta el horror de Junji Ito más directamente?',
-        opciones:['El gore de Stephen King y el horror físico','El horror cósmico de H.P. Lovecraft: el miedo a lo incomprensible, al cosmos indiferente y a la insignificancia humana','El terror psicológico de Edgar Allan Poe','El horror gótico de Mary Shelley y Bram Stoker'],
-        respuesta:1,
-        explicacion:'Ito ha reconocido explícitamente la influencia de Lovecraft. El horror cósmico lovecraftiano (los Grandes Antiguos, la insignificancia humana ante el universo) se traduce en Ito a imágenes visuales: la espiral que devora la razón, el horror que no puede nombrarse.' }
-    ]}
-  },
 
   'Las Montañas de la Locura': {
     niveles: { bachillerato: [
@@ -16943,20 +16945,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Tombs': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué elemento une los relatos de Tombs de Junji Ito?',
-        opciones:['Todos ocurren en el mismo pueblo japonés rural','El espacio funerario (tumbas, cementerios, rituales de muerte) como detonador del horror, explorando el miedo universal a la muerte y lo que hay después','Son relatos autobiográficos sobre la experiencia de Ito en un cementerio','Todos los protagonistas mueren de la misma forma'],
-        respuesta:1,
-        explicacion:'Tombs usa el espacio funerario como metáfora y como escenario. Las tumbas, los rituales de duelo, los objetos de los muertos — todo puede ser fuente de horror porque la muerte es la gran zona inexplorada de la experiencia humana.' },
-      { tipo:'curriculo',
-        p:'¿Con qué tradición japonesa del miedo a los muertos conecta Tombs de Ito?',
-        opciones:['El budismo zen, que acepta la muerte como transición natural','La tradición de los goryō (espíritus vengativos) y yurei (fantasmas) del folklore japonés: los muertos que no descansan vuelven si sus muertes fueron violentas o sus rituales no se cumplieron','El shintoísmo, donde los muertos son venerados sin miedo','El catolicismo introducido por los jesuitas en el siglo XVI'],
-        respuesta:1,
-        explicacion:'La tradición japonesa del horror a los muertos insatisfechos (goryō, onryō) es milenaria: teatro Noh, grabados de Hokusai sobre fantasmas, el cine J-horror de Nakata (The Ring, The Grudge). Ito está directamente en esa tradición y la actualiza con el lenguaje del manga contemporáneo.' }
-    ]}
-  },
 
   'Arte': {
     niveles: { bachillerato: [
@@ -17307,20 +17295,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Hanzô : el camino del asesino.': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es un ninja en el Japón feudal y cómo lo representa la obra de Koike?',
-        opciones:['Un monje guerrero que protege los templos budistas','Un agente especial (shinobi) entrenado en artes de la guerra no convencional: espionaje, sigilo, veneno, disfraz; Koike retrata el ninja con rigor histórico, diferenciando la realidad de la mitología popular','Un samurái que eligió serlo sin pasar por las escuelas tradicionales','Un guardaespaldas personal contratado por los señores feudales'],
-        respuesta:1,
-        explicacion:'El ninja real (shinobi no mono) era muy diferente del ninja popular: no usaban traje negro (eso es teatro Noh), sino ropa de campesino para pasar desapercibidos. Eran agentes de inteligencia, no solo luchadores. Koike investiga esa realidad histórica y la usa como base.' },
-      { tipo:'curriculo',
-        p:'¿Qué época histórica japonesa retrata Hanzō y qué lo diferencia del ninja del imaginario popular?',
-        opciones:['El Japón contemporáneo con ninjas modernizados y equipados con tecnología','El período Edo (1603-1868): los shinobi eran agentes al servicio del shogunato Tokugawa, no figuras románticas independientes, y su existencia era secreta y práctica, no mitológica','El Japón de la Segunda Guerra Mundial con ninjas como unidades especiales militares','El Japón moderno con ninjas que trabajan como agentes de seguridad privada'],
-        respuesta:1,
-        explicacion:'El período Edo consolidó el papel de los shinobi como agentes del gobierno: recolectar información, eliminar objetivos, desestabilizar enemigos. El Iga-ryū (escuela de Hanzō) era real. Koike usa ese rigor histórico para separar al ninja real de la fantasía exportada a Occidente.' }
-    ]}
-  },
 
 
   // ── Emocional: 10 títulos ────────────────────────────────────────
@@ -17486,20 +17460,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Death Note Edición integral': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es la Edición integral de Death Note y qué argumento filosófico central trabaja?',
-        opciones:['Una versión resumida de los 12 tomos originales','La recopilación completa en un único volumen de la historia de Light Yagami, que usa un cuaderno que mata para intentar crear un mundo mejor, planteando la pregunta de si el fin puede justificar medios terribles','Una secuela con un nuevo usuario del Death Note','Un spin-off sobre los shinigami (dioses de la muerte)'],
-        respuesta:1,
-        explicacion:'Death Note trabaja el conflicto entre utilitarismo (eliminar asesinos para salvar más vidas) y deontologismo (matar siempre es malo, independientemente del resultado). Light empieza convencido de estar haciendo el bien y se convierte en lo que quería eliminar.' },
-      { tipo:'curriculo',
-        p:'¿Cuándo exactamente Light Yagami deja de ser un "justiciero" para convertirse en un tirano?',
-        opciones:['Desde el principio: matar siempre es tiranía','Cuando mata al primer detective inocente (Raye Penbar) que investigaba su caso, cruzando la línea de matar culpables a matar a quien le obstaculiza','Cuando acepta ser "Dios del nuevo mundo" como identidad definitiva','Cuando su padre descubre la verdad'],
-        respuesta:1,
-        explicacion:'La muerte de Raye Penbar es el punto de inflexión narrativo y moral: Light deja de matar criminales para matar a alguien inocente que representa una amenaza para él. Ese cambio transforma al "justiciero" en asesino egoísta, aunque la narrativa lo difumina deliberadamente.' }
-    ]}
-  },
 
   'Grand dolls': {
     niveles: { bachillerato: [
