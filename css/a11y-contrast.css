@@ -369,3 +369,50 @@ body.modo-proyeccion header {
     border-bottom: 1px solid #cdbb9c !important;
   }
 }
+
+/* ── v5.61: fallos de contraste detectados con axe-core ─────────── */
+/* Oro claro para el texto dorado sobre las portadillas y pautas oscuras */
+.parte-divider,
+.elegir-evita { --gold-text: #c9a24a; }
+.parte-divider.parte-divider-featured .parte-title em { color: var(--paper) !important; }
+.parte-divider.parte-divider-featured .parte-eyebrow,
+.parte-divider.parte-divider-featured .parte-lede { color: var(--paper) !important; }
+
+.kicker-jp { color: var(--gold-text) !important; }
+#mitos > h2 .kicker-jp { color: #8b1a1a !important; }
+.gc-pill-mute,
+.portada-attribution .visit-counter-portada,
+.fb { opacity: 1 !important; }
+.fb[data-nivel="secundaria"] { background: #9c4510 !important; }
+.fb[data-nivel="bachillerato"] { background: #7a5a0a !important; }
+.fb:not(.active):hover { filter: brightness(1.12); }
+
+.western-band .western-band-name,
+.western-band .western-band-dates,
+.sa-header h3 { color: #f5efe0 !important; }
+
+.catalog-collapsed-banner .ccb-tip,
+.catalog-collapsed-banner .ccb-body { color: var(--ink) !important; }
+.catalog-collapsed-banner .ccb-eyebrow { color: #a32c17 !important; }
+.global-search-kbd { color: var(--grey) !important; border-color: currentColor !important; }
+.adapt[style*="#C0440A"] > h3 { color: #a83a08 !important; }
+
+/* La variable se resuelve en el propio elemento */
+.elegir-evita .elegir-n-warn,
+.elegir-evita .elegir-tag-warn { color: #c9a24a !important; }
+.ae-n { color: var(--mb-gold-text, #7a5e10) !important; -webkit-text-stroke: 0 !important; }
+.fb[data-nivel="primaria"] { background: #256a5e !important; }
+
+/* Barra de acceso rapido de las situaciones de aprendizaje (fondo oscuro) */
+.sa-header .sa-tools-label { opacity: 1; color: #f5efe0 !important; }
+.sa-header .sa-tool-btn { background: #f5efe0; }
+.ods-badge[data-ods="11"],
+.ods-badge[data-ods="15"] { color: #1a1008 !important; }
+.lectura-phase-hd * { opacity: 1 !important; }
+.quiz-progress-label { color: #5f5a50 !important; }
+.alumno-step:not(.active):not(.done) { color: rgba(245, 239, 224, .72) !important; opacity: 1 !important; }
+
+.gen-bubble { white-space: pre-line; }
+
+/* Zona pulsable mínima (WCAG 2.2, 2.5.8) */
+button { min-height: 24px; }

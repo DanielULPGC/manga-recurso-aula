@@ -7,7 +7,7 @@ Suite Playwright para el recurso *Manga como recurso para el aula* · ULPGC.
 **`specs/smoke.spec.js`** — Smoke tests para cada página principal:
 - Carga sin errores de consola
 - Estructura semántica básica (`<h1>`, `<title>`, `viewport`)
-- Invariantes del catálogo (279 entradas, 4 dividers de partes, secciones con `aria-labelledby`, anchors no rotos)
+- Invariantes del catálogo (288 entradas, 4 dividers de partes, secciones con `aria-labelledby`, anchors no rotos)
 - Portada cinematográfica (no se queda en blanco, links a `#parte-i..iv`)
 - Deck claustro (8 slides)
 
@@ -20,7 +20,7 @@ Suite Playwright para el recurso *Manga como recurso para el aula* · ULPGC.
 - API pública `window.__urlState.{read,write,apply}`
 
 **`specs/ficha-pdf.spec.js`** — Tests del feature *Ficha PDF por título*:
-- Botón ↓ Ficha PDF inyectado en cada una de las 279 tarjetas
+- Botón ↓ Ficha PDF inyectado en cada una de las 288 tarjetas
 - Template `#fichaPDFTemplate` existe pero oculto por defecto
 - `window.printFichaPDF(titulo)` puebla el template y llama a `print()`
 - El template incluye título, autor, descripción, badges, niveles, ODS y OPAC
@@ -75,7 +75,7 @@ node serve.mjs           # PORT=4174 node serve.mjs para otro puerto
 
 ## Mantenimiento
 
-- Cuando añadas títulos a `datos.js`, actualiza el invariante de 279 en
+- Cuando añadas títulos a `datos.js`, actualiza el invariante de 288 en
   `smoke.spec.js` y la spec `specs/features/03-catalogo.md`.
 - Cuando añadas un nuevo `<section id="x">`, añádelo a la lista
   `targets` del test `secciones clave son <section>` y a la spec

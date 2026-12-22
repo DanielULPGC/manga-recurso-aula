@@ -17,7 +17,7 @@
   --mb-ink-soft:rgba(26,20,16,.80);
   --mb-grey:   var(--grey,#6b6255);
   --mb-gold:   var(--gold,#a8852d);
-  --mb-gold-text:#8a6a14;
+  --mb-gold-text:#7a5e10;
   --mb-gold-lite:#c9a227;
   --mb-red:    var(--red,#b8341d);
   --mb-rule:rgba(26,20,16,.22);
@@ -43,7 +43,7 @@
 .mb-fig svg{width:100%; height:100%; display:block; padding:16px;}
 .mb-fig .mb-cap{
   position:absolute; left:0; bottom:0; width:100%;
-  font-family:var(--mb-fmono); font-size:9.5px; letter-spacing:.12em;
+  font-family:var(--mb-fmono); font-size:12px; letter-spacing:.12em;
   text-transform:uppercase; color:var(--mb-grey);
   background:rgba(243,237,225,.88); border-top:1px solid var(--mb-rule-soft); padding:6px 10px;
 }
@@ -57,7 +57,7 @@
 .mb-fig .t1{fill:var(--mb-paper);} .mb-fig .t2{fill:var(--mb-paper3);} .mb-fig .t3{fill:#d3c096;}
 .mb-fig .dash{stroke:var(--mb-gold-text); stroke-width:1.4; stroke-dasharray:3 4; fill:none;}
 .mb-fig .qm{fill:var(--mb-red); font-family:var(--mb-fdisplay); font-weight:700; font-size:24px;}
-.mb-fig .ord{fill:var(--mb-ink-soft); font-family:var(--mb-fmono); font-size:11px;}
+.mb-fig .ord{fill:var(--mb-ink-soft); font-family:var(--mb-fmono); font-size:12px;}
 
 /* ============================================================
    TIRA EDITORIAL (Por qué · Protocolo)
@@ -69,19 +69,19 @@
 .mb-row .mb-fig{flex:0 0 38%; align-self:stretch; min-height:230px;}
 .mb-rowtx{flex:1 1 auto; display:flex; gap:1.5rem; align-items:flex-start;}
 .mb-rownum{flex:0 0 auto; min-width:64px; font-family:var(--mb-fdisplay); font-weight:600;
-  font-size:3.1rem; line-height:.85; color:var(--mb-paper3); -webkit-text-stroke:1px var(--mb-gold);}
+  font-size:3.1rem; line-height:.85; color:var(--mb-gold-text);}
 .mb-rowin{flex:1 1 auto; padding-top:.3rem;}
 .mb-rowtitle{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.5rem; line-height:1.18; margin:0 0 .65rem; color:var(--mb-ink);}
 .mb-rowbody{font-family:var(--mb-fbody); font-size:1.05rem; line-height:1.55; color:var(--mb-ink-soft); max-width:55ch;}
 .mb-rowbody em, .mb-rowtitle em{font-style:italic;}
-.mb-fase{font-family:var(--mb-fmono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.5rem;}
+.mb-fase{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.5rem;}
 .mb-list{margin:.8rem 0 0;}
 .mb-list li{position:relative; padding:0 0 .7rem 1.3rem; font-family:var(--mb-fbody); font-size:1rem; line-height:1.5; color:var(--mb-ink-soft);}
 .mb-list li:last-child{padding-bottom:0;}
 .mb-list li::before{content:""; position:absolute; left:2px; top:.6rem; width:6px; height:6px; background:var(--mb-gold); border-radius:50%;}
 .mb-list strong{color:var(--mb-ink); font-weight:600;}
 .mb-list em{font-style:italic;}
-.mb-foot{margin-top:.4rem; font-family:var(--mb-fmono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mb-grey);}
+.mb-foot{margin-top:.4rem; font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mb-grey);}
 
 /* ============================================================
    DECÁLOGO (dos columnas, miniatura cuadrada)
@@ -91,7 +91,7 @@
 .mb-dec-item .mb-fig{flex:0 0 88px; height:88px; align-self:flex-start;}
 .mb-dec-item .mb-fig svg{padding:10px;}
 .mb-dec-tx{flex:1 1 auto;}
-.mb-dec-num{font-family:var(--mb-fmono); font-size:.66rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.35rem;}
+.mb-dec-num{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.35rem;}
 .mb-dec-title{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.12rem; line-height:1.2; margin-bottom:.4rem; color:var(--mb-ink);}
 .mb-dec-body{font-family:var(--mb-fbody); font-size:.94rem; line-height:1.48; color:var(--mb-ink-soft);}
 .mb-dec-body em{font-style:italic; color:var(--mb-gold-text);}
@@ -107,7 +107,7 @@
 .mb-ana-mark{position:absolute; top:-14px; right:15px; z-index:2; width:36px; height:36px; border-radius:50%;
   background:var(--mb-ink); color:var(--mb-paper); font-family:var(--mb-fdisplay); font-weight:600; font-size:15px;
   display:flex; align-items:center; justify-content:center; border:1.5px solid var(--mb-gold);}
-.mb-ana-cartela{font-family:var(--mb-fmono); font-size:.56rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey);
+.mb-ana-cartela{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey);
   padding:8px 2px 10px; border-top:1px solid var(--mb-rule-soft); margin-top:10px;}
 .mb-ana-name{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.18rem; line-height:1.2; margin-bottom:.45rem; color:var(--mb-ink);}
 .mb-ana-name small{display:block; font-family:var(--mb-fbody); font-style:italic; font-size:.9rem; color:var(--mb-gold-text); margin-top:2px; letter-spacing:0; text-transform:none;}
@@ -120,14 +120,14 @@
 .mb-art-plate{position:relative; background:var(--mb-paper2); border:1.5px solid var(--mb-ink);
   padding:13px 13px 0; box-shadow:5px 5px 0 0 rgba(26,20,16,.12);}
 .mb-art-plate img{display:block; width:100%; height:auto; border:1px solid var(--mb-ink);}
-.mb-seal{position:absolute; top:-14px; left:18px; z-index:2; font-family:var(--mb-fmono); font-size:9.5px;
+.mb-seal{position:absolute; top:-14px; left:18px; z-index:2; font-family:var(--mb-fmono); font-size:12px;
   letter-spacing:.14em; text-transform:uppercase; background:var(--mb-ink); color:var(--mb-gold-lite);
   border:1.5px solid var(--mb-gold); padding:5px 10px;}
-.mb-cartela{font-family:var(--mb-fmono); font-size:9.5px; letter-spacing:.07em; text-transform:uppercase;
+.mb-cartela{font-family:var(--mb-fmono); font-size:12px; letter-spacing:.07em; text-transform:uppercase;
   color:var(--mb-grey); padding:11px 2px 13px; border-top:1px solid var(--mb-rule-soft); margin-top:11px; line-height:1.5;}
 .mb-art-note{font-family:var(--mb-fbody); font-size:1.02rem; line-height:1.55; color:var(--mb-ink-soft);
   max-width:580px; margin:1.1rem auto 0;}
-.mb-art-note em{color:var(--mb-gold-text); font-style:italic;}
+.mb-art-note em{color:inherit; font-style:italic;}
 
 /* ============================================================
    CODA · Raíces ukiyo-e

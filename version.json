@@ -1,7 +1,12 @@
 {
-  "version": "5.60.0",
+  "version": "5.61.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.61.0",
+      "fecha": "2026-12-22",
+      "cambio": "Correccion de accesibilidad (contraste, ARIA, foco y tamano del texto), de ciclos y areas segun la ordenacion vigente, y de las cifras publicadas, que ahora se comprueban de forma automatica. Autoria de Hirayasumi: Keigo Shinzo."
+    },
     {
       "version": "5.60.0",
       "fecha": "2026-12-22",

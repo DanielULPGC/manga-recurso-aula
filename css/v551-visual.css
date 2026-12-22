@@ -27,7 +27,7 @@
 }
 .tabla-editorial thead th {
   font-family: 'Cinzel', serif;
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -78,7 +78,7 @@
     content: attr(data-label);
     display: block;
     font-family: 'Cinzel', serif;
-    font-size: .58rem;
+    font-size: .75rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -144,7 +144,7 @@
 .era-q-fondo-label {
   display: block;
   font-family: 'Cinzel', serif;
-  font-size: .52rem;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -154,7 +154,7 @@
 .era-q-chip {
   display: inline-block;
   font-family: 'EB Garamond', serif;
-  font-size: .74rem;
+  font-size: .75rem;
   line-height: 1.25;
   color: var(--paper, #f5efe0);
   border: 1px solid rgba(184,134,11,.55);

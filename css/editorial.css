@@ -80,7 +80,7 @@ header h1 em {
 
 header .sub {
   font-family: var(--ed-mono) !important;
-  font-size: 0.72rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -112,7 +112,7 @@ header .jp {
 
 .visit-counter {
   font-family: var(--ed-mono) !important;
-  font-size: 0.65rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.1em !important;
   color: var(--ink) !important;
   opacity: 0.55;
@@ -136,7 +136,7 @@ header .jp {
 }
 .emocion-toggle-label {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   color: var(--red) !important;
@@ -189,7 +189,7 @@ header .jp {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--ed-mono);
-  font-size: 0.65rem;
+  font-size: .75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.4rem 0.7rem;
@@ -291,7 +291,7 @@ header .jp {
 .welcome-panel h2,
 .welcome-panel h3 {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
+  font-size: .75rem !important;
   font-weight: 500 !important;
   color: var(--red) !important;
   letter-spacing: 0.18em !important;
@@ -317,7 +317,7 @@ header .jp {
 }
 .welcome-panel .wr .wr-if {
   font-family: var(--ed-mono) !important;
-  font-size: 0.65rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--red) !important;
@@ -333,7 +333,7 @@ header .jp {
 }
 .welcome-panel .wr .wr-arrow {
   font-family: var(--ed-mono) !important;
-  font-size: 0.65rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: var(--gold) !important;
@@ -353,7 +353,7 @@ header .jp {
   background: var(--paper) !important;
   border-bottom: 1px solid var(--ink) !important;
   font-family: var(--ed-mono) !important;
-  font-size: 0.65rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -367,7 +367,7 @@ header .jp {
 
 .hint {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -386,7 +386,7 @@ header .jp {
 }
 .fb-label {
   font-family: var(--ed-mono) !important;
-  font-size: 0.6rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.18em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -394,7 +394,7 @@ header .jp {
 }
 .fb {
   font-family: var(--ed-mono) !important;
-  font-size: 0.6rem !important;
+  font-size: .75rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
@@ -469,7 +469,7 @@ header .jp {
 }
 .ac i {
   font-family: var(--ed-mono) !important;
-  font-size: 0.65rem !important;
+  font-size: .75rem !important;
   font-style: normal !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
@@ -544,7 +544,7 @@ header .jp {
   font-family: var(--ed-serif) !important;
   font-size: 1.1rem !important;
   font-style: normal !important;
-  color: rgba(26, 20, 16, 0.65) !important;
+  color: rgba(26, 20, 16, 0.72) !important;
   text-wrap: pretty;
   max-width: 760px;
 }
@@ -572,7 +572,7 @@ header .jp {
   background: var(--ink) !important;
   color: var(--paper) !important;
   font-family: var(--ed-mono) !important;
-  font-size: 0.62rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   padding: 0.85rem 1rem !important;
@@ -594,7 +594,7 @@ header .jp {
 /* ─── TABS (currículo, situaciones, itinerarios, universidad, recursos) ─── */
 .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab {
   font-family: var(--ed-mono) !important;
-  font-size: 0.62rem !important;
+  font-size: .75rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
@@ -673,7 +673,7 @@ header .jp {
 .tl-western [class*=west],
 .eje-canario-toggle {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -682,7 +682,7 @@ header .jp {
 /* ─── BOTONES SECUNDARIOS ───────────────────────────────────── */
 .compact-btn {
   font-family: var(--ed-mono) !important;
-  font-size: 0.62rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   background: var(--ink) !important;
@@ -695,7 +695,7 @@ header .jp {
 
 .catalog-explore-btn {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
+  font-size: .75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   background: var(--ink) !important;

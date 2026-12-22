@@ -177,6 +177,18 @@ async function propagateVersion(version) {
   }
 }
 
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+// Pie de recurso.html: version y fecha salen de version.json, nunca a mano.
+async function propagateFooter(version) {
+  const { historial } = JSON.parse(await readFile(p('version.json'), 'utf8'));
+  const [y, m, d] = historial[0].fecha.split('-').map(Number);
+  await patchFile('recurso.html', [
+    [/(<span id="pieFecha">)[^<]*/, `$1${d} de ${MESES[m - 1]} de ${y}`, 'fecha del pie'],
+    [/(<span id="pieVersion">)[^<]*/, `$1v${version}`, 'version del pie'],
+  ]);
+}
+
 async function verifyVersion(version) {
   const cacheName = `manga-ulpgc-v${version}`;
   const sw = await readFile(p('sw.js'), 'utf8');
@@ -221,6 +233,7 @@ for (const [src, dst] of MINIFIED_TARGETS) {
 }
 
 await propagateVersion(version);
+await propagateFooter(version);
 await verifyVersion(version);
 await verifyMinifiedSizes();
 await verifyEncoding();

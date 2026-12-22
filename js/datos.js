@@ -1,5 +1,5 @@
 ﻿/* ══════════════════════════════════════════════════════
-   datos.js — Catálogo de 280 títulos manga · ULPGC — v5.45
+   datos.js — Catálogo de 288 títulos manga · ULPGC — v5.45
    Biblioteca Campus del Obelisco · Aula de Cómic
    Generado automáticamente desde el HTML original
 ════════════════════════════════════════════════════════ */
@@ -3775,7 +3775,7 @@ const CATALOGO = [
   },
   {
     titulo:    'Hirayasumi',
-    autor:     'Shinzo Takamura · 2020',
+    autor:     'Keigo Shinzo',
     uso:       'emocional visual',
     nivel:     'secundaria bachillerato universidad',
     color:     '#7A5A0A',

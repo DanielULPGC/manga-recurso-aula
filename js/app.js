@@ -3395,6 +3395,7 @@ function ensureVitrinaUI() {
   drawer.setAttribute('role', 'dialog');
   drawer.setAttribute('aria-modal', 'true');
   drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
   drawer.setAttribute('aria-labelledby', 'vitrineTitle');
   drawer.dataset.closeAction = 'closeVitrina';
   drawer.innerHTML = `
@@ -3565,6 +3566,7 @@ function openVitrina(card) {
   const drawer  = document.getElementById('vitrineDrawer');
   overlay.classList.add('open');
   drawer.classList.add('open');
+  drawer.inert = false;
   drawer.setAttribute('aria-hidden', 'false');
   FocusTrap.activate(drawer, card);
 }
@@ -3582,6 +3584,7 @@ function closeVitrina() {
   drawer.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
   FocusTrap.deactivate();
+  drawer.inert = true;
 }
 
 
@@ -4769,7 +4772,7 @@ ${catalogContext || 'Consulta el catálogo visible de la página para selecciona
       <div id="asist-key-area"><p>Clave de <strong>Google AI Studio / Gemini</strong>. <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#7AB4FF">Obtén tu clave →</a></p>
         <div id="asist-key-row"><input type="password" id="asist-key-input" placeholder="AIzaSy…" aria-label="Clave API Gemini"><button type="button" id="asist-key-save">Activar</button></div>
         <p id="asist-key-status" class="asist-key-status"></p></div>
-      <div id="asist-messages" aria-live="polite" aria-label="Conversación del asistente"></div>
+      <div id="asist-messages" role="log" aria-live="polite" aria-label="Conversación del asistente"></div>
       <div id="asist-input-area"><textarea id="asist-input" placeholder="Escribe tu consulta…" aria-label="Mensaje al asistente"></textarea><button type="button" id="asist-send">Enviar</button></div>`;
     document.body.appendChild(panel);
 
@@ -6393,7 +6396,7 @@ if (typeof filterNivel === 'function') {
 
 /* ══════════════════════════════════════════════════════════════
    RENDERIZADO DEL CATÁLOGO
-   Genera dinámicamente las 280 tarjetas desde CATALOGO[]
+   Genera dinámicamente las tarjetas desde CATALOGO[]
 ════════════════════════════════════════════════════════════════ */
 
 /* ── Colores ODS (definidos antes de renderCatalog) ── */
@@ -6539,7 +6542,7 @@ function renderCatalog() {
       link.href = t.opac;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `Buscar «${t.titulo}» en el catálogo de la ULPGC`);
+      link.setAttribute('aria-label', `Ver en catálogo ULPGC → «${t.titulo}»`);
       link.textContent = 'Ver en catálogo ULPGC →';
       body.appendChild(link);
     }
@@ -6955,7 +6958,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ══════════════════════════════════════════════════════════════
    BÚSQUEDA GLOBAL — v6.0
    Busca simultáneamente en:
-     · Catálogo (280 títulos)
+     · Catálogo (288 títulos)
      · Línea del tiempo (.card)
      · Itinerarios (.itin-card)
      · Situaciones de Aprendizaje (.sa-card)
@@ -7146,7 +7149,6 @@ function _renderGlobalResults(results, words, rawQuery) {
   });
 
   panel.classList.add('open');
-  document.getElementById('globalSearch')?.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
 }
 
@@ -7166,7 +7168,6 @@ function grpActivate(el) {
 function closeGlobalSearch() {
   const panel = document.getElementById('globalResultsPanel');
   panel?.classList.remove('open');
-  document.getElementById('globalSearch')?.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
 }
 
@@ -7372,6 +7373,7 @@ function openCatDetail(card) {
   // ── Open drawer ──────────────────────────────────────────
   overlay.classList.add('open');
   drawer.classList.add('open');
+  drawer.inert = false;
   drawer.setAttribute('aria-hidden', 'false');
   drawer._triggerCard = card;
   drawer.querySelector('.vitrina-close').focus();
@@ -7481,7 +7483,7 @@ function _esc(s) {
 // Runs after renderCatalog() populates the DOM
 function hookCatCardClicks() {
   /* ── Event delegation: un único listener en #catGrid ──────────
-     Ventajas frente a 280 listeners individuales:
+     Ventajas frente a un listener por tarjeta individuales:
        · Funciona aunque se añadan/reemplacen tarjetas dinámicamente
        · Consume mucha menos memoria
        · No requiere ser llamado de nuevo si el catálogo se re-renderiza
@@ -8233,7 +8235,7 @@ AVISO EU AI Act: Eres un sistema de IA generativa. El docente debe revisar y val
     if (online) {
       _addMsg('assistant', '¡Hola! Soy el asistente pedagógico IA de la **Biblioteca del Campus del Obelisco**. Puedo ayudarte a encontrar títulos del fondo manga, diseñar actividades y conectar con el currículo LOMLOE.\n\n*Recuerda revisar cualquier contenido generado antes de llevarlo al aula.*');
     } else {
-      _addMsg('assistant', '📡 **Modo sin conexión** — Puedo consultar el catálogo local (280 títulos) aunque no tengo acceso a la IA generativa.\n\nPrueba preguntas como:\n• «Busco manga para secundaria»\n• «Títulos de ciencia y tecnología»\n• «Manga conectado con ODS 4»\n\n*Cuando recuperes la conexión, tendré acceso completo a las funciones de IA.*');
+      _addMsg('assistant', '📡 **Modo sin conexión** — Puedo consultar el catálogo local (288 títulos) aunque no tengo acceso a la IA generativa.\n\nPrueba preguntas como:\n• «Busco manga para secundaria»\n• «Títulos de ciencia y tecnología»\n• «Manga conectado con ODS 4»\n\n*Cuando recuperes la conexión, tendré acceso completo a las funciones de IA.*');
     }
 
     // Quick suggestions adaptadas al estado de red
@@ -12933,7 +12935,7 @@ const LECTURA_TITULOS = {
    v1.0 · El manga como recurso didáctico · ULPGC
 
    Problema resuelto:
-     266 de los 280 títulos del fondo tienen fichas de lectura específicas
+     la mayoría de los títulos del fondo tienen fichas de lectura específicas
      (LECTURA_TITULOS). Los 14 restantes caen al fallback genérico
      (LECTURA_TEMPLATES), que sirve las mismas preguntas para cualquier obra.
 
@@ -14357,7 +14359,7 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension', p:'¿Cuál es la situación vital de Hiroto al comienzo de la obra?',
           opciones:['Trabaja 70 horas semanales en una empresa japonesa','Está en paro, vive en la casa de su tía y pasa los días sin prisa ni plan','Acaba de llegar de estudiar en el extranjero','Está escribiendo una novela en secreto'],
-          respuesta:1, explicacion:'Hiroto lleva una vida sin urgencias, que en la sociedad japonesa se llama "freeter" — sin empleo fijo, sin carrera definida. Takamura retrata esa vida sin juzgarla, explorando qué significa el descanso y la suficiencia en una sociedad de alto rendimiento.' },
+          respuesta:1, explicacion:'Hiroto lleva una vida sin urgencias, que en la sociedad japonesa se llama "freeter" — sin empleo fijo, sin carrera definida. Shinzo retrata esa vida sin juzgarla, explorando qué significa el descanso y la suficiencia en una sociedad de alto rendimiento.' },
         { tipo:'reflexion', p:'La sociedad japonesa tiene el concepto de "karoshi" (muerte por exceso de trabajo). Hiroto parece lo opuesto. ¿Cuál de los dos extremos te parece más peligroso?',
           opciones:['El exceso de trabajo','La falta de objetivos','Ambos extremos son igualmente peligrosos','Depende de la persona'],
           respuesta:null, explicacion:'Reflexión sobre el equilibrio entre trabajo y descanso, entre ambición y suficiencia. Conecta con bienestar emocional y orientación vital.' }
@@ -14564,7 +14566,7 @@ const QUIZ_BANCO = {
           p:'La obra fue publicada en 1996. ¿Qué dice sobre su contexto que se publicara entonces? ¿Qué ha cambiado desde entonces en el debate sobre identidad de género?',
           opciones:['Nada ha cambiado','El debate era inexistente en 1996; Hojo fue un pionero aislado','El debate era muy diferente en 1996; hoy hay más visibilidad, legislación y también más controversia','La identidad de género no es un tema que haya evolucionado'],
           respuesta:null,
-          explicacion:'Reflexión sobre evolución social y cultural. En 1996, Family Compo era una obra muy avanzada para su tiempo. Conecta con Historia Contemporánea y Educación para la Ciudadanía.' }
+          explicacion:'Reflexión sobre evolución social y cultural. En 1996, Family Compo era una obra muy avanzada para su tiempo. Conecta con Historia Contemporánea y Educación en Valores Cívicos y Éticos.' }
       ]
     }
   },
@@ -17324,7 +17326,7 @@ bachillerato: [
         p:'¿Qué aporta el estudio del Kamasutra como texto clásico en el currículo de Bachillerato?',
         opciones:['Una guía práctica de sexualidad para adolescentes','La posibilidad de estudiar una cultura no occidental (India clásica) en sus propios términos, con una visión de la sexualidad y el cuerpo radicalmente diferente a la tradición judeocristiana europea','Solo puede usarse en asignaturas de educación sexual','Es únicamente un texto de interés histórico sin relevancia contemporánea'],
         respuesta:1,
-        explicacion:'El Kamasutra es un texto clásico de la tradición india como el Mahabharata o los Vedas. Estudiarlo permite la comparación cultural en Filosofía, Historia de las Religiones y Educación para la Ciudadanía: ¿qué dice una cultura sobre el placer? ¿Cómo se relaciona eso con la ética, el cuerpo y la identidad?' }
+        explicacion:'El Kamasutra es un texto clásico de la tradición india como el Mahabharata o los Vedas. Estudiarlo permite la comparación cultural en Filosofía, Historia de las Religiones y Educación en Valores Cívicos y Éticos: ¿qué dice una cultura sobre el placer? ¿Cómo se relaciona eso con la ética, el cuerpo y la identidad?' }
     ]}
   },
 
@@ -18346,9 +18348,8 @@ function _quizRenderQuestion() {
         ${q.opciones.map((op, i) => `
           <button type="button"
                   class="quiz-opcion"
-                  data-idx="${i}"
-                  aria-label="Opción ${i+1}: ${op}">
-            <span class="quiz-opcion-letra" aria-hidden="true">${['A','B','C','D'][i]}</span>
+                  data-idx="${i}">
+            <span class="quiz-opcion-letra">${['A','B','C','D'][i]}</span>
             <span class="quiz-opcion-text">${op}</span>
           </button>`).join('')}
       </div>
@@ -19198,7 +19199,7 @@ const ADAPTACIONES_BD = [
     tipo:       'historica',
     relacion:   'Ficción sobre hechos reales',
     nota:       'Tezuka entreteje ficción y hechos históricos con rigor notable. Los datos sobre el Holocausto y la experiencia japonesa de la guerra son verificables y mayormente precisos.',
-    curriculo:  'CC · Historia Universal (3.º-4.º ESO, Bachillerato) · Educación para la Ciudadanía',
+    curriculo:  'CC · Historia Universal (3.º-4.º ESO, Bachillerato) · Educación en Valores Cívicos y Éticos',
   },
   {
     manga:     'Vagabond',

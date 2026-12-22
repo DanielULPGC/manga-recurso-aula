@@ -10,7 +10,7 @@
 .ol-tabs { display: flex; gap: .5rem; margin-bottom: .6rem; }
 .ol-tab {
   font-family: 'Cinzel', serif;
-  font-size: .62rem; font-weight: 700;
+  font-size: .75rem; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase;
   color: var(--grey);
   background: transparent;
@@ -120,7 +120,7 @@
 /* Acciones y realimentación */
 .ol-acciones { display: flex; gap: .6rem; margin-top: .9rem; }
 .ol-btn {
-  font-family: 'Cinzel', serif; font-size: .66rem; font-weight: 700;
+  font-family: 'Cinzel', serif; font-size: .75rem; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase;
   color: var(--paper, #f5efe0);
   background: var(--ink, #1a1008);
@@ -154,3 +154,6 @@
   .ol-tab { padding: .45rem .7rem; }
   .ol-btn { padding: .6rem .9rem; }
 }
+
+/* Onomatopeya decorativa: fuera del nombre accesible del boton */
+.ol-kakimoji::before { content: attr(data-texto); }

@@ -12,6 +12,7 @@ const checks = [
   ['tools/check-resources.mjs'],
   ['tools/validate-catalog.mjs'],
   ['tools/check-inline-handlers.mjs'],
+  ['tools/check-cifras.mjs'],
 ];
 
 function run(args) {
