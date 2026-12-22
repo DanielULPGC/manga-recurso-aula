@@ -297,21 +297,17 @@
       panel.className = 'gen-panel ' + styleClasses(style, lines);
       panel.style.gridArea = area;
       panel.setAttribute('aria-label',
-        'Viñeta ' + num + ', estilo ' + STYLE_NOMBRE[style] + '. Activar para cambiar de estilo.');
+        'Viñeta ' + String(num).padStart(2, '0') + ', estilo ' + STYLE_NOMBRE[style] + '. Activar para cambiar de estilo.');
 
       const cap = document.createElement('div');
       cap.className = 'gen-pcap';
-      cap.textContent = String(num).padStart(2, '0');
+      cap.textContent = String(num).padStart(2, '0') + ' ';
       panel.appendChild(cap);
 
       if (i === bubbleCell && state.bubble.trim()) {
         const b = document.createElement('div');
         b.className = 'gen-bubble';
-        state.bubble.split('\n').forEach(line => {
-          const ln = document.createElement('div');
-          ln.textContent = line;
-          b.appendChild(ln);
-        });
+        b.textContent = state.bubble;
         panel.appendChild(b);
       }
       if (i === onomatoCell && state.onomato.trim()) {
@@ -329,6 +325,13 @@
         state.focusCell = i; // conservar el foco de teclado tras el re-render
         render();
       });
+
+      // El nombre accesible incluye el texto visible de la vineta.
+      const textos = [i === bubbleCell && state.bubble.trim(), i === onomatoCell && state.onomato.trim()].filter(Boolean);
+      if (textos.length) {
+        const n = String(num).padStart(2, '0');
+        panel.setAttribute('aria-label', panel.getAttribute('aria-label').replace(n, n + ' ' + textos.join(' ').replace(/\s+/g, ' ')));
+      }
 
       stage.appendChild(panel);
 

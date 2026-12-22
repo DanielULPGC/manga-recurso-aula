@@ -134,7 +134,7 @@
       if (p.deco === 'fukidashi') {
         var f = el('span', 'ol-fukidashi'); f.setAttribute('aria-hidden', 'true'); f.textContent = '…'; b.appendChild(f);
       } else if (p.deco === 'kakimoji') {
-        var k = el('span', 'ol-kakimoji'); k.setAttribute('aria-hidden', 'true'); k.lang = 'ja'; k.textContent = 'ドン'; b.appendChild(k);
+        var k = el('span', 'ol-kakimoji'); k.setAttribute('aria-hidden', 'true'); k.lang = 'ja'; k.dataset.texto = 'ドン'; b.appendChild(k);
       } else if (p.deco === 'lineas') {
         b.classList.add('ol-lineas');
       }

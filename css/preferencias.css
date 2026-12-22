@@ -128,7 +128,7 @@ html[data-lectura="on"] :focus-visible {
 .pref-group:last-child { margin-bottom: 0; }
 .pref-legend {
   display: block; font-family: 'JetBrains Mono', monospace;
-  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold-text); margin-bottom: .45rem;
 }
 .pref-hint { font-size: .76rem; color: var(--grey); margin: .35rem 0 0; line-height: 1.5; }

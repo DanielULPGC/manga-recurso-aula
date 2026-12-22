@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;}
 }
 .mb-nav-home{
   display:flex; align-items:baseline; gap:.5rem; flex:0 0 auto; text-decoration:none;
-  font-family:var(--mb-fmono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
+  font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase;
   color:var(--mb-gold-lite); white-space:nowrap;
 }
 .mb-nav-home b{font-family:var(--mb-fdisplay); font-weight:600; font-size:.9rem; letter-spacing:0; color:var(--mb-paper); text-transform:none;}
@@ -34,7 +34,7 @@ html{scroll-behavior:smooth;}
 .mb-nav-list::-webkit-scrollbar{display:none;}
 .mb-nav-list a{
   display:flex; align-items:center; gap:.45rem; padding:.45rem .7rem; text-decoration:none;
-  font-family:var(--mb-fmono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase;
+  font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
   color:rgba(243,237,225,.62); white-space:nowrap; border-bottom:2px solid transparent;
   transition:color .15s, border-color .15s;
 }
@@ -59,7 +59,7 @@ html{scroll-behavior:smooth;}
   display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; align-items:start;
 }
 .mb-mapa-h{
-  font-family:var(--mb-fmono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase;
+  font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase;
   color:var(--mb-grey); margin:0 0 1.1rem; padding-bottom:.7rem; border-bottom:1.5px solid var(--mb-ink);
 }
 /* las cuatro partes */
@@ -72,14 +72,14 @@ html{scroll-behavior:smooth;}
 .mb-part:nth-child(2n){border-right:none;}
 .mb-part:nth-child(n+3){border-bottom:none;}
 .mb-part:hover{background:var(--mb-paper2);}
-.mb-part .pt-n{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.6rem; line-height:.9; color:var(--mb-paper3); -webkit-text-stroke:1px var(--mb-gold);}
+.mb-part .pt-n{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.6rem; line-height:.9; color:var(--mb-gold-text);}
 .mb-part .pt-t{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.12rem; line-height:1.15; color:var(--mb-ink);}
-.mb-part .pt-s{font-family:var(--mb-fmono); font-size:.56rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey); margin-top:auto;}
+.mb-part .pt-s{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey); margin-top:auto;}
 .mb-part.is-current{background:var(--mb-ink);}
 .mb-part.is-current .pt-t{color:var(--mb-paper);}
 .mb-part.is-current .pt-n{color:var(--mb-paper); -webkit-text-stroke-color:var(--mb-gold);}
 .mb-part.is-current .pt-s{color:var(--mb-gold-lite);}
-.mb-part .pt-here{font-family:var(--mb-fmono); font-size:.54rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mb-paper); background:var(--mb-red); padding:.2em .5em; align-self:flex-start; margin-top:auto;}
+.mb-part .pt-here{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mb-paper); background:var(--mb-red); padding:.2em .5em; align-self:flex-start; margin-top:auto;}
 /* el índice de la parte I */
 .mb-toc{list-style:none; margin:0; padding:0; border-top:1.5px solid var(--mb-ink);}
 .mb-toc li{border-bottom:1px solid var(--mb-rule);}
@@ -117,11 +117,11 @@ html{scroll-behavior:smooth;}
 .st-meta{display:flex; flex-direction:column; gap:.18rem; min-width:0;}
 .st-tab .st-n{
   flex:0 0 auto; font-family:var(--mb-fdisplay); font-weight:600; font-size:1.5rem; line-height:1;
-  color:var(--mb-paper3); -webkit-text-stroke:1px var(--mb-gold);
+  color:var(--mb-gold-text);
 }
-.st-tab .st-ph{font-family:var(--mb-fmono); font-size:.62rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mb-red); overflow-wrap:anywhere;}
+.st-tab .st-ph{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mb-red); overflow-wrap:anywhere;}
 .st-tab .st-t{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.08rem; line-height:1.15; color:var(--mb-ink); overflow-wrap:anywhere;}
-.st-tab .st-time{font-family:var(--mb-fmono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey);}
+.st-tab .st-time{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mb-grey);}
 .st-tab:hover{background:var(--mb-paper2);}
 .st-tab:focus-within{outline:2px solid var(--mb-gold); outline-offset:-2px;}
 /* estado activo del tab según el radio marcado */
@@ -133,7 +133,10 @@ html{scroll-behavior:smooth;}
 .mb-steps:has(#st-3:checked) .st-tab[data-step="3"] .st-t{color:var(--mb-paper);}
 .mb-steps:has(#st-1:checked) .st-tab[data-step="1"] .st-n,
 .mb-steps:has(#st-2:checked) .st-tab[data-step="2"] .st-n,
-.mb-steps:has(#st-3:checked) .st-tab[data-step="3"] .st-n{color:var(--mb-paper); -webkit-text-stroke-color:var(--mb-gold-lite);}
+.mb-steps:has(#st-3:checked) .st-tab[data-step="3"] .st-n{color:var(--mb-paper);}
+.mb-steps:has(#st-1:checked) .st-tab[data-step="1"] .st-ph,
+.mb-steps:has(#st-2:checked) .st-tab[data-step="2"] .st-ph,
+.mb-steps:has(#st-3:checked) .st-tab[data-step="3"] .st-ph{color:#f0a08f;}
 .mb-steps:has(#st-1:checked) .st-tab[data-step="1"] .st-time,
 .mb-steps:has(#st-2:checked) .st-tab[data-step="2"] .st-time,
 .mb-steps:has(#st-3:checked) .st-tab[data-step="3"] .st-time{color:rgba(243,237,225,.6);}
@@ -144,7 +147,7 @@ html{scroll-behavior:smooth;}
 .mb-steps:has(#st-3:checked) .st-panel[data-step="3"]{display:grid; grid-template-columns:34% 1fr; gap:2.6rem; align-items:start;}
 .st-panel .mb-fig{min-height:220px; border:1px solid var(--mb-ink);}
 .st-panel .mb-rowtitle{font-family:var(--mb-fdisplay); font-weight:600; font-size:1.5rem; line-height:1.18; margin:0 0 .8rem; color:var(--mb-ink);}
-.st-panel .mb-fase{font-family:var(--mb-fmono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.5rem;}
+.st-panel .mb-fase{font-family:var(--mb-fmono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mb-red); margin-bottom:.5rem;}
 .st-panel .mb-list{margin:0;}
 .st-panel .mb-foot{margin-top:1rem;}
 @media (max-width:760px){

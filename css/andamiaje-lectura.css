@@ -59,7 +59,7 @@
   padding: .5rem .7rem; font-size: .88rem;
   background: transparent; border: 0; color: var(--ink); cursor: pointer;
 }
-.andl-picker-opt small { display: block; color: var(--grey); font-size: .74rem; }
+.andl-picker-opt small { display: block; color: var(--grey); font-size: .75rem; }
 .andl-picker-opt:hover, .andl-picker-opt:focus-visible {
   background: var(--paper2); outline: none;
 }
@@ -68,7 +68,7 @@
 /* Andamiaje generado */
 .andl-result-head { margin: 0 0 .2rem; font-size: 1.2rem; }
 .andl-result-meta {
-  font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .75rem;
   letter-spacing: .06em; color: var(--gold-text); margin: 0 0 1rem;
 }
 .andl-fase {
@@ -77,7 +77,7 @@
 }
 .andl-fase-tag {
   display: inline-block; font-family: 'Cinzel', serif;
-  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
   background: var(--ink); color: var(--paper);
   padding: .2rem .55rem; border-radius: 3px; margin-bottom: .6rem;
 }
@@ -86,7 +86,7 @@
 .andl-row:last-child { margin-bottom: 0; }
 .andl-row .andl-rtag {
   display: inline-block; font-family: 'JetBrains Mono', monospace;
-  font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
   color: var(--gold-text); margin-bottom: .15rem;
 }
 .andl-row p { margin: 0; font-size: .9rem; line-height: 1.55; }
