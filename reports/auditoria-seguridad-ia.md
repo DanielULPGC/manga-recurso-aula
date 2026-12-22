@@ -2,6 +2,8 @@
 
 Fecha: 2026-07-13
 
+> **Actualización (5.81.0, 22-12-2026).** El asistente y las llamadas a Anthropic y Gemini se han eliminado. Este informe se conserva como registro.
+
 ## Alcance
 
 Se revisa el riesgo frontend asociado a HTML dinamico, contenido generado por IA, claves de proveedor y llamadas externas. La intervencion mantiene la funcion de IA, no introduce claves ni endpoints nuevos y conserva el catalogo.

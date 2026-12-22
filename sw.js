@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.82.0  (minificacion real, script de release, version unica)
+ * Versión: 5.83.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -22,7 +22,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.82.0';
+const CACHE_NAME = 'manga-ulpgc-v5.83.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -72,11 +72,11 @@ const PRECACHE_ASSETS = [
   './jardin-de-tinta.html',
   './js/jardin-arte.js',
   './js/jardin-scroll.js',
-  './img/estampas/hokusai-gran-ola.jpg',
-  './img/estampas/hiroshige-lluvia.jpg',
-  './img/estampas/sharaku-actor.jpg',
-  './img/estampas/kuniyoshi-esqueleto.jpg',
-  './img/estampas/hokusai-manga-rostros.jpg',
+  './img/hokusai-gran-ola.jpg',
+  './img/hiroshige-lluvia.jpg',
+  './img/sharaku-actor.jpg',
+  './img/kuniyoshi-esqueleto.jpg',
+  './img/raices-atlas/hokusai-manga-rostros.jpg',
   './manifest.json',
   './sw-register.js',
   './icons/icon.svg',

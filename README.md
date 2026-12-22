@@ -75,7 +75,7 @@ la version a las query strings `?v=` de `index.html`, `recurso.html` y
 - `tools/check-resources.mjs`: existencia de CSS, JS, imagenes, PDF, iconos,
   manifest y assets precacheados por el service worker.
 - `tools/validate-catalog.mjs`: integridad formal de `js/datos.js`; genera
-  `../reports/catalogo-validacion.md` con errores, advertencias y
+  `reports/catalogo-validacion.md` con errores, advertencias y
   recomendaciones, sin modificar datos del catalogo.
 
 Cada comprobacion puede ejecutarse por separado con:
@@ -88,7 +88,9 @@ npm run check:resources
 npm run check:catalog
 ```
 
-La comprobacion opcional con navegador real requiere Chrome o Edge instalado:
+Las pruebas en el navegador estan en `tests/` y se ejecutan en GitHub con cada
+propuesta (`.github/workflows/pruebas.yml`). Otra comprobacion opcional
+requiere Chrome o Edge instalado:
 
 ```bash
 npm run check:browser
@@ -147,8 +149,8 @@ Para desactivar: `localStorage.removeItem('manga_debug')` + recargar.
 |--------|--------|
 | P1–P3  | SW sincronizado · SafeStorage · PWA manifest |
 | P4–P5  | Logger DEBUG · Sanitización XSS |
-| P6–P7  | @media print · Dark mode completo |
+| P6–P7  | @media print · modo oscuro (retirado en 5.78.0) |
 | P8–P10 | Quiz 287 títulos · Exportación docente · Accesibilidad D3 |
-| P11–P16 | Seguridad · Trampa de foco · Virtual scrolling · Backoff IA · CSP · Event delegation |
-| P17–P22 | Lectura guiada 287 títulos · Historial persistente · QR pasaporte · Panel docente · Offline IA · URLs cortas |
+| P11–P16 | Seguridad · Trampa de foco · Virtual scrolling · CSP · Event delegation |
+| P17–P22 | Lectura guiada 287 títulos · Historial persistente · QR pasaporte · Panel docente · URLs cortas |
 | P23–P26 | Editor catálogo · Importador CSV/JSON · Validador esquema · Notificador novedades |

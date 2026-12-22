@@ -1,7 +1,12 @@
 {
-  "version": "5.82.0",
+  "version": "5.83.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.83.0",
+      "fecha": "2026-12-22",
+      "cambio": "Limpieza del repositorio: se retiran copias, prototipos y dependencias que el recurso no usa. Sin cambios de contenido."
+    },
     {
       "version": "5.82.0",
       "fecha": "2026-12-22",

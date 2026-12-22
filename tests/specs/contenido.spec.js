@@ -122,3 +122,12 @@ for (const pagina of ['/index.html', RECURSO, '/manual-docente.html', '/parte-i-
     expect(violations.map(v => `${v.id} (${v.nodes.length})`)).toEqual([]);
   });
 }
+
+for (const pagina of [RECURSO, '/jardin-de-tinta.html', '/parte-i-marco.html']) {
+  test(`todas las imágenes locales cargan · ${pagina}`, async ({ page, request }) => {
+    await page.goto(pagina);
+    const rutas = await page.locator('img[src^="img/"]').evaluateAll(l => [...new Set(l.map(i => i.getAttribute('src')))]);
+    expect(rutas.length).toBeGreaterThan(0);
+    for (const r of rutas) expect((await request.get('/' + r)).status(), r).toBe(200);
+  });
+}

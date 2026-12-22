@@ -53,7 +53,7 @@ Catálogo y lógica en `js/datos.js` (~2.000 líneas con 279 fichas) + `js/app.j
 
 ## Estado
 
-- ✅ Auditoría UX/UI completa cerrada — **23/23 hallazgos resueltos** (ver `architecture/accessibility.md` y `site/revision-uxui.html`).
+- ✅ Auditoría UX/UI completa cerrada — **23/23 hallazgos resueltos** (ver `architecture/accessibility.md` y `reports/revision-uxui.html`).
 - ✅ Portada cinematográfica en producción.
 - ✅ Catálogo de 279 títulos validado.
 - ✅ Tests de regresión Playwright (smoke + url-state + ficha-pdf).
