@@ -74,7 +74,7 @@ const SafeStorage = (() => {
     banner.innerHTML =
       '<span>⚠️ Este navegador no permite guardar datos (modo privado o restricciones de seguridad). ' +
       'Las notas, quiz y estadísticas se perderán al cerrar la pestaña.</span>' +
-      '<button onclick="this.parentElement.remove()" style="background:none;border:none;' +
+      '<button type="button" data-action="_cerrarAviso" style="background:none;border:none;' +
       'color:#fff;font-size:1.1rem;cursor:pointer;padding:.2rem .6rem;" ' +
       'aria-label="Cerrar aviso">✕</button>';
 
@@ -417,7 +417,7 @@ const NetworkStatus = (() => {
 
     banner.innerHTML =
       `<span>${msg}</span>` +
-      `<button onclick="document.getElementById('${BANNER_ID}')?.remove()" ` +
+      `<button type="button" data-action="_cerrarAviso" ` +
       `style="background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;` +
       `padding:.1rem .5rem;opacity:.7;" aria-label="Cerrar aviso">✕</button>`;
 
@@ -2476,7 +2476,7 @@ function _errorHtml(err, onRetry, padding = '1rem') {
     `<p style="color:#a00;margin:0 0 .5rem;font-size:.85rem;">` +
     `<strong>Error:</strong> ${escapeHtml(err.message)}${note}</p>` +
     (isPermanent ? '' :
-      `<button type="button" onclick="window['${cbId}']()" ` +
+      `<button type="button" data-action="${cbId}" ` +
       `style="font-family:'Cinzel',serif;font-size:.7rem;padding:.3rem .8rem;` +
       `background:none;border:1px solid #a00;color:#a00;border-radius:3px;cursor:pointer;">` +
       `↺ Reintentar</button>`) +
@@ -2662,6 +2662,31 @@ function scrollToSc() {
   }
 }
 
+/* ── Acciones que sustituyen a los últimos manejadores en línea ──
+   La CSP (script-src 'self') bloquea onclick/oninput/onkeydown en HTML. */
+window._cerrarAviso       = ({ target }) => target.parentElement?.remove();
+window._quitarPorId       = id => document.getElementById(id)?.remove();
+window._mapaFiltrarTitulo = titulo => { filterByTitle(titulo); closeMapa(); };
+window._mapaFiltrarOds    = n => { window.filterOds(n); closeMapa(); };
+window._grpActivar        = ({ target }) => grpActivate(target);
+window._vocabEscuchar     = ({ target }) =>
+  _vocabPlay(target.dataset.ja, target.dataset.romaji, target);
+window._alumnoContinuar   = () => { _alumnoState.paso = 3; _alumnoRender(); };
+window._alumnoVerFicha    = () => {
+  const entry = CATALOGO.find(t => t.titulo === _alumnoState.titulo);
+  openFicha(_makeVirtualCard(_alumnoState.titulo, _alumnoState.autor,
+    (entry?.tip || '').slice(0, 180), _alumnoState.uso, _alumnoState.nivel));
+};
+
+document.addEventListener('keydown', e => {
+  const item = e.key === 'Enter' && e.target.closest?.('.grp-item');
+  if (item) grpActivate(item);
+});
+document.addEventListener('input', e => {
+  const fn = window[e.target.dataset?.inputAction];
+  if (typeof fn === 'function') fn(e.target.value);
+});
+
 /* ── Delegation handler principal ────────────────────────────── */
 document.addEventListener('click', function(e) {
   // ── Caso 1: data-action (botones y enlaces con acción explícita) ──
@@ -2745,7 +2770,7 @@ function _initDirectListeners() {
 // ══════════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', function() {
   // Build title pool from cat-cards
-  const cards = Array.from(document.querySelectorAll('.cat-card'));
+  const cards = Array.from(document.querySelectorAll('.cat-card:not([data-pendiente])'));
   if (!cards.length) return;
 
   // Use day-of-year as seed for deterministic daily rotation
@@ -3817,7 +3842,7 @@ function generateQuestions(tip, uso, title) {
     'Tengo cáncer terminal, pero estoy bien': [
       '¿Qué función tiene el humor en esta autobiografía sobre el cáncer terminal? ¿Cómo lo usaría en un aula para trabajar el duelo?',
       '¿Qué significa "vivir con plenitud" para Hilnama? ¿Cómo conecta esta obra con la educación para la muerte y la bioética?',
-      '¿Qué importancia tiene que la autora sea española? ¿Cambia algo que sea un manga y no una novela o un blog?'
+      'La obra nació como viñetas publicadas en redes sociales. ¿Qué cambia respecto a una novela o un blog?'
     ],
     'Mi vida en barco': [
       '¿Qué revela la crónica de viaje de Tsuge sobre la vida marginal en el Japón contemporáneo que una fotografía o documental no podría revelar?',
@@ -3901,13 +3926,6 @@ function generateQuestions(tip, uso, title) {
       '¿Qué cambia cuando se adapta un cómic franco-belga al formato manga? ¿Qué elementos del lenguaje visual se conservan y cuáles se japonizán?',
       '¿Qué dice de la globalización cultural que una obra francesa se adapte al lenguaje visual japonés?',
       '¿Cómo se compara la ciencia ficción francesa de los 70 con la ciencia ficción manga de la misma época?'
-    ],
-
-    // ── ILLNESS NARRATIVES ───────────────────────────────────────
-    'Sick': [
-      '¿Cómo representa la obra la experiencia invisible de la enfermedad crónica: el dolor que no se ve, la fatiga, la dependencia?',
-      '¿Qué nos enseña esta obra sobre la accesibilidad del sistema sanitario y la visibilidad de los enfermos crónicos?',
-      '¿Por qué el manga —con su capacidad para mostrar estados internos visualmente— puede ser especialmente eficaz para narrar la experiencia de la enfermedad?'
     ],
 
     // ── TRATADOS CLÁSICOS ADAPTADOS ─────────────────────────────
@@ -4864,7 +4882,7 @@ function buildMapaGrid(force = false) {
     html += `<div class="mapa-group"><div class="mapa-group-header" style="background:${color}">
       <span class="mapa-group-label">${label}</span><span class="mapa-group-count">${titles.length}</span></div>
       <div class="mapa-chips">${titles.map(t=>`<button type="button" class="mapa-chip"
-        style="border-color:${color}30" onclick="filterByTitle('${t.replace(/'/g,"\\'")}');closeMapa()"
+        style="border-color:${color}30" data-action="_mapaFiltrarTitulo" data-arg="${escapeHtml(t)}"
         title="${t}">${t}</button>`).join('')}</div></div>`;
     /* Nota: filterByTitle() ya cierra mapaOverlay; closeMapa() es redundante pero inocuo */
   }
@@ -4902,7 +4920,7 @@ function buildMapaGridOds(force = false) {
     html += `<div class="mapa-group"><div class="mapa-group-header" style="background:${color}">
       <span class="mapa-group-label">${label}</span><span class="mapa-group-count">${titles.length}</span></div>
       <div class="mapa-chips">${titles.map(t=>`<button type="button" class="mapa-chip"
-        style="border-color:${color}30" onclick="filterOds('${n}');closeMapa()"
+        style="border-color:${color}30" data-action="_mapaFiltrarOds" data-arg="${n}"
         title="Filtrar por ODS ${n}: ${t}">${t}</button>`).join('')}</div></div>`;
   });
   container.innerHTML = html;
@@ -5784,7 +5802,6 @@ document.addEventListener('DOMContentLoaded', function() {
     'Big X':                             [16,9],  // guerra, experimentos
     'Dark Angel':                        [9,16],  // ciencia ficción, futuro
     'Leviatán':                          [13,16], // ecología y conflicto
-    'Adam y Eve':                        [9,3],   // clonación, bioética
     'Mundo salvaje':                     [15,13], // naturaleza, ecosistemas
     'Mundo perdido':                     [15,13], // naturaleza, biodiversidad
     'Cielos radiantes':                  [15,13], // naturaleza, paisaje
@@ -5862,7 +5879,6 @@ document.addEventListener('DOMContentLoaded', function() {
     'Tabi no sakana = Bocados de un viaje gourmet': [3,11],
     'Barrio lejano':                     [3,11],  // familia, memoria
     'Torpe de nacimiento':               [10,3],  // inclusión, salud
-    'Sick':                              [3,10],  // salud mental, inclusión
     'Rainbow Parakeet':                  [10,5],  // desigualdad, género
     'Trágica derrota':                   [10,5],  // desigualdad, identidad
     'Dororo':                            [16,3],  // guerra, trauma, cuerpo
@@ -5921,6 +5937,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // ── Asignar data-ods e inyectar badges ───────────────────────
   function initOds() {
     document.querySelectorAll('.cat-card').forEach(card => {
+      if (card.dataset.pendiente) return; // sin ODS hasta completar la revisión
       const title = card.querySelector('.cat-title')?.textContent?.trim() || '';
       const uso   = (card.getAttribute('data-uso') || '').split(' ')[0];
 
@@ -6101,7 +6118,7 @@ document.addEventListener('DOMContentLoaded', function() {
           </div>
           <span class="itin-progress-label">0 / 0 actividades trabajadas</span>
           <button type="button" class="itin-reset-btn" title="Reiniciar progreso de este itinerario"
-            onclick="resetItinPanel('${panelId}')">↺ Reiniciar</button>`;
+            data-action="resetItinPanel" data-arg="${panelId}">↺ Reiniciar</button>`;
         grid.before(bar);
       }
 
@@ -6408,6 +6425,7 @@ function renderCatalog() {
     card.dataset.nivel = t.nivel;
     card.dataset.tip   = t.tip;
     if (t.sensitive) card.dataset.sensitive = 'true';
+    if (isPending)   card.dataset.pendiente = 'true';
     if (t.vitrina)   card.dataset.vitrina   = t.vitrina;
     if (t.ods?.length) card.dataset.ods = t.ods.join(' ');
 
@@ -6737,7 +6755,7 @@ const ValidadorEsquema = (() => {
     banner.innerHTML =
       `<strong>${icon} Validación catálogo (DEBUG)</strong><br>${summary}<br>` +
       `<small>Ver consola (F12) para detalles</small>` +
-      `<button onclick="this.parentElement.remove()" style="position:absolute;top:.3rem;right:.5rem;` +
+      `<button type="button" data-action="_cerrarAviso" style="position:absolute;top:.3rem;right:.5rem;` +
       `background:none;border:none;color:#fff;cursor:pointer;font-size:.9rem;">✕</button>`;
 
     document.body ? document.body.appendChild(banner) :
@@ -6877,7 +6895,7 @@ const NotificadorCatalogo = (() => {
       <div class="cn-body">
         ${content}
         <button type="button" class="cn-close"
-                onclick="document.getElementById('catalogo-novedad-banner').remove()"
+                data-action="_quitarPorId" data-arg="catalogo-novedad-banner"
                 aria-label="Cerrar aviso de novedades">✕</button>
       </div>`;
 
@@ -7096,8 +7114,7 @@ function _renderGlobalResults(results, words, rawQuery) {
 
       html += `<div class="grp-item" role="option" tabindex="0"
         data-section="${key}" data-idx="${idx}"
-        onkeydown="if(event.key==='Enter')grpActivate(this)"
-        onclick="grpActivate(this)">
+        data-action="_grpActivar">
         <span class="grp-item-dot" style="background:${item.color}"></span>
         <div class="grp-item-body">
           <span class="grp-item-title">${titleHL}</span>
@@ -7794,7 +7811,7 @@ function _buildGrafoLegend() {
   if (!legend || legend.dataset.built) return;
   legend.innerHTML = Object.entries(GRAFO_USO_COLORS).map(([uso, color]) =>
     `<span class="mapa-grafo-legend-item" data-uso="${uso}"
-      onclick="_grafoHighlight('${uso}')" title="${GRAFO_USO_LABELS[uso]}">
+      data-action="_grafoHighlight" data-arg="${uso}" title="${GRAFO_USO_LABELS[uso]}">
       <span class="mapa-grafo-legend-dot" style="background:${color};color:${color}"></span>
       ${GRAFO_USO_LABELS[uso]}
     </span>`
@@ -8584,11 +8601,11 @@ function _ensureAsistTabs() {
   tabBar.className = 'asist-tab-bar';
   tabBar.innerHTML = `
     <button type="button" id="asistTab_chat"
-      class="asist-tab active" onclick="_asistSwitchTab('chat')">💬 Chat</button>
+      class="asist-tab active" data-action="_asistSwitchTab" data-arg="chat">💬 Chat</button>
     <button type="button" id="asistTab_generar"
-      class="asist-tab" onclick="_asistSwitchTab('generar')">✦ Generar</button>
+      class="asist-tab" data-action="_asistSwitchTab" data-arg="generar">✦ Generar</button>
     <button type="button" id="asistTab_historial"
-      class="asist-tab" onclick="_asistSwitchTab('historial')">🕐 Historial</button>
+      class="asist-tab" data-action="_asistSwitchTab" data-arg="historial">🕐 Historial</button>
   `;
 
   // Wrap existing content in chat pane
@@ -8640,19 +8657,19 @@ function _buildGenPane() {
 
   <div class="asist-gen-type-grid">
     <button type="button" class="asist-gen-type-btn" id="genType_ficha"
-      onclick="selectGenType('ficha')" title="Ficha de aula LOMLOE">
+      data-action="selectGenType" data-arg="ficha" title="Ficha de aula LOMLOE">
       📋 Ficha de aula
     </button>
     <button type="button" class="asist-gen-type-btn" id="genType_sa"
-      onclick="selectGenType('sa')" title="Situación de aprendizaje LOMLOE">
+      data-action="selectGenType" data-arg="sa" title="Situación de aprendizaje LOMLOE">
       🎯 Situación de aprendizaje
     </button>
     <button type="button" class="asist-gen-type-btn" id="genType_rubrica"
-      onclick="selectGenType('rubrica')" title="Rúbrica de evaluación">
+      data-action="selectGenType" data-arg="rubrica" title="Rúbrica de evaluación">
       ⭐ Rúbrica
     </button>
     <button type="button" class="asist-gen-type-btn" id="genType_expres"
-      onclick="selectGenType('expres')" title="Actividad exprés (20 min)">
+      data-action="selectGenType" data-arg="expres" title="Actividad exprés (20 min)">
       ⚡ Actividad exprés
     </button>
   </div>
@@ -8662,7 +8679,7 @@ function _buildGenPane() {
       <label class="asist-gen-label">Título manga</label>
       <input type="text" id="genTitulo" class="asist-gen-input"
              placeholder="Escribe o selecciona un título…"
-             oninput="filterGenSuggestions(this.value)">
+             data-input-action="filterGenSuggestions">
       <div id="genSuggestions" class="asist-gen-suggestions"></div>
     </div>
     <div class="asist-gen-row">
@@ -8687,7 +8704,7 @@ function _buildGenPane() {
       </div>
     </div>
     <button type="button" class="asist-gen-submit" id="asistGenBtn"
-            onclick="runGenerar()">
+            data-action="runGenerar">
       ✦ Generar con Gemini
     </button>
   </div>
@@ -8695,9 +8712,9 @@ function _buildGenPane() {
   <div id="asistGenOutput" class="asist-gen-output" style="display:none">
     <div class="asist-gen-output-toolbar">
       <span class="asist-gen-output-label" id="asistGenOutputLabel"></span>
-      <button type="button" class="asist-gen-output-copy" onclick="copyGenOutput()" title="Copiar texto">⎘ Copiar</button>
-      <button type="button" class="asist-gen-output-copy" onclick="printGenOutput()" title="Imprimir / PDF">⎙ Imprimir</button>
-      <button type="button" class="asist-gen-output-close" onclick="closeGenOutput()" title="Nuevo documento">← Nuevo</button>
+      <button type="button" class="asist-gen-output-copy" data-action="copyGenOutput" title="Copiar texto">⎘ Copiar</button>
+      <button type="button" class="asist-gen-output-copy" data-action="printGenOutput" title="Imprimir / PDF">⎙ Imprimir</button>
+      <button type="button" class="asist-gen-output-close" data-action="closeGenOutput" title="Nuevo documento">← Nuevo</button>
     </div>
     <div class="ia-oversight-notice" style="margin:.5rem 0;">
       Contenido generado por IA · Revisa y adapta antes de usar en el aula ·
@@ -8748,7 +8765,7 @@ function filterGenSuggestions(q) {
   if (!matches.length) { box.style.display = 'none'; return; }
 
   box.innerHTML = matches.map(t =>
-    `<div class="asist-gen-sugg-item" onclick="pickGenTitle('${t.titulo.replace(/'/g,"\\'")}','${(t.autor||'').replace(/'/g,"\\'")}','${(t.uso||'').replace(/'/g,"\\'")}')">
+    `<div class="asist-gen-sugg-item" data-action="pickGenTitle" data-arg="${escapeHtml(t.titulo)}" data-arg2="${escapeHtml(t.autor||'')}" data-arg3="${escapeHtml(t.uso||'')}">
        <span class="asist-gen-sugg-dot" style="background:${t.color}"></span>
        <span>${t.titulo}</span>
        <span class="asist-gen-sugg-author">${t.autor}</span>
@@ -8903,7 +8920,7 @@ function _renderIaHistorial() {
         <div class="asist-hist-doc-wrap">${doc.html}</div>
       </details>
       <button type="button" class="asist-hist-copy"
-        onclick="copyFromHistory(${_iaDocHistory.length - 1 - i})">⎘ Copiar</button>
+        data-action="copyFromHistory" data-arg="${_iaDocHistory.length - 1 - i}">⎘ Copiar</button>
     </div>
   `).join('');
 }
@@ -9249,7 +9266,6 @@ const LECTURA_ALIAS = {
   'el raton de biblioteca'                                     : 'El ratón de biblioteca',
   'don quijote de la mancha el manga'                          : 'Don Quijote de la Mancha : el manga',
   'monster kanzenban i'                                        : 'Monster',
-  'la chica a la orilla del mar v 2'                           : 'La chica a la orilla del mar',
   'antologia'                                                  : 'Antología de Tezuka',
   'hokusai'                                                    : 'Hokusai (biografía)',
   'mundo perdido'                                              : 'Mundo perdido de Tatsumi',
@@ -10075,25 +10091,25 @@ const LECTURA_TITULOS = {
 
   'Flores de piedra': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Memoria histórica del trabajo forzado en las minas de carbón japonesas, muchos de los cuales eran trabajadores coreanos y chinos bajo coerción. Obra importante para trabajar responsabilidad histórica, reconciliación y reparación. Conectar con el debate actual sobre el patrimonio de Hashima (isla de Gunkanjima).',
+    nota_docente: 'Drama histórico ambientado en Yugoslavia a partir de la invasión alemana de abril de 1941, con la ocupación, los campos de concentración y la resistencia partisana como ejes. Útil para la Segunda Guerra Mundial fuera de sus escenarios más habituales. Requiere preparar al grupo para escenas de guerra y persecución.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
         antes: [
-          '¿Qué es el trabajo forzado? ¿Conoces casos históricos o contemporáneos?',
-          'Japón fue una potencia colonial en Asia durante el siglo XX. ¿Qué sabes de esa historia?',
+          '¿Qué fue el Pacto Tripartito y qué relación tuvo Yugoslavia con él en marzo de 1941?',
+          '¿Qué significa «partisano» en el contexto de la Segunda Guerra Mundial?',
         ],
         durante: [
-          '¿Cómo describe la obra las condiciones de trabajo en las minas? ¿Qué elementos visuales generan más impacto?',
-          '¿Los trabajadores representados son principalmente japoneses? ¿Qué dice eso sobre la obra?',
-          '¿Qué tensión existe entre el orgullo industrial japonés y la memoria de quienes lo hicieron posible?',
+          '¿Cómo cambia la invasión la vida cotidiana de Krilo y de su pueblo?',
+          '¿Qué opciones tienen los personajes ante la ocupación y qué consecuencias tiene cada una?',
+          '¿Cómo se representan las diferencias entre los grupos que forman Yugoslavia?',
         ],
         despues: [
-          'Investiga el debate sobre la candidatura de Gunkanjima (Hashima) como Patrimonio de la Humanidad. ¿Qué protestó Corea? ¿Qué decidió la UNESCO?',
-          'Conecta con Historia: ¿qué fue la industrialización Meiji? ¿Quién pagó su coste humano?',
-          'Reflexión: ¿tiene sentido pedir disculpas por lo que hicieron generaciones anteriores?',
+          'Elabora una línea del tiempo de la ocupación de Yugoslavia y sitúa en ella los hechos de la obra.',
+          'Contrasta un episodio de la obra con una fuente histórica: ¿qué está documentado y qué es ficción?',
+          'Reflexión: ¿qué aporta conocer la guerra desde un país distinto de los que suelen aparecer en los manuales?',
         ],
-        visual: 'La mina como espacio visual: analiza cómo el autor usa la oscuridad, el ángulo de visión y el tamaño de los personajes para transmitir opresión.',
+        visual: 'Compara una página anterior a la invasión con otra posterior: ¿qué cambia en el ritmo, el espacio y los contrastes?',
       },
     },
   },
@@ -10150,7 +10166,7 @@ const LECTURA_TITULOS = {
 
   'Tengo cáncer terminal, pero estoy bien': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Obra autobiográfica de Hilnama, ilustradora española, sobre su diagnóstico de cáncer terminal a los 30 años. Usar con extrema sensibilidad: puede haber alumnado con experiencias de duelo cercanas. Consultar con orientación antes. Muy poderosa en bachillerato y universidad para trabajar bioética y escritura del yo.',
+    nota_docente: 'Obra autobiográfica de Hilnama, autora japonesa fallecida en 2022, sobre el cáncer de colon en fase terminal que le diagnosticaron a los 38 años. Usar con extrema sensibilidad: puede haber alumnado con experiencias de duelo cercanas. Consultar con orientación antes. Muy poderosa en bachillerato y universidad para trabajar bioética y escritura del yo.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -10165,10 +10181,10 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'Conecta con Filosofía: ¿qué dicen los estoicos sobre la muerte? ¿Y Epicuro?',
-          'La obra es un cómic autobiográfico español, no un manga. ¿Por qué está en este fondo? ¿Qué aporta a la colección?',
+          'La obra es un manga autobiográfico. ¿Qué diferencia una autobiografía dibujada de otra escrita?',
           'Reflexión: ¿cambiaría algo en tu vida si supieras que tienes un tiempo limitado? ¿Qué dice eso de lo que valoras ahora?',
         ],
-        visual: 'Analiza el estilo visual de Hilnama: trazo sencillo, colores limitados. ¿Por qué esa sencillez es apropiada para la historia que cuenta?',
+        visual: 'Hilnama se dibuja como un conejo entre personas. ¿Qué distancia crea ese recurso y cómo cambia la lectura de su enfermedad?',
       },
     },
   },
@@ -10473,31 +10489,6 @@ const LECTURA_TITULOS = {
           'Redacta: ¿es el científico responsable de los usos que otros dan a sus descubrimientos?',
         ],
         visual: 'La escena de la creación del monstruo: ¿cómo la representa visualmente Ito? ¿Qué recursos usa para mostrar el momento en que algo inerte cobra vida?',
-      },
-    },
-  },
-
-  'Sick': {
-    lomloe: ['CPSAA', 'CC', 'CCL'],
-    nota_docente: 'Obra de no ficción sobre enfermedad crónica invisible. Usar con sensibilidad: puede haber alumnado con enfermedades crónicas en clase, o familiares en esa situación. Consultar con orientación. Especialmente útil para trabajar empatía, salud pública y el concepto de "discapacidad invisible".',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué diferencia hay entre una enfermedad "visible" (se nota a simple vista) y una "invisible"?',
-          '¿Por qué crees que las enfermedades crónicas que no se ven generan a veces incredulidad o incomprensión?',
-        ],
-        durante: [
-          '¿Qué obstáculos enfrenta la protagonista dentro del sistema sanitario? ¿Y en su vida social?',
-          '¿Qué papel juega el trabajo en su experiencia de la enfermedad?',
-          '¿Cómo representa visualmente Kurahashi el dolor y el cansancio crónico?',
-        ],
-        despues: [
-          'Investiga el concepto de "gaslighting médico". ¿Aparece en la obra? ¿Afecta más a mujeres?',
-          'Conecta con la Ley General de derechos de las personas con discapacidad (España): ¿qué derechos tendría la protagonista?',
-          'Reflexión: ¿cambia tu forma de ver a personas que "parecen bien" cuando sabes que pueden estar sufriendo?',
-        ],
-        visual: 'Compara una página de "buen día" con una de "mal día" de la protagonista. ¿Cómo muestra el manga el contraste sin que sea siempre obvio para quienes la rodean?',
       },
     },
   },
@@ -11763,31 +11754,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'La chica a la orilla del mar': {
-    lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'Obra madura de Inio Asano sobre adolescentes solos. Usar con sensibilidad: trata relaciones adolescentes con honestidad descarnada que puede ser incómoda. Más útil en Bachillerato que en ESO. El elemento más valioso pedagógicamente es la representación del vacío social adolescente sin moralizarlo.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué pasa cuando dos personas están solas, sin supervisión adulta y sin saber muy bien qué quieren? ¿Qué riesgos y qué posibilidades hay?',
-          '¿Conoces el concepto de "soledad en compañía"? ¿Lo has experimentado?',
-        ],
-        durante: [
-          '¿Qué busca cada protagonista en el otro? ¿Obtiene lo que busca?',
-          'La relación no tiene nombre claro: no son novios, no son solo amigos. ¿Por qué Asano no etiqueta la relación?',
-          '¿Hay adultos significativos en la obra? ¿Qué papel tienen?',
-        ],
-        despues: [
-          'Asano retrata el vacío adolescente sin juzgarlo. ¿Crees que la ficción debe juzgar las situaciones que retrata?',
-          'Conecta con Psicología del desarrollo: ¿qué dicen los estudios sobre las relaciones afectivas en la adolescencia?',
-          'Reflexión: ¿hay cosas que en la adolescencia se hacen sin saber exactamente por qué? ¿Qué lugar tienen esas experiencias en la vida adulta?',
-        ],
-        visual: 'Asano usa fondos muy vacíos (el mar, el cielo, las habitaciones desiertas) cuando los personajes están solos. ¿Qué efecto produce ese espacio vacío? ¿Amplifica la soledad o la atenúa?',
-      },
-    },
-  },
-
   'Los años dulces': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
     nota_docente: 'Adaptación de Taniguchi de la novela "El maestro y Margarita japonés" de Hiromi Kawakami. La relación asimétrica en edad entre los protagonistas genera necesariamente una lectura crítica además de afectiva. Usar con madurez: el objetivo no es aprobar o desaprobar la relación sino analizarla con complejidad.',
@@ -11945,14 +11911,14 @@ const LECTURA_TITULOS = {
   'Tomoji': {lomloe:['CC','CCL','CE'],nota_docente:'Historia de una mujer emprendedora real del Japón de posguerra. Útil para orientación profesional y rol de la mujer en la economía japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué oportunidades tenía una mujer emprendedora en el Japón de posguerra?','¿Conoces mujeres emprendedoras históricas que superaran obstáculos por su género?'],durante:['¿Qué obstáculos enfrenta Tomoji que un hombre en la misma situación no tendría?','¿Cómo construye Taniguchi la figura de Tomoji: ¿heroica o compleja?','¿El Japón de la reconstrucción crea oportunidades o solo obstáculos?'],despues:['¿Qué cualidades de Tomoji identificarías como emprendedoras?','Busca estadísticas actuales sobre brecha de género en el emprendimiento.'],visual:'¿Qué detalles del Japón de posguerra identificas en los fondos?'}}},
   'Venecia': {lomloe:['CCEC','CCL'],nota_docente:'Manga de contemplación artística: Taniguchi sigue los pasos de un pintor por Venecia. Útil para Historia del Arte y el concepto de Grand Tour.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es Venecia como ciudad artística? ¿Qué pintores la inmortalizaron?','¿Por qué Venecia es símbolo de belleza y decadencia simultáneas?'],durante:['¿Qué obras de arte o artistas reales aparecen?','¿Cómo convierte el recorrido en reflexión sobre arte y tiempo?','¿Qué dice la presencia de Venecia sobre la relación de Japón con la cultura occidental?'],despues:['Investiga un pintor veneciano (Tiziano, Tintoretto). ¿Aparece en la obra?','¿Qué ciudad visitarías para "seguir los pasos" de un artista?'],visual:'¿Cómo recrea Taniguchi la luz de Venecia en blanco y negro?'}}},
   'Los guardianes del Louvre': {lomloe:['CCEC','CCL','CP'],nota_docente:'Encargada por el Louvre. La fiebre como metáfora del viaje entre presente y pasado del arte europeo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué obras del Louvre conoces? ¿Cuáles te gustaría ver?','¿Puede el manga japonés hablar del arte europeo sin apropiárselo?'],durante:['¿Qué obras del Louvre aparecen? Identifícalas.','¿Qué dice la obra sobre la universalidad del arte?','¿Cómo dialoga Taniguchi con las tradiciones artísticas europeas?'],despues:['Busca una obra que aparezca y profundiza en su contexto.','¿Puede un japonés "entender" a Vermeer igual que un neerlandés?'],visual:'¿Qué se pierde y qué se gana al reproducir pintura en formato manga?'}}},
-  'Sky Hawk': {lomloe:['CC','CCL'],nota_docente:'Aviación e historia de la China de los años 30. Útil para Historia Universal (Segunda Guerra Sino-Japonesa).',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo empezó la invasión japonesa de China?','¿Qué papel tuvo la aviación en los conflictos asiáticos de los 30?'],durante:['¿Qué posición tiene el protagonista ante el conflicto?','¿Cómo representa la China de los 30?','¿Hay personajes de distintas nacionalidades?'],despues:['¿Qué fue la masacre de Nanjing (1937)? ¿Aparece su contexto?','¿Qué dice una obra japonesa de 1997 sobre eventos donde Japón fue el agresor?'],visual:'¿Qué recursos usa para transmitir velocidad y altura en los aviones?'}}},
+  'Sky Hawk': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Wéstern de ficción con base histórica: dos samuráis exiliados tras la guerra Boshin (1868) conviven con los oglala de Caballo Loco y combaten junto a ellos en Little Bighorn (1876). Útil para la expansión de Estados Unidos hacia el Oeste y la modernización Meiji. Separar siempre los hechos documentados de la invención del autor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la guerra Boshin y qué supuso para los samuráis?','¿Qué sabes de la expansión de Estados Unidos hacia el Oeste y de sus efectos en los pueblos indígenas?'],durante:['¿Qué valores comparten los samuráis y los oglala según la obra?','¿Qué personajes son históricos y cuáles inventados?','¿Desde qué punto de vista se narra el conflicto?'],despues:['Contrasta la batalla de Little Bighorn de la obra con una fuente histórica: ¿qué coincide y qué no?','¿Qué aporta y qué riesgos tiene que un autor japonés narre la historia de los lakota?'],visual:'¿Cómo utiliza Taniguchi el paisaje para situar a los personajes y el conflicto?'}}},
   'Una mujer de la era Shôwa': {lomloe:['CC','CCL','CCEC'],nota_docente:'El mundo de las geishas a través de la historia del siglo XX japonés. Útil para Historia de Japón s.XX y estudios de género.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo afectó la WWII al mundo de las geishas?','¿Qué es el hanamachi (barrio de las flores)?'],durante:['¿Cómo cambia la vida de la protagonista con los eventos históricos?','¿Qué agencia tiene sobre su propia vida?','¿Qué dice sobre supervivencia y adaptación en crisis?'],despues:['Identifica los eventos históricos de la Era Shōwa que aparecen.','¿Puede una obra sobre geishas ser feminista?'],visual:'¿Cómo contribuye el estilo de Kamimura al tono de la obra?'}}},
   'Pescadores de medianoche': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra fundacional del Gekiga. Trabajadores ordinarios del Japón de posguerra. Usar para Historia Social y el manga como documento sociológico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el Gekiga? ¿Por qué surge en los años 50?','¿Cómo vivían los trabajadores del Japón de posguerra?'],durante:['Elige un relato. ¿Qué problema social retrata?','¿Tatsumi juzga a sus personajes o solo los muestra?','¿Hay salida para los personajes?'],despues:['¿Qué transformaciones económicas vivió Japón en los 50-60?','Compara con Mizuki sobre el mismo período.'],visual:'¿Qué dice el trazo expresionista y oscuro sobre el contenido?'}}},
   'Historia de una geisha': {lomloe:['CC','CCL','CCEC'],nota_docente:'Retrato documental del mundo de las geishas en la posguerra. Combinar con fuentes históricas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuál es la diferencia entre geisha y maiko?','¿Por qué declina el número de geishas en Japón?'],durante:['¿Qué dice la obra sobre el proceso de formación?','¿Qué grado de agencia tiene la protagonista?','¿Cómo retrata la relación con los clientes?'],despues:['¿Puede preservarse una forma cultural cuando el sistema social que la sostenía ha cambiado?','¿Es el mundo de las geishas arte o explotación?'],visual:'¿Cómo representa el manga los kimonos y la ceremonia del té?'}}},
   'Kitaro': {lomloe:['CCEC','CCL','CP'],nota_docente:'Referente del folklore sobrenatural japonés. Útil para cultura japonesa, literatura comparada y patrimonio cultural inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces criaturas del folklore de tu región?','¿En qué se parecen los yōkai a las criaturas del folklore europeo?'],durante:['Identifica tres yōkai. ¿Qué poderes tienen? ¿De qué son símbolo?','¿Cómo resuelve Kitaro los conflictos?','¿Qué dice Mizuki sobre la coexistencia entre humanos y yōkai?'],despues:['Busca el catálogo de yōkai de Mizuki. ¿Cuántas criaturas documentó?','¿Cómo se recoge y preserva el folklore oral?'],visual:'¿Hay reglas visuales para distinguir lo bueno de lo malo en la obra?'}}},
   'La cruzada de los inocentes': {lomloe:['CC','CCL'],nota_docente:'Evento histórico poco conocido y debatido. Útil para trabajar la fiabilidad de las fuentes históricas medievales.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo sabemos lo que ocurrió en la Edad Media? ¿Qué fuentes existen?','¿Qué es una cruzada?'],durante:['¿Qué motivaba a los jóvenes que participaron?','¿Qué actitud adopta la obra ante el fervor religioso?','¿Cómo muestra la diferencia entre ideales y realidad?'],despues:['Busca fuentes históricas sobre la "Cruzada de los niños". ¿Qué es verificable?','¿Qué otros movimientos de masas jóvenes con ideales utópicos acabaron en tragedia?'],visual:'¿Tiene rigor histórico en vestimentas y arquitectura medieval?'}}},
   'La heroica leyenda de Arslan': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Épica histórica de Arakawa. Útil para Historia Medieval y para trabajar liderazgo y valores políticos.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la Persia medieval?','¿Qué es un esclavo? ¿Cuándo terminó la esclavitud legalmente?'],durante:['¿Cuándo cuestiona Arslan la esclavitud? ¿Qué le abre los ojos?','¿Qué cualidades muestra como futuro líder?','¿Qué papel tiene Daryun?'],despues:['¿Cuándo se abolió legalmente la esclavitud en distintos países?','¿Diferencia entre "buen rey" y "rey fuerte"?'],visual:'¿Cómo adapta Arakawa su estilo al mundo medieval persa?'}}},
-  'Issak': {lomloe:['CC','CCEC','CCL'],nota_docente:'Cruce histórico entre el Imperio Otomano y el Japón Sengoku. Útil para Historia Universal del s.XVI.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuál era el papel del Imperio Otomano en el comercio global del s.XVI?','¿Cómo llegaron las armas de fuego al Japón Sengoku?'],durante:['¿Cómo reacciona Issak ante el choque cultural?','¿Cómo representan los japoneses al personaje otomano?','¿Qué diferencias y similitudes militares hay entre las dos tradiciones?'],despues:['¿Cuándo llegaron los portugueses a Japón? ¿Qué cambios produjeron?','¿Qué rutas conectaban Europa con Asia en el s.XVI?'],visual:'¿Cómo diseña el contraste visual entre la estética otomana y la japonesa?'}}},
+  'Issak': {lomloe:['CC','CCEC','CCL'],nota_docente:'Ficción histórica ambientada en 1620, en los inicios de la guerra de los Treinta Años: un tirador japonés armado con un arcabuz combate como mercenario en Europa mientras busca al asesino de su maestro. Útil para la Europa del siglo XVII. Contiene violencia bélica.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué causas religiosas y políticas tuvo la guerra de los Treinta Años?','¿Cómo llegaron las armas de fuego europeas a Japón en el siglo XVI?'],durante:['¿Qué mueve a Issak y qué mueve a los ejércitos que lo rodean?','¿Cómo reaccionan los personajes europeos ante él?','¿Qué papel desempeñan los mercenarios en la obra?'],despues:['Localiza en un mapa los territorios implicados en la guerra en 1620.','¿Qué elementos son históricos y cuáles pertenecen a la ficción?'],visual:'¿Cómo representa el dibujo un asedio y qué información aporta sobre la guerra de la época?'}}},
   'La leyenda de madre Sarah': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Ciencia ficción social de Otomo. Protagonista materna en un género dominado por héroes de acción. Útil para Filosofía Política.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué expectativas tienes del género postapocalíptico?','¿Qué hace diferente a una protagonista materna en ese género?'],durante:['¿Cómo se organiza el poder político en el mundo postapocalíptico?','¿Qué dice la obra sobre la violencia como herramienta de poder?','¿Sarah actúa como "heroína" convencional?'],despues:['Compara con Nausicaä: dos protagonistas femeninas en mundos postapocalípticos.','¿Qué tipo de contrato social emerge en los mundos postapocalípticos de ficción?'],visual:'¿Qué diferencias hay entre el estilo de Nagayasu y el de Otomo en Akira?'}}},
   'Gericault': {lomloe:['CCEC','CC','CCL'],nota_docente:'El proceso de creación de La balsa de la Medusa. Extraordinario para Historia del Arte y el arte como compromiso político.',niveles:{bachillerato:{label:'Bachillerato',antes:['Busca una imagen de La balsa de la Medusa. ¿Qué ves? ¿Qué emociones produce?','¿Puede el arte cambiar algo políticamente?'],durante:['¿Qué investigación hace Géricault antes de pintar?','¿Cómo afecta esa investigación al resultado final?','¿Hay tensión entre arte político y arte estético?'],despues:['Analiza el cuadro real: composición, luz, escala.','¿Por qué el cuadro era políticamente peligroso?'],visual:'¿Cómo representa el manga el proceso de pintar? ¿Cuadro y realidad se superponen?'}}},
   'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
@@ -11985,7 +11951,6 @@ const LECTURA_TITULOS = {
   'Paseos de un gourmet solitario': {lomloe:['CPSAA','CCEC','CCL'],nota_docente:'Continuación del Gourmet Solitario. El mismo ritual de atención plena, nuevos restaurantes y reflexiones.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la atención plena (mindfulness)? ¿Se puede practicar comiendo?','¿Qué diferencia hay entre comer y alimentarse?'],durante:['¿En qué se diferencia este libro del primero?','¿Qué dice Gorō sobre los restaurantes que elige?','¿Hay reflexión sobre Japón y su gastronomía?'],despues:['Escribe tu propio "paseo de gourmet solitario": describe una comida con atención plena.','¿Qué dice de una sociedad que necesita reivindicar el comer tranquilo como algo especial?'],visual:'¿Cómo dibuja la comida para hacerla apetecible?'}}},
   'El olmo del Cáucaso y otras historias': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Historias cortas de Taniguchi sobre la soledad y la naturaleza. Cada relato es autónomo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué temas reconoces como habituales en Taniguchi a partir de lo que has leído?','¿Puede la soledad ser positiva?'],durante:['Elige un relato. ¿Qué tipo de soledad retrata?','¿Cómo usa el entorno natural para expresar el estado emocional del personaje?','¿Hay resolución emocional o los relatos quedan abiertos?'],despues:['Compara el estilo de Taniguchi en relatos cortos con su trabajo en obras largas.','Escribe un párrafo sobre un momento de soledad que no fue solitario.'],visual:'¿Qué diferencia hay en el uso del blanco en las páginas al aire libre y las interiores?'}}},
   'La canción de Apolo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Tezuka sobre la incapacidad de amar. Introspectivo e inusual. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Se puede aprender a amar? ¿Es el amor una habilidad o un sentimiento innato?','¿Qué relación tiene Apolo con el amor en la mitología griega?'],durante:['¿Por qué Shogo es incapaz de amar? ¿Qué se lo impide?','¿Qué aprende en cada vida que atraviesa?','¿Hay un momento en que algo cambia?'],despues:['¿Qué dice la obra sobre el amor como algo aprendido en la relación con los demás?','Conecta con Psicología del Apego: ¿cómo influye la infancia en la capacidad de amar?'],visual:'¿Cómo representa Tezuka el "before" y "after" emocional en Shogo visualmente?'}}},
-  'La chica a la orilla del mar. v. 2': {lomloe:['CPSAA','CCL'],nota_docente:'Continuación. Las consecuencias procesadas desde la distancia del tiempo. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo afectan a largo plazo las relaciones ambiguas de la adolescencia?','¿Qué diferencia hay entre los finales que necesitamos y los que obtenemos?'],durante:['¿Cómo han cambiado los protagonistas desde el primer volumen?','¿La relación sigue siendo ambigua o evoluciona?','¿Asano resuelve lo no resuelto o lo deja abierto?'],despues:['¿Puede una obra sin resolución satisfactoria ser valiosa literariamente?','¿Qué diferencia a Asano de los autores de manga de género romántico?'],visual:'¿Cambia el estilo visual de Asano entre el vol. 1 y el 2?'}}},
   'La montaña mágica': {lomloe:['CPSAA','CCEC','CCL'],nota_docente:'El alpinismo como metáfora del autoconocimiento. Ritmo meditativo. Para preparar al alumnado para la lectura lenta.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Has tenido alguna experiencia de "estar presente" totalmente en algo físico?','¿Qué diferencia hay entre deporte y contemplación?'],durante:['¿Qué busca el protagonista en la montaña que no encuentra en su vida cotidiana?','¿Hay momentos de peligro? ¿Cómo los vive el personaje?','¿La montaña "responde" en algún momento?'],despues:['Conecta con el concepto de "flow" de Csikszentmihalyi.','¿Hay alguna actividad que te produzca un estado similar de presencia?'],visual:'¿Cómo representa la escala de la montaña frente al ser humano?'}}},
   'Bárbara': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'Tezuka en su faceta más adulta. La musa como figura parasítica y creativa. Para bachillerato avanzado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una musa? ¿Qué relación tienen los artistas con sus musas históricamente?','¿Puede el sufrimiento ser necesario para crear?'],durante:['¿Qué aporta Bárbara a la obra del novelista?','¿La relación entre ellos es sana? ¿Por qué continúan?','¿Hay parasitismo o simbiosis?'],despues:['¿Qué dice la obra sobre el mito romántico del "artista maldito"?','¿Puede una obra criticar un mito mientras lo reproduce?'],visual:'¿Cómo dibuja Tezuka la decadencia física y moral del protagonista?'}}},
   'El barrio de La Luz': {lomloe:['CPSAA','CCL','CC'],nota_docente:'La generación perdida japonesa. Jóvenes sin futuro en el Tokio contemporáneo. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el fenómeno NEET en Japón? ¿Hay equivalente en España?','¿Cómo imaginas vivir en Tokio a los 25 sin trabajo ni estudios?'],durante:['¿Qué diferencia hay entre los personajes de Asano y los "jóvenes fracasados" del manga convencional?','¿Hay solidaridad entre los personajes o solo soledad?','¿Asano juzga moralmente a sus protagonistas?'],despues:['Investiga la "generación perdida" japonesa: ¿qué la causó?','¿Existe en España algo equivalente al precariado juvenil que retrata?'],visual:'¿Cómo usa Asano el vacío urbano (espacios desolados, edificios abandonados) como elemento narrativo?'}}},
@@ -12003,7 +11968,6 @@ const LECTURA_TITULOS = {
 
   // ── Ciencia batch ─────────────────────────────────────────────
 
-  'Adam y Eve': {lomloe:['STEM','CC','CCL'],nota_docente:'La clonación humana como dispositivo filosófico. Útil para Biología y Filosofía.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuál es la diferencia entre clonación reproductiva y terapéutica?','¿Tiene el clon los mismos derechos que el "original"?'],durante:['¿Qué conflictos identitarios vive el clon de la obra?','¿Cómo trata la sociedad de la obra a los clones?','¿Qué argumentos se dan a favor y en contra de la clonación?'],despues:['Busca la Declaración de la ONU sobre clonación humana (2005).','Conecta con CRISPR: ¿dónde está el límite de la edición genética?'],visual:'¿Cómo diferencia visualmente al clon del "original"?'}}},
   'Alabaster': {lomloe:['CC','CCL','CCEC'],nota_docente:'La invisibilidad como metáfora de la marginación racial. Tezuka y el racismo en 1970.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la invisibilidad social? ¿A quién se hace invisible en tu sociedad?','¿Cómo se llama la novela de Ralph Ellison sobre la invisibilidad racial?'],durante:['¿Cuándo decide James Block hacerse invisible? ¿Qué le ha ocurrido?','¿La invisibilidad le da poder o le aisla más?','¿Cómo reacciona la sociedad ante su presencia invisible?'],despues:['Compara con El hombre invisible de Ellison: invisibilidades paralelas desde culturas distintas.','¿Qué grupos sociales son "invisibles" en el Japón contemporáneo?'],visual:'¿Cómo representa gráficamente la invisibilidad? ¿Qué recursos usa Tezuka?'}}},
   'Crónicas de la era glacial': {lomloe:['STEM','CCL','CCEC'],nota_docente:'El Paleolítico Superior con rigor arqueológico. La pregunta "¿qué nos hace humanos?" como motor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo apareció el Homo sapiens anatómicamente moderno?','¿Qué es la "revolución cognitiva" del Paleolítico Superior?'],durante:['¿Qué prácticas culturales del Paleolítico retrata la obra?','¿Cómo interactúan Homo sapiens y neandertales?','¿Qué diferencias cognitivas plantea la obra entre ambas especies?'],despues:['Busca las pinturas de Altamira o Lascaux. ¿Qué nos dicen sobre la mente humana del Paleolítico?','¿Cuándo y cómo desaparecieron los neandertales?'],visual:'¿Qué recursos usa el manga para representar un mundo sin tecnología?'}}},
   'I am a hero': {lomloe:['CCL','CC','CPSAA'],nota_docente:'El zombie como metáfora social. El antihéroe inadecuado como protagonista. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué esperarías del protagonista de un manga zombie?','¿Qué dice de una sociedad que produce como héroe a alguien como Hideo?'],durante:['¿En qué situaciones Hideo demuestra que es incapaz de actuar como héroe convencional?','¿Qué hace de todas formas a pesar de sus limitaciones?','¿Qué dice la obra sobre la masculinidad y el fracaso?'],despues:['¿Qué crítica social hace el género zombie? ¿Qué dice I am a hero específicamente?','Compara con Resident Evil: ¿qué tipo de protagonistas domina cada obra?'],visual:'¿Cómo representa el manga el horror de los zombis para que sea perturbador?'}}},
@@ -12892,18 +12856,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Sunny Sunny Ann!': {
-    lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'Manga de vida cotidiana para primer lector. Usar como primer contacto con el manga en Primaria o para trabajar la amistad y los valores cotidianos en tutoría.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Cómo es tu mejor amigo o amiga? ¿Qué hacéis juntos?', '¿Qué hace que alguien sea un buen amigo?'],
-      durante: ['¿Qué cosas hace Ann en el manga? ¿Te parecen parecidas a lo que haces tú?', '¿Hay algún problema que Ann tenga que resolver? ¿Cómo lo soluciona?', '¿Qué personaje te gusta más? ¿Por qué?'],
-      despues: ['Dibuja a Ann y a su mejor amigo haciendo algo divertido.', 'Escribe tres cosas que harías con Ann si fuera tu amiga.', 'Reflexión: ¿qué es lo más importante para ti en una amistad?'],
-      visual: '¿Qué colores y formas usa el manga para crear un ambiente alegre y cálido? ¿Cómo sabes que la historia es feliz solo mirando el dibujo?',
-    }}
-  },
-
   'Llegó la primavera': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
     nota_docente: 'Koike y las estaciones como metáfora vital. Usar para el análisis del simbolismo de las estaciones en la literatura japonesa y para la escritura lírica descriptiva.',
@@ -12937,18 +12889,6 @@ const LECTURA_TITULOS = {
       durante: ['¿Qué decisiones toma Yuko? ¿Son libres o condicionadas por el entorno?', '¿Hay diferencias entre cómo Ikegami trata a Yuko y cómo trata a los personajes masculinos?', '¿La obra critica la situación de Yuko o la presenta como inevitable?'],
       despues: ['Conecta con el debate sobre la "sōshokukei danshi" (hombre herbívoro) y la "misoji" (mujer de 30) en la cultura pop japonesa. ¿Qué dicen esos conceptos sobre los roles de género?', 'Reflexión: ¿hay diferencias entre lo que la sociedad espera de ti según tu género? ¿Las aceptas, las rechazas o las negocias?', 'Analiza la agencia de Yuko con el concepto de performatividad de género (Butler).'],
       visual: '¿Cómo dibuja Ikegami a Yuko en comparación con los personajes masculinos? ¿Qué comunica el diseño visual sobre el poder relativo de cada uno?',
-    }}
-  },
-
-  'El pájaro azul': {
-    lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Obra de esperanza y búsqueda interior para lectores de Primaria. Usar para trabajar la felicidad como tema filosófico accesible y para la comprensión lectora narrativa.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Qué necesitas para ser feliz? ¿Tienes ya algunas de esas cosas?', '¿Conoces la historia del pájaro azul de Maeterlinck? ¿De qué trata?'],
-      durante: ['¿Qué buscan los personajes? ¿Lo encuentran donde esperaban?', '¿Al final, ¿dónde estaba el pájaro azul?', '¿Hay algún personaje que ya tenía la felicidad sin saberlo?'],
-      despues: ['Dibuja tu "pájaro azul" personal: aquello que te hace feliz y que a veces no valoras suficientemente.', 'Escribe: "Mi pájaro azul es..." y explica por qué.', 'Reflexión: ¿hay algo bueno en tu vida que a veces no ves porque buscas otras cosas?'],
-      visual: '¿Cómo representa el manga visualmente la felicidad? ¿Qué colores, formas o escenas usa para transmitir esa emoción?',
     }}
   },
 
@@ -14690,23 +14630,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Sick': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué situación específica documenta Sick sobre el sistema sanitario?',
-          opciones:['La falta de médicos en zonas rurales','Las dificultades que enfrentan los pacientes crónicos para ser reconocidos y tratados correctamente','La corrupción en los hospitales japoneses','El alto coste de los seguros médicos'],
-          respuesta:1,
-          explicacion:'Sick muestra cómo los enfermos crónicos, especialmente los jóvenes, son frecuentemente invisibilizados por el sistema: diagnósticos tardíos, incredulidad de los médicos, aislamiento social. La obra es un documento de no ficción sobre esa experiencia.' },
-        { tipo:'reflexion',
-          p:'La protagonista lucha para que crean que su dolor es real. ¿Por qué crees que los enfermos crónicos tienen que "demostrar" que están enfermos?',
-          opciones:['Porque fingen para evitar el trabajo','Porque las enfermedades invisibles son difíciles de medir objetivamente','Porque el sistema sanitario es perfecto y solo ayuda a quien lo necesita','No tienen que demostrarlo: el sistema siempre les cree'],
-          respuesta:1,
-          explicacion:'Las enfermedades crónicas, especialmente las que no tienen marcadores visibles, generan incredulidad social. Esto se llama "gaslighting médico" y afecta desproporcionadamente a mujeres. Conecta con inclusión y salud pública.' }
-      ]
-    }
-  },
-
   'Orgullo y Prejuicio': {
     niveles: {
       bachillerato: [
@@ -14969,15 +14892,15 @@ const QUIZ_BANCO = {
     niveles: {
       bachillerato: [
         { tipo:'comprension',
-          p:'¿Qué grupo de trabajadores documenta principalmente Flores de piedra?',
-          opciones:['Pescadores del Hokkaido contemporáneo','Mineros de carbón en las minas japonesas del siglo XX, muchos de ellos trabajadores coreanos y chinos bajo coerción','Constructores del ferrocarril Meiji','Agricultores del Japón rural de posguerra'],
+          p:'¿En qué país y momento comienza Flores de piedra?',
+          opciones:['En Japón, durante la industrialización Meiji','En Yugoslavia, en 1941, en vísperas de la invasión alemana','En Polonia, en 1939','En Corea, durante la ocupación japonesa'],
           respuesta:1,
-          explicacion:'La obra documenta el trabajo forzado en las minas de carbón japonesas, donde muchos trabajadores eran coreanos y chinos sometidos a condiciones de semiesclavitud durante el período colonial y bélico japonés.' },
+          explicacion:'Krilo vive en un pueblo de Yugoslavia cuando la Alemania nazi invade el país en abril de 1941.' },
         { tipo:'curriculo',
-          p:'¿Con qué debate histórico-político actual conecta la obra sobre el patrimonio industrial japonés?',
-          opciones:['El debate sobre la privatización de la industria energética','La polémica internacional sobre la isla de Gunkanjima (Hashima) como Patrimonio de la Humanidad sin reconocer el trabajo forzado','El debate sobre la energía nuclear tras Fukushima','La discusión sobre la robotización industrial'],
+          p:'¿Quién dirigió a los partisanos yugoslavos durante la Segunda Guerra Mundial?',
+          opciones:['Charles de Gaulle','Josip Broz, Tito','Benito Mussolini','Ante Pavelić'],
           respuesta:1,
-          explicacion:'Gunkanjima fue declarada Patrimonio de la Humanidad por la UNESCO en 2015, lo que provocó protestas de Corea del Sur porque Japón no mencionó adecuadamente el trabajo forzado. El debate sobre cómo conmemorar los sitios con historia oscura conecta directamente con Flores de piedra.' }
+          explicacion:'Tito encabezó la resistencia partisana de orientación comunista y gobernó Yugoslavia después de la guerra.' }
       ]
     }
   },
@@ -15100,10 +15023,10 @@ const QUIZ_BANCO = {
           respuesta:1,
           explicacion:'El humor como mecanismo de afrontamiento (coping) ante el dolor y la muerte es ampliamente documentado en psicología. Hilnama usa el humor no para minimizar su situación, sino para mantener el control de su propia narrativa y conectar con el lector de forma auténtica.' },
         { tipo:'reflexion',
-          p:'Hilnama decide vivir plenamente los meses que le quedan en lugar de intentar alargarlos a cualquier precio. ¿Es esa una decisión valiente, resignada, o ambas?',
-          opciones:['Resignada: acepta su destino sin luchar','Valiente: implica claridad sobre lo que valoras y renunciar a lo que no','Ambas: la valentía y la aceptación pueden coexistir','Ninguna: es solo una reacción emocional, no una decisión racional'],
+          p:'Hilnama inicia el tratamiento pese al diagnóstico terminal y lo cuenta en viñetas. ¿Qué puede aportar narrar la propia enfermedad?',
+          opciones:['Ordenar lo que se está viviendo','Acompañar a otras personas en la misma situación','Dar a conocer cómo es un tratamiento desde dentro','Todas las anteriores, en distinta medida'],
           respuesta:null,
-          explicacion:'Reflexión sobre la autonomía ante la muerte, la calidad de vida frente a la cantidad, y el coraje de tomar decisiones difíciles. Conecta con bioética y con el debate sobre los cuidados paliativos y la eutanasia.' }
+          explicacion:'Reflexión abierta sobre la narración de la enfermedad, la autonomía del paciente y los cuidados paliativos. No hay respuesta única.' }
       ]
     }
   },
@@ -15454,23 +15377,6 @@ bachillerato: [
     }
   },
 
-  'La chica a la orilla del mar': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué situación describe la obra de Asano sobre los dos adolescentes?',
-          opciones:['Dos adolescentes que se conocen en un campamento de verano','Dos adolescentes solos en un pueblo vacío durante el verano, desarrollando una relación sin apenas interacción adulta','Dos adolescentes en Tokio que se enamoran en el instituto','Dos adolescentes que investigan la desaparición de sus familias'],
-          respuesta:1,
-          explicacion:'Asano retrata la soledad adolescente con descarnada honestidad: dos jóvenes sin supervisión adulta significativa, en un entorno vaciado, buscando conexión humana de formas que no siempre son sanas. La obra no juzga, solo muestra.' },
-        { tipo:'curriculo',
-          p:'¿Con qué competencia LOMLOE conecta principalmente esta obra?',
-          opciones:['STEM','CPSAA (Competencia Personal, Social y Aprender a Aprender): gestión emocional, identidad y relaciones en la adolescencia','CD (Competencia Digital)','CE (Competencia Emprendedora)'],
-          respuesta:1,
-          explicacion:'La obra trabaja la construcción de la identidad adolescente, la gestión de emociones en situaciones de abandono relativo y la complejidad de las primeras relaciones. CPSAA es la competencia central.' }
-      ]
-    }
-  },
-
   // ── Filosofia: 5 títulos nuevos ──────────────────────────────────
 
   'Así habló Zaratustra : el manga': {
@@ -15694,14 +15600,14 @@ bachillerato: [
 
   'Sky Hawk': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿En qué período histórico está ambientado Sky Hawk de Taniguchi?',
-        opciones:['La guerra de Corea (1950-1953)','La China de los años 30, en el período de la invasión japonesa y las guerras civiles','La Segunda Guerra Mundial en el frente del Pacífico','El Japón Meiji durante las guerras ruso-japonesas'],
+      { tipo:'comprension', p:'¿Dónde transcurre principalmente Sky Hawk?',
+        opciones:['En la guerra de Corea','En el Oeste de Norteamérica, entre los oglala de Caballo Loco','En la China de los años 30','En el frente del Pacífico de la Segunda Guerra Mundial'],
         respuesta:1,
-        explicacion:'Sky Hawk sigue a un piloto en el contexto histórico de la China de los años 30, un período de enorme complejidad: la invasión japonesa, las guerras entre el Kuomintang y el Partido Comunista, y la presencia de aventureros occidentales.' },
-      { tipo:'curriculo', p:'¿Qué papel tuvo la aviación en la Segunda Guerra Mundial y en los conflictos de los años 30?',
-        opciones:['La aviación fue irrelevante: los conflictos se decidieron en el mar','La aviación revolucionó la guerra moderna: permitió bombardeos de ciudades, apoyo a tropas terrestres y control del espacio aéreo como factor decisivo','La aviación se usó solo para exploración y reconocimiento','Los países asiáticos no tenían aviación en los años 30'],
+        explicacion:'Dos samuráis derrotados en la guerra Boshin (1868) se exilian en Norteamérica, conocen a Caballo Loco y acaban combatiendo junto a los oglala.' },
+      { tipo:'curriculo', p:'¿Qué enfrentó a las fuerzas estadounidenses y a los pueblos lakota y cheyene en Little Bighorn (1876)?',
+        opciones:['La guerra de Secesión','El control de territorios indígenas durante la expansión hacia el Oeste, en el contexto de la guerra de las Colinas Negras','La independencia de México','La compra de Alaska'],
         respuesta:1,
-        explicacion:'Los años 30 fueron la época en que la aviación militar pasó de ser un arma auxiliar a un factor decisivo. El bombardeo de Guernica (1937), las batallas aéreas sobre China y luego sobre Inglaterra marcaron un cambio radical en la forma de hacer la guerra.' }
+        explicacion:'La batalla formó parte del conflicto por las Colinas Negras, territorio reconocido a los lakota por el Tratado de Fort Laramie (1868). La presencia de samuráis es ficción.' }
     ]}
   },
 
@@ -15785,14 +15691,14 @@ bachillerato: [
 
   'Issak': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la premisa histórica singular de Issak?',
-        opciones:['Un samurái japonés en la guerra de los cien años francesa','Un francotirador turco que llega al Japón feudal del período Sengoku, donde sus habilidades entran en contacto con la tradición bélica japonesa','Un ninja japonés que trabaja como espía en la Europa del siglo XVI','Un comerciante portugués que aprende las artes marciales japonesas'],
+      { tipo:'comprension', p:'¿Cuál es la premisa de Issak?',
+        opciones:['Un samurái en la guerra de los Cien Años','Un tirador japonés que combate como mercenario en la guerra de los Treinta Años','Un espía europeo en el Japón Sengoku','Un comerciante portugués que aprende artes marciales'],
         respuesta:1,
-        explicacion:'Issak fusiona dos tradiciones bélicas: el francotirador otomano (el Imperio Otomano tenía la artillería más avanzada de Europa en el s. XVI) y el Japón del período Sengoku (1467-1615), cuando se introducen las armas de fuego portuguesas.' },
-      { tipo:'curriculo', p:'¿Por qué el encuentro entre el Imperio Otomano y el Japón Sengoku es históricamente plausible aunque poco conocido?',
-        opciones:['No es plausible: no había contacto posible entre esas dos regiones en el s. XVI','A través de las rutas comerciales del Índico y la presencia de comerciantes portugueses que conectaban el Mediterráneo con Asia, existían redes de intercambio que hacían posible ese tipo de encuentro','El Imperio Otomano conquistó el Japón en el s. XVI','Los japoneses viajaban habitualmente al Mediterráneo en el período Sengoku'],
+        explicacion:'La acción comienza en 1620. Issak, armado con un arcabuz, ha viajado de Japón a Europa en busca del hombre que mató a su maestro.' },
+      { tipo:'curriculo', p:'¿Qué tratados pusieron fin a la guerra de los Treinta Años?',
+        opciones:['Los tratados de Utrecht (1713)','La paz de Westfalia (1648)','El congreso de Viena (1815)','La paz de Augsburgo (1555)'],
         respuesta:1,
-        explicacion:'El s. XVI fue un período de intenso intercambio global: los portugueses conectaban Europa, África, India, el Sureste Asiático y Japón. El Imperio Otomano dominaba las rutas del Índico. Un encuentro entre esas tradiciones es históricamente improbable pero no imposible.' }
+        explicacion:'La paz de Westfalia de 1648 cerró un conflicto iniciado en 1618 por motivos religiosos y convertido en una lucha por la hegemonía europea.' }
     ]}
   },
 
@@ -16269,19 +16175,6 @@ bachillerato: [
     ]}
   },
 
-  'La chica a la orilla del mar. v. 2': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cómo continúa el segundo volumen el arco narrativo del primero?',
-        opciones:['Cambia completamente de personajes y empieza una historia nueva','Profundiza en las consecuencias de las decisiones tomadas en el primer volumen y muestra cómo los protagonistas procesan lo ocurrido desde sus respectivas soledades','El segundo volumen es una precuela del primero','Los protagonistas se reencuentran y tienen un final feliz convencional'],
-        respuesta:1,
-        explicacion:'Asano no construye en arcos narrativos convencionales: el segundo volumen sigue a los mismos personajes pero desde la distancia que el tiempo crea. Las consecuencias de lo que ocurrió son emocionales y ambiguas, sin resolución catártica. Es narrativa de la vida real, no del género.' },
-      { tipo:'curriculo', p:'¿Qué diferencia a Inio Asano de los autores de manga de género (romance, acción) en su tratamiento de los adolescentes?',
-        opciones:['Asano usa los mismos tropos que el manga shōnen y shōjo convencional','Asano retrata a los adolescentes sin idealizarlos ni juzgarlos: son personas ordinarias con impulsos contradictorios, sin conciencia plena de sus propias motivaciones, y sin el arco de aprendizaje ordenado que el género convencional impone','Asano simplemente tiene peor técnica narrativa que los autores de género','Los adolescentes de Asano son siempre malvados y los adultos siempre buenos'],
-        respuesta:1,
-        explicacion:'La diferencia fundamental de Asano es la honestidad sin estructura moral: sus personajes no aprenden ni mejoran necesariamente; sus relaciones no tienen sentido claro; sus decisiones no tienen justificación racional. Esa falta de arco narrativo ordenado es lo que hace su obra incómoda y veraz.' }
-    ]}
-  },
-
   'Mermaid Saga': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Cuál es la premisa central de Mermaid Saga de Rumiko Takahashi?',
@@ -16403,19 +16296,6 @@ bachillerato: [
   },
 
   // ── CIENCIA batch ──────────────────────────────────────────────
-
-  'Adam y Eve': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué dilema científico y ético central plantea Adam y Eve?',
-        opciones:['La exploración espacial como extensión de la condición humana','La clonación humana: ¿tiene el clon los mismos derechos que el "original"? ¿La identidad está en el ADN o en la experiencia vivida? ¿Puede crearse un ser humano para un propósito determinado?','La inteligencia artificial como sustituta de la humanidad','La modificación genética de especies animales'],
-        respuesta:1,
-        explicacion:'Adam y Eve usa la clonación como dispositivo para explorar preguntas filosóficas sobre la identidad: si clonas a una persona, ¿es el clon la misma persona? ¿Tiene los mismos derechos? ¿Puede el clon reclamar la historia del original como propia? Son preguntas que hoy son reales.' },
-      { tipo:'curriculo', p:'¿Cuál es el estado actual de la clonación humana y qué debate ético genera?',
-        opciones:['La clonación humana está completamente desarrollada y es práctica común','La clonación de mamíferos es posible desde Dolly (1996); la clonación humana reproductiva está prohibida en la mayoría de los países por razones éticas, aunque la clonación terapéutica (de tejidos, no de personas) genera debate','La clonación humana es imposible con la tecnología actual','La clonación está prohibida por razones científicas, no éticas'],
-        respuesta:1,
-        explicacion:'Desde la oveja Dolly (1996), la clonación de mamíferos es técnicamente posible. La clonación reproductiva humana está prohibida en casi todos los países (Declaración de la ONU, 2005) por razones éticas. La clonación terapéutica (para obtener tejidos compatibles) abre debates éticos diferentes.' }
-    ]}
-  },
 
   'Alabaster': {
     niveles: { bachillerato: [
@@ -17812,21 +17692,6 @@ bachillerato: [
     ]}
   },
 
-  'Sunny Sunny Ann!': {
-    niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Qué tipo de historia cuenta Sunny Sunny Ann! y para qué nivel está pensada?',
-        opciones:['Una historia de aventuras con monstruos para niños mayores','Una historia de vida cotidiana amable y cálida sobre la amistad y el crecimiento, ideal para lectores de Primaria que se acercan al manga por primera vez','Una historia de terror suave al estilo de Coraline','Una novela gráfica sobre la vida en el campo'],
-        respuesta:1,
-        explicacion:'Sunny Sunny Ann! ofrece un ambiente cálido y personajes cercanos que permiten a los lectores jóvenes identificarse fácilmente. Es un título ideal como primer contacto con el manga en la etapa de Primaria.' },
-      { tipo:'reflexion',
-        p:'¿Qué valores trabaja una historia de vida cotidiana como Sunny Sunny Ann! para lectores de Primaria?',
-        opciones:['La competencia y el deseo de ser el mejor','La amistad, el cuidado mutuo, la resolución de pequeños conflictos cotidianos y la importancia de las relaciones cercanas','La aventura y el riesgo como formas de aprender','La obediencia y el respeto absoluto a las normas'],
-        respuesta:1,
-        explicacion:'El género del manga de vida cotidiana (slice of life) trabaja valores CPSAA: gestión emocional en situaciones cotidianas, habilidades sociales, empatía y resolución de conflictos menores. Son exactamente los valores que trabaja la tutoría en Primaria.' }
-    ]}
-  },
-
   'Llegó la primavera': {
     niveles: { bachillerato: [
       { tipo:'comprension',
@@ -17869,21 +17734,6 @@ bachillerato: [
         opciones:['Son siempre personajes secundarios que apoyan al protagonista masculino','Son protagonistas complejas con agencia propia, en situaciones de presión social, que toman decisiones difíciles y cargan con consecuencias reales','Son personajes cómicos que alivian la tensión dramática','Son siempre víctimas pasivas sin capacidad de decisión'],
         respuesta:1,
         explicacion:'Ikegami construye protagonistas femeninas activas: pueden estar en situaciones difíciles, pero son agentes de sus propias historias. Esa agencia — aunque se ejercite en contextos adversos — distingue su obra del manga que objectifica o victimiza a las mujeres.' }
-    ]}
-  },
-
-  'El pájaro azul': {
-    niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Cuál es el tema central de El pájaro azul?',
-        opciones:['Un viaje de aventuras por diferentes países','La búsqueda de la felicidad y la esperanza a través de la amistad, con el pájaro azul como símbolo de lo que buscamos sin ver que lo tenemos cerca','Un relato de fantasía donde los pájaros tienen poderes mágicos','Una historia sobre el cuidado de animales en peligro de extinción'],
-        respuesta:1,
-        explicacion:'El pájaro azul es uno de los símbolos literarios más universales de la búsqueda de la felicidad (Maeterlinck, 1908). La adaptación manga mantiene ese núcleo: la felicidad a veces está cerca de nosotros sin que la veamos.' },
-      { tipo:'reflexion',
-        p:'El pájaro azul representa algo que todos buscamos. ¿Qué es para ti "el pájaro azul"?',
-        opciones:['Es solo un símbolo literario sin significado personal','La felicidad o algo importante que buscamos a veces lejos sin saber que lo tenemos cerca','Es literalmente un pájaro de color azul con poderes mágicos','La amistad con otros animales'],
-        respuesta:null,
-        explicacion:'Reflexión personal. El objetivo es que cada alumno conecte el símbolo con algo concreto de su propia experiencia. No hay respuesta única: la riqueza está en la diversidad de respuestas.' }
     ]}
   },
 
@@ -18815,7 +18665,7 @@ function _quizRenderResult() {
       ${reflexText}
       <div class="quiz-result-actions">
         <button type="button" class="quiz-btn quiz-btn-retry"
-                onclick="_quizStart('${state.title.replace(/'/g,"\\'")}','${state.nivel}','')">
+                data-action="_quizStart" data-arg="${escapeHtml(state.title)}" data-arg2="${state.nivel}" data-arg3="">
           ↻ Repetir quiz
         </button>
         <button type="button" class="quiz-btn quiz-btn-lectura"
@@ -20023,7 +19873,11 @@ function _alumnoPaso1(body) {
       // Filtrar catálogo y recoger el primer título rico
       if (typeof CATALOGO === 'undefined') return;
       const matches = CATALOGO.filter(t =>
-        t.uso && e.usos.some(u => t.uso.includes(u)) && t.tip
+        t.uso && e.usos.some(u => t.uso.includes(u)) && t.tip &&
+        // Recorrido autónomo del alumnado: sin avisos de contenido, sin fichas
+        // pendientes de revisión y solo títulos de Primaria o Secundaria.
+        !t.sensitive && t.estado_catalogo !== 'pendiente_revision' &&
+        /primaria|secundaria/.test(t.nivel || '')
       );
       if (!matches.length) return;
       const pick = matches[Math.floor(Math.random() * Math.min(matches.length, 6))];
@@ -20062,16 +19916,13 @@ function _alumnoPaso2(body) {
         <p class="alumno-tc-tip">${tip}</p>
       </div>
       <div class="alumno-paso-btns">
-        <button type="button" class="alumno-btn alumno-btn-sec" onclick="
-          const vCard = _makeVirtualCard('${titulo.replace(/'/g,"\\'")}','${autor.replace(/'/g,"\\'")}','${tip.slice(0,180).replace(/'/g,"\\'")}','${_alumnoState.uso}','${_alumnoState.nivel}');
-          window.openFicha(vCard);">
+        <button type="button" class="alumno-btn alumno-btn-sec" data-action="_alumnoVerFicha">
           📋 Ver ficha completa
         </button>
         <button type="button" class="alumno-btn alumno-btn-sec" id="alumnoCambiarBtn">
           ↺ Otro título
         </button>
-        <button type="button" class="alumno-btn alumno-btn-pri" onclick="
-          _alumnoState.paso = 3; _alumnoRender();">
+        <button type="button" class="alumno-btn alumno-btn-pri" data-action="_alumnoContinuar">
           Continuar → Lectura guiada
         </button>
       </div>
@@ -20408,7 +20259,7 @@ document.addEventListener('DOMContentLoaded', function() {
     item.innerHTML = `
       <span class="fab-label">Modo alumno</span>
       <button type="button" id="alumnoFabBtn" class="fab-action"
-              onclick="openAlumno()"
+              data-action="openAlumno"
               aria-label="Modo alumno guiado"
               title="Modo alumno — recorrido guiado de 4 pasos">👤</button>`;
     // Insert before the toggle button
@@ -20655,7 +20506,7 @@ window.openRanking = function() {
     panel.innerHTML = `
       <div class="ranking-header">
         <h2 id="rankingTitle" class="ranking-title">📊 Títulos más consultados hoy</h2>
-        <button type="button" class="ranking-close" onclick="closeRanking()" aria-label="Cerrar ranking">✕</button>
+        <button type="button" class="ranking-close" data-action="closeRanking" aria-label="Cerrar ranking">✕</button>
       </div>
       <div id="rankingBody" class="ranking-body"></div>
       <p class="ranking-footer">Datos de esta sesión · Se resetean al cerrar el navegador</p>`;
@@ -20727,7 +20578,7 @@ document.addEventListener('DOMContentLoaded', function() {
     item.innerHTML = `
       <span class="fab-label">Títulos consultados</span>
       <button type="button" id="rankingFabBtn" class="fab-action"
-              onclick="openRanking()"
+              data-action="openRanking"
               aria-label="Ver ranking de títulos más consultados"
               title="Ranking de sesión">📊</button>`;
     const toggle = document.getElementById('tools-fab-toggle');
@@ -20767,7 +20618,7 @@ window.openVocabTest = function() {
       <div id="vocabModal" class="vocab-modal">
         <div class="vocab-header">
           <h2 id="vocabTitle" class="vocab-title">🎧 Test de vocabulario japonés</h2>
-          <button type="button" class="vocab-close" onclick="closeVocabTest()" aria-label="Cerrar test">✕</button>
+          <button type="button" class="vocab-close" data-action="closeVocabTest" aria-label="Cerrar test">✕</button>
         </div>
         <div id="vocabBody" class="vocab-body"></div>
       </div>`;
@@ -20826,7 +20677,7 @@ function _vocabRender() {
     <div class="vocab-question">
       <p class="vocab-instruction">¿Cuál es la romanización de este término?</p>
       <button type="button" class="vocab-play-btn" id="vocabPlayBtn"
-              onclick="_vocabPlay('${q.japanese.replace(/'/g,"\\'")}','${q.romaji.replace(/'/g,"\\'")}',this)"
+              data-action="_vocabEscuchar" data-ja="${escapeHtml(q.japanese)}" data-romaji="${escapeHtml(q.romaji)}"
               aria-label="Escuchar pronunciación de ${q.label}">
         🔊 Escuchar
       </button>
@@ -20838,7 +20689,7 @@ function _vocabRender() {
         <button type="button"
                 class="vocab-opt-btn"
                 id="vocabOpt${i}"
-                onclick="_vocabAnswer('${opt.id}','${q.id}',${i})"
+                data-action="_vocabAnswer" data-arg="${opt.id}" data-arg2="${q.id}" data-arg3="${i}"
                 aria-label="Opción: ${opt.romaji}">
           ${opt.romaji}
         </button>`).join('')}
@@ -20888,7 +20739,7 @@ function _vocabAnswer(selectedId, correctId, btnIdx) {
       btn.classList.add(correct ? 'vocab-correct' : 'vocab-wrong');
     }
     // Always reveal correct
-    const optId = btn.onclick?.toString().match(/'([^']+)'/)?.[1];
+    const optId = btn.dataset.arg;
     if (optId === correctId) btn.classList.add('vocab-correct');
   });
 
@@ -20918,8 +20769,8 @@ function _vocabShowResult(body, score, total) {
       <div class="vocab-result-pct">${pct}%</div>
       <p class="vocab-result-msg">${msg}</p>
       <div class="vocab-result-btns">
-        <button type="button" class="vocab-btn-pri" onclick="_vocabStart()">▶ Repetir test</button>
-        <button type="button" class="vocab-btn-sec" onclick="closeVocabTest()">Cerrar</button>
+        <button type="button" class="vocab-btn-pri" data-action="_vocabStart">▶ Repetir test</button>
+        <button type="button" class="vocab-btn-sec" data-action="closeVocabTest">Cerrar</button>
       </div>
     </div>`;
 }

@@ -1,7 +1,12 @@
 {
-  "version": "5.57.0",
+  "version": "5.58.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.58.0",
+      "fecha": "2026-12-22",
+      "cambio": "Correccion de contenido y de controles. Pasan a pendiente de revision didactica, sin etapa, guia ni cuestionario, El pajaro azul, Sunny Sunny Ann!, Sick, La chica a la orilla del mar y Adam y Eve. Se corrigen argumento, guia y cuestionario de Sky Hawk, Flores de piedra e Issak, y los datos biograficos de Hilnama. Todos los manejadores en linea de app.js, bloqueados por la CSP, pasan a data-action (Modo alumno, Ranking, Reiniciar, mapa, busqueda global, vocabulario y repetir quiz). El Modo alumno solo recomienda titulos de Primaria o Secundaria sin aviso de contenido. Nueva comprobacion check-inline-handlers."
+    },
     {
       "version": "5.57.0",
       "fecha": "2026-07-15",
