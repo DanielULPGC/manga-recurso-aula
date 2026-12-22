@@ -1384,7 +1384,7 @@ const CATALOGO = [
     uso:       'lenguas',
     nivel:     'bachillerato',
     color:     '#2E6E3A',
-    tip:       'Jane Austen en manga. Romance y crítica social victoriana. Para trabajar la novela inglesa del XIX y comparar lenguajes narrativos.',
+    tip:       'Jane Austen en manga. Romance y crítica social en la Inglaterra de la Regencia. Para trabajar la novela inglesa del XIX y comparar lenguajes narrativos.',
     periodo:   'Romanticismo · s. XIX',
     badges:    ["Lengua extranjera"],
     niveles:   ["Bachillerato"],

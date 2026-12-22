@@ -27,10 +27,17 @@
 
     const buttons = [];
 
+    // Orden aleatorio: en el banco la correcta figura siempre la primera.
+    const ordenadas = pregunta.opts.slice();
+    for (let i = ordenadas.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ordenadas[i], ordenadas[j]] = [ordenadas[j], ordenadas[i]];
+    }
+
     function answer(btn, opt) {
       // Marca todas las opciones y muestra la explicación.
       buttons.forEach((b, i) => {
-        const correct = pregunta.opts[i].ok;
+        const correct = ordenadas[i].ok;
         b.classList.toggle('is-correct', correct);
         b.classList.toggle('is-wrong', b === btn && !opt.ok);
         b.setAttribute('aria-disabled', 'true');
@@ -46,7 +53,7 @@
       retry.focus();
     }
 
-    pregunta.opts.forEach(opt => {
+    ordenadas.forEach(opt => {
       const b = el('button', 'autocheck-opt', opt.t);
       b.type = 'button';
       b.addEventListener('click', () => answer(b, opt));
