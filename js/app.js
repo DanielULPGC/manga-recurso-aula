@@ -3919,16 +3919,16 @@ function generateQuestions(tip, uso, title) {
       '¿Por qué crees que una obra japonesa elige el Mediterráneo del Renacimiento como escenario? ¿Qué dice eso del alcance del manga como forma narrativa?'
     ],
     'Mujeres del Zodíaco': [
-      '¿Qué dice sobre la representación de género en la cultura popular que sea necesario crear una "reinterpretación femenina" de los signos del zodíaco?',
-      '¿Cómo funciona la astrología como marco narrativo para explorar identidades femeninas diversas?',
-      '¿Qué diferencia hay entre estereotipar feminidades y representar arquetipos? ¿Esta obra cruza esa línea?'
+      '¿Qué opciones tienen las protagonistas y cuáles les niega la sociedad de su época?',
+      '¿Cómo influye la guerra en la vida de las mujeres de estos relatos, incluso años después?',
+      '¿Qué cambia cuando una autora se dirige a lectoras adultas?'
     ],
 
     // ── CIENCIA FICCIÓN COMPARADA ─────────────────────────────────
     'Les envahisseurs': [
-      '¿Qué cambia cuando se adapta un cómic franco-belga al formato manga? ¿Qué elementos del lenguaje visual se conservan y cuáles se japonizán?',
-      '¿Qué dice de la globalización cultural que una obra francesa se adapte al lenguaje visual japonés?',
-      '¿Cómo se compara la ciencia ficción francesa de los 70 con la ciencia ficción manga de la misma época?'
+      '¿Qué esperabas al leer el título y qué encontraste? ¿Cómo juega el autor con esa expectativa?',
+      '¿Dónde está el límite entre la hospitalidad y el abuso en esta historia?',
+      '¿Qué aporta un cómic de Costa de Marfil a un fondo formado sobre todo por manga?'
     ],
 
     // ── TRATADOS CLÁSICOS ADAPTADOS ─────────────────────────────
@@ -5789,8 +5789,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Patlabor':                          [9,11],  // tecnología urbana
     'X-venture : el cuerpo en crisis : story': [3,4], // salud, ed. científica
     'Dinosan : Dinosaurs Sanctuary':     [15,13], // biodiversidad, ecosistemas
-    'Devorar la Tierra':                 [13,15], // crisis ecológica
-    'Devorar la tierra':                 [13,15], // crisis ecológica (alias)
+    'Devorar la Tierra':                 [5,16],  // género, crítica social (alias)
+    'Devorar la tierra':                 [5,16],  // género, crítica social
     'Crónicas de la era glacial':        [13,15], // cambio climático
     'Team medical dragon':               [3,8],   // medicina, trabajo
     'Black Jack':                        [3,8],   // ética médica, trabajo
@@ -5799,8 +5799,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Gantz':                             [16,9],  // violencia, ética ciencia ficción
     'Gyo':                               [13,3],  // horror ambiental marino
     'La invasión de los hongos del espacio': [13,15], // ecología, amenaza natural
-    'La casa de los insectos':           [15,9],  // entomología, biodiversidad
-    'Les envahisseurs':                  [9,16],  // ciencia ficción, paz
+    'La casa de los insectos':           [5,16],  // violencia en la pareja
+    'Les envahisseurs':                  [10,11], // desigualdad campo-ciudad
     'Big X':                             [16,9],  // guerra, experimentos
     'Dark Angel':                        [9,16],  // ciencia ficción, futuro
     'Leviatán':                          [16,3],  // violencia y supervivencia
@@ -5852,7 +5852,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Fénix':                             [15,16], // ciclo de la vida, naturaleza
     'Ikigami : Comunicado de muerte':    [16,3],  // ética política, vida
     'La Bestia':                         [16,10], // violencia, justicia
-    'Grand dolls':                       [10,16], // desigualdad, género
+    'Grand dolls':                       [10,16], // miedo al otro, manipulación
 
     // ── ESTUDIOS Y ADAPTACIONES LITERARIAS ─────────────────────
     'Manga : the Citi exhibition':       [4,11],  // alfabetización, patrimonio
@@ -11003,28 +11003,15 @@ const LECTURA_TITULOS = {
   },
 
   'Devorar la tierra': {
-    lomloe: ['STEM', 'CC', 'CCL'],
-    nota_docente: 'Obra ecológica de Tezuka de 1974, cuando el "milagro económico" japonés destruía el entorno natural a velocidad sin precedentes. La enfermedad de Minamata (contaminación por mercurio del Grupo Chisso) es el trasfondo histórico. Conectar con los datos del último informe del IPCC y con el debate canario sobre el litoral.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue la enfermedad de Minamata? ¿Cuándo ocurrió y qué la causó? Investiga antes de leer.',
-          'Japón tuvo el crecimiento económico más rápido de la historia en los años 1955-1975. ¿A qué coste medioambiental?',
-        ],
-        durante: [
-          '¿Cómo representa Tezuka la relación entre el crecimiento industrial y la destrucción del entorno natural?',
-          'Los personajes que defienden la naturaleza, ¿son héroes claros o tienen contradicciones?',
-          '¿Qué papel tienen los políticos y empresarios en la obra? ¿Es justo ese retrato?',
-        ],
-        despues: [
-          'Conecta con Nausicaä: dos obras sobre ecología publicadas con 8 años de diferencia. ¿Qué comparten? ¿En qué difieren su tono y propuesta?',
-          'Actualiza: ¿qué problemas medioambientales específicos tiene Canarias hoy? ¿Se parecen a los que retrata Tezuka?',
-          'Busca los datos del IPCC AR6 (2023) sobre biodiversidad. ¿Qué dice sobre el estado actual del planeta?',
-        ],
-        visual: 'Tezuka usa la naturaleza como personaje visual, no solo como fondo. Busca una página donde el entorno natural "actúe" o "reaccione". ¿Cómo lo representa? ¿Qué recursos visuales usa?',
-      },
-    },
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Sátira del capitalismo y retrato del mundo de los años sesenta: la enigmática Zephyrus planea vengarse de los hombres y de la sociedad. No es una obra ecologista, pese al título. Presenta a la mujer como seductora y vengativa e incluye consumo abusivo de alcohol: conviene comentarlo.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una sátira? Pon un ejemplo actual.', '¿Qué ocurriría si el dinero perdiera de pronto todo su valor?'],
+      durante: ['¿Qué busca Zephyrus y contra quién dirige su venganza?', '¿Por qué Gohonmatsu Seki es distinto de los demás hombres de la obra?', '¿Qué aspectos de la sociedad de consumo ridiculiza Tezuka?'],
+      despues: ['Busca qué ocurría en el mundo a finales de los años sesenta y relaciónalo con la obra.', 'Analiza cómo se representa a las mujeres: ¿critica la obra los estereotipos o los repite?', 'Compárala con El libro de los insectos humanos, también de Tezuka.'],
+      visual: '¿Cómo combina Tezuka la caricatura con el tono de intriga?',
+    }}
   },
 
   'Emma': {
@@ -11584,27 +11571,14 @@ const LECTURA_TITULOS = {
 
   'Kokoro': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Kokoro de Soseki (1914) es la novela más importante del Japón moderno y una de las más estudiadas en el currículo japonés. La adaptación manga hace accesible su densidad psicológica. Especialmente útil para Literatura Universal y para trabajar la culpa, el secreto y la imposibilidad de comunicación entre generaciones.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la soledad interior? ¿Puede alguien sentirse solo rodeado de personas que le quieren?',
-          'Soseki conoció Europa (vivió en Londres) y luego volvió a Japón. ¿Qué dice ese recorrido sobre su posición entre dos mundos?',
-        ],
-        durante: [
-          'Sensei lleva un secreto que le destruye durante décadas. ¿Por qué no puede contarlo? ¿Qué le impide liberarse?',
-          '¿Qué diferencia hay entre la forma en que el protagonista joven ve a Sensei y la forma en que Sensei se ve a sí mismo?',
-          '¿Qué dice la muerte del Emperador Meiji (el mismo día que el suicidio de Sensei) sobre la relación entre identidad personal e identidad histórica?',
-        ],
-        despues: [
-          'Conecta con Filosofía: la culpa como forma de autocastigo. ¿Es la culpa reparadora o destructiva? ¿Qué dicen las tradiciones éticas sobre eso?',
-          'Compara Kokoro con Crimen y Castigo: dos novelas sobre culpa, secreto y sufrimiento interior. ¿Qué diferentes resoluciones plantean?',
-          'Redacta: ¿qué dice Soseki sobre la comunicación humana y sus límites? ¿Puede alguien realmente conocer a otra persona?',
-        ],
-        visual: 'La obra tiene muy poca acción externa: todo ocurre en el interior. ¿Cómo visualiza el manga los estados emocionales de Sensei? ¿Qué recursos usa para mostrar lo que no se dice?',
-      },
-    },
+    nota_docente: 'Adaptación de Nagi Yoshizaki de la novela de Natsume Sōseki (1914), ambientada al final de la era Meiji. La culpa y el suicidio son centrales en la trama: exige lectura previa y coordinación con orientación. Útil para Literatura Universal.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Puede alguien sentirse solo aunque esté rodeado de personas que lo quieren?', '¿Qué cambios vivió Japón durante la era Meiji (1868-1912)?'],
+      durante: ['¿Qué atrae al joven narrador de la figura de Sensei?', '¿Qué oculta Sensei y por qué no se lo cuenta ni a su mujer?', '¿Qué relación establece la obra entre la vida de Sensei y el final de una época?'],
+      despues: ['Compara el manga con un capítulo de la novela: ¿qué se resume y qué se pierde?', 'Relaciónala con Crimen y castigo: ¿cómo se vive la culpa en cada obra?', 'Debate: ¿qué podría haber cambiado si Sensei hubiera pedido ayuda?'],
+      visual: '¿Cómo muestra el manga lo que Sensei calla: miradas, distancias, viñetas sin texto?',
+    }}
   },
 
 
@@ -11794,21 +11768,50 @@ const LECTURA_TITULOS = {
   'Eagle': {lomloe:['CC','CCL'],nota_docente:'Recurso excepcional para trabajar el sistema político americano. Usar para Ciudadanía de bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo funciona el sistema electoral de EEUU? ¿En qué se diferencia del español?','¿Puede un candidato de origen inmigrante llegar a la presidencia americana?'],durante:['¿Qué obstáculos enfrenta Yamaoka que no enfrentaría un candidato angloamericano?','¿Cómo explica el manga las primarias y el Colegio Electoral?','¿Qué papel tiene el dinero en las campañas?'],despues:['Contrasta el sistema americano con el español.','Busca candidatos reales de origen asiático en las elecciones americanas.'],visual:'¿Cómo representa el manga la escala de las campañas americanas?'}}},
   'El arte de la guerra : el manga': {lomloe:['CC','CCL'],nota_docente:'Conectar con pensamiento estratégico contemporáneo (negociación, gestión). El texto original tiene solo 6.000 caracteres chinos.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre estrategia y táctica?','Sun Tzu dice que vencer sin combatir es la victoria más alta. ¿Conoces ejemplos?'],durante:['¿Cuáles son los cinco factores de evaluación de Sun Tzu?','¿Cómo aplica el principio "conoce al enemigo y conócete a ti mismo"?','¿Hay principios aplicables a contextos no militares?'],despues:['¿En qué batallas históricas reconoces principios de Sun Tzu?','¿Es ético aplicar principios bélicos a los negocios?'],visual:'¿Cómo ilustra el manga conceptos abstractos como "engaño" o "vacío"?'}}},
   'Tomoji': {lomloe:['CC','CCEC','CCL'],nota_docente:'Relato inspirado en la vida de Tomoji Uchida: su infancia y adolescencia en el Japón rural de la era Taishō, hasta su matrimonio con Fumiaki Itō. No trata sobre la posguerra ni sobre una empresaria. Útil para la vida campesina y la situación de las mujeres.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la era Taishō?','¿Cómo era la vida de una niña en el campo a comienzos del siglo XX?'],durante:['¿Qué pérdidas marcan la infancia de Tomoji?','¿Qué papel tienen el trabajo y la escuela en su vida?','¿Cómo se representan las costumbres del pueblo?'],despues:['Compara la infancia de Tomoji con la de una persona mayor de tu entorno.','¿Qué diferencia una biografía de una ficción inspirada en una vida real?'],visual:'¿Cómo muestra Taniguchi el paso de las estaciones?'}}},
-  'Venecia': {lomloe:['CCEC','CCL'],nota_docente:'Manga de contemplación artística: Taniguchi sigue los pasos de un pintor por Venecia. Útil para Historia del Arte y el concepto de Grand Tour.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es Venecia como ciudad artística? ¿Qué pintores la inmortalizaron?','¿Por qué Venecia es símbolo de belleza y decadencia simultáneas?'],durante:['¿Qué obras de arte o artistas reales aparecen?','¿Cómo convierte el recorrido en reflexión sobre arte y tiempo?','¿Qué dice la presencia de Venecia sobre la relación de Japón con la cultura occidental?'],despues:['Investiga un pintor veneciano (Tiziano, Tintoretto). ¿Aparece en la obra?','¿Qué ciudad visitarías para "seguir los pasos" de un artista?'],visual:'¿Cómo recrea Taniguchi la luz de Venecia en blanco y negro?'}}},
+  'Venecia': {
+    lomloe: ['CCEC', 'CCL'],
+    nota_docente: 'Cuaderno de viaje a color, encargo de la colección Travel Book de Louis Vuitton (2014). Tras la muerte de su madre, el protagonista encuentra fotos y postales dibujadas y sigue en Venecia el rastro de sus abuelos. Tiene muy poco texto: útil para leer imágenes.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué objetos de tu familia cuentan una historia que no conoces del todo?', '¿Cómo imaginas Venecia? ¿De dónde procede esa imagen?'],
+      durante: ['¿Qué busca el protagonista y qué pistas tiene?', '¿Qué lugares reales reconoces? Sitúalos en un plano.', '¿Qué cambia entre la Venecia de las postales y la que él recorre?'],
+      despues: ['Elige una fotografía antigua de tu localidad y busca el mismo lugar hoy.', 'Debate: ¿es distinta una obra cuando la encarga una marca?', 'Haz una página de cuaderno de viaje de tu barrio con dibujo y texto breve.'],
+      visual: '¿Cómo emplea Taniguchi la acuarela para representar la luz y el agua?',
+    }}
+  },
   'Los guardianes del Louvre': {lomloe:['CCEC','CCL','CP'],nota_docente:'Encargada por el Louvre. La fiebre como metáfora del viaje entre presente y pasado del arte europeo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué obras del Louvre conoces? ¿Cuáles te gustaría ver?','¿Puede el manga japonés hablar del arte europeo sin apropiárselo?'],durante:['¿Qué obras del Louvre aparecen? Identifícalas.','¿Qué dice la obra sobre la universalidad del arte?','¿Cómo dialoga Taniguchi con las tradiciones artísticas europeas?'],despues:['Busca una obra que aparezca y profundiza en su contexto.','¿Puede un japonés "entender" a Vermeer igual que un neerlandés?'],visual:'¿Qué se pierde y qué se gana al reproducir pintura en formato manga?'}}},
   'Sky Hawk': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Wéstern de ficción con base histórica: dos samuráis exiliados tras la guerra Boshin (1868) conviven con los oglala de Caballo Loco y combaten junto a ellos en Little Bighorn (1876). Útil para la expansión de Estados Unidos hacia el Oeste y la modernización Meiji. Separar siempre los hechos documentados de la invención del autor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la guerra Boshin y qué supuso para los samuráis?','¿Qué sabes de la expansión de Estados Unidos hacia el Oeste y de sus efectos en los pueblos indígenas?'],durante:['¿Qué valores comparten los samuráis y los oglala según la obra?','¿Qué personajes son históricos y cuáles inventados?','¿Desde qué punto de vista se narra el conflicto?'],despues:['Contrasta la batalla de Little Bighorn de la obra con una fuente histórica: ¿qué coincide y qué no?','¿Qué aporta y qué riesgos tiene que un autor japonés narre la historia de los lakota?'],visual:'¿Cómo utiliza Taniguchi el paisaje para situar a los personajes y el conflicto?'}}},
-  'Una mujer de la era Shôwa': {lomloe:['CC','CCL','CCEC'],nota_docente:'El mundo de las geishas a través de la historia del siglo XX japonés. Útil para Historia de Japón s.XX y estudios de género.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo afectó la WWII al mundo de las geishas?','¿Qué es el hanamachi (barrio de las flores)?'],durante:['¿Cómo cambia la vida de la protagonista con los eventos históricos?','¿Qué agencia tiene sobre su propia vida?','¿Qué dice sobre supervivencia y adaptación en crisis?'],despues:['Identifica los eventos históricos de la Era Shōwa que aparecen.','¿Puede una obra sobre geishas ser feminista?'],visual:'¿Cómo contribuye el estilo de Kamimura al tono de la obra?'}}},
+  'Una mujer de la era Shôwa': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Guion de Ikki Kajiwara y dibujo de Kazuo Kamimura (1977-1978); quedó inconclusa. Shōko no es geisha, sino hija de una geisha: huérfana, sobrevive en el Tokio de la posguerra. Contiene violencia y abusos: lectura previa.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿En qué condiciones vivía la infancia en las ciudades bombardeadas al acabar una guerra?', '¿Qué años abarca la era Shōwa y qué grandes cambios incluye?'],
+      durante: ['¿Qué pierde Shōko y de qué medios se vale para sobrevivir?', '¿Qué instituciones deberían protegerla y cómo la tratan?', '¿Cuándo deja de verse como víctima? ¿A qué precio?'],
+      despues: ['Investiga la situación de los huérfanos de guerra en Japón y en España.', 'Compara la obra con otro relato de infancia y posguerra.', 'La serie quedó sin terminar: escribe un final posible y justifícalo.'],
+      visual: '¿Qué efecto produce el dibujo elegante de Kamimura al mostrar situaciones muy duras?',
+    }}
+  },
   'Pescadores de medianoche': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra fundacional del Gekiga. Trabajadores ordinarios del Japón de posguerra. Usar para Historia Social y el manga como documento sociológico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el Gekiga? ¿Por qué surge en los años 50?','¿Cómo vivían los trabajadores del Japón de posguerra?'],durante:['Elige un relato. ¿Qué problema social retrata?','¿Tatsumi juzga a sus personajes o solo los muestra?','¿Hay salida para los personajes?'],despues:['¿Qué transformaciones económicas vivió Japón en los 50-60?','Compara con Mizuki sobre el mismo período.'],visual:'¿Qué dice el trazo expresionista y oscuro sobre el contenido?'}}},
   'Historia de una geisha': {lomloe:['CC','CCL','CCEC'],nota_docente:'Retrato documental del mundo de las geishas en la posguerra. Combinar con fuentes históricas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuál es la diferencia entre geisha y maiko?','¿Por qué declina el número de geishas en Japón?'],durante:['¿Qué dice la obra sobre el proceso de formación?','¿Qué grado de agencia tiene la protagonista?','¿Cómo retrata la relación con los clientes?'],despues:['¿Puede preservarse una forma cultural cuando el sistema social que la sostenía ha cambiado?','¿Es el mundo de las geishas arte o explotación?'],visual:'¿Cómo representa el manga los kimonos y la ceremonia del té?'}}},
   'Kitaro': {lomloe:['CCEC','CCL','CP'],nota_docente:'Kitaro es un personaje del manga de Mizuki, no de la tradición oral, aunque la mayoría de los yokais que encuentra sí proceden de ella: distinguirlos es una buena actividad. Útil para cultura japonesa, literatura comparada y patrimonio cultural inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces criaturas del folklore de tu región?','¿En qué se parecen los yōkai a las criaturas del folklore europeo?'],durante:['Identifica tres yōkai. ¿Qué poderes tienen? ¿De qué son símbolo?','¿Cómo resuelve Kitaro los conflictos?','¿Qué dice Mizuki sobre la coexistencia entre humanos y yōkai?'],despues:['Busca el catálogo de yōkai de Mizuki. ¿Cuántas criaturas documentó?','¿Cómo se recoge y preserva el folklore oral?'],visual:'¿Hay reglas visuales para distinguir lo bueno de lo malo en la obra?'}}},
-  'La cruzada de los inocentes': {lomloe:['CC','CCL'],nota_docente:'Evento histórico poco conocido y debatido. Útil para trabajar la fiabilidad de las fuentes históricas medievales.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo sabemos lo que ocurrió en la Edad Media? ¿Qué fuentes existen?','¿Qué es una cruzada?'],durante:['¿Qué motivaba a los jóvenes que participaron?','¿Qué actitud adopta la obra ante el fervor religioso?','¿Cómo muestra la diferencia entre ideales y realidad?'],despues:['Busca fuentes históricas sobre la "Cruzada de los niños". ¿Qué es verificable?','¿Qué otros movimientos de masas jóvenes con ideales utópicos acabaron en tragedia?'],visual:'¿Tiene rigor histórico en vestimentas y arquitectura medieval?'}}},
+  'La cruzada de los inocentes': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Usamaru Furuya parte de la llamada Cruzada de los niños de 1212 para crear una ficción muy dura, con violencia y explotación de menores: lectura previa completa. La historiografía discute quiénes eran los pueri de las crónicas; véase G. Dickson, The Children\'s Crusade (Palgrave Macmillan).',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo sabemos lo que ocurrió en la Edad Media? ¿Qué fuentes se conservan?', '¿Qué hacía falta para que una expedición se considerase oficialmente una cruzada?'],
+      durante: ['¿Qué lleva a Étienne y a sus compañeros a ponerse en marcha?', '¿Qué adultos se aprovechan de su fe?', '¿Qué elementos son milagrosos o legendarios y cuáles podrían ser históricos?'],
+      despues: ['Busca qué dicen los historiadores sobre los pueri de 1212: ¿eran niños, jóvenes o campesinos pobres?', 'Compara dos relatos de la expedición y señala en qué se contradicen.', 'Debate: ¿puede una ficción inexacta ayudar a comprender una época?'],
+      visual: '¿Cómo contrasta el dibujo delicado de los rostros con la dureza de lo que se cuenta?',
+    }}
+  },
   'La heroica leyenda de Arslan': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Fantasía épica, con dibujo de Hiromu Arakawa, a partir de las novelas de Yoshiki Tanaka. El reino de Pars se inspira en la antigua Persia, pero es inventado: no sirve como fuente histórica. Útil para trabajar liderazgo y valores políticos.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la Persia medieval?','¿Qué es un esclavo? ¿Cuándo terminó la esclavitud legalmente?'],durante:['¿Cuándo cuestiona Arslan la esclavitud? ¿Qué le abre los ojos?','¿Qué cualidades muestra como futuro líder?','¿Qué papel tiene Daryun?'],despues:['¿Cuándo se abolió legalmente la esclavitud en distintos países?','¿Diferencia entre "buen rey" y "rey fuerte"?'],visual:'¿Cómo adapta Arakawa su estilo al mundo medieval persa?'}}},
   'Issak': {lomloe:['CC','CCEC','CCL'],nota_docente:'Ficción histórica ambientada en 1620, en los inicios de la guerra de los Treinta Años: un tirador japonés armado con un arcabuz combate como mercenario en Europa mientras busca al asesino de su maestro. Útil para la Europa del siglo XVII. Contiene violencia bélica.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué causas religiosas y políticas tuvo la guerra de los Treinta Años?','¿Cómo llegaron las armas de fuego europeas a Japón en el siglo XVI?'],durante:['¿Qué mueve a Issak y qué mueve a los ejércitos que lo rodean?','¿Cómo reaccionan los personajes europeos ante él?','¿Qué papel desempeñan los mercenarios en la obra?'],despues:['Localiza en un mapa los territorios implicados en la guerra en 1620.','¿Qué elementos son históricos y cuáles pertenecen a la ficción?'],visual:'¿Cómo representa el dibujo un asedio y qué información aporta sobre la guerra de la época?'}}},
   'La leyenda de madre Sarah': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Ciencia ficción social de Otomo. Protagonista materna en un género dominado por héroes de acción. Útil para Filosofía Política.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué expectativas tienes del género postapocalíptico?','¿Qué hace diferente a una protagonista materna en ese género?'],durante:['¿Cómo se organiza el poder político en el mundo postapocalíptico?','¿Qué dice la obra sobre la violencia como herramienta de poder?','¿Sarah actúa como "heroína" convencional?'],despues:['Compara con Nausicaä: dos protagonistas femeninas en mundos postapocalípticos.','¿Qué tipo de contrato social emerge en los mundos postapocalípticos de ficción?'],visual:'¿Qué diferencias hay entre el estilo de Nagayasu y el de Otomo en Akira?'}}},
   'Gericault': {lomloe:['CCEC','CC','CCL'],nota_docente:'El proceso de creación de La balsa de la Medusa. Extraordinario para Historia del Arte y el arte como compromiso político.',niveles:{bachillerato:{label:'Bachillerato',antes:['Busca una imagen de La balsa de la Medusa. ¿Qué ves? ¿Qué emociones produce?','¿Puede el arte cambiar algo políticamente?'],durante:['¿Qué investigación hace Géricault antes de pintar?','¿Cómo afecta esa investigación al resultado final?','¿Hay tensión entre arte político y arte estético?'],despues:['Analiza el cuadro real: composición, luz, escala.','¿Por qué el cuadro era políticamente peligroso?'],visual:'¿Cómo representa el manga el proceso de pintar? ¿Cuadro y realidad se superponen?'}}},
   'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
   'Operación muerte': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Mizuki en la guerra, con el mismo enfoque que en su Autobiografía pero en historias cortas. Sin glorificación.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo se diferencia el testimonio del soldado raso del parte oficial?','Mizuki sobrevivió perdiendo un brazo. ¿Qué dice eso sobre cómo mira la guerra?'],durante:['¿Hay humor en cómo Mizuki retrata la guerra? ¿Por qué?','¿Cómo son los mandos militares?','¿Hay momentos de humanidad?'],despues:['¿Fue el ejército japonés competente en la WWII? ¿Qué dicen los historiadores?','Compara con Sin novedad en el frente de Remarque.'],visual:'¿Cómo representa los bombardeos y la muerte: realismo o abstracción?'}}},
-  'El último vuelo de las mariposas': {lomloe:['CC','CCL','CPSAA'],nota_docente:'La WWII desde el frente interno femenino japonés. Amplía la perspectiva más allá de las operaciones militares.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el "frente interno" en un conflicto bélico?','¿Cómo afectó la guerra a las mujeres japonesas?'],durante:['¿Qué trabajos realizaban las mujeres durante la guerra?','¿Cómo gestionan la incertidumbre sobre sus familiares?','¿Hay resistencia o solo conformidad?'],despues:['¿Qué fue el sistema ianfu? ¿Cómo afectó a las mujeres asiáticas?','Compara con el frente interno europeo.'],visual:'¿Cómo muestra el miedo cotidiano sin batallar directamente?'}}},
   'La fortaleza de papel': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Relato de inspiración autobiográfica: un estudiante movilizado en un arsenal de Osaka dibuja a escondidas durante los bombardeos de 1944-1945. Tezuka advirtió de que contiene bastante ficción. Útil para la memoria de la guerra y para trabajar el testimonio como fuente. Incluye imágenes duras de los bombardeos.',
@@ -11886,7 +11889,17 @@ const LECTURA_TITULOS = {
   'Paseos de un gourmet solitario': {lomloe:['CPSAA','CCEC','CCL'],nota_docente:'Continuación del Gourmet Solitario. El mismo ritual de atención plena, nuevos restaurantes y reflexiones.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la atención plena (mindfulness)? ¿Se puede practicar comiendo?','¿Qué diferencia hay entre comer y alimentarse?'],durante:['¿En qué se diferencia este libro del primero?','¿Qué dice Gorō sobre los restaurantes que elige?','¿Hay reflexión sobre Japón y su gastronomía?'],despues:['Escribe tu propio "paseo de gourmet solitario": describe una comida con atención plena.','¿Qué dice de una sociedad que necesita reivindicar el comer tranquilo como algo especial?'],visual:'¿Cómo dibuja la comida para hacerla apetecible?'}}},
   'El olmo del Cáucaso y otras historias': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Historias cortas de Taniguchi sobre la soledad y la naturaleza. Cada relato es autónomo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué temas reconoces como habituales en Taniguchi a partir de lo que has leído?','¿Puede la soledad ser positiva?'],durante:['Elige un relato. ¿Qué tipo de soledad retrata?','¿Cómo usa el entorno natural para expresar el estado emocional del personaje?','¿Hay resolución emocional o los relatos quedan abiertos?'],despues:['Compara el estilo de Taniguchi en relatos cortos con su trabajo en obras largas.','Escribe un párrafo sobre un momento de soledad que no fue solitario.'],visual:'¿Qué diferencia hay en el uso del blanco en las páginas al aire libre y las interiores?'}}},
   'La canción de Apolo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Tezuka sobre la incapacidad de amar. Introspectivo e inusual. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Se puede aprender a amar? ¿Es el amor una habilidad o un sentimiento innato?','¿Qué relación tiene Apolo con el amor en la mitología griega?'],durante:['¿Por qué Shogo es incapaz de amar? ¿Qué se lo impide?','¿Qué aprende en cada vida que atraviesa?','¿Hay un momento en que algo cambia?'],despues:['¿Qué dice la obra sobre el amor como algo aprendido en la relación con los demás?','Conecta con Psicología del Apego: ¿cómo influye la infancia en la capacidad de amar?'],visual:'¿Cómo representa Tezuka el "before" y "after" emocional en Shogo visualmente?'}}},
-  'La montaña mágica': {lomloe:['CPSAA','CCEC','CCL'],nota_docente:'El alpinismo como metáfora del autoconocimiento. Ritmo meditativo. Para preparar al alumnado para la lectura lenta.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Has tenido alguna experiencia de "estar presente" totalmente en algo físico?','¿Qué diferencia hay entre deporte y contemplación?'],durante:['¿Qué busca el protagonista en la montaña que no encuentra en su vida cotidiana?','¿Hay momentos de peligro? ¿Cómo los vive el personaje?','¿La montaña "responde" en algún momento?'],despues:['Conecta con el concepto de "flow" de Csikszentmihalyi.','¿Hay alguna actividad que te produzca un estado similar de presencia?'],visual:'¿Cómo representa la escala de la montaña frente al ser humano?'}}},
+  'La montaña mágica': {
+    lomloe: ['CPSAA', 'CCEC', 'CCL'],
+    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Por su tono podría usarse en etapas anteriores.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cuentos conoces en los que un animal ayuda a cambio de un favor?', '¿Qué lugar de tu entorno te parecía mágico en la infancia?'],
+      durante: ['¿Qué preocupa a Kenichi y a Sakiko mientras viven con sus abuelos?', '¿Qué pide la salamandra y qué ofrece a cambio?', '¿Qué papel tiene la montaña en la vida del pueblo?'],
+      despues: ['Compara la obra con Mi vecino Totoro: infancia, enfermedad de la madre y naturaleza.', 'Investiga una leyenda canaria ligada a una montaña o a un barranco.', 'Escribe un recuerdo de infancia en el que entre un elemento fantástico.'],
+      visual: '¿Cómo cambia el color entre las escenas cotidianas y las fantásticas?',
+    }}
+  },
   'Bárbara': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'Tezuka en su faceta más adulta. La musa como figura parasítica y creativa. Para bachillerato avanzado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una musa? ¿Qué relación tienen los artistas con sus musas históricamente?','¿Puede el sufrimiento ser necesario para crear?'],durante:['¿Qué aporta Bárbara a la obra del novelista?','¿La relación entre ellos es sana? ¿Por qué continúan?','¿Hay parasitismo o simbiosis?'],despues:['¿Qué dice la obra sobre el mito romántico del "artista maldito"?','¿Puede una obra criticar un mito mientras lo reproduce?'],visual:'¿Cómo dibuja Tezuka la decadencia física y moral del protagonista?'}}},
   'El barrio de La Luz': {lomloe:['CPSAA','CCL','CC'],nota_docente:'La generación perdida japonesa. Jóvenes sin futuro en el Tokio contemporáneo. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el fenómeno NEET en Japón? ¿Hay equivalente en España?','¿Cómo imaginas vivir en Tokio a los 25 sin trabajo ni estudios?'],durante:['¿Qué diferencia hay entre los personajes de Asano y los "jóvenes fracasados" del manga convencional?','¿Hay solidaridad entre los personajes o solo soledad?','¿Asano juzga moralmente a sus protagonistas?'],despues:['Investiga la "generación perdida" japonesa: ¿qué la causó?','¿Existe en España algo equivalente al precariado juvenil que retrata?'],visual:'¿Cómo usa Asano el vacío urbano (espacios desolados, edificios abandonados) como elemento narrativo?'}}},
   'Mermaid Saga': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'La inmortalidad como maldición. La tradición del inmortal-maldito en la literatura universal.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tradiciones literarias tratan la inmortalidad como maldición?','¿Querrías ser inmortal? ¿A qué precio?'],durante:['¿Qué ha perdido Yuta en 500 años de inmortalidad?','¿Qué busca realmente?','¿Cómo muestra la obra que la mortalidad es lo que da valor a la vida?'],despues:['Compara con Dorian Gray (Oscar Wilde): dos inmortales con distintas formas de maldición.','¿Qué dice Takahashi sobre el amor cuando uno de los dos envejece y el otro no?'],visual:'¿Cómo representa el manga el paso del tiempo en los rostros?'}}},
@@ -11896,7 +11909,17 @@ const LECTURA_TITULOS = {
   'Amor es cuando cesa la lluvia': {lomloe:['CPSAA','CCL'],nota_docente:'Relación asimétrica en edad. Analizar críticamente sin aprobar ni condenar simplificando. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace igualitaria una relación? ¿Qué la hace desequilibrada?','¿Puede existir una relación genuina con una gran diferencia de poder y edad?'],durante:['¿Qué busca Akira en Kondō?','¿Hay momentos donde el desequilibrio de poder se hace visible?','¿Kondō actúa con integridad?'],despues:['¿Cómo trabajarías esta obra críticamente sin juzgar desde fuera?','Conecta con el concepto de "dinámica de poder" en las relaciones.'],visual:'¿Cómo representa la lluvia del título el estado emocional de los protagonistas?'}}},
   'Torpe de nacimiento': {lomloe:['CPSAA','CCL'],nota_docente:'Humor tierno sobre la torpeza social. Reivindicación de la imperfección como estado humano normal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Hay algo que hagas siempre mal sin importar cuánto lo intentes?','¿Por qué nos hace gracia ver a alguien torpe cuando en otras circunstancias lo juzgaríamos?'],durante:['¿Abe Yaro exagera la torpeza para el humor o la retrata de forma realista?','¿Hay consecuencias graves o todo queda en comedia?','¿Cómo reaccionan los demás personajes?'],despues:['¿Por qué las historias sobre personas imperfectas generan empatía?','Reflexiona: ¿qué habría de diferente en una sociedad que aceptara más la imperfección?'],visual:'¿Cómo representa visualmente la torpeza: caídas, expresiones, efectos?'}}},
   'La posada de los objetos perdidos': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'A una vieja posada llegan personas que buscan algo que perdieron, un objeto o algo menos tangible. Relatos enlazados, de tono melancólico, sobre el recuerdo y el arrepentimiento. Los huéspedes son personas, no objetos con espíritu. Requiere mediación por la tristeza de algunas historias.',niveles:{secundaria:{label:'Secundaria',antes:['¿Has perdido algo que no fuera un objeto?','¿Por qué guardamos cosas que ya no usamos?'],durante:['¿Qué busca cada huésped y qué encuentra?','¿Qué sabemos de quienes trabajan en la posada?','¿Qué pistas da la obra sobre el lugar?'],despues:['Elige a un huésped y explica qué representa su objeto.','Escribe la llegada de un huésped nuevo a la posada.'],visual:'¿Cómo crea el dibujo una atmósfera de calma y misterio?'}}},
-  'El almanaque de mi padre': {lomloe:['CPSAA','CCL'],nota_docente:'Taniguchi y el padre como persona antes de ser padre. Útil para tutoría sobre relaciones familiares.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Conoces a tu padre/madre como persona además de como padre?','¿Crees que los roles familiares nos impiden ver al otro con plenitud?'],durante:['¿Qué descubre el protagonista cuando ve a su padre joven?','¿Cambia su relación con él tras ese encuentro?','¿Qué aspectos de su padre le sorprenden más?'],despues:['Reflexión: ¿qué conversación te gustaría tener con un familiar que ya no puedes tener?','Conecta con Psicología Familiar: ¿qué dice la teoría sistémica sobre los roles?'],visual:'¿Cómo diferencia visualmente el Japón del pasado del presente?'}}},
+  'El almanaque de mi padre': {
+    lomloe: ['CPSAA', 'CCL'],
+    nota_docente: 'Yōichi vuelve a Tottori para el funeral de su padre, con quien apenas tenía trato, y lo conoce por los recuerdos de otras personas. No hay viaje en el tiempo, a diferencia de Barrio lejano. Trata el duelo: preguntar antes por la situación del grupo.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de la vida de tus familiares antes de que tú nacieras?', '¿Pueden dos personas recordar de manera distinta un mismo hecho?'],
+      durante: ['¿Qué imagen tiene Yōichi de su padre al principio?', '¿Qué cuentan los demás durante el velatorio y qué cambia con ello?', '¿Qué consecuencias tuvo para la familia el incendio de Tottori de 1952?'],
+      despues: ['Pide a alguien de tu familia que te cuente un recuerdo que no conocieras y escríbelo.', 'Compara la obra con Barrio lejano: ¿cómo se accede al pasado en cada una?', 'Escribe una carta que Yōichi podría haber enviado a su padre.'],
+      visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
+    }}
+  },
   'Solanin : Integral': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Los materiales adicionales de la edición integral muestran el proceso creativo. Desmitificación del proceso artístico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa la incertidumbre vocacional a los 22-25 años?','¿Qué crees que muestran los materiales de proceso en una edición integral?'],durante:['¿Qué decisiones previas de Asano se ven en los bocetos?','¿Cambió mucho la obra desde los primeros bocetos?','¿Qué dice sobre el arte que ninguna obra sale perfecta al primer intento?'],despues:['¿Cómo te cambia conocer el proceso saber que Asano dudó mucho antes de decidir?','Reflexión: ¿en qué aspecto de tu vida estás eligiendo seguridad sobre convicción?'],visual:'Compara un boceto con la página final. ¿Qué cambió?'}}},
   'Hokusai (biografía)': {lomloe:['CCEC','CCL','CC'],nota_docente:'La vida extraordinaria de Hokusai narrada por Ishinomori. Desde la pobreza a la influencia global.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes de Hokusai? ¿Conoces La gran ola?','¿Por qué Hokusai firmó con más de 30 nombres diferentes a lo largo de su vida?'],durante:['¿Cómo eran las condiciones de vida de Hokusai?','¿Qué relación tenía con sus discípulos y su hija O-Ei?','¿La pobreza impidió su trabajo o no?'],despues:['Conecta con Miss Hokusai: ¿qué añade la perspectiva de O-Ei a la imagen de Hokusai?','¿Cómo llegaron sus obras a influir en los impresionistas europeos?'],visual:'¿Cómo representa Ishinomori el proceso creativo de Hokusai?'}}},
   'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Accesible desde Primaria.',niveles:{primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Conoces alguien que solo piense en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
@@ -11907,7 +11930,17 @@ const LECTURA_TITULOS = {
   'Crónicas de la era glacial': {lomloe:['STEM','CCL','CC'],nota_docente:'Ciencia ficción: en un futuro indeterminado, la humanidad sobrevive a duras penas en una nueva glaciación. No es una obra sobre el Paleolítico. Útil para clima, recursos y supervivencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una glaciación y qué factores influyen en el clima a largo plazo?','¿Qué necesitaría una sociedad para sobrevivir en un planeta helado?'],durante:['¿Cómo se organiza el trabajo y quién controla los recursos?','¿Qué cambia en Takeru a lo largo del viaje?','¿Qué relación se plantea entre humanidad y naturaleza?'],despues:['¿Qué aspectos del mundo de la obra son científicamente plausibles?','Compara este futuro helado con los escenarios actuales de calentamiento global.'],visual:'¿Cómo contrasta el dibujo la maquinaria con los paisajes naturales?'}}},
   'I am a hero': {lomloe:['CCL','CC','CPSAA'],nota_docente:'El zombie como metáfora social. El antihéroe inadecuado como protagonista. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué esperarías del protagonista de un manga zombie?','¿Qué dice de una sociedad que produce como héroe a alguien como Hideo?'],durante:['¿En qué situaciones Hideo demuestra que es incapaz de actuar como héroe convencional?','¿Qué hace de todas formas a pesar de sus limitaciones?','¿Qué dice la obra sobre la masculinidad y el fracaso?'],despues:['¿Qué crítica social hace el género zombie? ¿Qué dice I am a hero específicamente?','Compara con Resident Evil: ¿qué tipo de protagonistas domina cada obra?'],visual:'¿Cómo representa el manga el horror de los zombis para que sea perturbador?'}}},
   'Capitán Harlock': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Harlock, pirata espacial, defiende la Tierra de las invasoras mazonas mientras sus gobernantes ignoran la amenaza. Héroe de corte byrónico: libertad, soledad y rebelión.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es un pirata? ¿Por qué el pirata es un arquetipo de rebelde romántico?','¿Conoces otros "héroes rebeldes" en la cultura popular?'],durante:['¿Por qué Harlock defiende la Tierra si desprecia a quienes la gobiernan?','¿Qué defiende en cambio?','¿El Arcadia (su nave) es un hogar o una prisión?'],despues:['Conecta con el héroe romántico byrónico. ¿Qué tienen en común Harlock y Lord Byron?','¿Es Harlock un modelo de conducta positivo o negativo?'],visual:'¿Cómo diseña Matsumoto el Arcadia para transmitir la soledad y la grandeza?'}}},
-  'Mundo salvaje': {lomloe:['STEM','CCL','CCEC'],nota_docente:'Taniguchi y la naturaleza salvaje como espacio de alteridad. Útil para Biología y Filosofía del Entorno.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo fue la última vez que estuviste en un entorno completamente natural?','¿Qué diferencia hay entre un parque urbano y la naturaleza salvaje?'],durante:['¿Cómo se comportan los animales en la obra? ¿Tienen agencia propia?','¿El protagonista se adapta a la naturaleza o intenta dominarla?','¿Hay momentos de peligro que hacen reflexionar sobre la fragilidad humana?'],despues:['Conecta con el debate sobre los derechos de los animales.','¿Qué dice Taniguchi sobre la distancia que la urbanización crea entre humanos y naturaleza?'],visual:'¿Cómo representa el comportamiento animal con precisión etológica?'}}},
+  'Mundo salvaje': {
+    lomloe: ['STEM', 'CCL', 'CC'],
+    nota_docente: 'Antología de relatos de Taniguchi, casi todos de 1975 a 1986. Lleva al Oeste americano, a las montañas de Japón y a África, y enfrenta a personas y animales salvajes. Hay caza y ataques de animales. Útil para Biología y Ética.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué animales salvajes viven cerca de zonas habitadas en tu entorno?', '¿Qué conflictos pueden surgir entre la fauna y las personas?'],
+      durante: ['Elige un relato: ¿quién invade el terreno de quién?', '¿Se muestra al animal como enemigo, como víctima o de otro modo?', '¿Qué personajes respetan la naturaleza y cuáles solo la explotan?'],
+      despues: ['Busca un caso actual de conflicto entre fauna y población y compáralo con un relato.', 'Debate: ¿qué obligaciones tenemos con los animales salvajes?', 'Contrasta con fuentes históricas la imagen de los pueblos indígenas en «Gerónimo» o «Cuchillo largo».'],
+      visual: '¿Cómo muestra Taniguchi el tamaño y la fuerza del animal frente a la figura humana?',
+    }}
+  },
   'Gantz': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Dispositivo filosófico sobre la identidad personal y la autonomía. Para bachillerato con madurez. Contiene violencia y desnudez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué te hace "tú mismo"? ¿Tu cuerpo, tus recuerdos, tu conciencia?','Si murieras y alguien te hiciera una copia perfecta, ¿sería esa copia "tú"?'],durante:['¿Cómo reaccionan los protagonistas al descubrir que están muertos y copiados?','¿La esfera de Gantz tiene alguna explicación o permanece como misterio?','¿Qué dice la obra sobre la autonomía: ¿pueden elegir no participar?'],despues:['Conecta con Locke y la identidad como continuidad de conciencia.','¿Qué implicaciones tendría la teletransportación para la identidad personal?'],visual:'¿Cómo representa el manga la transición entre la muerte y la resurrección?'}}},
 
   // ── Filosofia batch ────────────────────────────────────────────
@@ -12277,13 +12310,13 @@ const LECTURA_TITULOS = {
 
   'Mujeres del Zodíaco': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
-    nota_docente: 'Usar para el análisis de estereotipos de personalidad y género. No es necesario creer en la astrología para usar la obra: los tipos del zodiaco funcionan como arquetipos culturales que pueden analizarse críticamente.',
+    nota_docente: 'Relatos de Miyako Maki publicados entre 1973 y 1974 en una revista para mujeres adultas. El zodíaco es solo el hilo editorial: tratan de amor, trabajo y huellas de la guerra en la vida de las mujeres. Hay erotismo, adulterio y suicidio: selección previa.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Conoces tu signo del zodiaco? ¿Te identificas con los rasgos que se le atribuyen? ¿Por qué?', '¿Crees que la personalidad de alguien puede determinarse por su fecha de nacimiento? ¿Qué dice la ciencia sobre eso?'],
-      durante: ['¿Qué dice cada personaje sobre los rasgos del signo que representa? ¿Son estereotipos o caracteres complejos?', '¿Hay algún signo cuya representación femenina te parezca especialmente interesante o problemática?', '¿La obra reproduce estereotipos de género o los cuestiona?'],
-      despues: ['Analiza dos personajes desde la perspectiva del análisis de género: ¿son activos o pasivos? ¿Toman decisiones propias?', 'Conecta con la psicología de la personalidad: ¿qué modelos científicos de personalidad existen? (MBTI, Big Five). ¿En qué se diferencian del zodiaco?', 'Reflexión: ¿cómo influye en ti la forma en que otros te describen (el "eres tan Aries")? ¿Puede una etiqueta cambiar quién eres?'],
-      visual: '¿Cómo diferencia el diseño de personajes a cada signo del zodiaco? ¿Puedes adivinar el signo de un personaje solo por su diseño visual?',
+      antes: ['¿Qué opciones de vida tenía una mujer en los años setenta en Japón y en España?', '¿Para quién se hacen los cómics? ¿Ha cambiado su público?'],
+      durante: ['¿Qué quiere la protagonista del relato elegido y qué se lo impide?', '¿Cómo aparecen la guerra o la posguerra en su vida?', '¿Decide ella o deciden otras personas por ella?'],
+      despues: ['Entrevista a una mujer mayor sobre sus posibilidades de estudio y trabajo en su juventud.', 'Compara dos relatos situados en épocas distintas.', 'Debate: ¿critica la obra los papeles de género de su tiempo o los acepta?'],
+      visual: '¿Cómo representa Maki los rostros, la ropa y los interiores? ¿Qué dicen de cada mujer?',
     }}
   },
 
@@ -12425,13 +12458,13 @@ const LECTURA_TITULOS = {
 
   'Norte Sur': {
     lomloe: ['CCEC', 'CC', 'CCL'],
-    nota_docente: 'Alberto Breccia en el fondo: usa su inclusión para ampliar la visión del cómic más allá de Japón. Comparar con el manga japonés del mismo período es el ejercicio más valioso.',
+    nota_docente: 'Álbum colectivo de la colección Imágenes de la Historia (Ikusager, 1989) sobre la desigualdad entre países ricos y pobres. Reúne a varios autores; Alberto Breccia dibuja «Palabras sueltas, colores cautivos», con guion de Juan Sasturain. No es un manga: sirve para comparar tradiciones.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué sabes del cómic latinoamericano? ¿Conoces algún autor fuera de los japoneses/americanos/europeos?', '¿Puede el estilo visual de un cómic decir algo sobre la cultura que lo produce?'],
-      durante: ['¿Cómo describirías el estilo visual de Breccia? ¿Qué lo diferencia del manga?', '¿Qué temas aborda la obra? ¿Se parecen a los del manga japonés de la misma época?', '¿Hay algo en el trazo de Breccia que diga algo sobre la política argentina o latinoamericana?'],
-      despues: ['Investiga el contexto político de Argentina en los años en que Breccia publicó Norte Sur. ¿Qué pasaba?', 'Compara visualmente una página de Breccia con una de Taniguchi del mismo período. ¿Qué diferencias estructurales hay entre las dos tradiciones?', 'Reflexión: ¿puede el estilo visual de un artista ser político?'],
-      visual: 'Breccia usa manchas de tinta, collage y experimentación extrema. ¿Qué sensación produce? ¿Qué dice de la historia que cuenta?',
+      antes: ['¿A qué se llama Norte y Sur cuando se habla de desigualdad mundial?', '¿Qué autores de cómic conoces que no sean japoneses, estadounidenses ni franco-belgas?'],
+      durante: ['¿Qué desigualdad denuncia cada historia?', '¿Qué papel tiene el lenguaje en la historia dibujada por Breccia?', '¿Qué estilos gráficos distintos conviven en el álbum?'],
+      despues: ['Elige una historia y busca datos actuales sobre el problema que plantea.', 'Compara una página de Breccia con una de un manga de los años ochenta: trazo, viñetas y ritmo.', 'Debate: ¿puede un cómic de denuncia envejecer bien? ¿De qué depende?'],
+      visual: '¿Qué efecto producen el color y la mancha en las páginas de Breccia?',
     }}
   },
 
@@ -12635,14 +12668,14 @@ const LECTURA_TITULOS = {
   },
 
   'Les envahisseurs': {
-    lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'Adaptación manga de la serie TV americana. Usar para la comparación entre tradiciones del cómic y para el análisis de la ciencia ficción como alegoría política de la Guerra Fría.',
+    lomloe: ['CCL', 'CP', 'CCEC'],
+    nota_docente: 'Cómic marfileño en francés, de Benjamin Kouadio (L\'Harmattan BD). No es un manga ni una obra de ciencia ficción: los invasores son los parientes del pueblo que se instalan en casa de una familia de Abiyán. Útil en Francés y para conocer el cómic africano francófono.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué es la paranoia de la Guerra Fría? ¿Cómo se reflejó en la cultura popular americana de los años 50-60?', '¿Por qué las historias de "invasores disfrazados de humanos normales" resonaban en ese contexto?'],
-      durante: ['¿Cómo sabe el protagonista que alguien es un invasor? ¿Qué señales busca?', '¿La obra juega con la paranoia del lector: ¿quién más podría ser un invasor?', '¿Hay diferencias entre la versión manga y la serie televisiva americana que conozcas?'],
-      despues: ['Conecta con Body Snatchers (1956): ¿qué tienen en común las dos obras?', 'Analiza: ¿qué dice de una sociedad que sus obras de entretenimiento más populares sean sobre infiltración y desconfianza?', 'Redacta: elige un miedo colectivo actual y diseña una historia de ciencia ficción que lo alegorice.'],
-      visual: '¿Cómo representa el manga visualmente la diferencia entre un humano "normal" y un invasor? ¿Hay señales visuales que el lector puede detectar?',
+      antes: ['¿Qué te sugiere el título antes de abrir el libro? Anota tus hipótesis.', '¿Dónde está Abiyán y qué lengua oficial tiene Costa de Marfil?'],
+      durante: ['¿Quiénes son en realidad los invasores y qué quieren?', '¿Qué recursos crean el humor: exageración, repetición, ironía?', '¿Qué tensiones aparecen entre la ciudad y el pueblo, y entre la hospitalidad y el abuso?'],
+      despues: ['Resume en francés la situación de Sika Saibon en cinco frases.', 'Debate: ¿hasta dónde llegan las obligaciones con la familia? ¿Varía según las culturas?', 'Investiga a otro autor o autora de cómic del África francófona.'],
+      visual: '¿Cómo muestra el dibujo que la casa se va llenando y desordenando?',
     }}
   },
 
@@ -12770,26 +12803,26 @@ const LECTURA_TITULOS = {
   },
 
   'Llegó la primavera': {
-    lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Koike y las estaciones como metáfora vital. Usar para el análisis del simbolismo de las estaciones en la literatura japonesa y para la escritura lírica descriptiva.',
+    lomloe: ['CPSAA', 'CCL', 'CC'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima. Dos hombres mayores, un shinobi y un agente de la justicia, quedan sin ocupación en el Japón de Edo y se hacen amigos. Combina humor, drama y contenido sexual: solo con selección previa de páginas.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué estación del año sientes más "tuya"? ¿Por qué?', '¿La naturaleza (estaciones, clima) puede afectar cómo te sientes emocionalmente? ¿Cómo?'],
-      durante: ['¿Qué momentos vitales asocia Koike con cada estación?', '¿Las flores del cerezo aparecen en la obra? ¿Qué simbolizan?', '¿El tiempo en la obra pasa rápido o lento? ¿Cómo lo representa visualmente?'],
-      despues: ['Escribe un texto de 200 palabras sobre una estación que asocies a un momento importante de tu vida.', 'Conecta con el haiku: busca tres haikus de Matsuo Bashō sobre las estaciones. ¿Qué tienen en común con el manga de Koike?', 'Reflexión: ¿hay un momento del año en que te sientas más auténtico o más vivo?'],
-      visual: '¿Cómo cambia el dibujo de Koike entre las distintas estaciones? ¿Hay diferencias en el trazo, la cantidad de negro, el espacio vacío?',
+      antes: ['¿Qué lugar ocupan las personas mayores en las historias que lees o ves?', '¿Qué puede pasar cuando alguien pierde el trabajo que ha dado sentido a su vida?'],
+      durante: ['¿A qué dedicaron su vida Jirobê y Tarôbê? ¿A qué renunciaron por ello?', '¿Qué cambia en cada uno gracias a la amistad con el otro?', '¿En qué escenas se burla la obra del ideal de sacrificio del samurái?'],
+      despues: ['Entrevista a una persona jubilada: ¿qué ganó y qué perdió al dejar de trabajar?', 'Compara esta visión del samurái con la de otra obra de los mismos autores.', 'Escribe una escena breve en la que dos personas mayores empiecen un proyecto nuevo.'],
+      visual: '¿Cómo muestra Kojima la edad en los rostros, los cuerpos y los gestos?',
     }}
   },
 
   'Kei: crónica de una juventud': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Koike y la juventud de posguerra. Usar para Historia Contemporánea de Japón y para la reflexión sobre identidad generacional.',
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima. Un joven rōnin busca a su prometida por el Japón de finales del período Edo. Hay violencia, también sexual, y prostitución forzada: lectura previa del docente y selección de episodios.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué significa crecer en una época de trauma colectivo? ¿Cómo afecta eso a la identidad?', '¿Qué expectativas tenía la sociedad japonesa de posguerra para la juventud?'],
-      durante: ['¿Cómo vive Kei la contradicción entre el Japón derrotado y el Japón que se reconstruye?', '¿Hay diferencias entre las ilusiones de Kei y las de los adultos que le rodean?', '¿Qué dice la obra sobre el amor y las relaciones en ese contexto histórico específico?'],
-      despues: ['Conecta con Historia: ¿qué fue el "milagro económico japonés"? ¿Qué dejó atrás?', 'Compara con la Generación de la posguerra española (los nacidos entre 1940-1955). ¿Qué tienen en común?', 'Reflexión: ¿qué marca histórica lleva tu propia generación que la diferencia de las anteriores?'],
-      visual: '¿Cómo representa Ikegami el Japón de posguerra visualmente? ¿Qué detalles históricos incluye (ropa, espacios, tecnología)?',
+      antes: ['¿Qué era un rōnin y qué lugar ocupaba en la sociedad del Japón de Edo?', '¿Qué sabes de la situación de las mujeres pobres en las sociedades preindustriales?'],
+      durante: ['¿Qué supone para Kei llevar una cicatriz en la espalda? ¿Qué dice del código de honor samurái?', '¿Qué mujeres encuentra en su camino y de qué depende la suerte de cada una?', '¿En qué se distingue la vida rural que muestra la obra de la imagen habitual de los samuráis?'],
+      despues: ['Compara a Kei con el protagonista de El lobo solitario y su cachorro: ¿qué mueve a cada uno?', 'Elige un episodio y separa lo que puede contrastarse con fuentes históricas de lo que es ficción.', 'Debate: ¿denuncia la obra la violencia contra las mujeres o la convierte en espectáculo? Argumenta con páginas concretas.'],
+      visual: '¿Cómo representa Kojima el paisaje rural, los caminos y las posadas? ¿Qué aportan al relato?',
     }}
   },
 
@@ -12842,14 +12875,14 @@ const LECTURA_TITULOS = {
   },
 
   'El último vuelo de las mariposas.': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'La experiencia de las mujeres en la Segunda Guerra Mundial desde la retaguardia. Usar en Historia Contemporánea y en perspectiva de género en conflictos bélicos.',
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Kan Takahama sitúa la historia en Maruyama, el barrio de placer de Nagasaki, a mediados del siglo XIX. La protagonista es una cortesana: la obra trata la prostitución y la enfermedad. Lectura previa y enfoque histórico, sin idealizar.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué sabes de la experiencia de las mujeres japonesas en la Segunda Guerra Mundial?', '¿Hay diferencias entre la historia de la guerra que cuentan los hombres y la que cuentan las mujeres?'],
-      durante: ['¿Qué restricciones y qué responsabilidades tiene la protagonista durante la guerra?', '¿Hay formas de resistencia femenina en la obra? ¿Cuáles?', '¿Cómo representa Takahama el tiempo de espera como experiencia específicamente femenina de la guerra?'],
-      despues: ['Investiga el rol de las mujeres japonesas en la WWII: mano de obra en fábricas, "ianfu" (mujeres de consuelo), evacuaciones. ¿Qué silencia la historia oficial?', 'Conecta con el concepto de "homefront" (frente interior): ¿qué papel desempeñaron las mujeres en la retaguardia de otros países beligerantes?', 'Reflexión: ¿por qué la experiencia femenina de la guerra ha sido históricamente menos documentada?'],
-      visual: '¿Qué recursos usa Takahama para mostrar el paso del tiempo durante la espera? ¿Cómo visualiza la incertidumbre?',
+      antes: ['¿Por qué Nagasaki tuvo una relación especial con el extranjero durante el período Edo?', '¿Qué imagen de las cortesanas japonesas transmiten el cine o los grabados?'],
+      durante: ['¿Qué se sabe de Kichō al principio y qué se descubre después?', '¿Qué personas extranjeras aparecen y qué relación tienen con el barrio?', '¿Qué puede decidir la protagonista y qué no?'],
+      despues: ['Investiga cómo se regulaban los barrios de placer en el Japón de Edo.', 'Compara la mirada de Takahama con la de Kamimura en Historia de una geisha.', 'Debate: ¿cómo contar una historia de amor en un contexto de falta de libertad?'],
+      visual: '¿Cómo usa Takahama la penumbra, los tejidos y los silencios?',
     }}
   },
 
@@ -12928,14 +12961,14 @@ const LECTURA_TITULOS = {
   },
 
   'Grand dolls': {
-    lomloe: ['CCL', 'STEM', 'CC'],
-    nota_docente: 'Tezuka y las muñecas vivientes como metáfora filosófica. Usar para el debate sobre IA consciente y para la filosofía de la mente.',
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Ciencia ficción de 1968, publicada en una revista juvenil. Unos extraterrestres infiltran en la sociedad muñecos que adoptan forma humana. La crítica la relaciona con La invasión de los ladrones de cuerpos. Útil para hablar de manipulación, conformismo y miedo al otro.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Puede un objeto fabricado por humanos tener alma? ¿Qué es el alma?', '¿Qué diferencia hay entre simular una emoción y sentirla realmente?'],
-      durante: ['¿Las muñecas de la obra sienten realmente o solo simulan sentir?', '¿Qué dice la reacción de los humanos ante las muñecas vivientes sobre sus propios miedos y deseos?', '¿Hay algún momento en que la frontera entre humano y muñeca se vuelve difusa?'],
-      despues: ['Conecta con el test de Turing: ¿pasaría una muñeca viviente de la obra el test? ¿Es eso suficiente para decir que tiene conciencia?', 'Conecta con la robótica social actual (androides de Hanson Robotics, Sophia). ¿Qué debates éticos plantean?', 'Redacta: ¿qué condiciones tendría que cumplir un ser artificial para que le reconozcas derechos?'],
-      visual: '¿Cómo distingue visualmente Tezuka a las muñecas de los humanos? ¿Hay algún momento en que esa distinción visual desaparece?',
+      antes: ['¿Conoces historias en las que alguien es sustituido por un doble?', '¿Por qué da miedo no saber en quién se puede confiar?'],
+      durante: ['¿Cómo descubre Tetsuo lo que son los muñecos?', '¿En qué ámbitos de la sociedad se infiltran?', '¿Cómo cambia Tetsuo, tímido e inseguro al comienzo?'],
+      despues: ['Compara la obra con La invasión de los ladrones de cuerpos (1956).', 'Relaciona la infiltración con la desinformación actual: ¿qué se parece y qué no?', 'Debate: ¿qué riesgos tiene ver enemigos ocultos por todas partes?'],
+      visual: '¿Cómo muestra Tezuka el paso de muñeco a persona?',
     }}
   },
 
@@ -12952,14 +12985,14 @@ const LECTURA_TITULOS = {
   },
 
   'La Bestia': {
-    lomloe: ['CCL', 'CPSAA'],
-    nota_docente: 'Taniguchi y el suspense psicológico. Usar para el análisis de la tensión narrativa y para la reflexión sobre los límites personales.',
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Hideki Mori, no Taniguchi, imagina la adolescencia de Miyamoto Musashi, entre 1596 y la batalla de Sekigahara (1600). Muy violenta y con una relación incestuosa: desaconsejada para lectura en grupo. Reservar al docente o usar solo páginas elegidas.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Has estado alguna vez en una situación que te exigió dar más de lo que creías que podías dar?', '¿Cómo sabes cuáles son tus límites reales antes de llegar a ellos?'],
-      durante: ['¿Qué es exactamente "la bestia" de la obra? ¿Es solo una amenaza externa?', '¿Cómo cambia el protagonista al enfrentarse a esa amenaza?', '¿Hay un momento en que el personaje descubre algo de sí mismo que no sabía?'],
-      despues: ['Conecta con el concepto de "prueba de carácter": situaciones que revelan quién eres realmente. ¿La obra usa esa estructura?', 'Reflexión: ¿hay algo que temes y que, si lo afrontaras, te enseñaría algo sobre ti?', 'Escribe el diario interior del protagonista durante la prueba central de la obra.'],
-      visual: 'Taniguchi en la naturaleza: ¿cómo cambia su estilo visual respecto a sus obras urbanas? ¿Qué dice ese cambio?',
+      antes: ['¿Qué sabes de Miyamoto Musashi? ¿Qué parte es historia y qué parte leyenda?', '¿Qué se decidió en la batalla de Sekigahara?'],
+      durante: ['¿Cómo es Bennosuke antes de convertirse en Musashi?', '¿A qué llama la obra «la bestia»?', '¿Se celebra la violencia o se muestran sus consecuencias?'],
+      despues: ['Compara este Musashi con el de Vagabond.', 'Busca qué fuentes históricas hablan de la juventud de Musashi y qué lagunas dejan.', 'Debate: ¿por qué se vuelve una y otra vez sobre las mismas figuras legendarias?'],
+      visual: '¿Cómo usa Mori las sombras y el trazo para transmitir fuerza física?',
     }}
   },
 
@@ -14700,20 +14733,16 @@ const QUIZ_BANCO = {
   },
 
   'Devorar la tierra': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué fenómeno ecológico central critica Tezuka en Devorar la tierra, publicado en los años 70?',
-          opciones:['La contaminación de los ríos por la industria pesquera','La destrucción del entorno natural por la codicia humana y el crecimiento industrial sin límites','El problema de los residuos nucleares','La extinción de los grandes mamíferos marinos'],
-          respuesta:1,
-          explicacion:'Tezuka publicó esta obra cuando el Japón del milagro económico estaba destruyendo su entorno natural a una velocidad sin precedentes. La obra conecta directamente con los movimientos ecologistas japoneses de los años 70 y con el escándalo de la enfermedad de Minamata.' },
-        { tipo:'curriculo',
-          p:'La obra fue publicada en 1974. ¿Qué dice que un manga publicado hace 50 años sea tan relevante hoy?',
-          opciones:['Que los problemas medioambientales no han cambiado nada','Que los problemas ecológicos que Tezuka denunciaba se han agravado globalmente','Que Tezuka era un profeta','Que el manga es siempre más relevante que los libros de texto'],
-          respuesta:1,
-          explicacion:'La crítica de Tezuka al capitalismo depredador es más urgente hoy que en 1974. Los datos del IPCC y el colapso de la biodiversidad confirman que los problemas que él denunciaba no solo no se han resuelto, sino que se han agravado.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué motor mueve la trama de Devorar la tierra?',
+        opciones:['La lucha de un pueblo contra una fábrica', 'La venganza que planea una mujer enigmática', 'La búsqueda de un tesoro en el fondo del mar', 'La huida de un científico con su invento'],
+        respuesta:1,
+        explicacion:'Zephyrus cautiva a los hombres y se sirve de ello en un plan de venganza contra la sociedad. El marinero Gohonmatsu Seki, más atento a la bebida, resulta inmune a su encanto.' },
+      { tipo:'curriculo', p:'¿Qué critica Tezuka en esta obra?',
+        opciones:['El capitalismo de los años sesenta', 'La energía nuclear tras Chernóbil', 'La educación del Japón de Meiji', 'La pesca industrial de ballenas'],
+        respuesta:0,
+        explicacion:'La editorial la presenta como una crítica satírica del capitalismo y un retrato del mundo de los años sesenta. El título no alude a la destrucción del medio ambiente.' }
+    ]}
   },
 
   'Team Medical Dragon': {
@@ -15197,20 +15226,16 @@ bachillerato: [
   },
 
   'Kokoro': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué obra literaria adapta este manga y de quién es?',
-          opciones:['Kokoro de Yasunari Kawabata (1968)','Kokoro de Natsume Soseki (1914): una novela sobre la soledad, el sentido del honor y el suicidio en el Japón Meiji','Kokoro de Yukio Mishima (1956)','Kokoro de Ryunosuke Akutagawa (1915)'],
-          respuesta:1,
-          explicacion:'Kokoro (corazón/mente/alma) es la obra más conocida de Natsume Soseki, publicada en 1914. Explora la soledad interior de un hombre (Sensei) incapaz de superar una traición pasada, y el choque generacional entre el Japón tradicional y el moderno.' },
-        { tipo:'curriculo',
-          p:'Kokoro termina con el suicidio ritual (junshi) de Sensei el mismo día que muere el Emperador Meiji. ¿Qué simbolismo histórico tiene ese gesto?',
-          opciones:['Que Sensei era un fanático del Emperador','Que Sensei no podía vivir fuera del sistema de valores que la Era Meiji representaba, y su muerte es la muerte simbólica de ese Japón','Que el suicidio ritual era una práctica común en el Japón de 1912','Que Soseki aprobaba el sistema de valores samurái'],
-          respuesta:1,
-          explicacion:'Soseki usa la muerte de Sensei como metáfora: el Japón Meiji muere con el Emperador. Los valores de honor, lealtad y culpa que Sensei encarna pertenecen a ese mundo. Su muerte señala el fin de una era. Soseki mismo fue extremadamente crítico con esos valores.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué novela adapta este manga?',
+        opciones:['Kokoro, de Natsume Sōseki (1914)', 'El pabellón de oro, de Yukio Mishima', 'País de nieve, de Yasunari Kawabata', 'Rashōmon, de Ryūnosuke Akutagawa'],
+        respuesta:0,
+        explicacion:'Un estudiante traba amistad con un hombre mayor al que llama Sensei, que acaba revelándole por carta la culpa que arrastra desde la juventud.' },
+      { tipo:'curriculo', p:'¿Qué acontecimiento histórico influye en la decisión final de Sensei?',
+        opciones:['La derrota de Japón en la guerra del Pacífico', 'El gran terremoto que asoló la región de Kantō', 'La muerte del general Nogi tras la del emperador', 'La llegada a la bahía de Edo de barcos extranjeros'],
+        respuesta:2,
+        explicacion:'El emperador Meiji murió en julio de 1912 y el general Nogi se quitó la vida el día del funeral, en septiembre. En la novela, la noticia pesa en Sensei, que siente que su época ha terminado. Entenderlo en su contexto no significa presentarlo como una salida.' }
+    ]}
   },
 
   'Los años dulces': {
@@ -15461,14 +15486,14 @@ bachillerato: [
 
   'Venecia': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cómo usa Taniguchi Venecia como espacio narrativo?',
-        opciones:['Como telón de fondo de una historia de amor romántico','Como espacio de reflexión sobre el arte, el tiempo y la muerte, siguiendo los pasos de un pintor ficticio por la ciudad real','Como escenario de un thriller de espionaje durante la Guerra Fría','Como símbolo del declive económico de Europa'],
+      { tipo:'comprension', p:'¿Por qué viaja a Venecia el protagonista?',
+        opciones:['Para participar en un concurso de pintura', 'Para seguir el rastro de sus abuelos', 'Para restaurar los frescos de un palacio', 'Para escribir una guía de restaurantes'],
         respuesta:1,
-        explicacion:'Taniguchi convierte Venecia en un personaje más: sus calles, el agua, la luz y el arte son la materia de la reflexión. La búsqueda de las huellas de un artista se convierte en meditación sobre la creación y la impermanencia.' },
-      { tipo:'curriculo', p:'Venecia conecta el manga con la tradición del Grand Tour europeo. ¿Qué era el Grand Tour?',
-        opciones:['Una competición de ciclismo europeo del siglo XIX','El viaje formativo que los jóvenes de clase alta realizaban por Europa para completar su educación artística y cultural','Una red de comercio medieval entre ciudades italianas','El nombre del primer tren europeo intercontinental'],
-        respuesta:1,
-        explicacion:'El Grand Tour (siglos XVII-XIX) era el viaje educativo a Italia (Roma, Florencia, Venecia, Nápoles) que completaba la formación de las élites europeas. Taniguchi actualiza esa tradición: el viaje como formación y como contemplación estética.' }
+        explicacion:'Al morir su madre encuentra una caja con fotografías y postales dibujadas de Venecia. Con ellas recorre la ciudad en busca de los lugares y las personas que muestran.' },
+      { tipo:'curriculo', p:'¿Qué técnica y qué formato caracterizan la obra?',
+        opciones:['Acuarela a color, a modo de cuaderno de viaje', 'Tinta en blanco y negro, por entregas semanales', 'Fotografía retocada, con textos periodísticos', 'Grabado en madera, con poemas al pie de página'],
+        respuesta:0,
+        explicacion:'Taniguchi la realizó para una colección de cuadernos de viaje ilustrados. Las imágenes, con muy poco texto, sostienen el relato.' }
     ]}
   },
 
@@ -15500,14 +15525,14 @@ bachillerato: [
 
   'Una mujer de la era Shôwa': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué período histórico japonés retrata "Una mujer de la era Shôwa"?',
-        opciones:['El Japón contemporáneo del siglo XXI','La Era Shōwa (1926-1989): desde la Gran Depresión hasta el milagro económico, pasando por la guerra y la posguerra','El Japón Meiji de modernización acelerada','El Japón medieval del período Edo'],
+      { tipo:'comprension', p:'¿Quién es la protagonista de la obra?',
+        opciones:['Una geisha célebre del Kioto de los años veinte', 'Una huérfana que sobrevive en el Tokio de la posguerra', 'Una periodista que investiga los crímenes de la guerra', 'Una obrera que dirige una huelga en una fábrica textil'],
         respuesta:1,
-        explicacion:'La Era Shōwa (1926-1989) fue el período más dramático de la historia japonesa moderna: la Gran Depresión, el militarismo, la Segunda Guerra Mundial, la derrota, la ocupación americana y el espectacular crecimiento económico de los años 60-70.' },
-      { tipo:'curriculo', p:'La obra retrata a una geisha a través de la historia del siglo XX japonés. ¿Qué aporta esa perspectiva que no daría un protagonista masculino convencional?',
-        opciones:['Nada especial: el género del protagonista no cambia la perspectiva histórica','Una mirada desde los márgenes del poder: las geishas vivieron los mismos eventos históricos desde una posición social específica que ilumina aspectos invisibles para los protagonistas masculinos convencionales','Solo permite trabajar el tema de la tradición cultural japonesa','La perspectiva femenina es siempre más veraz que la masculina'],
-        respuesta:1,
-        explicacion:'Las geishas, como grupo social específico, vivieron la historia japonesa del siglo XX desde una posición única: próximas al poder pero excluidas de él, preservadoras de la cultura tradicional en medio de la modernización acelerada.' }
+        explicacion:'Shōko Takano es hija de una geisha y de un opositor político. Huérfana desde niña, tiene que sobrevivir por sus propios medios en el Japón de la posguerra.' },
+      { tipo:'curriculo', p:'¿Qué permite estudiar la obra en Historia?',
+        opciones:['Los efectos de la guerra sobre la infancia y las mujeres', 'Las campañas militares de Japón en el sudeste asiático', 'Las relaciones comerciales de Japón con los Países Bajos', 'La organización política y militar del sogunato Tokugawa'],
+        respuesta:0,
+        explicacion:'El relato muestra bombardeos, orfandad, pobreza y represión desde la vida de una niña. Es ficción, y conviene contrastarla con testimonios y estudios históricos.' }
     ]}
   },
 
@@ -15552,14 +15577,14 @@ bachillerato: [
 
   'La cruzada de los inocentes': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué evento histórico real narra La cruzada de los inocentes?',
-        opciones:['Las Cruzadas militares del siglo XI que tomaron Jerusalén','La llamada "Cruzada de los niños" (1212): el movimiento de miles de jóvenes que se movilizaron espontáneamente hacia Tierra Santa sin ejército ni armamento','La Reconquista española del siglo XV','Las guerras de religión francesas del siglo XVI'],
-        respuesta:1,
-        explicacion:'La "Cruzada de los niños" (1212) es uno de los episodios más inquietantes de la historia medieval: miles de jóvenes (en su mayoría adultos jóvenes y adolescentes, aunque la tradición los llama "niños") se movilizaron hacia el Mediterráneo. Muchos murieron en el camino; otros fueron vendidos como esclavos.' },
-      { tipo:'curriculo', p:'¿Qué fenómeno social explica que miles de jóvenes siguieran ese movimiento en 1212?',
-        opciones:['El fanatismo religioso era universal en la Edad Media sin excepción','Una combinación de fervor religioso, propaganda eficaz, marginalidad social y la falta de perspectivas para los jóvenes pobres en la Europa medieval','El gobierno de los reyes ordenó esa movilización','Los jóvenes no sabían adónde iban realmente'],
-        respuesta:1,
-        explicacion:'La Cruzada de los niños revela las tensiones sociales de la Europa del s. XIII: el fervor religioso como válvula de escape para la miseria, la eficacia de la predicación apocalíptica y la vulnerabilidad de los jóvenes pobres ante las promesas de salvación y aventura.' }
+      { tipo:'comprension', p:'¿En qué episodio se inspira La cruzada de los inocentes?',
+        opciones:['La conquista de Jerusalén en 1099', 'La cruzada contra los cátaros de 1209', 'La Cruzada de los niños de 1212', 'La cruzada de los pastores de 1251'],
+        respuesta:2,
+        explicacion:'Étienne, un joven francés, encabeza una marcha hacia Jerusalén con doce compañeros. El punto de partida es la llamada Cruzada de los niños; los personajes y buena parte de la trama son ficción.' },
+      { tipo:'curriculo', p:'¿Qué discuten los historiadores sobre quienes participaron en 1212?',
+        opciones:['Si eran niños o, en general, jóvenes y gente humilde', 'Si eran soldados o, más bien, mercenarios a sueldo', 'Si eran nobles o, más bien, miembros del clero', 'Si eran franceses o, en general, súbditos ingleses'],
+        respuesta:0,
+        explicacion:'Las crónicas los llaman pueri, un término latino que puede significar niños o muchachos y que algunos historiadores interpretan como una condición social. Tampoco fue una cruzada oficial, porque no la convocó el papa.' }
     ]}
   },
 
@@ -15641,18 +15666,6 @@ bachillerato: [
     ]}
   },
 
-  'El último vuelo de las mariposas': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué experiencia histórica documenta "El último vuelo de las mariposas" de Kan Takahama?',
-        opciones:['La vida de las geishas en el Japón de posguerra','La experiencia de las mujeres japonesas durante la Segunda Guerra Mundial, especialmente en los últimos meses antes de la derrota','La historia del movimiento feminista japonés de los años 70','La vida de las trabajadoras en las fábricas del milagro económico japonés'],
-        respuesta:1,
-        explicacion:'Takahama reconstruye la experiencia de las mujeres en el Japón de la guerra: las que trabajan en las fábricas de armamento, las que esperan noticias del frente, las que son evacuadas. Es una historia de la WWII desde los márgenes del poder.' },
-      { tipo:'curriculo', p:'¿Qué aporta una perspectiva femenina a la historia de la Segunda Guerra Mundial?',
-        opciones:['Nada que no cuenten ya los libros de texto','Una visión del frente interno: la guerra vivida por quienes no combaten pero son afectados por ella en el hogar, el trabajo y las pérdidas familiares','Solo datos sobre la moda y las costumbres domésticas de la época','La perspectiva de las mujeres es menos fiable que la de los soldados'],
-        respuesta:1,
-        explicacion:'El "frente interno" — la vida de quienes no combaten — es una dimensión esencial de la historia de la WWII que los relatos centrados en operaciones militares omiten. Las mujeres sostuvieron la producción industrial, gestionaron las escaseces y vivieron el colapso final desde dentro.' }
-    ]}
-  },
 
   'Norte Sur' : {
     niveles: { bachillerato: [
@@ -15983,14 +15996,14 @@ bachillerato: [
 
   'La montaña mágica': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cómo usa Taniguchi la montaña como espacio narrativo en esta obra?',
-        opciones:['Como escenario de un combate entre alpinistas rivales','Como espacio de iniciación y transformación: el alpinista que busca superar sus límites físicos descubre que la montaña le devuelve a una dimensión olvidada de sí mismo','Como metáfora de la ambición empresarial del Japón contemporáneo','Como escenario de terror sobrenatural en el Japón moderno'],
+      { tipo:'comprension', p:'¿Qué encargo recibe Kenichi en la obra?',
+        opciones:['Escalar una cima antes que su rival', 'Ayudar a una salamandra que le habla', 'Encontrar a un alpinista desaparecido', 'Guiar a unos turistas por el bosque'],
         respuesta:1,
-        explicacion:'Taniguchi no hace manga de acción alpina convencional: la montaña es un espacio de silencio, belleza y confrontación con la propia mortalidad. Sus alpinistas buscan algo que la vida urbana no les da: autenticidad, presencia, confrontación con los propios límites sin la mediación de las instituciones.' },
-      { tipo:'reflexion', p:'¿Por qué crees que muchas personas buscan en actividades físicas extremas (alpinismo, maratón, surf) algo que la vida cotidiana no les da?',
-        opciones:['Solo por deporte y competición física','El cuerpo en movimiento extremo produce un estado de presencia plena (flow) que la vida cotidiana fragmentada y digital raramente permite; la montaña no tiene notificaciones','Es solo una moda pasajera del estilo de vida moderno','Porque quieren demostrar superioridad física sobre los demás'],
+        explicacion:'Kenichi y su hermana pasan una temporada con sus abuelos mientras su madre está hospitalizada. Una salamandra del museo del pueblo les pide ayuda y promete ayudar a su madre.' },
+      { tipo:'reflexion', p:'¿Qué función crees que cumple lo fantástico en esta historia?',
+        opciones:['Expresar el miedo a perder a la madre', 'Mostrar el respeto debido a la naturaleza', 'Contar cómo se recuerda la propia infancia', 'Dar a los niños un modo de actuar y ayudar'],
         respuesta:null,
-        explicacion:'Reflexión sobre el cuerpo, la presencia y el sentido. Csikszentmihalyi describió el "flow" como el estado de absorción total en una actividad desafiante. El alpinismo extremo produce ese estado. Taniguchi lo convierte en tema literario.' }
+        explicacion:'Las cuatro lecturas pueden defenderse. Elige una y apóyala en una escena concreta.' }
     ]}
   },
 
@@ -16155,14 +16168,14 @@ bachillerato: [
 
   'El almanaque de mi padre': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el mecanismo narrativo central de El almanaque de mi padre?',
-        opciones:['Un hijo que descubre el diario secreto de su padre fallecido','Un hombre viaja al pasado para conocer a su padre de joven, antes de que naciera él: un encuentro que le permite entender a alguien que siempre conoció solo como "padre", no como persona','Un padre y un hijo que intercambian cuerpos durante una semana','Un hombre que hereda el almanaque astronómico de su padre y descifra su código'],
+      { tipo:'comprension', p:'¿Cómo llega Yōichi a conocer mejor a su padre?',
+        opciones:['Por un viaje al pasado que lo devuelve a la infancia', 'Por los recuerdos que comparten otros en su velatorio', 'Por un diario que su padre dejó escondido en casa', 'Por una larga conversación que mantienen en el hospital'],
         respuesta:1,
-        explicacion:'Taniguchi (de nuevo con el viaje temporal) usa el mismo dispositivo que en Barrio lejano pero con perspectiva diferente: el hijo que conoce al padre cuando tenía su misma edad, que puede verle no como padre sino como hombre joven con sus propios sueños y miedos.' },
-      { tipo:'reflexion', p:'¿Qué dice el argumento sobre la dificultad de conocer realmente a nuestros padres como personas?',
-        opciones:['Que los padres siempre ocultan cosas deliberadamente','Que los roles familiares (padre/hijo) crean una relación asimétrica que impide ver al otro como persona completa; solo el tiempo y la distancia (o el viaje imaginario) permiten esa visión','Que los hijos siempre conocen mejor a sus padres que al revés','Que la relación padre-hijo es siempre transparente y sin secretos'],
+        explicacion:'Yōichi regresa a Tottori para el funeral de un padre al que llevaba años sin ver. Los relatos de familiares y allegados corrigen la imagen que guardaba de él.' },
+      { tipo:'reflexion', p:'¿Por qué puede resultar difícil conocer a los padres como personas?',
+        opciones:['Porque los vemos sobre todo en su papel de padres', 'Porque su vida anterior a nosotros se cuenta poco', 'Porque la distancia o un conflicto impiden preguntar', 'Porque cada familiar los recuerda de otra manera'],
         respuesta:null,
-        explicacion:'Reflexión sobre las relaciones familiares y los roles que nos impiden ver al otro con plenitud. Conecta con psicología familiar y con la pregunta de si podemos conocer realmente a quienes amamos.' }
+        explicacion:'No hay una respuesta única. Justifica la tuya con una escena de la obra.' }
     ]}
   },
 
@@ -16235,14 +16248,14 @@ bachillerato: [
 
   'Mundo salvaje': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cómo trabaja Taniguchi la naturaleza salvaje en esta obra?',
-        opciones:['Como escenario de aventuras de supervivencia convencionales','Como espacio donde el ser humano urbano descubre que la brecha entre civilización y naturaleza es más pequeña de lo que creía: animales con agencia y complejidad, ecosistemas como sistemas de relación, el yo humano relativizado por el mundo natural','Como metáfora del caos político del Japón contemporáneo','Como escenario de ciencia ficción con animales mutantes'],
-        respuesta:1,
-        explicacion:'Taniguchi trabaja el reino animal con un respeto inusual para el manga de aventuras: sus animales no son amenazas ni mascotas sino seres con agencia propia. La naturaleza "salvaje" es un sistema de relaciones complejas que desafía la distancia que la cultura urbana establece entre humanos y naturaleza.' },
-      { tipo:'curriculo', p:'¿Con qué debate contemporáneo sobre bioética y derechos animales conecta Mundo salvaje?',
-        opciones:['Con el debate sobre las granjas industriales y el bienestar animal','Con el debate más amplio sobre si los animales tienen intereses que merecen protección moral: desde Peter Singer (liberación animal) hasta los movimientos de derechos animales contemporáneos','Con el debate sobre la caza deportiva en España','Con el debate sobre los zoos y su función educativa'],
-        respuesta:1,
-        explicacion:'El reconocimiento de la complejidad cognitiva y emocional de los animales (documentado en la ciencia del bienestar animal desde los años 90) ha generado debates éticos y legales sobre sus derechos. Taniguchi, desde el manga y desde los años 80, visibilizó esa complejidad mucho antes de que fuera discurso común.' }
+      { tipo:'comprension', p:'¿Cómo está organizada Mundo salvaje?',
+        opciones:['Es una novela larga con un solo protagonista', 'Es una enciclopedia ilustrada de los animales', 'Es una antología de relatos independientes', 'Es un diario de viaje por los parques de Japón'],
+        respuesta:2,
+        explicacion:'Los dos tomos reúnen historias cortas creadas sobre todo entre 1975 y 1986, ambientadas en el Oeste americano, en las montañas japonesas o en África.' },
+      { tipo:'curriculo', p:'¿Qué conflicto recorre la mayoría de los relatos?',
+        opciones:['El choque entre las personas y la naturaleza', 'La rivalidad entre dos familias de cazadores', 'La lucha entre humanos y máquinas pensantes', 'La competencia entre empresas de la montaña'],
+        respuesta:0,
+        explicacion:'El medio natural es majestuoso y peligroso, y a menudo sufre la ambición humana. La obra permite abordar la convivencia con la fauna salvaje.' }
     ]}
   },
 
@@ -16991,16 +17004,14 @@ bachillerato: [
 
   'Mujeres del Zodíaco': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el planteamiento conceptual de Mujeres del Zodíaco?',
-        opciones:['Una guía de horóscopos en formato manga','Reinterpretación de los 12 signos del zodíaco como personajes femeninos contemporáneos con características del signo, explorando identidad, relaciones y autodeterminación','Una historia de ciencia ficción donde los signos del zodíaco son guerreras cósmicas','Un romance entre una chica de Aries y un chico de Capricornio'],
+      { tipo:'comprension', p:'¿De qué tratan los relatos de Mujeres del Zodíaco?',
+        opciones:['De guerreras que luchan entre sí con el poder de los astros', 'De mujeres marcadas por el amor, el trabajo y la guerra', 'De adivinas que predicen el futuro de sus clientes', 'De astrónomas que descubren nuevas constelaciones'],
         respuesta:1,
-        explicacion:'Cada capítulo presenta a una mujer con los rasgos del signo correspondiente en situaciones contemporáneas. El formato permite explorar doce tipos de personalidad y sus conflictos específicos, con una perspectiva de género que se pregunta qué significa ser "de ese signo" siendo mujer.' },
-      { tipo:'curriculo',
-        p:'¿Qué herramienta pedagógica ofrece una obra como Mujeres del Zodíaco para trabajar identidad y género?',
-        opciones:['Ninguna: el zodiaco no tiene base científica y no debe usarse en clase','La posibilidad de explorar tipos de personalidad y estereotipos de género a través de personajes ficticios, con distancia crítica suficiente para debatir sin que nadie se sienta atacado personalmente','Solo sirve para trabajar la astrología como pseudociencia','Es útil únicamente para asignaturas de lengua extranjera'],
-        respuesta:1,
-        explicacion:'Los arquetipos (aunque vengan del zodiaco) permiten distancia crítica: hablar del "tipo Aries" es menos amenazante que hablar del "tipo de persona como tú". Esa distancia facilita el análisis de estereotipos, expectativas de género y presiones sociales.' }
+        explicacion:'Cada relato lleva un signo, pero no es una obra esotérica. Miyako Maki explicó que eligió el título porque los horóscopos estaban de moda.' },
+      { tipo:'curriculo', p:'¿Por qué interesa la autora para la historia del manga?',
+        opciones:['Fue pionera del manga dirigido a mujeres adultas', 'Fue la inventora del formato de cuatro viñetas', 'Fue la primera editora de una revista infantil', 'Fue la creadora de los primeros mangas digitales'],
+        respuesta:0,
+        explicacion:'Maki empezó en el manga para niñas en los años cincuenta y a finales de los sesenta se dirigió a lectoras adultas. Estos relatos se publicaron en 1973 y 1974.' }
     ]}
   },
 
@@ -17186,16 +17197,14 @@ bachillerato: [
 
   'Norte Sur': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Quién es Alberto Breccia y por qué su inclusión en un fondo de manga es significativa?',
-        opciones:['Un mangaka japonés que trabajó en Europa','Un maestro del cómic latinoamericano (Uruguay/Argentina) con un estilo expresionista revolucionario, cuya inclusión en el fondo amplía la mirada más allá del manga japonés','Un editor europeo que publicó manga en Occidente por primera vez','Un crítico académico especializado en el cómic asiático'],
+      { tipo:'comprension', p:'¿Qué es Norte Sur?',
+        opciones:['Un manga histórico sobre la guerra de Corea', 'Una novela gráfica de un solo autor argentino', 'Un álbum colectivo sobre la desigualdad mundial', 'Un atlas ilustrado de los viajes al Polo Sur'],
+        respuesta:2,
+        explicacion:'Ikusager lo publicó en 1989 en la colección Imágenes de la Historia, con historias de varios autores, entre ellos Alberto Breccia, Juan Sasturain, Antonio Altarriba y Enrique Breccia.' },
+      { tipo:'curriculo', p:'¿Qué permite comparar esta obra dentro de un fondo de manga?',
+        opciones:['Las traducciones de un mismo guion japonés', 'Las diferentes tradiciones y estilos del cómic', 'Las versiones en papel y digital de un tebeo', 'Las ediciones censuradas de un mismo álbum'],
         respuesta:1,
-        explicacion:'Breccia (1919-1993) es uno de los grandes del cómic mundial. Su estilo — collagen, manchas, experimentación formal extrema — influyó en generaciones de autores. Incluirle en un fondo de manga señala que el fondo no es solo japonés sino de narrativa gráfica global de calidad.' },
-      { tipo:'curriculo',
-        p:'¿Qué permite estudiar pedagógicamente la inclusión de una obra de Breccia junto al manga japonés?',
-        opciones:['Nada: son medios incompatibles que no deben mezclarse','La comparación de tradiciones del cómic mundial: japonesa, latinoamericana y europea, con sus diferentes convenciones visuales, formatos y temas, enriqueciendo la comprensión del cómic como medio global','Solo permite trabajar el idioma español','Únicamente es útil para el estudio de la historia de América Latina'],
-        respuesta:1,
-        explicacion:'Comparar manga japonés con cómic latinoamericano (Breccia, Oesterheld) y europeo (Moebius, Bilal) es una herramienta de análisis cultural: permite ver que el cómic no es un medio único sino múltiples tradiciones con convenciones propias. El análisis comparado activa el pensamiento crítico.' }
+        explicacion:'Breccia, nacido en Montevideo y formado en Argentina, renovó el dibujo de la historieta con técnicas muy expresivas. Ponerlo junto a un manga ayuda a ver que no hay una sola manera de contar en viñetas.' }
     ]}
   },
 
@@ -17321,16 +17330,14 @@ bachillerato: [
 
   'Les envahisseurs': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es Les envahisseurs y por qué su presencia en el fondo es significativa?',
-        opciones:['Un manga japonés sobre invasiones alienígenas de los años 80','La adaptación manga de la serie televisiva americana Los invasores (The Invaders, 1967), que supone la presencia de ciencia ficción francoamericana en un fondo principalmente japonés','Un manga de ciencia ficción política francés','Una novela gráfica belga sobre la Guerra Fría'],
-        respuesta:1,
-        explicacion:'Les envahisseurs es un ejemplo de manga que adapta contenido occidental: la serie de TV americana The Invaders (1967) fue muy popular en Francia y generó adaptaciones en cómic. Su presencia en el fondo muestra que el fondo incluye cómic de tradición no japonesa.' },
-      { tipo:'curriculo',
-        p:'¿Qué contexto histórico alimentó la popularidad de las historias de invasiones alienígenas en los años 60?',
-        opciones:['El desarrollo de los videojuegos y la cultura digital','La Guerra Fría y el miedo a la infiltración del enemigo: las historias de invasores que parecen humanos son metáforas de la paranoia anticomunista (Body Snatchers, The Invaders) del ambiente político de los 50-60','La carrera espacial y el optimismo tecnológico del período','El miedo al terrorismo internacional de los años 60'],
-        respuesta:1,
-        explicacion:'Las historias de "invasores que parecen personas normales" son alegorías de la paranoia de la Guerra Fría: el comunista disfrazado de ciudadano normal, el enemigo interior. Body Snatchers (1956), The Invaders (1967) y muchas otras ciencia ficción del período trabajan ese miedo con disfraces alienígenas.' }
+      { tipo:'comprension', p:'¿Quiénes son los invasores de este cómic?',
+        opciones:['Extraterrestres con aspecto humano', 'Turistas que ocupan toda la playa', 'Parientes que se instalan en casa', 'Soldados que cruzan la frontera'],
+        respuesta:2,
+        explicacion:'Sika Saibon, contable, vive tranquilo en Abiyán con su mujer y sus dos hijos hasta que llegan sus parientes del pueblo y agotan la despensa y la paciencia. El título es humorístico.' },
+      { tipo:'curriculo', p:'¿A qué tradición del cómic pertenece la obra?',
+        opciones:['Al cómic africano en lengua francesa', 'Al manga japonés de ciencia ficción', 'Al cómic belga de aventura espacial', 'Al manhua chino dibujado en digital'],
+        respuesta:0,
+        explicacion:'Su autor, Benjamin Kouadio, es de Costa de Marfil y publicó el álbum en la colección de cómic de L\'Harmattan. En un fondo de manga permite comparar tradiciones distintas.' }
     ]}
   },
 
@@ -17553,31 +17560,27 @@ bachillerato: [
 
   'Llegó la primavera': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué trabaja Llegó la primavera de Kazuo Koike?',
-        opciones:['La llegada de la primavera como fenómeno meteorológico en distintas regiones de Japón','Las transiciones vitales y emocionales marcadas por las estaciones: el amor, la pérdida, el reencuentro, usando las estaciones japonesas como metáfora del tiempo de vida','Un romance de verano entre dos adolescentes en un pueblo costero','La agricultura estacional en el Japón rural de posguerra'],
-        respuesta:1,
-        explicacion:'Koike usa las estaciones japonesas (hanami, verano, otoño, invierno) como estructura narrativa y como metáfora del ciclo vital. Las flores del cerezo que caen son las vidas que pasan: mono no aware en manga.' },
-      { tipo:'curriculo',
-        p:'¿Con qué concepto estético japonés conecta el uso de las estaciones en Llegó la primavera?',
-        opciones:['Con el wabi-sabi: la belleza en la imperfección y el desgaste','Con el mono no aware: la conciencia agridulce de la impermanencia de las cosas bellas y su belleza precisamente por ser pasajeras','Con el ikebana: el arte floral como disciplina espiritual','Con el zen: la iluminación a través de la práctica repetitiva'],
-        respuesta:1,
-        explicacion:'Mono no aware (物の哀れ) es el sentimiento estético japonés central: las cosas son bellas porque son pasajeras. Las flores del cerezo duran una semana: su fugacidad es parte de su belleza. Koike usa ese marco para narrar vidas humanas con la misma delicadeza.' }
+      { tipo:'comprension', p:'¿Quiénes protagonizan Llegó la primavera?',
+        opciones:['Dos hermanos que heredan una casa de té', 'Dos jóvenes que se preparan para samuráis', 'Dos hombres mayores que pierden su oficio', 'Dos viajeros que persiguen a un asesino'],
+        respuesta:2,
+        explicacion:'Jirobê, de 57 años, sirvió como shinobi hasta la muerte de su ama; Tarôbê, de 61, decide retirarse tras una vida como agente de la justicia en Edo. La amistad entre ambos da pie al relato.' },
+      { tipo:'curriculo', p:'¿Qué valor cuestiona la obra, a menudo con humor?',
+        opciones:['La lealtad al deber como sentido de la vida', 'El respeto a la naturaleza y a sus estaciones', 'La confianza plena en el comercio y el progreso', 'La obediencia de los hijos a la voz del padre'],
+        respuesta:0,
+        explicacion:'Los dos protagonistas han dedicado su vida al servicio y apenas les ha quedado tiempo para el amor o la familia. La obra trata con ironía ese ideal de sacrificio.' }
     ]}
   },
 
   'Kei: crónica de una juventud': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué retrata Kei: crónica de una juventud de Kazuo Koike?',
-        opciones:['La juventud japonesa contemporánea y sus relaciones con la tecnología','La juventud en el Japón de posguerra: la generación que creció entre las ruinas y el milagro económico, con sus ilusiones, sus frustraciones y sus amores','La juventud de la era Meiji frente a la modernización','La juventud universitaria en la era de las protestas estudiantiles de los 60'],
+      { tipo:'comprension', p:'¿Qué cuenta Kei: crónica de una juventud?',
+        opciones:['La vida de un estudiante durante la reconstrucción de la posguerra', 'La búsqueda de una prometida por un joven rōnin a finales de Edo', 'La formación de un ninja al servicio de la familia Tokugawa', 'El viaje de un médico rural por los pueblos del Japón Meiji'],
         respuesta:1,
-        explicacion:'Koike retrata el Japón de los años 50-60 desde la perspectiva de los jóvenes: la reconstrucción material no iba acompañada de una reconstrucción emocional o ética. La juventud de posguerra cargaba con el trauma de sus padres sin herramientas para procesarlo.' },
-      { tipo:'curriculo',
-        p:'¿Con qué período histórico japonés y con qué debates generacionales conecta esta obra?',
-        opciones:['Con el período Meiji y el debate sobre la modernización','Con el Japón de posguerra (1945-1970) y el debate sobre la identidad nacional después de la derrota: ¿qué significa ser japonés cuando tu proyecto nacional ha fracasado?','Con el Japón del milagro económico (1970-1990) y el karoshi','Con el Japón contemporáneo y el movimiento hikikomori'],
-        respuesta:1,
-        explicacion:'La generación de posguerra japonesa tuvo que reinventar la identidad nacional desde cero: la derrota, la ocupación americana, la nueva Constitución y el crecimiento económico vertiginoso crearon una discontinuidad cultural profunda que Koike retrata desde dentro.' }
+        explicacion:'Kei es un samurái sin señor que recorre Japón buscando a su prometida, caída en una red de prostitución. La obra, de Koike y Kojima, se sitúa al final del período Edo.' },
+      { tipo:'curriculo', p:'¿Qué permite estudiar la obra en Historia?',
+        opciones:['La vida en el campo y la desprotección de las mujeres a finales de Edo', 'Las batallas navales y la industria militar de la guerra ruso-japonesa', 'La ocupación estadounidense y la reforma agraria de la posguerra', 'Las reformas escolares y el servicio militar de la era Meiji'],
+        respuesta:0,
+        explicacion:'El viaje de Kei recorre pueblos, caminos y posadas, lejos de la corte. Es ficción: sirve para plantear preguntas que después hay que contrastar con fuentes históricas.' }
     ]}
   },
 
@@ -17645,16 +17648,14 @@ bachillerato: [
 
   'El último vuelo de las mariposas.': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el contexto histórico y el eje temático de El último vuelo de las mariposas de Kan Takahama?',
-        opciones:['El movimiento sufragista japonés de la era Meiji','La experiencia de las mujeres de la Segunda Guerra Mundial en Japón: lo que vivieron en la retaguardia, las restricciones, los miedos y la resiliencia ante una guerra que no eligieron','Las manifestantes feministas del movimiento de 1960 en Japón','La vida de las geishas durante la era Taisho'],
+      { tipo:'comprension', p:'¿Quién protagoniza la obra y dónde vive?',
+        opciones:['Una enfermera en la Hiroshima de 1945', 'Una cortesana en el Nagasaki de Edo', 'Una tejedora en el Kioto de la era Meiji', 'Una actriz en el Tokio de la posguerra'],
         respuesta:1,
-        explicacion:'Takahama retrata la experiencia femenina de la guerra desde dentro: no el frente, sino la retaguardia — la espera, el miedo, la gestión cotidiana de la escasez y la pérdida. Es una historia de guerra que la historiografía convencional no suele contar.' },
-      { tipo:'curriculo',
-        p:'¿Por qué es importante que el manga incluya la perspectiva femenina de la Segunda Guerra Mundial?',
-        opciones:['Porque las mujeres son más pacifistas que los hombres y ofrecen una visión más objetiva','Porque la perspectiva de la retaguardia femenina documenta dimensiones de la guerra que la historia militar convencional invisibiliza: el coste humano cotidiano, la resistencia doméstica, la violencia de género en tiempos de guerra','Porque las mujeres son las víctimas principales de todas las guerras','Porque solo las mujeres pueden entender el sufrimiento de la guerra'],
-        respuesta:1,
-        explicacion:'La historia de género en los conflictos bélicos (Women and War Studies) documenta que la experiencia de las mujeres en la retaguardia es radicalmente distinta y complementaria a la del frente. Esa perspectiva amplia nuestra comprensión de la guerra como fenómeno social total.' }
+        explicacion:'Kichō es una cortesana célebre de Maruyama, el barrio de placer de Nagasaki, a mediados del siglo XIX. La obra revela poco a poco el pasado que la une a un hombre gravemente enfermo.' },
+      { tipo:'curriculo', p:'¿Por qué es significativo que la acción ocurra en Nagasaki?',
+        opciones:['Fue la capital del sogunato durante tres siglos', 'Fue la sede del emperador hasta la era Meiji', 'Fue el gran puerto abierto al comercio exterior', 'Fue el principal centro de la industria del hierro'],
+        respuesta:2,
+        explicacion:'Durante buena parte del período Edo, Nagasaki concentró el contacto con comerciantes neerlandeses y chinos. Esa presencia extranjera forma parte del ambiente de la obra.' }
     ]}
   },
 
@@ -17765,16 +17766,14 @@ bachillerato: [
 
   'Grand dolls': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la premisa de Grand dolls de Osamu Tezuka?',
-        opciones:['Muñecas robóticas que se rebelan contra sus creadores en el futuro','Muñecas vivientes que cuestionan su identidad: ¿son personas o cosas? ¿Pueden amar? ¿Tienen alma? Tezuka usa el juguete como metáfora de la identidad, la creación y los límites de lo humano','Coleccionistas de muñecas en el Japón contemporáneo','Muñecas ancestrales japonesas con poderes sobrenaturales del folklore'],
-        respuesta:1,
-        explicacion:'Tezuka vuelve una y otra vez a la pregunta de la creación: ¿qué hace a un ser consciente? ¿Puede un ser creado por humanos tener sentimientos reales? Grand dolls trabaja esa pregunta a través del mundo del juguete y la artesanía, con menos tecnología que Astroboy pero con la misma hondura filosófica.' },
-      { tipo:'curriculo',
-        p:'¿Con qué debate filosófico y con qué debate actual sobre IA conecta Grand dolls?',
-        opciones:['Con el debate sobre el libre albedrío: ¿tienen libre albedrío los seres creados?','Con el problema de la conciencia (el hard problem of consciousness): ¿puede un ser artificial tener experiencia subjetiva real? Y su equivalente actual: ¿puede una IA ser consciente?','Con el debate sobre los derechos de los animales como seres con capacidad de sufrimiento','Con el debate sobre la clonación humana y la identidad personal'],
-        respuesta:1,
-        explicacion:'El hard problem of consciousness (David Chalmers, 1995): ¿por qué hay algo que se siente como algo? Un robot que procesa información no es lo mismo que un ser que experimenta. Esa pregunta, central en filosofía de la mente y en los debates sobre IA consciente, es exactamente lo que Tezuka trabajaba décadas antes.' }
+      { tipo:'comprension', p:'¿Qué son los Grand Dolls?',
+        opciones:['Muñecos invasores con forma humana', 'Juguetes antiguos que conceden un deseo', 'Robots domésticos que piden sus derechos', 'Marionetas que actúan solas en un teatro'],
+        respuesta:0,
+        explicacion:'Tetsuo encuentra un muñeco de tamaño humano que se convierte en una chica. Forma parte de una invasión extraterrestre infiltrada en distintos ámbitos de la sociedad.' },
+      { tipo:'curriculo', p:'¿Con qué clásico de la ciencia ficción se ha comparado la obra?',
+        opciones:['Un mundo feliz, de Aldous Huxley', 'Yo, robot, de Isaac Asimov', 'La invasión de los ladrones de cuerpos', 'La guerra de los mundos, de H. G. Wells'],
+        respuesta:2,
+        explicacion:'En ambas historias, dobles de apariencia normal ocupan poco a poco el lugar de las personas. Las dos permiten hablar de conformismo y de desconfianza social.' }
     ]}
   },
 
@@ -17795,16 +17794,14 @@ bachillerato: [
 
   'La Bestia': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el tipo de tensión central en La Bestia de Jiro Taniguchi?',
-        opciones:['La tensión de un thriller de acción con persecuciones y combates','La tensión psicológica: un hombre se enfrenta a algo que le saca de su zona de seguridad — interior o exterior — y la obra explora lo que ese enfrentamiento revela de sí mismo','La tensión de un romance en un entorno peligroso','La tensión política de un thriller de espionaje'],
+      { tipo:'comprension', p:'¿Qué personaje histórico recrea La Bestia?',
+        opciones:['Oda Nobunaga, en sus últimos años', 'Miyamoto Musashi, en su adolescencia', 'Hattori Hanzō, al servicio de Tokugawa', 'Takeda Shingen, en su primera batalla'],
         respuesta:1,
-        explicacion:'Taniguchi trabaja el suspense psicológico: lo que amenaza no es siempre externo. La "bestia" puede ser exterior (la naturaleza, un peligro real) pero lo que revela es siempre interior: los límites del personaje, sus miedos, su verdadero carácter.' },
-      { tipo:'curriculo',
-        p:'¿Con qué género literario y con qué concepto psicológico conecta La Bestia?',
-        opciones:['Con el thriller de acción y el concepto de adrenalina','Con el relato de iniciación o prueba: el personaje que afronta algo que le supera y emerge transformado — o destruido — por esa experiencia, conectando con el bildungsroman y con los ritos de paso antropológicos','Con la comedia de costumbres y el concepto de inadaptación social','Con el realismo mágico y el concepto de lo maravilloso cotidiano'],
-        respuesta:1,
-        explicacion:'El relato de prueba tiene raíces en la mitología (el héroe que afronta al monstruo) y en la literatura de iniciación. Conecta con la antropología (ritos de paso) y con la psicología del desarrollo (las pruebas que definen el carácter). Taniguchi lo trabaja con psicología adulta, sin la idealización del héroe mítico.' }
+        explicacion:'La obra de Hideki Mori sigue a Bennosuke, nombre de infancia de Musashi, entre los trece y los diecisiete años.' },
+      { tipo:'curriculo', p:'¿Con qué hecho histórico se cierra el período que narra?',
+        opciones:['La batalla de Sekigahara, en 1600', 'La caída del sogunato, en 1868', 'La invasión mongola, en 1274', 'La rebelión de Shimabara, en 1637'],
+        respuesta:0,
+        explicacion:'Sekigahara abrió el camino al sogunato Tokugawa. La obra termina en ese conflicto, cuando Musashi tiene unos diecisiete años.' }
     ]}
   },
 

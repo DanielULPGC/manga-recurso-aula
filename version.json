@@ -1,7 +1,12 @@
 {
-  "version": "5.68.0",
+  "version": "5.69.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.69.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de diecinueve fichas de Bachillerato. Corregidos argumento, epoca, guia y cuestionario, entre otras, de Kei, Llego la primavera, El hombre sediento, La Bestia, Les envahisseurs, El almanaque de mi padre, El ultimo vuelo de las mariposas, Devorar la tierra, La montana magica y Grand dolls. Diez obras reciben advertencia. Devorar la tierra deja de proponerse para ecologia."
+    },
     {
       "version": "5.68.0",
       "fecha": "2026-12-22",

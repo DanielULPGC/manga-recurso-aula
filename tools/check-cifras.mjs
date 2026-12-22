@@ -19,7 +19,7 @@ const PAGINAS = ['index.html', 'recurso.html', 'parte-i-marco.html', 'manual-doc
 for (const f of PAGINAS) {
   // Solo totales del fondo: cifras de tres digitos seguidas de "titulos".
   // En app.js solo cuentan los textos entre parentesis; el resto son notas de version.
-  const patron = f === 'js/app.js' ? /\((\d{3}) títulos\)/g : /\b(\d{3}) títulos/g;
+  const patron = f === 'js/app.js' ? /\((\d{3}) títulos\)/g : /\b(\d{3}) títulos(?! con advertencia)/g;
   for (const [, n] of (await leer(f)).matchAll(patron)) {
     if (Number(n) !== total) errores.push(`${f}: publica ${n} títulos y hay ${total}`);
   }
