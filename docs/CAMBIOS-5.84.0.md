@@ -18,6 +18,7 @@ Las situaciones de aprendizaje de la ESO y el Bachillerato quedan vinculadas al 
 | Bachillerato | Participa en el debate… | Filosofía 3.2 y 4.1 |
 
 - **Numeración errónea confirmada.** Antes de la 5.79.0 se citaba la competencia 4 de Historia para la conciencia cívica. En el currículo canario, la 4 trata del entorno y su sostenibilidad; la ciudadanía corresponde a la 5.
+- **Tecnología e Ingeniería**, cotejada con el PDF oficial aportado por el equipo. Se citaba la competencia 4 para la reflexión ética, pero la 4 trata de cálculos y montajes. De los criterios de la materia, solo el 5.2 de 2.º (sistemas emergentes, seguridad de los datos y privacidad) encaja con esta situación. La materia pasa a ser una colaboración optativa, con una tarea y un indicador propios.
 - La prueba automática comprueba ahora los criterios citados en las cinco situaciones.
 - Un criterio se asigna solo si lleva el mismo número en los dos cursos de la situación.
 
@@ -25,8 +26,9 @@ Las situaciones de aprendizaje de la ESO y el Bachillerato quedan vinculadas al 
 
 Decreto 30/2023, de 16 de marzo (BOC n.º 58), consultado en una copia íntegra del boletín: https://www.campuseducacion.com/blog/wp-content/uploads/2023/04/Curriculo-LOMLOE-Secundara-y-Bachiller-Canarias.pdf
 
+Currículo de Tecnología e Ingeniería, Gobierno de Canarias (PDF, marzo de 2023).
+
 ## Límites
 
-- **Tecnología e Ingeniería**, sin cotejar: la parte legible de la copia no la alcanza.
 - La asignación de criterios es una propuesta y debe revisarla el equipo docente.
 - No se ha comprobado si el decreto tiene correcciones de errores posteriores.

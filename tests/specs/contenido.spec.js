@@ -84,6 +84,7 @@ test('los criterios citados existen en los currículos de Canarias', async ({ pa
     'Plástica': rango({ 1: 1, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 1, 8: 2 }),
     'Historia': rango({ 1: 3, 2: 2, 3: 3, 5: 2, 6: 2, 7: 2, 9: 1 }),
     'Filosofía': rango({ 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 1, 8: 1, 9: 1 }),
+    'Tecnología e Ingeniería II': rango({ 1: 2, 2: 2, 3: 1, 4: 5, 5: 2, 6: 1 }),
     'Historia de la Filosofía': rango({ 1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1 }),
   };
   for (const id of ['sa3', 'sa4', 'sa5']) {
