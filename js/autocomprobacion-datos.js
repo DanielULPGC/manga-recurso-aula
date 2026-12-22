@@ -20,7 +20,7 @@ window.AUTOCHECK_DATA = [
           { t: 'El bocadillo donde va el diálogo.', ok: false },
           { t: 'El espacio en blanco entre viñetas.', ok: false },
         ],
-        explica: 'El <em>koma</em> (コマ) es la viñeta. El bocadillo es el <em>fukidashi</em> y el espacio entre viñetas es el <em>ma</em>.'
+        explica: 'El <em>koma</em> (コマ) es la viñeta. El bocadillo es el <em>fukidashi</em> y el espacio entre viñetas es la calle.'
       },
       {
         q: 'En una página de manga tradicional, ¿en qué orden se leen las viñetas?',
@@ -32,13 +32,13 @@ window.AUTOCHECK_DATA = [
         explica: 'El manga conserva el sentido de lectura japonés: dentro de cada fila se empieza por la viñeta de la derecha y se avanza hacia la izquierda, fila a fila de arriba abajo.'
       },
       {
-        q: 'El <em>ma</em> (el espacio entre viñetas) en una página de manga sirve sobre todo para…',
+        q: 'El <em>ma</em> (la pausa o el intervalo expresivo) en una página de manga sirve sobre todo para…',
         opts: [
           { t: 'Marcar el ritmo y el paso del tiempo entre momentos.', ok: true },
           { t: 'Separar capítulos distintos de la obra.', ok: false },
           { t: 'Rellenar la página cuando sobra hueco.', ok: false },
         ],
-        explica: 'El <em>ma</em> es narrativo: su tamaño y forma sugieren cuánto tiempo o tensión transcurre entre dos viñetas. El silencio entre paneles también narra.'
+        explica: 'El <em>ma</em> es narrativo: los silencios, los vacíos y la amplitud de las calles sugieren cuánto tiempo o tensión transcurre. La pausa también narra.'
       },
     ]
   },
@@ -195,7 +195,7 @@ window.AUTOCHECK_DATA = [
           { t: 'Gekiga.', ok: false },
           { t: 'Tankōbon.', ok: false },
         ],
-        explica: 'El gengō es el sistema de eras imperiales que numera los años según el reinado. El gekiga es el movimiento de manga adulto surgido a finales de los años cincuenta y el tankōbon, el volumen recopilatorio.'
+        explica: 'El gengō es el sistema de eras imperiales con el que se cuentan los años. El gekiga es el movimiento de manga adulto surgido a finales de los años cincuenta y el tankōbon, el volumen recopilatorio.'
       },
     ]
   },

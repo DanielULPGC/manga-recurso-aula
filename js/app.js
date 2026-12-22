@@ -9620,7 +9620,7 @@ const LECTURA_TITULOS = {
           'Lee el concepto de "sublime" en Burke o Kant. ¿Puede el horror visual ser sublime?',
         ],
         durante: [
-          'Analiza el papel del espacio entre viñetas (gutier/ma): ¿qué ocurre en los espacios vacíos de Uzumaki que no se muestra?',
+          'Analiza el papel del espacio entre viñetas (la calle): ¿qué ocurre en los espacios vacíos de Uzumaki que no se muestra?',
           '¿Cómo usa Ito el "fuera de campo" (lo que no se ve) para generar más tensión que lo que sí se muestra?',
         ],
         despues: [
@@ -10405,7 +10405,7 @@ const LECTURA_TITULOS = {
 
   'Orgullo y Prejuicio': {
     lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'La adaptación manga de Austen funciona como texto de entrada para alumnado reticente al clásico victoriano. Usar el manga primero, luego fragmentos del texto original. La ironía de Austen es difícil de trasladar al manga — señalar esa pérdida como ejercicio metacrítico.',
+    nota_docente: 'La adaptación manga de Austen funciona como texto de entrada para alumnado reticente a los clásicos del siglo XIX. Usar el manga primero, luego fragmentos del texto original. La ironía de Austen es difícil de trasladar al manga — señalar esa pérdida como ejercicio metacrítico.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -10430,7 +10430,7 @@ const LECTURA_TITULOS = {
 
   'Frankenstein': {
     lomloe: ['CCL', 'STEM', 'CC', 'CCEC'],
-    nota_docente: 'Frankenstein de Mary Shelley (1818) es el texto fundacional de la ciencia ficción y una advertencia sobre la responsabilidad científica que es más urgente en la era de la IA y la edición genética. La adaptación de Ito traslada el horror victoriano al lenguaje visual japonés. Usar en Literatura Universal, Biología y Filosofía.',
+    nota_docente: 'Frankenstein de Mary Shelley (1818) es el texto fundacional de la ciencia ficción y una advertencia sobre la responsabilidad científica que es más urgente en la era de la IA y la edición genética. La adaptación de Ito traslada el horror gótico al lenguaje visual japonés. Usar en Literatura Universal, Biología y Filosofía.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -13652,7 +13652,7 @@ document.addEventListener('DOMContentLoaded', initEmocionBar);
 // Fuentes pedagógicas:
 //   Bloom, B.S. (1956). Taxonomy of Educational Objectives. Longmans.
 //   Anderson, L.W. & Krathwohl, D.R. (2001). A Taxonomy for Learning,
-//     Teaching and Assessing. Longman. DOI: 10.1017/S0261444814000494
+//     Teaching and Assessing. Longman.
 // ══════════════════════════════════════════════════════════════════
 
 const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
@@ -18152,7 +18152,7 @@ function _quizAutoGenerar(title, nivel, uso) {
       `Una historia de ciencia ficción ambientada en el Japón del futuro.`
     ],
     respuesta: 0,
-    explicacion: `«${title}» de ${autor} es exactamente lo que describe la primera opción. Conocer el contenido básico de la obra es el punto de partida para cualquier análisis pedagógico.`
+    explicacion: `«${title}» de ${autor} corresponde a la opción señalada como correcta. Conocer el contenido básico de la obra es el punto de partida para cualquier análisis pedagógico.`
   };
 
   // ── Pregunta 2: Currículo ODS ──────────────────────────────────
@@ -18282,8 +18282,27 @@ window.closeQuiz = function() {
 /**
  * Inicializa el estado de quiz para título + nivel y renderiza la primera pregunta.
  */
+// Baraja las opciones sin alterar el banco. «Todas/Varias de las anteriores»
+// se mantiene al final, porque depende de su posición.
+function _quizBarajar(q) {
+  const ultima = /^(Todas|Varias|Ninguna)\b.*\banteriores\b/;
+  const idx  = q.opciones.map((_, i) => i);
+  const fijas = idx.filter(i => ultima.test(q.opciones[i]));
+  const orden = idx.filter(i => !fijas.includes(i));
+  for (let i = orden.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [orden[i], orden[j]] = [orden[j], orden[i]];
+  }
+  orden.push(...fijas);
+  return {
+    ...q,
+    opciones: orden.map(i => q.opciones[i]),
+    respuesta: q.respuesta == null ? null : orden.indexOf(q.respuesta),
+  };
+}
+
 function _quizStart(title, nivel, uso) {
-  const preguntas = _quizGetPreguntas(title, nivel, uso);
+  const preguntas = [].concat(_quizGetPreguntas(title, nivel, uso)).map(_quizBarajar);
 
   _quizState = { title, nivel, preguntas, current: 0, score: 0, answered: 0, answered_reflection: 0 };
 

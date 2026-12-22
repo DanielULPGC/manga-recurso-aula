@@ -1,7 +1,12 @@
 {
-  "version": "5.62.0",
+  "version": "5.63.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.63.0",
+      "fecha": "2026-12-22",
+      "cambio": "Correcciones de la auditoria cientifica y didactica: los cuestionarios barajan las opciones; notas sobre dislexia reescritas segun la evidencia; Hirayasumi sustituye a Uzumaki, Vagabond y Nana en la situacion de 1.o-2.o de ESO; indicadores de logro diferenciados de los criterios oficiales; numeracion de las competencias de Lengua; precisiones sobre Austen, gengo, ma, onomatopeyas y origen del manga."
+    },
     {
       "version": "5.62.0",
       "fecha": "2026-12-22",
