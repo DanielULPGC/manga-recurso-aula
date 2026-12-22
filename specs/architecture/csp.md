@@ -13,9 +13,9 @@ GitHub Pages no permite configurar cabeceras HTTP arbitrarias para archivos est�
 ```
 default-src 'none';
 script-src   'self' https://cdnjs.cloudflare.com;
-style-src    'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src     'self' https://fonts.gstatic.com;
-img-src      'self' data: blob: https://books.google.com https://books.googleusercontent.com https://*.googleapis.com https://chart.googleapis.com;
+style-src    'self' 'unsafe-inline';
+font-src     'self';
+img-src      'self' data: blob: https://books.google.com https://books.googleusercontent.com https://*.googleapis.com;
 connect-src  'self' https://api.anthropic.com https://generativelanguage.googleapis.com https://www.googleapis.com;
 worker-src   'self';
 manifest-src 'self';
@@ -30,9 +30,9 @@ form-action  'self';
 |---|---|---|
 | `default-src` | `'none'` | Whitelist: cada tipo de recurso se permite explícitamente. |
 | `script-src` | `'self' https://cdnjs.cloudflare.com` | Sin `'unsafe-inline'`: todos los handlers `onclick/onchange/oninput` migrados a event delegation en `app.js` (`_delegateActions()`, `_initDirectListeners()`). Sin `'unsafe-eval'`: `eval()` y `new Function()` bloqueados. |
-| `style-src` | `'self' 'unsafe-inline' https://fonts.googleapis.com` | `'unsafe-inline'` necesaria por 138 atributos `style=` en HTML y 70+ asignaciones `element.style.*` en `app.js` (tooltips, modales). |
-| `font-src` | `'self' https://fonts.gstatic.com` | Binarios de Google Fonts. |
-| `img-src` | `'self' data: blob: + Google Books + Google APIs + Google Charts` | Portadas OPAC. |
+| `style-src` | `'self' 'unsafe-inline'` | `'unsafe-inline'` necesaria por 138 atributos `style=` en HTML y 70+ asignaciones `element.style.*` en `app.js` (tooltips, modales). |
+| `font-src` | `'self'` | Tipografías locales. |
+| `img-src` | `'self' data: blob: + Google Books + Google APIs` | Portadas OPAC. |
 | `connect-src` | `'self' + api.anthropic.com + generativelanguage.googleapis.com + googleapis.com` | Claude API, Gemini API, Google Books search. |
 | `worker-src` | `'self'` | Service Worker PWA. |
 | `manifest-src` | `'self'` | `manifest.json`. |

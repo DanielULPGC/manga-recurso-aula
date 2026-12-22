@@ -15,7 +15,7 @@ const avisos = ctx.C.filter(t => t.sensitive).length;
 
 const errores = [];
 const PAGINAS = ['index.html', 'recurso.html', 'parte-i-marco.html', 'manual-docente.html',
-  'deck-claustro.html', 'manifest.json', 'README.md', 'js/app.js', 'js/catalog-collapse.js'];
+  'deck-claustro.html', 'manifest.json', 'README.md', 'js/app.js', 'js/catalog-collapse.js', 'landing/htm-app.js'];
 for (const f of PAGINAS) {
   // Solo totales del fondo: cifras de tres digitos seguidas de "titulos".
   // En app.js solo cuentan los textos entre parentesis; el resto son notas de version.
@@ -26,6 +26,9 @@ for (const f of PAGINAS) {
 }
 const m = (await leer('recurso.html')).match(/De los \d+ títulos del fondo, (\d+)/);
 if (!m || Number(m[1]) !== avisos) errores.push(`recurso.html: publica ${m?.[1]} obras con aviso y hay ${avisos}`);
+for (const [, n] of (await leer('recurso.html')).matchAll(/(\d+) títulos con advertencia/g)) {
+  if (Number(n) !== avisos) errores.push(`recurso.html: publica ${n} títulos con advertencia y hay ${avisos}`);
+}
 
 if (errores.length) {
   console.error(`\nCifras desactualizadas\n- ${errores.join('\n- ')}`);

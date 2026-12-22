@@ -162,7 +162,7 @@
             </>
             <${BlurText} text="El manga como recurso didáctico." italic delay=${0.7} stagger=${140} className="font-heading text-paper text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] tracking-[-0.03em] font-semibold mb-6 justify-center" tag="h1" />
             <${motion.p} ...${fadeUp} transition=${{...ease, delay:1.15}} className="mx-auto max-w-2xl text-paper/80 text-lg md:text-xl leading-relaxed font-body mb-10">
-              Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">280 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
+              Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">288 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
             </>
             <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.35}} className="flex flex-wrap items-center justify-center gap-4 mb-16">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-7 !py-3.5 text-[12px]">
@@ -213,8 +213,8 @@
   /* ─── 4 CAMINOS (PATHS) ─────────────────────────────────────── */
   const PATHS = [
     { n:'01', t:'Marco pedagógico', b:'Por qué el manga funciona en el aula, decálogo de mediación, anatomía visual de la página y protocolo en tres fases.', tags:['Decálogo','Anatomía','Protocolo 3 fases','Defender en claustro'], h:'recurso.html#parte-i', icon: html`<${IconBook} size=${24}/>`, featured:false },
-    { n:'02', t:'Para primeras etapas', b:'Selección garantía sin advertencias, criterios para elegir, protocolo de 25 min y errores frecuentes a evitar.', tags:['Infantil','Primaria','6 títulos garantía','Protocolo 25 min'], h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`, featured:true },
-    { n:'03', t:'El fondo', b:'280 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras y glosario japonés.', tags:['280 títulos','9 eras','OPAC','Glosario'], h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`, featured:false },
+    { n:'02', t:'Para primeras etapas', b:'Selección para primeros lectores, criterios para elegir, protocolo de 25 min y errores frecuentes a evitar.', tags:['Infantil','Primaria','6 títulos garantía','Protocolo 25 min'], h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`, featured:true },
+    { n:'03', t:'El fondo', b:'288 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras y glosario japonés.', tags:['288 títulos','9 eras','OPAC','Glosario'], h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`, featured:false },
     { n:'04', t:'Llevar al aula', b:'Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y materiales descargables.', tags:['5 SA LOMLOE','4 itinerarios','7 grados ULPGC','Manual docente'], h:'recurso.html#parte-iv', icon: html`<${IconCompass} size=${24}/>`, featured:false },
   ];
 
@@ -271,7 +271,7 @@
   /* ─── CAPABILITIES (3 cards) ────────────────────────────────── */
   const CAPS = [
     { iconKey: 'timeline', t:'Línea del tiempo', b:'Nueve eras de Japón desde Heian (s. XII) hasta Reiwa. 57 títulos del fondo situados cronológicamente con tooltip pedagógico y enlace al OPAC.', tags:['9 eras','57 títulos hitos','Tooltips docentes','Línea occidental paralela'], cta:'Abrir la línea →', h:'recurso.html?timeline=1#sc' },
-    { iconKey: 'catalog',  t:'Catálogo curado', b:'280 títulos del fondo con descripción pedagógica, badges de uso, nivel y ODS. Filtros cruzados, búsqueda y fichas con sugerencias de aula.', tags:['280 fichas','7 áreas pedagógicas','Filtros ODS','Búsqueda libre'], cta:'Explorar el catálogo →', h:'recurso.html#catalogo' },
+    { iconKey: 'catalog',  t:'Catálogo curado', b:'288 títulos del fondo con descripción pedagógica, badges de uso, nivel y ODS. Filtros cruzados, búsqueda y fichas con sugerencias de aula.', tags:['288 fichas','7 áreas pedagógicas','Filtros ODS','Búsqueda libre'], cta:'Explorar el catálogo →', h:'recurso.html#catalogo' },
     { iconKey: 'lomloe',   t:'Situaciones LOMLOE', b:'Cinco situaciones de aprendizaje completas (Infantil → Bachillerato) con competencias clave, saberes básicos, secuencia de tareas e instrumentos de evaluación.', tags:['5 niveles','Competencias clave','Saberes básicos','Rúbrica generada IA'], cta:'Ver situaciones →', h:'recurso.html#situaciones' },
   ];
   function capIcon(k) {
@@ -336,7 +336,7 @@
             <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[11px] uppercase tracking-kicker text-gold mb-8">// Bienvenida al recurso</>
             <${BlurText} text="Empieza por el camino que necesitas." italic className="font-heading text-paper text-5xl md:text-7xl lg:text-[6rem] leading-[0.95] tracking-[-0.02em] font-semibold mb-8 justify-center" tag="h2" stagger=${90} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.5 }} className="text-paper/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
-              Marco pedagógico, fondo de 280 títulos, situaciones LOMLOE e itinerarios — todo en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
+              Marco pedagógico, fondo de 288 títulos, situaciones LOMLOE e itinerarios — todo en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
             </>
             <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.7 }} className="flex flex-col items-center gap-8">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-8 !py-4 text-[12px]">Entrar al recurso <${ArrowUpRight} size=${16} /></>
@@ -384,7 +384,7 @@
           </div>
           <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-kicker text-paper/55">
             <span>El manga como recurso didáctico · v5.9 · CC BY-NC 4.0</span>
-            <span>5 junio 2026 · 280 títulos · 5 niveles · 9 eras</span>
+            <span>5 junio 2026 · 288 títulos · 5 niveles · 9 eras</span>
           </div>
         </div>
       </section>

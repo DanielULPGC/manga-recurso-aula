@@ -416,3 +416,21 @@ body.modo-proyeccion header {
 
 /* Zona pulsable mínima (WCAG 2.2, 2.5.8) */
 button { min-height: 24px; }
+
+/* ── v5.62: textos que axe-core no puede medir (degradados, placeholder) ── */
+.hint { opacity: 1 !important; }
+.bar .era-jp,
+.bar .era-dur { color: #e8c870 !important; }
+#globalSearch::placeholder,
+#catalogSearch::placeholder { color: #5f574a !important; opacity: 1; }
+.gen-panel.dark .gen-pcap,
+.gen-panel.shu .gen-pcap { color: rgba(243, 237, 225, .92); }
+.eje-canario-subtitle { color: #f5efe0 !important; opacity: 1 !important; }
+.eje-canario-toggle { color: #e0bb5a !important; }
+.docente-card-top > span { color: #3a2a18 !important; }
+.sa-header .sa-tool-rubrica { color: #5c420c; }
+.ods-badge[data-ods="3"],
+.ods-badge[data-ods="5"],
+.ods-badge[data-ods="9"],
+.ods-badge[data-ods="12"],
+.ods-badge[data-ods="14"] { color: #1a1008 !important; }

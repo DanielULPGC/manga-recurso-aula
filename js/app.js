@@ -8504,7 +8504,7 @@ window.generarGuia = async function() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${safeTitulo}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="${new URL('css/fuentes.css', location.href).href}" rel="stylesheet">
   <style>
     body { font-family:'EB Garamond',Georgia,serif; max-width:860px; margin:0 auto; padding:2rem 1.5rem; color:#1a1008; }
     @media print { body { padding:0; } .no-print { display:none !important; } }
@@ -19851,18 +19851,13 @@ function _alumnoPaso4(body) {
 
    Referencia: ISO/IEC 18004:2015 (QR Code bar code symbology specification)
 
-   NOTA DE IMPLEMENTACIÓN: para mantener el módulo sin dependencias
-   externas y dentro de las restricciones de un archivo HTML único,
-   se usa la API de QR de Google Charts (privacy-neutral, solo metadatos
-   de URL) como fallback visual. El QR principal se genera localmente.
-   Si el recurso opera offline, se omite el fallback y se muestra
-   un texto de URL copiable.
+   NOTA DE IMPLEMENTACIÓN (v5.62): el QR se genera en el navegador con
+   assets/libs/qrcode.min.js (qrcode-generator 2.0.4, MIT). Sustituye a
+   Google Image Charts, servicio que Google ha cerrado.
 ══════════════════════════════════════════════════════════════════ */
 
 /**
- * Genera un elemento <img> con el QR Code de la URL dada.
- * Usa Google Charts QR API como generador (sin tracking de usuario).
- * En modo offline muestra la URL directamente.
+ * Genera un SVG con el código QR de la URL dada, sin conexión ni terceros.
  *
  * @param {string} url    - URL a codificar en el QR
  * @param {number} [size] - Tamaño en píxeles (default: 120)
@@ -19873,8 +19868,8 @@ function _generarQRSvg(url, size = 120) {
   figure.className = 'pasaporte-qr-wrap';
   figure.setAttribute('aria-label', `Código QR para acceder al recurso: ${url}`);
 
-  if (!NetworkStatus.isOnline()) {
-    // Offline: mostrar URL directa copiable
+  // Si la libreria no esta disponible, se muestra la URL copiable.
+  if (typeof qrcode !== 'function') {
     const div = document.createElement('div');
     div.className = 'pasaporte-qr-offline';
     div.innerHTML =
@@ -19884,30 +19879,33 @@ function _generarQRSvg(url, size = 120) {
     return figure;
   }
 
-  // Online: QR via Google Charts (no cookies, no tracking personal)
-  // Docs: https://developers.google.com/chart/infographics/docs/qr_codes
-  const encoded = encodeURIComponent(url);
-  const src     = `https://chart.googleapis.com/chart?cht=qr&chs=${size}x${size}&chl=${encoded}&choe=UTF-8&chld=L|1`;
-
-  const img = document.createElement('img');
-  img.src    = src;
-  img.width  = size;
-  img.height = size;
-  img.alt    = `QR Code — ${url}`;
-  img.className = 'pasaporte-qr-img';
-  img.loading   = 'lazy';
-
-  // Fallback si la imagen no carga (red bloqueada, CSP, etc.)
-  img.onerror = () => {
-    img.replaceWith((() => {
-      const fb = document.createElement('div');
-      fb.className = 'pasaporte-qr-offline';
-      fb.innerHTML =
-        `<span class="pasaporte-qr-offline-label">URL del recurso</span>` +
-        `<code class="pasaporte-qr-url">${escapeHtml(url)}</code>`;
-      return fb;
-    })());
-  };
+  // QR generado en el propio navegador: no se envia nada a terceros.
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const n = qr.getModuleCount();
+  const margen = 4;
+  const NS = 'http://www.w3.org/2000/svg';
+  const img = document.createElementNS(NS, 'svg');
+  img.setAttribute('viewBox', `0 0 ${n + margen * 2} ${n + margen * 2}`);
+  img.setAttribute('width', size);
+  img.setAttribute('height', size);
+  img.setAttribute('role', 'img');
+  img.setAttribute('aria-label', 'Código QR del recurso');
+  img.setAttribute('shape-rendering', 'crispEdges');
+  img.setAttribute('class', 'pasaporte-qr-img');
+  const fondo = document.createElementNS(NS, 'rect');
+  fondo.setAttribute('width', '100%');
+  fondo.setAttribute('height', '100%');
+  fondo.setAttribute('fill', '#fff');
+  let d = '';
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++)
+      if (qr.isDark(y, x)) d += `M${x + margen} ${y + margen}h1v1h-1z`;
+  const trazo = document.createElementNS(NS, 'path');
+  trazo.setAttribute('d', d);
+  trazo.setAttribute('fill', '#000');
+  img.append(fondo, trazo);
 
   const caption = document.createElement('figcaption');
   caption.className = 'pasaporte-qr-caption';
@@ -19928,7 +19926,8 @@ function _pasaporteUrl(titulo) {
   const base  = (window.location.origin + window.location.pathname)
     .replace(/\/[^/]*$/, '/') || 'https://biblio.ulpgc.es/manga/';
   const param = encodeURIComponent(titulo);
-  return `${base}?titulo=${param}`;
+  // recurso.html aplica el parametro q al buscador del catalogo (url-state.js)
+  return `${base}recurso.html?q=${param}`;
 }
 
 // ── Paso 5: Pasaporte de lectura ──────────────────────────────────

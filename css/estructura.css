@@ -204,7 +204,7 @@ html{scroll-behavior:smooth;}
 .mb-explore:has(#ex-c:checked) li[data-z="c"] .lg-mark,
 .mb-explore:has(#ex-d:checked) li[data-z="d"] .lg-mark,
 .mb-explore:has(#ex-e:checked) li[data-z="e"] .lg-mark,
-.mb-explore:has(#ex-f:checked) li[data-z="f"] .lg-mark{background:var(--mb-red); border-color:var(--mb-ink);}
+.mb-explore:has(#ex-f:checked) li[data-z="f"] .lg-mark{background:var(--mb-red); color:var(--mb-paper); border-color:var(--mb-ink);}
 /* hover sigue dando una vista previa del resaltado */
 .mb-explore:has(.ex-label[data-zh="a"]:hover) .pz[data-zone="a"],
 .mb-explore:has(.ex-label[data-zh="b"]:hover) .pz[data-zone="b"],

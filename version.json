@@ -1,7 +1,12 @@
 {
-  "version": "5.61.0",
+  "version": "5.62.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.62.0",
+      "fecha": "2026-12-22",
+      "cambio": "Tipografias alojadas en el recurso: ya no se contacta con Google Fonts. El codigo QR del Modo alumno, que dependia de un servicio cerrado de Google, se genera en el navegador. Corregida la cifra de obras con aviso en la seccion de primeras etapas. Se retira js/lazy-fonts.js, sin uso."
+    },
     {
       "version": "5.61.0",
       "fecha": "2026-12-22",

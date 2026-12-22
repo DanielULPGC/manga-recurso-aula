@@ -23,8 +23,8 @@
 |---|---|---|---|
 | **Shippori Mincho B1** | Cuerpo y headings principales | 400, 500, 600, 700 | Crítica · primer paint |
 | **JetBrains Mono** | Eyebrows, mono, metadatos | 400, 500 | Crítica |
-| **Cinzel** | Etiquetas decorativas, badges de filtros | 400, 700 | Diferida (`lazy-fonts.js`) |
-| **Noto Serif JP** | Kanji y términos japoneses (glosario) | 400, 700 | Diferida (`lazy-fonts.js`) |
+| **Cinzel** | Etiquetas decorativas, badges de filtros | 400, 700 | Local (`css/fuentes.css`) |
+| **Noto Serif JP** | Kanji y términos japoneses (glosario) | 400, 700 | Local (`css/fuentes.css`) |
 | **EB Garamond** | Variantes editoriales (manual docente) | 400, 600, italic | Crítica solo en manual |
 
 ## Escala
