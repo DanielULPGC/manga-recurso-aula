@@ -1,7 +1,12 @@
 {
-  "version": "5.64.0",
+  "version": "5.65.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.65.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de quince fichas de Secundaria. Corregidas trece: Blue Fighter, Leviatan, Dust 8, Prime Rose, La invasion de los hongos del espacio, El pueblo de arena y escamas azules, El principe del mar, Hinatsuba, El fin del mundo de las brujas, La verdad sobre las brujas, Bajo un cielo nuevo, Tragica derrota y Ekho. Blue Fighter y Leviatan pasan a Bachillerato; cuatro obras reciben advertencia. Precisiones en Usagi Yojimbo, Arslan, Bride stories y Joe del manana."
+    },
     {
       "version": "5.64.0",
       "fecha": "2026-12-22",
