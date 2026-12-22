@@ -1,7 +1,12 @@
 {
-  "version": "5.75.0",
+  "version": "5.76.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.76.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste de diecisiete clasicos literarios y adaptaciones de Lovecraft. Se corrigen afirmaciones sin respaldo sobre Werther y Crimen y castigo, se crean cinco guias y cuestionarios, se avisa de contenido en dos obras y Kamasutra queda solo en Universidad."
+    },
     {
       "version": "5.75.0",
       "fecha": "2026-12-22",

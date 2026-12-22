@@ -9296,9 +9296,6 @@ const LECTURA_ALIAS = {
   'ikigami comunicado de muerte'                               : 'Ikigami',
   'the ghost in the shell'                                     : 'Ghost in the Shell',
   // ── Adaptaciones manga de textos filosóficos → ficha del original ─
-  'crimen y castigo el manga'                                  : 'Crimen y castigo',
-  'fausto el manga'                                            : 'Fausto',
-  'hamlet el manga'                                            : 'Hamlet',
   'la metamorfosis el manga'                                   : 'La metamorfosis',
   'hamlet'                                                     : 'Hamlet',
   'orgullo y prejuicio'                                        : 'Orgullo y Prejuicio',
@@ -9339,6 +9336,204 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'El morador de las tinieblas': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Incluye dos adaptaciones: Dagón y El morador de las tinieblas. En la segunda, Robert Blake se obsesiona con una iglesia abandonada de Federal Hill. El personaje es un guiño a Robert Bloch, escritor amigo de Lovecraft. Terror, ocultismo y muerte. Lovecraft expresó ideas racistas que afloran en su obra: nombrarlas y analizarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una secta?', '¿Por qué atraen los edificios abandonados?'],
+      durante: ['¿Qué señales previenen a Blake?', '¿Qué relación hay entre luz y peligro?', '¿Qué tienen en común Dagón y el relato principal?'],
+      despues: ['Compara el diario final de Blake en el cuento y en el manga.', 'Dibuja una página en la que el peligro no se vea.', 'Debate: ¿es la curiosidad una virtud?'],
+      visual: '¿Cómo se usa la oscuridad para ocultar al monstruo?',
+    }}
+  },
+  'El horror de Dunwich nº 01/03': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Primer tomo de tres: no contiene el desenlace. Presenta la aldea de Dunwich, en Nueva Inglaterra, y a la familia Whateley. Relato de 1929. Trabajar hipótesis de lectura y análisis del ambiente. Atención al prejuicio que asocia pobreza rural, discapacidad y maldad.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo se anuncia el peligro en una historia de terror?', '¿Qué imagen da el cine de los pueblos aislados?'],
+      durante: ['¿Qué hace extraño a Dunwich antes de que ocurra nada?', '¿Qué se sabe de Wilbur y quién lo cuenta?', '¿Qué preguntas deja abiertas el tomo?'],
+      despues: ['Formula dos hipótesis sobre la continuación con pruebas del tomo.', 'Señala cómo se asocian aspecto físico y maldad, y critícalo.', 'Compara el comienzo con el del cuento.'],
+      visual: '¿Cómo se convierte el paisaje en un personaje?',
+    }}
+  },
+  'El color que cayó del cielo': {
+    lomloe: ['CCL', 'CCEC', 'STEM'],
+    nota_docente: 'Un meteorito cae en la granja de los Gardner y la tierra, los animales y la familia empiezan a cambiar. El relato es de 1927, anterior a la energía nuclear: compararlo con la radiactividad o la contaminación es una lectura actual, no la intención del autor. Enfermedad, deformaciones y muerte.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es un meteorito?', '¿Qué haces ante algo que no sabes explicar?'],
+      durante: ['¿Qué cambia primero en la granja?', '¿Qué averiguan los científicos y qué no?', '¿Por qué no se marcha la familia?'],
+      despues: ['Compara cómo describe Lovecraft el color y cómo lo resuelve Tanabe.', 'Investiga un caso real de contaminación de un suelo.', 'Debate: ¿quién debe ayudar a una familia en esa situación?'],
+      visual: '¿Cómo se representa un color en blanco y negro?',
+    }}
+  },
+  'La sombra sobre Innsmouth': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'En 1927, un joven estudiante visita Innsmouth, un puerto decadente del que todos hablan mal. La historia, publicada en 1936, identifica la mezcla entre pueblos con la degeneración: es un miedo racista de su autor y de su época. Leerla permite estudiar cómo se fabrica al «otro». Persecución y transformación corporal.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo nace un rumor sobre un lugar?', '¿Qué era la eugenesia?'],
+      durante: ['¿Qué se cuenta de Innsmouth antes de llegar?', '¿En quién confía el narrador y por qué?', '¿Qué cambia cuando descubre su origen?'],
+      despues: ['Señala tres recursos que hacen que los vecinos parezcan amenazantes.', 'Reescribe una escena desde el punto de vista de un habitante.', 'Debate: ¿se puede admirar una obra y rechazar sus ideas?'],
+      visual: '¿Cómo se dibujan los rostros de los habitantes y con qué efecto?',
+    }}
+  },
+  'El Sabueso y otros relatos': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Reúne tres adaptaciones de Gou Tanabe: El templo, El sabueso y La ciudad sin nombre. Permiten comparar tres narradores que pierden el control de lo que investigan. Contiene profanación de tumbas, muertes y locura. Lovecraft expresó ideas racistas que afloran en su obra: nombrarlas y analizarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre miedo y sorpresa?', '¿Qué es un narrador poco fiable?'],
+      durante: ['¿Qué busca cada protagonista?', '¿Cuándo empieza a dudar el lector de lo que se cuenta?', '¿Qué se muestra y qué se oculta?'],
+      despues: ['Lee uno de los cuentos y compara el final.', 'Ordena los tres relatos según el tipo de miedo que producen y justifícalo.', 'Debate: ¿es legítimo sacar objetos de una tumba para estudiarlos?'],
+      visual: '¿Qué función tienen las zonas negras de la página?',
+    }}
+  },
+  'Las Montañas de la Locura': {
+    lomloe: ['CCL', 'CCEC', 'STEM'],
+    nota_docente: 'Gou Tanabe adapta la novela de H. P. Lovecraft, publicada en 1936. Una expedición de la ficticia Universidad de Miskatonic halla en la Antártida, en 1930, restos de seres anteriores a la humanidad. La edición española consta de dos tomos: comprobar cuáles hay en el fondo. Monstruos, cadáveres y sangre.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se conocía de la Antártida en 1930?', '¿Qué es el horror cósmico?'],
+      durante: ['¿Qué descubre el grupo de Lake?', '¿Cómo cambia el tono del relato científico?', '¿Qué cuentan los relieves de la ciudad?'],
+      despues: ['Compara un párrafo descriptivo de Lovecraft con la página equivalente.', 'Investiga una expedición antártica real de esa época.', 'Debate: ¿hay conocimientos que sería mejor no buscar?'],
+      visual: '¿Cómo se transmite la escala de las montañas y de la ciudad?',
+    }}
+  },
+  'Hamlet': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Adaptación de Crystal S. Chan y Julien Choy publicada por Norma en 2022, de unas 470 páginas. En la edición inglesa conserva el texto completo de la tragedia (hacia 1600). El monólogo «Ser o no ser» habla del deseo de morir y la muerte de Ofelia es ambigua: tratar ambos con cuidado y sin preguntas personales.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una tragedia de venganza?', '¿Cómo se comprueba si una acusación es cierta?'],
+      durante: ['¿Por qué no se fía Hamlet del fantasma?', '¿Para qué sirve la obra de teatro dentro de la obra?', '¿Qué presiones recibe Ofelia?'],
+      despues: ['Compara el monólogo «Ser o no ser» en dos traducciones y en el manga.', 'Reescribe una escena desde el punto de vista de Ofelia.', 'Debate: ¿es prudencia o cobardía la duda de Hamlet?'],
+      visual: '¿Qué detalles de la ropa o el gesto indican el estado de Hamlet?',
+    }}
+  },
+  'Macbeth': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Adaptación de Crystal S. Chan y Julien Choy publicada por Norma en 2021. La tragedia de Shakespeare (hacia 1606) se aleja mucho del Macbeth histórico, rey de Escocia en el siglo XI. Lleva el teatro a la página: comparar un monólogo en escena, en el texto y en viñetas. Asesinatos y muerte de Lady Macbeth.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es un monólogo teatral?', '¿Qué diferencia hay entre una profecía y una orden?'],
+      durante: ['¿Qué dicen exactamente las brujas?', '¿Cómo influyen Macbeth y Lady Macbeth el uno en el otro?', '¿Qué visiones tiene Macbeth y qué revelan?'],
+      despues: ['Compara el monólogo del puñal en el texto y en el manga.', 'Investiga quién fue el Macbeth histórico.', 'Debate: ¿elige Macbeth su destino?'],
+      visual: '¿Cómo se dibuja lo que solo ve Macbeth?',
+    }}
+  },
+  'Fausto : el manga': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Drama en verso de Goethe en dos partes (1808 y 1832), basado en una leyenda alemana. La trama incluye la seducción y ruina de Margarita y la muerte de su hijo: hay que nombrar el abuso y la desigualdad, no presentarlos como romance. Hernán Rosain (2020) estudia la huella de Mefistófeles en el manga; Tezuka lo adaptó varias veces. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una leyenda?', '¿Qué estarías dispuesto a dar a cambio de saberlo todo?'],
+      durante: ['¿Qué le falta a Fausto al comienzo?', '¿En qué consiste la apuesta?', '¿Quién paga las consecuencias?'],
+      despues: ['Compara esta versión con Neo Fausto, de Tezuka.', 'Lee la escena de la cárcel y analiza a Margarita.', 'Debate: ¿merece Fausto salvarse?'],
+      visual: '¿Qué aspecto tiene Mefistófeles y qué transmite?',
+    }}
+  },
+  'Crimen y castigo : el manga': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Rodión Raskólnikov, estudiante sin recursos, mata a una prestamista y a la hermana de esta. La novela (1866) es anterior a las obras de Nietzsche: puede compararse con ellas, pero no responde a ellas. Discute el nihilismo y el utilitarismo de la Rusia de su tiempo. Violencia explícita en la trama. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Puede un buen fin justificar un crimen?', '¿Cómo era San Petersburgo en 1865?'],
+      durante: ['¿Con qué ideas se justifica Raskólnikov?', '¿Qué falla en su plan?', '¿Qué le ofrece Sonia que no le ofrece nadie más?'],
+      despues: ['Lee la escena en la que Porfiri interroga a Raskólnikov y analiza su estrategia.', 'Refuta por escrito la teoría del hombre extraordinario.', 'Debate: ¿empieza el castigo con la condena o antes?'],
+      visual: '¿Cómo se dibuja el delirio del protagonista?',
+    }}
+  },
+  'Anna Karenina: el manga': {
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'La novela de Tolstói (1875-1877) entrelaza tres parejas: Anna y Vronski, Dolly y Stiva, Kitty y Levin. Termina con el suicidio de Anna: avisar y no presentarlo como castigo ni como desenlace inevitable. Moreira analizó en la revista RUS la imagen de Anna en esta edición. Útil para estudiar la doble moral. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué derechos tenía una mujer casada en la Rusia de 1870?', '¿Qué es la doble moral?'],
+      durante: ['¿Cómo trata la sociedad a Anna y cómo a Vronski?', '¿Qué pierde Anna al dejar a su marido?', '¿Qué busca Levin en el campo?'],
+      despues: ['Compara el comienzo de la novela con el del manga.', 'Contrasta la infidelidad de Stiva con la de Anna.', 'Debate: ¿qué ha cambiado y qué no en la manera de juzgar a una mujer?'],
+      visual: '¿Qué rasgos del dibujo se asocian a la protagonista romántica?',
+    }}
+  },
+  'En busca del tiempo perdido: el manga': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Condensa en unas cuatrocientas páginas los siete volúmenes de Marcel Proust, publicados entre 1913 y 1927. El manga sigue la trama y los personajes, pero la obra se define por su frase larga y su análisis de la memoria: leer al menos un fragmento original. El narrador no debe identificarse sin más con el autor. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué recuerdo te trae un olor o un sabor?', '¿Cómo era la sociedad francesa hacia 1900?'],
+      durante: ['¿Qué despierta el sabor de la magdalena?', '¿Qué busca el narrador en la alta sociedad?', '¿Qué cambia cuando pasan los años?'],
+      despues: ['Lee el episodio de la magdalena y compáralo con el manga.', 'Escribe un recuerdo que empiece por una sensación.', 'Debate: ¿recordamos el pasado o lo reconstruimos?'],
+      visual: '¿Cómo se señala el paso del presente al recuerdo?',
+    }}
+  },
+  'Los hermanos Karamázov : el manga': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Presenta a Mitia, Iván y Aliosha, a su padre y al criado Smerdiakov. La novela (1879-1880) combina una intriga criminal con un debate sobre la fe, la libertad y la culpa. En su forma original es muy extensa; comprobar qué episodios conserva la adaptación. Incluye un parricidio. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se debatía en Rusia hacia 1880?', '¿Puede alguien ser culpable de un crimen que no ha cometido?'],
+      durante: ['¿Qué piensa cada hermano sobre Dios?', '¿Qué motivos tiene cada uno contra el padre?', '¿Qué papel tiene Smerdiakov?'],
+      despues: ['Lee «El Gran Inquisidor» y resume su argumento.', 'Reconstruye el juicio con las pruebas disponibles.', 'Debate: ¿necesita la moral un fundamento religioso?'],
+      visual: '¿Cómo se distingue a los tres hermanos?',
+    }}
+  },
+  'Las penas del joven Werther : el manga': {
+    lomloe: ['CCL', 'CPSAA'],
+    nota_docente: 'La novela de Goethe (1774) termina con el suicidio del protagonista. Avisar antes, no presentarlo como un gesto romántico ni como una salida, no detenerse en el método y coordinar la lectura con orientación. Línea 024 en España. La «oleada» de suicidios tras la publicación no está demostrada: la investigación solo documenta casos aislados. El manga es de Variety Artworks (La otra h, Herder).',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué fue el movimiento Sturm und Drang?', '¿A quién se puede pedir ayuda cuando alguien sufre?'],
+      durante: ['¿Cómo cambia la naturaleza según el ánimo de Werther?', '¿Qué personas intentan ayudarlo?', '¿Qué ve y qué no ve Werther de la vida de Carlota?'],
+      despues: ['Compara una carta de la novela con su versión dibujada.', 'Investiga por qué se habla de «efecto Werther» y de «efecto Papageno».', 'Debate: ¿cómo debe contarse el sufrimiento en una ficción?'],
+      visual: '¿Cómo se representa el aislamiento de Werther?',
+    }}
+  },
+  'Moby Dick: el manga': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Condensa en doscientas páginas la novela de Herman Melville (1851). Se pierde la mayor parte de los capítulos sobre las ballenas y la reflexión de Ismael; gana peso la persecución. La crítica tardó unos setenta años en reconocer la obra. Situar la caza de ballenas en su contexto económico. Adapta Variety Artworks (La otra h, Herder); no sustituye a la lectura de la obra.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Para qué se cazaban ballenas en el siglo XIX?', '¿Qué es una obsesión?'],
+      durante: ['¿Qué busca Ahab en la ballena blanca?', '¿Quién se opone a él y por qué fracasa?', '¿Por qué lo sigue la tripulación?'],
+      despues: ['Lee el capítulo 41 de la novela, «Moby Dick», y anota qué falta en el manga.', 'Compara tres interpretaciones de la ballena blanca.', 'Debate: ¿hasta dónde hay que obedecer a quien manda?'],
+      visual: '¿Cómo se consigue que la ballena parezca inmensa?',
+    }}
+  },
+  'Frankenstein': {
+    lomloe: ['CCL', 'STEM', 'CC'],
+    nota_docente: 'Junji Ito adapta la novela de Mary Shelley (1818). La recopilación reúne también otros relatos, varios de ellos protagonizados por el estudiante Oshikiri: conviene indicar qué parte se va a leer. «Frankenstein» es el apellido del creador, no de la criatura. Imágenes de terror y cadáveres.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quién fue Prometeo?', '¿Qué experimentos con electricidad se hacían hacia 1800?'],
+      durante: ['¿Cómo reacciona Víctor al ver viva a su criatura?', '¿Qué pide la criatura y qué recibe?', '¿Quién es responsable de las muertes?'],
+      despues: ['Lee el capítulo V de la novela y compáralo con el manga.', 'Busca un caso actual en el que se discutan los límites de una investigación.', 'Debate: ¿qué debe un creador a lo que crea?'],
+      visual: '¿Qué efecto produce el tamaño de la criatura?',
+    }}
+  },
+  'Grandes esperanzas': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Adaptación de Crystal S. Chan y Nokman Poon para la colección Manga Classics, publicada por Norma. La novela apareció por entregas en 1860-1861. Es un relato de formación: Pip aprende a distinguir posición social y valor moral. Buen punto de partida para leer después capítulos de la novela.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era un aprendiz en la Inglaterra victoriana?', '¿Qué significa ser un caballero?'],
+      durante: ['¿Cuándo empieza Pip a avergonzarse de Joe?', '¿Qué busca la señorita Havisham al educar así a Estella?', '¿Quién cree Pip que es su benefactor?'],
+      despues: ['Compara la primera aparición de la señorita Havisham en la novela y en el manga.', 'Explica el título con dos ejemplos.', 'Debate: ¿puede cambiarse de clase social sin cambiar de valores?'],
+      visual: '¿Cómo muestra el dibujo el tiempo detenido en la casa de la señorita Havisham?',
+    }}
+  },
+  'Kamasutra : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Arie protagoniza la trama que introduce el tratado de Vatsyayana, compuesto en sánscrito hacia los siglos III-V. Las posturas sexuales ocupan solo una parte. El texto refleja la jerarquía social y de género de la India antigua. Contenido sexual: reservado al profesorado o a una lectura académica con mayores de edad. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { universidad: {
+      label: 'Universidad',
+      antes: ['¿Qué objetivos de la vida distingue la tradición hindú?', '¿Cómo llegó el Kamasutra a Europa?'],
+      durante: ['¿Qué aspectos de la vida social trata además del sexo?', '¿Qué se espera de hombres y mujeres?', '¿Qué añade la adaptación al texto antiguo?'],
+      despues: ['Investiga la traducción inglesa de 1883 y sus cambios.', 'Compara el papel de la mujer en el texto con el de otra obra de su época.', 'Debate: ¿cómo leer hoy un clásico que acepta la desigualdad?'],
+      visual: '¿Cómo se combinan la India antigua y la historia actual?',
+    }}
+  },
   'De la guerra : el manga': {
     lomloe: ['CC', 'CCL'],
     nota_docente: 'Clausewitz aparece como personaje y reflexiona sobre la guerra. El tratado nace de la experiencia de las campañas napoleónicas, quedó inacabado y lo publicó su viuda, Marie von Brühl, desde 1832. Explicar la guerra no es justificarla: añadir el derecho internacional humanitario y la experiencia de la población civil. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
@@ -9348,17 +9543,6 @@ const LECTURA_TITULOS = {
       durante: ['¿Qué relación hay entre guerra y política?', '¿Qué dificultades impiden que los planes se cumplan?', '¿Quién sufre las consecuencias?'],
       despues: ['Explica el concepto de fricción con un ejemplo histórico.', 'Lee un artículo de los Convenios de Ginebra y relaciónalo con una escena.', 'Debate: ¿existe la guerra justa?'],
       visual: '¿Cómo se representan el caos y la incertidumbre?',
-    }}
-  },
-  'Kamasutra : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Arie protagoniza la trama que introduce el tratado de Vatsyayana, compuesto en sánscrito hacia los siglos III-V. Las posturas sexuales ocupan solo una parte. El texto refleja la jerarquía social y de género de la India antigua. Contenido sexual: reservado al profesorado o a una lectura académica con mayores de edad. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué objetivos de la vida distingue la tradición hindú?', '¿Cómo llegó el Kamasutra a Europa?'],
-      durante: ['¿Qué aspectos de la vida social trata además del sexo?', '¿Qué se espera de hombres y mujeres?', '¿Qué añade la adaptación al texto antiguo?'],
-      despues: ['Investiga la traducción inglesa de 1883 y sus cambios.', 'Compara el papel de la mujer en el texto con el de otra obra de su época.', 'Debate: ¿cómo leer hoy un clásico que acepta la desigualdad?'],
-      visual: '¿Cómo se combinan la India antigua y la historia actual?',
     }}
   },
   'El libro del tao : el manga': {
@@ -10876,47 +11060,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Hamlet': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Hamlet es posiblemente el texto más estudiado del canon occidental. La versión manga hace accesible la trama compleja para el alumnado de ESO; en Bachillerato funciona como puerta de entrada al texto original. Conectar con el debate sobre la acción vs. la parálisis, que es universalmente reconocible.',
-    niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Has tenido alguna vez que tomar una decisión difícil que has ido aplazando? ¿Por qué lo aplazaste?',
-          'El padre de Hamlet ha sido asesinado por su propio hermano. ¿Qué harías tú en esa situación?',
-        ],
-        durante: [
-          '¿Por qué Hamlet no actúa de inmediato aunque sabe (o cree saber) quién mató a su padre?',
-          '¿Qué papel cumple Ofelia en la historia? ¿Es solo un personaje secundario o algo más?',
-          '¿Qué dice el monólogo "Ser o no ser" sobre el estado mental de Hamlet?',
-        ],
-        despues: [
-          'Al final de la obra, casi todos los personajes importantes están muertos. ¿Era eso inevitable? ¿Qué decisión diferente podría haberlo evitado?',
-          'Conecta con tu vida: ¿hay algo en lo que seas "hamletiano" — que sabes que deberías hacer pero siempre aplazas?',
-        ],
-        visual: 'La escena del teatro dentro del teatro ("la trampa para el rey") es visualmente compleja. ¿Cómo la resuelve el manga? ¿Funciona en dos dimensiones?',
-      },
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          'Hamlet ha sido llamado "el primer personaje moderno de la literatura". ¿Qué crees que significa eso?',
-          '¿Conoces el concepto de "análisis paralítico"? ¿Cómo se aplica a Hamlet?',
-        ],
-        durante: [
-          'El monólogo "Ser o no ser" plantea una pregunta filosófica. ¿Es una meditación sobre el suicidio, sobre la acción, o sobre algo más amplio?',
-          'Hamlet trata a Ofelia con crueldad evidente. ¿Cómo interpretas eso: ¿es parte de su locura fingida, o hay algo más?',
-          'Identifica tres momentos donde Hamlet podría haber actuado y no lo hizo. ¿Qué le detiene en cada caso?',
-        ],
-        despues: [
-          'Conecta con Filosofía: Hamlet encarna la duda cartesiana llevada a lo existencial. ¿En qué sentido es un personaje "moderno"?',
-          'Compara el manga con la lectura del texto original: ¿qué se pierde con la imagen? ¿Qué gana en claridad narrativa?',
-          'Redacta: ¿puede considerarse Hamlet un "héroe trágico" en el sentido clásico de Aristóteles? ¿Cuál es su hamartía?',
-        ],
-        visual: 'El diseño visual de Hamlet frente al espectro de su padre: ¿cómo representa el manga la presencia de lo sobrenatural? ¿Con qué recursos visuales distingue el mundo de los vivos del de los muertos?',
-      },
-    },
-  },
 
   'Monster': {
     lomloe: ['CCL', 'CPSAA', 'CC'],
@@ -11007,30 +11150,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Frankenstein': {
-    lomloe: ['CCL', 'STEM', 'CC', 'CCEC'],
-    nota_docente: 'Frankenstein de Mary Shelley (1818) es el texto fundacional de la ciencia ficción y una advertencia sobre la responsabilidad científica que es más urgente en la era de la IA y la edición genética. La adaptación de Ito traslada el horror gótico al lenguaje visual japonés. Usar en Literatura Universal, Biología y Filosofía.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          'Mary Shelley tenía 18 años cuando escribió Frankenstein (1818). ¿Qué debates científicos existían entonces? (galvanismo, electricidad y vida)',
-          '¿Qué es el "complejo de Frankenstein"? ¿Lo reconoces en debates actuales sobre IA?',
-        ],
-        durante: [
-          'Frankenstein se llama a sí mismo el "moderno Prometeo". Explica el paralelo mitológico.',
-          'El doctor Frankenstein huye de su responsabilidad. ¿Qué principio ético viola según el código deontológico científico moderno?',
-          'La criatura es más articulada e inteligente que muchos humanos de la novela. ¿Qué dice eso sobre la relación entre inteligencia y humanidad?',
-        ],
-        despues: [
-          'Conecta con bioética: ¿debería haber límites a lo que la ciencia puede crear? ¿Quién los establece?',
-          'Compara Frankenstein con Pluto (Urasawa): ¿qué tienen en común los dilemas éticos sobre la creación de vida artificial?',
-          'Redacta: ¿es el científico responsable de los usos que otros dan a sus descubrimientos?',
-        ],
-        visual: 'La escena de la creación del monstruo: ¿cómo la representa visualmente Ito? ¿Qué recursos usa para mostrar el momento en que algo inerte cobra vida?',
-      },
-    },
-  },
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
@@ -11748,30 +11867,6 @@ const LECTURA_TITULOS = {
 
 
 
-  'Anna Karenina: el manga': {
-    lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'La adaptación manga de Anna Karenina es una puerta de entrada al texto de Tolstói para alumnado de bachillerato. Usar primero el manga para la comprensión de la trama y los personajes; luego fragmentos del original (especialmente los monólogos de Anna y las meditaciones de Levin). Conectar con la historia de Rusia y con el debate sobre el adulterio como transgresión social.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué consecuencias tenía el adulterio para una mujer en la Rusia del siglo XIX? ¿Y para un hombre?',
-          '¿Conoces el debate sobre el "doble estándar" moral: la misma acción juzgada de forma diferente según el género?',
-        ],
-        durante: [
-          '¿Cuándo exactamente pierde Anna el apoyo social? ¿Qué transgresión final hace que la sociedad la abandone?',
-          '¿Cómo contrasta el arco de Levin (el otro protagonista) con el de Anna? ¿Qué visión de la felicidad tiene cada uno?',
-          '¿Tolstói juzga moralmente a Anna? ¿Cómo lo sabes?',
-        ],
-        despues: [
-          'Conecta con Filosofía: ¿qué diferencia hay entre juicio moral social y juicio moral individual? ¿Puede Anna ser moralmente correcta y socialmente condenada?',
-          'Busca el epígrafe bíblico de la novela: "Mía es la venganza; yo pagaré." ¿De quién es esa venganza? ¿De Dios, de la sociedad, o de Anna contra sí misma?',
-          'Redacta: ¿por qué sigue siendo relevante Anna Karenina 150 años después?',
-        ],
-        visual: 'El tren es la imagen recurrente de la novela (Anna conoce a Vronsky en un andén, muere bajo un tren). ¿Cómo usa el manga esa imagen? ¿Qué simbolismo visual construye con ella?',
-      },
-    },
-  },
 
   'Kokoro': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
@@ -11829,55 +11924,7 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Crimen y castigo': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'La versión manga de Crimen y castigo es el acceso más directo para el alumnado de ESO-Bachillerato al texto de Dostoievski. Usar primero el manga para la comprensión de la trama; luego fragmentos del monólogo interior de Raskólnikov. El dilema central (la teoría del hombre extraordinario) conecta directamente con Filosofía.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el nihilismo? ¿Hay corrientes nihilistas en el pensamiento del siglo XIX?',
-          'Raskólnikov cree ser un "hombre extraordinario" que puede transgredir la ley moral. ¿Qué teorías filosóficas conectan con esa idea?',
-        ],
-        durante: [
-          '¿Cuándo exactamente empieza el sufrimiento psicológico de Raskólnikov? ¿Antes o después del crimen?',
-          'Sonia representa algo completamente opuesto a Raskólnikov. ¿Qué representa exactamente? ¿Por qué Dostoievski los pone juntos?',
-          '¿Porfiry Petrovich sabe que Raskólnikov es culpable antes de que haya pruebas? ¿Cómo lo sabe?',
-        ],
-        despues: [
-          'Dostoievski anticipa el existencialismo y el nihilismo que se desarrollarán después. ¿Qué elementos existencialistas reconoces en la novela?',
-          'Conecta con Nietzsche (que Dostoievski no leyó pero con quien dialoga): ¿qué responde Dostoievski a la idea del superhombre con la figura de Raskólnikov?',
-          'Redacta: ¿qué diferencia hay entre "cometer un crimen porque crees que está bien" y "cometer un crimen porque no tienes otra opción"? ¿Importa esa diferencia moralmente?',
-        ],
-        visual: 'El agobio urbano de San Petersburgo es un personaje más en la novela. ¿Cómo representa el manga ese ambiente claustrofóbico? ¿Qué recursos visuales usa para que la ciudad "pese"?',
-      },
-    },
-  },
 
-  'Fausto': {
-    lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'El Fausto de Goethe en manga hace accesible uno de los textos más complejos del canon occidental. Usar para conectar con Historia de la Literatura (romanticismo alemán), Filosofía (el problema del mal y la tentación) y para introducir el arquetipo del "pacto con el diablo" en la cultura occidental.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Conoces el arquetipo del "pacto con el diablo" en la cultura popular? ¿Qué versiones conoces?',
-          'Fausto es un sabio que ha llegado al límite del conocimiento humano y está desesperado. ¿Qué tipo de conocimiento busca que la ciencia no puede darle?',
-        ],
-        durante: [
-          '¿Qué apuesta hace Fausto con Mefistófeles exactamente? ¿En qué se diferencia de un simple pacto por el alma?',
-          'Mefistófeles dice ser "parte de esa fuerza que siempre quiere el mal y siempre produce el bien". ¿Qué filosofía del mal implica eso?',
-          '¿Qué representan Margarita y Helena para el arco de Fausto?',
-        ],
-        despues: [
-          'Conecta con Historia de la Literatura: ¿qué es el romanticismo alemán? ¿Qué papel tiene el ansia de conocimiento infinito (Sehnsucht) en esa corriente?',
-          'El "faustiano" se ha convertido en un término cultural. Busca tres ejemplos de "pacto faustiano" en la política o la economía contemporáneas.',
-          'Redacta: ¿puede alguien desear algo tan intensamente que destruya todo lo demás? ¿Es eso una debilidad o una forma de grandeza?',
-        ],
-        visual: 'Goethe pensó Fausto en términos dramáticos (para el teatro), no visuales. ¿Qué retos plantea adaptar ese texto al manga? ¿Cómo resuelve el mangaka la escena del Walpurgis?',
-      },
-    },
-  },
 
 
   'La pequeña forastera': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
@@ -12131,7 +12178,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo usa Asano la luz y la sombra de los edificios?',
     }}
   },
-  'Las penas del joven Werther : el manga': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Usar con sensibilidad por el tema del suicidio. Activar protocolos de bienestar si hay alumnado vulnerable. El "efecto Werther" es obligatorio trabajarlo antes de la lectura.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el "efecto Werther"? ¿Por qué el libro original causó suicidios en Europa?','¿Qué es el Romanticismo como movimiento cultural?'],durante:['¿Qué hace Werther diferente al héroe neoclásico anterior?','¿Cómo se relaciona el entorno natural con el estado emocional de Werther?','¿La obra presenta su suicidio como heroico o como tragedia?'],despues:['Lee el protocolo de prevención de suicidios en medios (Guía de buenas prácticas de AFESBE).','¿Qué le diría hoy un psicólogo a Werther?'],visual:'¿Cómo representa el manga la naturaleza romántica como espejo del estado interior?'}}},
   'Saint Seiya : los caballeros del Zodíaco': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Jóvenes guerreros con armaduras inspiradas en las constelaciones protegen a la reencarnación de Atenea. Usa la mitología griega con mucha libertad y muestra combates con sangre. Útil para Cultura Clásica y para trabajar valores.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la mitología griega? ¿Qué dioses reconoces?','¿Cuáles de las constelaciones de los caballeros conoces?'],durante:['¿Qué dioses y figuras mitológicas aparecen? ¿Son fieles a la mitología original?','¿Qué valores trabaja la obra sistemáticamente?','¿Por qué la amistad es la fuente del poder más alto?'],despues:['Investiga las constelaciones de los caballeros (Pegaso, Andrómeda, Dragón). ¿Qué mitos griegos les corresponden?','¿Por qué conectó Saint Seiya con audiencias tan diferentes globalmente?'],visual:'¿Cómo diseña las armaduras combinando estética griega y japonesa?'}}},
   'Tokyo revengers': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Viaje temporal y violencia juvenil. La edición digital en inglés se recomienda a partir de 17 años. Útil para CPSAA y para trabajar el bullying y los ciclos de violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Si pudieras volver al pasado para cambiar algo, qué cambiarías?','¿Qué sabes sobre las pandillas juveniles en Japón?'],durante:['¿Qué aprende Takemichi cada vez que viaja al pasado?','¿Qué dice la obra sobre las causas de la violencia en las pandillas?','¿Hay personajes que te generen empatía aunque hagan cosas malas?'],despues:['Conecta con Psicología: ¿qué factores llevan a los jóvenes a unirse a pandillas?','¿Puede alguien "elegir" no ser violento cuando creció en un entorno violento?'],visual:'¿Cómo representa el manga la tensión y el miedo sin necesariamente mostrar la violencia explícita?'}}},
   'Amor es cuando cesa la lluvia': {
@@ -12229,11 +12275,8 @@ const LECTURA_TITULOS = {
   'Ilíada y Odisea : el manga': {lomloe:['CCL','CC','CCEC'],nota_docente:'Versión muy condensada de las dos epopeyas, del estudio Variety Art Works. Según reseñas de lectores, omite episodios de la Odisea como los de Circe y las sirenas: cotejar qué falta es una buena actividad. Útil para Cultura Clásica y Literatura Universal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué diferencia hay entre la Ilíada y la Odisea?','¿Qué personajes conoces de la guerra de Troya?'],durante:['¿Cómo trata el manga la violencia de la Ilíada?','¿Qué aventuras de la Odisea aparecen y cuáles faltan?','¿Cómo representa a los dioses interviniendo en los asuntos humanos?'],despues:['¿Existió realmente Troya? ¿Qué dice la arqueología?','Conecta con Historia: ¿qué período histórico reflejan los poemas homéricos?'],visual:'¿Cómo diseña el manga la estética griega antigua (vestuario, arquitectura, armas)?'}}},
   'Don Quijote de la Mancha : el manga': {lomloe:['CCL','CCEC'],nota_docente:'Adaptación muy condensada del estudio japonés Variety Art Works. La investigación ha analizado cómo acerca la novela a las convenciones del manga (Monzó, Dialnet). Usar el manga primero, luego fragmentos del original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Don Quijote? ¿Por qué es tan famoso?','¿Qué es una novela de caballerías? ¿Por qué Cervantes las parodia?'],durante:['¿En qué situaciones Don Quijote confunde la realidad con la ficción?','¿Sancho Panza es solo un personaje cómico?','¿Hay momentos en que Don Quijote tiene razón y los demás están equivocados?'],despues:['Lee el primer capítulo del texto original. ¿Qué pierde el manga del lenguaje de Cervantes?','¿Por qué el Quijote es "la primera novela moderna"?'],visual:'¿Cómo representa el manga la diferencia entre lo que ve Don Quijote y la realidad?'}}},
   'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre justicia retributiva vs. restaurativa.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
-  'Grandes esperanzas': {lomloe:['CCL','CC'],nota_docente:'Dickens y el snobismo de clase. La movilidad social como ilusión que corrompe. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el snobismo? ¿Conoces algún caso real o ficticio?','¿Es posible la movilidad social sin cambiar de valores?'],durante:['¿Cuándo empieza Pip a avergonzarse de Joe? ¿Qué lo provoca?','¿Miss Havisham y Estella son víctimas o agentes del daño que causan?','¿Cuál es la "gran expectativa" de Pip y qué resulta ser realmente?'],despues:['Conecta con Historia: ¿cómo era la movilidad social en la Inglaterra victoriana?','¿Qué crítica hace Dickens al "gentleman ideal"?'],visual:'¿Cómo representa el manga el contraste entre la pobreza rural de Pip y la riqueza urbana de Londres?'}}},
   'Las aventuras de Tom Sawyer': {lomloe:['CCL','CC'],nota_docente:'Twain y la América pre-Civil War desde la perspectiva infantil. Puerta de entrada a Huckleberry Finn.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabe Tom sobre la esclavitud que le rodea? ¿Cómo reacciona ante ella?','¿Cuándo se situaría históricamente la novela?'],durante:['¿Qué aventuras de Tom tienen consecuencias reales?','¿Huck Finn es más libre que Tom? ¿Por qué?','¿Hay adultos en la obra que sirvan de modelo positivo?'],despues:['¿En qué se diferencia Tom Sawyer de Huckleberry Finn?','Conecta con la América del s.XIX: ¿qué era la vida en el Mississippi?'],visual:'¿Cómo representa el manga el río Mississippi como espacio narrativo?'}}},
   'Romeo y Julieta.': {lomloe:['CCL','CCEC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Julien Choy. Usar antes del texto original. Trata el suicidio de los protagonistas: requiere mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Romeo y Julieta? ¿Es solo una historia de amor?','¿Por qué los Montesco y los Capuleto se odian?'],durante:['¿Qué impide a los protagonistas pedir ayuda a sus familias?','¿La tragedia era evitable? ¿Qué hubiera cambiado el final?','¿Hay personajes que intentan detener el conflicto?'],despues:['Lee el balcón (Acto II, Escena 2) en el texto original. ¿Qué pierde el manga del verso shakespeariano?','¿Por qué esta historia sigue siendo universal 400 años después?'],visual:'¿Cómo adapta el manga el formato teatral original?'}}},
-  'Moby Dick: el manga': {lomloe:['CCL','CCEC'],nota_docente:'La obsesión como motor trágico. Útil para Literatura Universal y para trabajar el símbolo literario.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es un símbolo literario? ¿Qué puede representar una ballena blanca?','¿Conoces el argumento de Moby Dick?'],durante:['¿Qué representa la ballena blanca para Ahab?','¿Starbuck intenta detener a Ahab? ¿Por qué fracasa?','¿Ishmael sobrevive: ¿qué función narrativa tiene esa supervivencia?'],despues:['¿Por qué Moby Dick fue un fracaso comercial en 1851 y hoy es la gran novela americana?','Conecta con el símbolo: ¿qué tiene en común la ballena blanca con el Fausto de Goethe?'],visual:'¿Cómo representa el manga la escala de la ballena frente al barco y los hombres?'}}},
-  'Macbeth': {lomloe:['CCL','CCEC','CC'],nota_docente:'El proceso de corrupción moral en Shakespeare. Útil para Literatura Universal y para trabajar la elección moral.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la hamartía (error trágico) en Aristóteles?','¿Cómo distingues a un personaje "malo" de uno "corrompido"?'],durante:['¿Hay un momento exacto en que Macbeth podría haber elegido no actuar?','¿Lady Macbeth es el motor real del crimen?','¿La espiral de violencia era inevitable?'],despues:['¿Cumple Macbeth el modelo trágico de Aristóteles?','Compara con Death Note: dos personajes que justifican sus crímenes con un fin superior.'],visual:'¿Cómo representa el manga la paranoia creciente de Macbeth?'}}},
   'Helena y el Señor Lobo Malo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Helena, una niña huérfana que lee y dibuja cuentos, conoce a su autor preferido, que firma como señor Lobo Malo y aparece con cabeza de lobo. No es una versión de Caperucita. Trata el duelo, la orfandad y el valor de las historias. Requiere mediación: muerte del padre, posible suicidio y hermano en coma.',niveles:{secundaria:{label:'Secundaria',antes:['¿Para qué sirven las historias en los momentos difíciles?','¿Qué esperas de una persona a la que admiras y no conoces?'],durante:['¿Por qué lee y dibuja cuentos Helena?','¿Cómo cambia la relación entre Helena y el autor?','¿Quién oculta información a Helena y por qué?'],despues:['¿Cuándo ayuda una historia y cuándo sirve para no ver la realidad? Argumenta.','Escribe el comienzo del cuento que dibujaría Helena.'],visual:'¿Qué expresa la cabeza de lobo que no expresaría un rostro humano?'}}},
 
   // ── Genero batch ──────────────────────────────────────────────
@@ -12285,48 +12328,15 @@ const LECTURA_TITULOS = {
 
 
 
-  'Los hermanos Karamázov : el manga': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Los hermanos Karamázov es la novela más importante de Dostoievski. El manga hace accesible la trama extraordinariamente compleja. El capítulo "El Gran Inquisidor" es fundamental para Filosofía. Usar fragmentos selectivos.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puede alguien creer en Dios y a la vez rechazar el sufrimiento del mundo que Dios ha creado? ¿Es eso una contradicción?', '¿La libertad es siempre un bien? ¿Hay situaciones en que preferirías que alguien decidiera por ti?'],
-      durante: ['¿Qué posición filosófica tiene Iván ante la existencia de Dios y el sufrimiento de los inocentes?', '¿Qué argumento usa el Gran Inquisidor para justificar privar a los humanos de la libertad que Cristo les dio?', '¿Por qué Aliosha besa al Gran Inquisidor en lugar de debatir con él? ¿Qué significa ese gesto?'],
-      despues: ['Conecta con el siglo XX: ¿cómo anticipa el argumento del Gran Inquisidor los regímenes totalitarios (nazismo, estalinismo) que intercambiaron libertad por seguridad?', 'Compara el argumento del Gran Inquisidor con el de Un mundo feliz de Huxley: ¿qué tienen en común?', 'Redacta: ¿preferirías un mundo sin libertad pero sin sufrimiento, o un mundo con libertad y con dolor?'],
-      visual: '¿Cómo represent el manga el diálogo entre Cristo y el Gran Inquisidor? ¿Qué dice el silencio de Cristo en la representación visual?',
-    }}
-  },
 
 
 
 
 
-  'En busca del tiempo perdido: el manga': {
-    lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Proust en manga es la entrada más accesible a un texto que muchos consideran ilegible. Usar el manga para la trama y los conceptos; luego leer el famoso pasaje de la madeleine en texto original. Conectar con la psicología de la memoria.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Tienes algún olor o sabor que te transporte automáticamente a un recuerdo? ¿Qué recuerdo? ¿Por qué crees que ocurre eso?', '¿Puede el arte recuperar el tiempo pasado? ¿Qué quiere decir eso?'],
-      durante: ['¿Cuál es la diferencia entre la memoria voluntaria y la involuntaria en Proust?', '¿Por qué la madeleine mojada en té es tan poderosa en la obra? ¿Es solo una galleta?', '¿Cómo usa Proust la memoria para explorar la identidad? ¿Somos lo que recordamos?'],
-      despues: ['Conecta con Neurociencia: los estudios sobre memoria episódica y el papel del sistema límbico en los recuerdos emocionales explican la base biológica de lo que Proust describía. ¿Cambia eso la experiencia?', 'Compara la memoria proustiana con la bergsoniana (Henri Bergson, filósofo contemporáneo de Proust): ¿qué tienen en común?', 'Escribe tu propio "momento Proust": describe una sensación que te lleve a un recuerdo con máximo detalle.'],
-      visual: '¿Cómo visualiza el manga el flujo de tiempo y memoria en Proust? ¿Qué recursos usa para mostrar que el presente y el pasado se funden?',
-    }}
-  },
 
 
 
 
-  'Fausto : el manga': {
-    lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'Goethe trabajó en Fausto durante 60 años. Es la obra más importante de la literatura alemana. Usar el manga para la comprensión de la trama; fragmentos del texto para el análisis estilístico. El personaje de Mefistófeles es clave pedagógicamente.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puede alguien desear algo tan intensamente que destruya todo lo demás? ¿Eso es grandeza o locura?', 'Mefistófeles dice ser "parte del mal que siempre quiere el bien". ¿Tiene sentido filosófico esa paradoja?'],
-      durante: ['¿Cuál es la apuesta exacta entre Fausto y Mefistófeles? ¿En qué se diferencia de un simple pacto por el alma?', '¿Cómo representa Goethe el amor de Fausto por Margarita? ¿Es amor genuino o es egoísmo?', '¿Qué es el Walpurgis? ¿Por qué está en la obra?'],
-      despues: ['Conecta con el romanticismo: ¿qué valores del movimiento romántico encarna Fausto (búsqueda del infinito, insatisfacción, el yo como centro)?', 'Compara Fausto con Don Quijote: dos personajes que buscan algo inalcanzable y se destruyen en el intento. ¿Qué los diferencia?', 'Reflexión: ¿hay algo por lo que vendería tu "alma" (tu integridad, tus principios)? ¿Qué precio tiene ese límite?'],
-      visual: 'El Walpurgis (la noche de brujas en que Fausto y Mefistófeles visitan el aquelarre) es la escena más visual del poema. ¿Cómo la adapta el manga? ¿Funciona el caos del Walpurgis en formato cómic?',
-    }}
-  },
 
 
   // ── Fichas emocional + visual + historia + ciencia + genero (40) ──
@@ -12457,17 +12467,6 @@ const LECTURA_TITULOS = {
   },
 
 
-  'Las Montañas de la Locura': {
-    lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'La adaptación de Gou Tanabe es la más respetada de Lovecraft al manga. Usar en Bachillerato para el análisis del horror cósmico y para la comparación entre prosa y narrativa visual.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has leído algo de Lovecraft? ¿Qué sabes del horror cósmico como subgénero?', '¿Qué te produciría más miedo: un monstruo que quiere matarte o la comprensión de que el universo es completamente indiferente a tu existencia?'],
-      durante: ['¿Cuál es el descubrimiento que destroza la visión del mundo de los personajes?', '¿Hay diferencia entre el miedo que sienten los personajes y el que siente el lector/lector?', '¿Qué dice la obra sobre el límite del conocimiento humano?'],
-      despues: ['Lee las "Cartas de Plinio el Joven" sobre la erupción del Vesubio: compara la escritura del testigo histórico con el horror lovecraftiano. ¿Qué tienen en común?', 'Conecta con Filosofía: ¿qué dice el horror cósmico de Lovecraft sobre el lugar del ser humano en el universo?', 'Analiza: ¿cómo adapta Tanabe la prosa descriptiva de Lovecraft al lenguaje visual del manga?'],
-      visual: 'Las montañas de la locura que dan título a la obra son imposibles geométricamente. ¿Cómo las dibuja Tanabe? ¿Qué recursos usa para mostrar algo que viola las leyes físicas?',
-    }}
-  },
 
 
 
@@ -12665,17 +12664,6 @@ const LECTURA_TITULOS = {
 
   // ── Cierre solo-quiz (12) ────────────────────────────────────────
 
-  'Crimen y castigo : el manga': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Alias de la versión manga de Crimen y castigo. Mismo tratamiento que la entrada principal. Usar el manga como entrada al texto de Dostoievski.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es el nihilismo ruso de los años 1860? ¿Qué grupos políticos representaba?', '¿Puede alguien convencerse de que está por encima de la moral porque tiene un objetivo superior?'],
-      durante: ['¿Cuándo empieza el sufrimiento psicológico de Raskólnikov: antes o después del crimen?', '¿Qué función narrativa cumple Sonia respecto a la teoría del superhombre de Raskólnikov?', '¿Porfiry Petrovich juega psicológicamente con Raskólnikov? ¿Cómo?'],
-      despues: ['Compara la teoría del "hombre extraordinario" de Raskólnikov con el superhombre de Nietzsche. ¿Son lo mismo?', 'Conecta con Historia: ¿qué fue el movimiento nihilista ruso? ¿Qué acciones políticas realizó?', 'Redacta: ¿qué responde Dostoievski a la pregunta de si el fin justifica los medios?'],
-      visual: 'El agobio del cuartucho de Raskólnikov es un personaje más en la novela. ¿Cómo lo representa el manga visualmente?',
-    }}
-  },
 
 
   'Usagi Yojimbo: saga': {
@@ -13713,6 +13701,222 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'El morador de las tinieblas': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué lugar obsesiona a Robert Blake?',
+        opciones:['Una iglesia abandonada', 'Una isla sin nombre', 'Un hospital de guerra', 'Una biblioteca nueva'],
+        respuesta:0,
+        explicacion:'La ve desde su ventana y acaba entrando. Allí descubre el rastro de un culto llamado la Sabiduría de las Estrellas.' },
+      { tipo:'curriculo', p:'¿Cómo aumenta la tensión en el relato?',
+        opciones:['Retrasando la aparición de la amenaza', 'Mostrando al monstruo en la portada', 'Explicando el final desde la primera página', 'Evitando cualquier referencia al lugar'],
+        respuesta:0,
+        explicacion:'El lector recibe indicios antes que imágenes. La espera y lo que no se ve producen más inquietud que el propio monstruo.' }
+    ]}
+  },
+  'El horror de Dunwich nº 01/03': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde está Dunwich?',
+        opciones:['En Nueva Inglaterra', 'En el sur de Francia', 'En la costa de Japón', 'En el norte de África'],
+        respuesta:0,
+        explicacion:'Es una aldea inventada de Massachusetts. Lovecraft mezcla lugares reales y ficticios para dar verosimilitud.' },
+      { tipo:'curriculo', p:'¿Qué hay que tener en cuenta al analizar este tomo?',
+        opciones:['Que continúa en otros dos tomos', 'Que es un resumen de toda la obra', 'Que lo dibujó el propio Lovecraft', 'Que narra un suceso documentado'],
+        respuesta:0,
+        explicacion:'El tomo plantea el misterio, pero no lo resuelve. Las conclusiones sobre el final serían precipitadas.' }
+    ]}
+  },
+  'El color que cayó del cielo': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué desencadena los cambios en la granja?',
+        opciones:['La caída de un meteorito', 'La apertura de una mina', 'La llegada de un circo', 'La crecida de un río'],
+        respuesta:0,
+        explicacion:'Algo desconocido pasa del meteorito al suelo y al agua. La familia Gardner queda aislada y sin ayuda eficaz.' },
+      { tipo:'curriculo', p:'¿Trataba el relato original de la energía nuclear?',
+        opciones:['No: se publicó en 1927, antes de las centrales', 'Sí: lo encargó una compañía eléctrica del país', 'Sí: narra el accidente de una central europea', 'No: trata de una guerra entre dos familias'],
+        respuesta:0,
+        explicacion:'Hoy puede recordar a la radiactividad, pero es una lectura posterior. Distinguir ambas cosas evita el anacronismo.' }
+    ]}
+  },
+  'La sombra sobre Innsmouth': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué llega el protagonista a Innsmouth?',
+        opciones:['Porque pasa por allí durante un viaje', 'Porque ha heredado una casa junto al mar', 'Porque lo envía la policía a detenerlos', 'Porque busca trabajo en una fábrica'],
+        respuesta:0,
+        explicacion:'Es un estudiante que recorre Nueva Inglaterra con poco dinero. Los rumores despiertan su curiosidad.' },
+      { tipo:'curriculo', p:'¿Qué prejuicio de su época refleja el relato?',
+        opciones:['El miedo a la mezcla entre pueblos', 'El rechazo a la vida en el campo', 'El desprecio por los estudiantes', 'La desconfianza hacia los médicos'],
+        respuesta:0,
+        explicacion:'El texto presenta como horror el origen mestizo de una población. Reconocerlo ayuda a leerlo de forma crítica.' }
+    ]}
+  },
+  'El Sabueso y otros relatos': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde se desarrolla El templo?',
+        opciones:['En un submarino alemán', 'En una iglesia abandonada', 'En una granja americana', 'En un castillo escocés'],
+        respuesta:0,
+        explicacion:'La nave queda a la deriva y la tripulación pierde la razón. El encierro sustituye al castillo del terror clásico.' },
+      { tipo:'curriculo', p:'¿Qué comparten los tres relatos?',
+        opciones:['Una curiosidad que lleva al desastre', 'Un mismo detective que los investiga', 'Un final feliz y tranquilizador', 'Una historia de amor imposible'],
+        respuesta:0,
+        explicacion:'En los tres, alguien entra donde no debía. El conocimiento no salva a los personajes: los destruye.' }
+    ]}
+  },
+  'Las Montañas de la Locura': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde se desarrolla la expedición?',
+        opciones:['En la Antártida', 'En el Himalaya', 'En Groenlandia', 'En los Andes'],
+        respuesta:0,
+        explicacion:'El viaje de investigación geológica termina en el hallazgo de una ciudad anterior a la especie humana.' },
+      { tipo:'curriculo', p:'¿De dónde nace el horror en esta historia?',
+        opciones:['De la pequeñez ante el universo', 'De la rivalidad entre dos países', 'De una maldición familiar heredada', 'De un asesino oculto en el barco'],
+        respuesta:0,
+        explicacion:'Es el rasgo del horror cósmico: no hay un mal dirigido contra nosotros, sino un universo antiguo e indiferente.' }
+    ]}
+  },
+  'Hamlet': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cómo intenta comprobar Hamlet la culpa de Claudio?',
+        opciones:['Con una representación teatral', 'Con una confesión de su madre', 'Con una carta de Horacio', 'Con un duelo ante la corte'],
+        respuesta:0,
+        explicacion:'Hace representar una escena parecida al crimen y observa la reacción de su tío. Busca una prueba, no solo la palabra de un fantasma.' },
+      { tipo:'curriculo', p:'¿Qué puede hacer el manga con un monólogo?',
+        opciones:['Mostrar lo que imagina el personaje', 'Evitar que se conozca su pensamiento', 'Obligar a leerlo siempre en voz alta', 'Convertirlo en una canción popular'],
+        respuesta:0,
+        explicacion:'En el escenario vemos a un actor que habla. La viñeta añade imágenes mentales, ritmo y silencio, y con ello interpreta el texto.' }
+    ]}
+  },
+  'Macbeth': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A quién asesina Macbeth para ser rey?',
+        opciones:['Al rey Duncan', 'A su hermano', 'A las tres brujas', 'A Lady Macbeth'],
+        respuesta:0,
+        explicacion:'Duncan es su rey y su huésped, lo que agrava la traición. Después mata para conservar lo que ha conseguido.' },
+      { tipo:'curriculo', p:'¿Ordenan las brujas el asesinato?',
+        opciones:['No: solo anuncian que Macbeth será rey', 'Sí: le entregan el puñal y un plan', 'Sí: lo amenazan con matar a su esposa', 'No: le aconsejan que huya de Escocia'],
+        respuesta:0,
+        explicacion:'La profecía despierta una ambición que ya existía. Por eso la obra permite discutir el destino y la responsabilidad.' }
+    ]}
+  },
+  'Fausto : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cuándo ganaría Mefistófeles la apuesta?',
+        opciones:['Si Fausto quisiera detener un instante', 'Si Fausto olvidara el nombre de Dios', 'Si Fausto perdiera toda su fortuna', 'Si Fausto regresara a su ciudad'],
+        respuesta:0,
+        explicacion:'Fausto cree que nada podrá satisfacerlo del todo. Si pidiera a un instante que se detuviera, habría perdido.' },
+      { tipo:'curriculo', p:'¿Quién sufre más las consecuencias del pacto?',
+        opciones:['Margarita, que pierde a su familia y la vida', 'El emperador, que pierde todas sus tierras', 'El criado Wagner, que olvida cuanto sabía', 'El propio Mefistófeles, que se hace humano'],
+        respuesta:0,
+        explicacion:'Fausto la seduce con ayuda del diablo y la abandona. Leer la obra desde Margarita cambia la imagen del «héroe».' }
+    ]}
+  },
+  'Crimen y castigo : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué imprevisto complica el crimen?',
+        opciones:['La llegada de Lizaveta', 'La marcha de Sonia', 'La muerte de Porfiri', 'El aviso de un vecino'],
+        respuesta:0,
+        explicacion:'Raskólnikov había planeado matar solo a la prestamista. Al matar también a Lizaveta, su teoría se derrumba.' },
+      { tipo:'curriculo', p:'¿Responde Dostoievski a Nietzsche en esta novela?',
+        opciones:['No: la escribió antes de que Nietzsche publicara', 'Sí: lo cita con su nombre en el epílogo final', 'Sí: eran amigos y se escribían cartas a menudo', 'No: ninguno de los dos trató cuestiones morales'],
+        respuesta:0,
+        explicacion:'La novela es de 1866 y el primer libro de Nietzsche, de 1872. Más tarde, Nietzsche leyó y admiró a Dostoievski.' }
+    ]}
+  },
+  'Anna Karenina: el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué relación tienen Stiva y Anna?',
+        opciones:['Son hermanos', 'Son primos lejanos', 'Están casados', 'Son vecinos'],
+        respuesta:0,
+        explicacion:'Stiva es infiel y conserva su posición. A Anna, por un motivo parecido, se le cierran las puertas: la comparación es deliberada.' },
+      { tipo:'curriculo', p:'¿Qué doble moral muestra la obra?',
+        opciones:['La sociedad castiga a Anna más que a los hombres', 'La ley prohíbe trabajar a todos los nobles rusos', 'La Iglesia obliga a Levin a dejar sus tierras', 'La corte premia a quienes viven en el campo'],
+        respuesta:0,
+        explicacion:'Vronski puede seguir en sociedad; Anna queda aislada y pierde a su hijo. El peso de las normas no se reparte por igual.' }
+    ]}
+  },
+  'En busca del tiempo perdido: el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué provoca el célebre recuerdo del narrador?',
+        opciones:['El sabor de una magdalena mojada', 'El sonido de un tren que se aleja', 'La lectura de una carta antigua', 'El retrato de una reina francesa'],
+        respuesta:0,
+        explicacion:'El sabor le devuelve de golpe su infancia en Combray. Es el ejemplo más conocido de memoria involuntaria.' },
+      { tipo:'curriculo', p:'¿Qué distingue la memoria involuntaria de la voluntaria?',
+        opciones:['Que aparece sin buscarla', 'Que solo la tienen los niños', 'Que recuerda únicamente fechas', 'Que nunca causa emoción'],
+        respuesta:0,
+        explicacion:'La voluntaria reúne datos cuando queremos. La involuntaria surge por una sensación y trae el pasado con más viveza.' }
+    ]}
+  },
+  'Los hermanos Karamázov : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién vive en el monasterio?',
+        opciones:['Aliosha, el hermano menor', 'Iván, el hermano mediano', 'Mitia, el hermano mayor', 'Fiódor, el padre de todos'],
+        respuesta:0,
+        explicacion:'Aliosha representa la fe activa; Iván, la duda intelectual, y Mitia, la pasión. Ninguno se reduce a esa etiqueta.' },
+      { tipo:'curriculo', p:'¿Qué plantea el relato del Gran Inquisidor?',
+        opciones:['Si las personas prefieren seguridad a libertad', 'Si los reyes deben obedecer siempre al ejército', 'Si la ciencia terminará con las enfermedades', 'Si los hijos heredan las deudas de los padres'],
+        respuesta:0,
+        explicacion:'Iván imagina que un inquisidor detiene a Cristo y le reprocha haber dado la libertad a los seres humanos. Es un capítulo de la novela que se lee a menudo por separado.' }
+    ]}
+  },
+  'Las penas del joven Werther : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué es imposible el amor de Werther?',
+        opciones:['Porque Carlota está comprometida', 'Porque Carlota vive en otro país', 'Porque sus familias están en guerra', 'Porque Werther ha hecho votos'],
+        respuesta:0,
+        explicacion:'Carlota se casa con Alberto. Werther confunde su pasión con todo su mundo y se aísla de quienes podrían ayudarlo.' },
+      { tipo:'curriculo', p:'¿Qué se sabe de la «oleada» de suicidios tras la novela?',
+        opciones:['Que solo hay casos aislados documentados', 'Que está demostrada con cifras de la época', 'Que la inventó el propio Goethe en vida', 'Que afectó únicamente a los actores'],
+        respuesta:0,
+        explicacion:'La expresión «efecto Werther» la propuso David Phillips en 1974 al estudiar noticias de prensa. Un estudio de 2023 no halló pruebas sistemáticas de una epidemia en el siglo XVIII.' }
+    ]}
+  },
+  'Moby Dick: el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué persigue Ahab a Moby Dick?',
+        opciones:['Porque le arrancó una pierna', 'Porque guarda un tesoro', 'Porque hundió su casa', 'Porque se lo ordena el rey'],
+        respuesta:0,
+        explicacion:'El viaje debía ser comercial, pero el capitán lo convierte en una venganza personal que arrastra a todo el Pequod.' },
+      { tipo:'curriculo', p:'¿Qué significado tiene la ballena blanca?',
+        opciones:['Admite varias lecturas', 'Representa solo la riqueza', 'Representa solo la guerra', 'No tiene ningún sentido'],
+        respuesta:0,
+        explicacion:'Se ha visto en ella la naturaleza, el mal o lo que no puede conocerse. La novela evita dar una única respuesta.' }
+    ]}
+  },
+  'Frankenstein': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hace Víctor cuando su criatura cobra vida?',
+        opciones:['La abandona, horrorizado', 'La presenta al rey', 'La educa como a un hijo', 'La vende a un circo'],
+        respuesta:0,
+        explicacion:'Ese abandono está en el origen de la tragedia. La obra pregunta por la responsabilidad de quien crea, no solo por el experimento.' },
+      { tipo:'curriculo', p:'¿Por qué se subtitula la novela «El moderno Prometeo»?',
+        opciones:['Porque Víctor invade un poder reservado a los dioses', 'Porque la criatura nace del fuego de un volcán', 'Porque la historia transcurre en la Grecia antigua', 'Porque Prometeo es el nombre de la criatura'],
+        respuesta:0,
+        explicacion:'En el mito, Prometeo entrega el fuego a los humanos y es castigado; en otra versión, los modela con barro. Mary Shelley une ambas ideas.' }
+    ]}
+  },
+  'Grandes esperanzas': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué quiere Pip convertirse en caballero?',
+        opciones:['Para ser digno de Estella', 'Para vengar a su hermana', 'Para arruinar a Joe', 'Para viajar a Australia'],
+        respuesta:0,
+        explicacion:'Conoce a Estella en casa de la señorita Havisham y empieza a despreciar su propia vida. Un benefactor anónimo le permite educarse en Londres.' },
+      { tipo:'curriculo', p:'¿Qué idea pone en duda la novela?',
+        opciones:['Que el dinero haga mejor a una persona', 'Que los niños deban aprender un oficio', 'Que las ciudades necesiten escuelas', 'Que las cartas lleguen a su destino'],
+        respuesta:0,
+        explicacion:'Joe, el herrero, muestra más dignidad que muchos caballeros. Dickens separa la clase social del valor moral.' }
+    ]}
+  },
+  'Kamasutra : el manga': {
+    niveles: { universidad: [
+      { tipo:'comprension', p:'¿Qué tipo de texto es el Kamasutra de Vatsyayana?',
+        opciones:['Un tratado sobre el placer y la vida en sociedad', 'Un poema épico sobre una guerra entre dioses', 'Un código de leyes redactado por un emperador', 'Un manual de medicina para tratar enfermedades'],
+        respuesta:0,
+        explicacion:'Solo una parte se ocupa de la unión sexual. El resto trata del cortejo, el matrimonio y la vida del ciudadano acomodado.' },
+      { tipo:'curriculo', p:'¿Qué es kama en la tradición hindú?',
+        opciones:['El deseo y el placer, un fin de la vida', 'El castigo que reciben los malos gobernantes', 'El río en el que se bañan los peregrinos', 'El nombre de una casta de comerciantes'],
+        respuesta:0,
+        explicacion:'Se considera junto con el deber (dharma), la prosperidad (artha) y la liberación (moksha).' }
+    ]}
+  },
   'De la guerra : el manga': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué relación establece Clausewitz entre guerra y política?',
@@ -13723,18 +13927,6 @@ const QUIZ_BANCO = {
         opciones:['Su viuda, Marie von Brühl', 'Su rival, Napoleón Bonaparte', 'Su maestro, Immanuel Kant', 'Su editora, Mary Shelley'],
         respuesta:0,
         explicacion:'Clausewitz murió en 1831 sin terminar la revisión. Esa circunstancia explica algunas contradicciones del texto.' }
-    ]}
-  },
-  'Kamasutra : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué tipo de texto es el Kamasutra de Vatsyayana?',
-        opciones:['Un tratado sobre el placer y la vida en sociedad', 'Un poema épico sobre una guerra entre dioses', 'Un código de leyes redactado por un emperador', 'Un manual de medicina para tratar enfermedades'],
-        respuesta:0,
-        explicacion:'Solo una parte se ocupa de la unión sexual. El resto trata del cortejo, el matrimonio y la vida del ciudadano acomodado.' },
-      { tipo:'curriculo', p:'¿Qué es kama en la tradición hindú?',
-        opciones:['El deseo y el placer, un fin de la vida', 'El castigo que reciben los malos gobernantes', 'El río en el que se bañan los peregrinos', 'El nombre de una casta de comerciantes'],
-        respuesta:0,
-        explicacion:'Se considera junto con el deber (dharma), la prosperidad (artha) y la liberación (moksha).' }
     ]}
   },
   'El libro del tao : el manga': {
@@ -15114,39 +15306,7 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Hamlet': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Por qué Hamlet duda tanto en actuar contra su tío Claudio?',
-          opciones:['Porque no tiene pruebas suficientes y duda de la autenticidad del fantasma','Porque tiene miedo de que le maten','Porque ama a su tío más que a su padre','Porque Ofelia le pide que no actúe'],
-          respuesta:0,
-          explicacion:'Hamlet necesita certeza moral, no solo el testimonio del fantasma de su padre. Esa duda lo paraliza. La obra explora la distancia entre el conocimiento y la acción, entre saber y poder actuar.' },
-        { tipo:'curriculo',
-          p:'"Ser o no ser, esa es la cuestión." ¿Qué pregunta filosófica plantea ese monólogo?',
-          opciones:['¿Debo vengar a mi padre?','¿Vale la pena vivir cuando el sufrimiento es tan grande?','¿Quién es mi verdadero padre?','¿Puedo confiar en Horacio?'],
-          respuesta:1,
-          explicacion:'El monólogo es una meditación sobre si merece la pena seguir viviendo frente al sufrimiento, o si el miedo a lo desconocido después de la muerte nos obliga a soportar la vida. Es una de las preguntas filosóficas más citadas de la literatura occidental.' }
-      ]
-    }
-  },
 
-  'Frankenstein': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'En la adaptación de Ito, ¿qué hace el doctor Víctor Frankenstein que sea moralmente problemático?',
-          opciones:['Roba cadáveres del cementerio','Crea vida a partir de la materia muerta sin considerar la responsabilidad que eso implica','Vende su creación al gobierno para fines militares','Destruye a su criatura nada más crearla'],
-          respuesta:1,
-          explicacion:'Frankenstein crea vida pero es incapaz de asumir la responsabilidad de su creación. La criatura no es monstruosa por naturaleza, sino por el abandono. El verdadero dilema moral es la irresponsabilidad del creador.' },
-        { tipo:'curriculo',
-          p:'Frankenstein se llama a sí mismo el "moderno Prometeo". ¿Qué mito clásico conecta con la historia?',
-          opciones:['Ícaro: volar demasiado alto y caer','Prometeo: robar el fuego (poder de crear vida) a los dioses y sufrir las consecuencias','Narciso: enamorarse de la propia creación','Edipo: descubrir la verdad sobre los propios orígenes'],
-          respuesta:1,
-          explicacion:'Prometeo robó el fuego sagrado (poder divino de crear) para dárselo a los humanos y fue castigado eternamente. Frankenstein roba el secreto de la vida y su castigo es la destrucción de todo lo que ama. Mary Shelley era consciente del paralelo.' }
-      ]
-    }
-  },
 
   'Orgullo y Prejuicio': {
     niveles: { bachillerato: [
@@ -15191,22 +15351,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Fausto': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué pacto hace Fausto con Mefistófeles en el drama de Goethe?',
-          opciones:['Fausto entrega su alma a cambio de riqueza infinita','Fausto entrega su alma si Mefistófeles le da un momento de satisfacción tan plena que desee que dure eternamente','Fausto entrega su alma por el amor de Margarita','Fausto entrega su alma por conocer el futuro'],
-          respuesta:1,
-          explicacion:'El pacto es singular: Fausto apuesta su alma a que Mefistófeles nunca podrá darle un momento tan perfecto que quiera detenerlo. Si pronuncia "¡Detente, eres tan bello!", pierde. La obra es una apuesta sobre si la satisfacción humana es posible.' },
-        { tipo:'curriculo',
-          p:'El "faustiano" designa en filosofía un cierto tipo de pacto. ¿Cuál?',
-          opciones:['El que sacrifica la libertad a cambio de seguridad','El que intercambia valores éticos por poder, conocimiento o placer','El que se hace entre dos personas con igual poder','El que se firma ante testigos legales'],
-          respuesta:1,
-          explicacion:'Un "pacto faustiano" es aquel en que alguien sacrifica su integridad moral o su alma a cambio de algo que desea profundamente. El término se usa hoy en política, economía y bioética.' }
-      ]
-    }
-  },
 
   'Emma': {
     niveles: { bachillerato: [
@@ -15234,22 +15378,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Crimen y castigo': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es la teoría que justifica el crimen de Raskólnikov antes de cometerlo?',
-          opciones:['Que los pobres tienen derecho a robar a los ricos','Que los hombres extraordinarios están por encima de la ley moral ordinaria','Que la vieja usurara merecía morir por sus crímenes','Que el Estado es el verdadero culpable de la pobreza'],
-          respuesta:1,
-          explicacion:'Raskólnikov se considera un "hombre extraordinario" (como Napoleón) que puede transgredir la ley moral para lograr fines superiores. Esa teoría es el objeto de análisis de toda la novela: Dostoievski la destruye a través del sufrimiento psicológico de Raskólnikov.' },
-        { tipo:'curriculo',
-          p:'¿Con qué corriente filosófica del siglo XIX dialoga directamente la teoría de Raskólnikov?',
-          opciones:['El utilitarismo de Bentham','El nihilismo y el pensamiento de Nietzsche sobre la superación de la moral convencional','El positivismo de Comte','El socialismo utópico de Owen'],
-          respuesta:1,
-          explicacion:'La idea del "hombre extraordinario" conecta con el debate sobre el nihilismo ruso y con Nietzsche, aunque Dostoievski escribió Crimen y castigo antes de que Nietzsche publicara sus obras. La novela anticipa y refuta el superhombre nietzscheano.' }
-      ]
-    }
-  },
 
 
   'La época de Botchan': {
@@ -15681,22 +15809,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Anna Karenina: el manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el dilema central de Anna Karenina según Tolstói?',
-          opciones:['Elegir entre dos hombres que la aman','La imposibilidad de vivir auténticamente en una sociedad que castiga a la mujer que rompe las normas sociales establecidas','La ambición política de su marido Karenin','La decadencia de la aristocracia rusa ante el ascenso de la burguesía'],
-          respuesta:1,
-          explicacion:'Anna elige el amor romántico sobre el matrimonio convencional, y la sociedad rusa del XIX la destruye por eso. Tolstói no la juzga moralmente (aunque el narrador a veces parece hacerlo) sino que muestra el sistema que hace imposible su vida una vez que ha roto las reglas.' },
-        { tipo:'curriculo',
-          p:'La célebre primera frase de la novela es: "Todas las familias felices se parecen; cada familia infeliz lo es a su manera." ¿Qué dice eso sobre la estructura de la obra?',
-          opciones:['Que la obra es optimista sobre las familias felices','Que la novela explora específicamente las formas particulares de fracaso de cada relación, en lugar de un único modelo de felicidad','Que Tolstói creía que la felicidad era imposible','Que la frase es solo un recurso retórico sin implicaciones sobre la estructura'],
-          respuesta:1,
-          explicacion:'La frase anuncia el método de Tolstói: la obra explora la particularidad del fracaso de cada relación (Anna-Vronsky, Stiva-Dolly, Levin-Kitty) en lugar de presentar un único modelo. El interés narrativo está siempre en la infelicidad específica, no en la felicidad genérica.' }
-      ]
-    }
-  },
 
   'Yona : Princesa del Amanecer': {
     niveles: {
@@ -16238,18 +16350,6 @@ const QUIZ_BANCO = {
 
 
 
-  'Las penas del joven Werther : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué es el "efecto Werther" y por qué el manga debe usarse con precaución?',
-        opciones:['El efecto que la lectura de Goethe tiene sobre la creatividad literaria','La imitación de suicidios representados en medios de comunicación: el libro original causó una oleada de suicidios en Europa en 1774, lo que lleva a que hoy se apliquen protocolos específicos al hablar del suicidio en medios','La influencia del Romanticismo alemán en la literatura europea posterior','El impacto comercial de las traducciones de Goethe en el mercado europeo'],
-        respuesta:1,
-        explicacion:'La publicación de Las penas del joven Werther (1774) causó una oleada de suicidios en Europa entre jóvenes que se identificaban con el protagonista y reproducían incluso su vestimenta. El "efecto Werther" es hoy un concepto de salud pública: la representación del suicidio en los medios puede desencadenar imitaciones.' },
-      { tipo:'curriculo', p:'¿Qué tiene de innovador el Werther de Goethe en la historia de la literatura occidental?',
-        opciones:['Fue la primera novela epistolar de la historia','Introdujo el Romanticismo: la primacía de la emoción sobre la razón, la naturaleza como espejo del estado interior, y la subjetividad radical del protagonista que mira el mundo desde sus propios sentimientos con intensidad sin precedentes','Fue la primera novela con final trágico de la literatura occidental','Introdujo el realismo literario al describir la burguesía alemana del siglo XVIII'],
-        respuesta:1,
-        explicacion:'Werther es el texto fundacional del Romanticismo europeo: la naturaleza que refleja el estado emocional, la intensidad de los sentimientos como valor supremo por encima de la razón, la incapacidad de encajar en la sociedad como tragedia. Influyó en toda la literatura romántica posterior.' }
-    ]}
-  },
 
   'Saint Seiya : los caballeros del Zodíaco': {
     niveles: { secundaria: [
@@ -16476,18 +16576,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Grandes esperanzas': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el "gran objetivo" (great expectation) de Pip en la novela de Dickens?',
-        opciones:['Convertirse en el mejor artesano de su región','Ascender socialmente de herrero rural a caballero londinense gracias a un benefactor misterioso, lo que le lleva a avergonzarse de sus orígenes y a valorar las apariencias sobre las personas','Salvar a su ciudad de la inundación','Convertirse en novelista famoso'],
-        respuesta:1,
-        explicacion:'Pip, huérfano criado por su hermana y su cuñado herrero, recibe una herencia misteriosa que le permite convertirse en "caballero" en Londres. Dickens usa ese ascenso para criticar el snobismo de clase: Pip se avergüenza de Joe (el herrero, la persona más honesta de la novela) para impresionar a Estella (quien le desprecia).' },
-      { tipo:'curriculo', p:'¿Qué crítica social hace Dickens en Grandes esperanzas sobre la movilidad social en la Inglaterra victoriana?',
-        opciones:['Que la movilidad social es un ideal positivo sin contrapartidas','Que la movilidad social, tal como funciona en la Inglaterra victoriana, requiere renunciar a los propios orígenes y adoptar los valores hipócritas de la clase superior; el dinero compra la apariencia pero no el carácter','Que es imposible ascender socialmente en la Inglaterra victoriana','Que la aristocracia inglesa merecía su posición por su mérito'],
-        respuesta:1,
-        explicacion:'Grandes Esperanzas (1861) critica la movilidad social como ilusión que corrompe: el benefactor misterioso de Pip resulta ser un convicto, no un aristócrata; el dinero que Pip recibía venía del mundo criminal que él desdeñaba. Dickens desmonta la idea de que el ascenso social equivale a la virtud.' }
-    ]}
-  },
 
   'Las aventuras de Tom Sawyer': {
     niveles: { secundaria: [
@@ -16502,31 +16590,7 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Moby Dick: el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué obsesión da a Moby Dick su dimensión trágica?',
-        opciones:['La obsesión de Ishmael por documentar la vida ballenera','La obsesión del capitán Ahab por la ballena blanca que le arrancó la pierna: una obsesión que destruye a su tripulación y que Melville convierte en metáfora de la búsqueda humana de aquello que no se puede ni debe conquistar','La obsesión científica del biólogo Starbuck por clasificar las especies de ballenas','La obsesión económica de los propietarios del barco por el aceite de ballena'],
-        respuesta:1,
-        explicacion:'Ahab no persigue a Moby Dick por dinero ni por deporte sino por fuerza demoníaca: la ballena blanca es su némesis, la encarnación de todo lo que le ha arrebatado. Melville convierte esa obsesión en una reflexión sobre el deseo de control sobre lo incontrolable, la naturaleza, el destino, el propio mal.' },
-      { tipo:'curriculo', p:'¿Por qué Moby Dick, fracaso comercial en su época (1851), es hoy considerada la gran novela americana?',
-        opciones:['Porque los críticos modernos valoran más el fracaso que el éxito','Porque su complejidad simbólica y filosófica, invisible para los lectores del s. XIX que esperaban una novela de aventuras, fue redescubierta en el s. XX: la ballena blanca como símbolo de lo absoluto, el barco como metáfora de América, Ahab como el héroe trágico americano','Porque es la única novela americana que usa ballenas','Porque fue el primer best-seller americano'],
-        respuesta:1,
-        explicacion:'Moby Dick vendió apenas 3.000 ejemplares en vida de Melville. Su redescubrimiento en los años 1920-30 (Lawrence, Mumford) reveló su riqueza simbólica: la ballena blanca es la Naturaleza, Dios, el Mal, lo Absoluto — todo lo que Ahab no puede controlar y que le destruye por querer hacerlo.' }
-    ]}
-  },
 
-  'Macbeth': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la estructura del colapso moral de Macbeth?',
-        opciones:['Macbeth es malvado desde el principio de la obra','Macbeth empieza como un guerrero virtuoso y leal, pero la profecía de las brujas activa su ambición latente; el primer crimen (matar al rey) le obliga a cometer más para ocultar el anterior, en una espiral de violencia que solo termina con su destrucción','Las brujas causan directamente las acciones de Macbeth','Lady Macbeth obliga a Macbeth a actuar contra su voluntad'],
-        respuesta:1,
-        explicacion:'Macbeth es una tragedia sobre la responsabilidad moral: las brujas profetizan pero no ordenan; Lady Macbeth anima pero no obliga. Macbeth elige. Ese primer crimen voluntario lo atrapa en una lógica de violencia que ya no puede detener. Es una de las exploraciones más rigurosas del proceso de corrupción moral.' },
-      { tipo:'curriculo', p:'¿Qué diferencia hay entre el concepto de "tragedia" en Aristóteles y el Macbeth de Shakespeare?',
-        opciones:['No hay diferencia: Shakespeare sigue el modelo aristotélico exactamente','Aristóteles definió la tragedia por la hamartía (error trágico involuntario) y la catarsis (purificación emocional del espectador); en Macbeth el error no es involuntario sino una elección consciente, lo que complejiza el modelo aristotélico','Macbeth no es una tragedia según ninguna definición','Shakespeare ignoraba la teoría aristotélica de la tragedia'],
-        respuesta:1,
-        explicacion:'Aristóteles (Poética) definió la hamartía como el error trágico del héroe, normalmente sin mala intención. El Macbeth de Shakespeare problematiza eso: Macbeth sabe que lo que hace está mal antes de hacerlo. Esa elección consciente le convierte en un personaje más moderno que trágico en el sentido clásico.' }
-    ]}
-  },
 
   'Helena y el Señor Lobo Malo': {
     niveles: { secundaria: [
@@ -16631,72 +16695,16 @@ const QUIZ_BANCO = {
 
 
 
-  'Los hermanos Karamázov : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el conflicto filosófico central de Los hermanos Karamázov de Dostoievski?',
-        opciones:['La lucha por la herencia familiar de Fiódor Karamázov','El enfrentamiento entre la fe religiosa (Aliosha), el racionalismo escéptico (Iván) y las pasiones irracionales (Dmitri)','El debate sobre si la pena de muerte es justa para los asesinos','La crítica al sistema legal ruso del siglo XIX'],
-        respuesta:1,
-        explicacion:'Los tres hermanos representan tres posiciones ante la vida: Aliosha = fe cristiana activa; Iván = razón que llega al nihilismo; Dmitri = pasiones sin freno. El parricidio y el juicio los obliga a confrontar sus posiciones. El "Gran Inquisidor" (cap. de Iván) es uno de los textos filosófico-religiosos más importantes de la literatura mundial.' },
-      { tipo:'curriculo',
-        p:'El capítulo "El Gran Inquisidor" plantea un debate central. ¿Cuál?',
-        opciones:['¿Es Jesús el verdadero hijo de Dios?','¿Prefieren los seres humanos la libertad o la seguridad? El Inquisidor arguye que los humanos no pueden soportar la libertad y la cambian por pan y orden','¿Debe la Iglesia tener poder político?','¿Existe el diablo como entidad real?'],
-        respuesta:1,
-        explicacion:'El Gran Inquisidor reprende a Cristo por haber dado libertad a los hombres: los humanos son demasiado débiles para soportarla y la cambiarán por seguridad (pan, milagro, autoridad). Este debate anticipa el totalitarismo del s.XX y conecta con Huxley y Orwell.' }
-    ]}
-  },
 
 
 
 
 
-  'En busca del tiempo perdido: el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es la "memoria involuntaria" en el sentido de Proust?',
-        opciones:['El olvido de cosas que quisiéramos recordar','El recuerdo que surge de forma inesperada, activado por una sensación (el sabor de una magdalena), que recupera el pasado de forma más completa que el recuerdo voluntario','La memoria traumática que el inconsciente reprime','Los recuerdos de infancia que no podemos verificar si son reales o inventados'],
-        respuesta:1,
-        explicacion:'La madeleine mojada en té desencadena el recuerdo involuntario que activa toda la búsqueda del tiempo perdido. Para Proust, solo este tipo de recuerdo recupera el pasado en su plenitud sensorial y emocional. El recuerdo voluntario solo recupera datos, no experiencias.' },
-      { tipo:'curriculo',
-        p:'¿Cuántos volúmenes tiene En busca del tiempo perdido y por qué es relevante en la historia de la novela?',
-        opciones:['3 volúmenes; por ser la novela más larga en francés','7 volúmenes y aprox. 3.000 páginas; revolucionó la novela con el flujo de conciencia, la introspección profunda y el tiempo como tema central, influyendo en toda la narrativa del s.XX','2 volúmenes; por ser la primera novela autobiográfica','5 volúmenes; por ser la primera novela escrita completamente sin diálogos'],
-        respuesta:1,
-        explicacion:'En busca del tiempo perdido es una de las novelas más largas de la literatura mundial. Su influencia es comparable a la de Joyce y Kafka: el "stream of consciousness", la introspección radical y la idea de que el arte puede recuperar el tiempo perdido cambiaron la narrativa del siglo XX.' }
-    ]}
-  },
 
 
 
 
-  'Crimen y castigo : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el momento preciso en que el plan de Raskólnikov empieza a desmoronarse?',
-        opciones:['Cuando la policía encuentra su rastro en la escena del crimen','Inmediatamente después del crimen, cuando mata también a Lizaveta (testigo imprevisto) y siente que ha perdido el control','Cuando confiesa a Sonia por primera vez','Cuando Porfiry le dice que sabe que es culpable'],
-        respuesta:1,
-        explicacion:'Raskólnikov planeó matar solo a la vieja usurera. La muerte imprevista de Lizaveta (que llega inesperadamente) desbarata toda su lógica del "hombre extraordinario": la realidad es más caótica y brutal que su teoría. Ese momento marca el inicio de su colapso psicológico.' },
-      { tipo:'curriculo',
-        p:'¿Cuál es la función narrativa de Sonia en Crimen y castigo?',
-        opciones:['Es la detective que investiga el crimen sin que Raskólnikov lo sepa','Es el contrapunto moral de Raskólnikov: su fe y su sufrimiento aceptado voluntariamente contrastan con el orgullo y el sufrimiento impuesto de él','Es la víctima que Raskólnikov quería realmente matar','Es la voz del autor que critica directamente a Raskólnikov'],
-        respuesta:1,
-        explicacion:'Sonia es prostituta que se sacrifica voluntariamente por su familia. Su fe (lee el Evangelio a Raskólnikov) y su capacidad de aceptar el sufrimiento sin amargura son exactamente lo opuesto de la teoría del superhombre. Dostoievski la usa como respuesta cristiana al nihilismo de Raskólnikov.' }
-    ]}
-  },
 
-  'Fausto : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la apuesta específica del pacto entre Fausto y Mefistófeles?',
-        opciones:['Mefistófeles da a Fausto juventud eterna a cambio de su alma','Si Mefistófeles consigue que Fausto diga "detente, eres tan bello" — un momento de satisfacción total — gana el alma de Fausto','Fausto entrega su alma para conocer los secretos del universo','Mefistófeles promete a Fausto el poder político a cambio del alma'],
-        respuesta:1,
-        explicacion:'El pacto es una apuesta filosófica: ¿puede el ser humano alcanzar la satisfacción total? Si Fausto en algún momento desea que un instante se detenga, habrá perdido — porque la esencia de lo humano es el anhelo perpetuo, nunca la satisfacción. Goethe usa esto para explorar la insaciabilidad del deseo humano.' },
-      { tipo:'curriculo',
-        p:'¿Por qué Fausto salva su alma al final del poema pese al pacto?',
-        opciones:['Porque pagó una multa económica al diablo','Porque en el momento de su muerte había actuado en beneficio de la humanidad (la colonia que construyó), y ese esfuerzo activo le salva; nunca dijo "detente" por satisfacción egoísta','Porque el diablo perdió los documentos del contrato','Porque Goethe cambió de opinión a mitad de la escritura del poema'],
-        respuesta:1,
-        explicacion:'Fausto muere mientras trabaja para desaguar tierra para que vivian miles de personas. En ese momento activo y altruista exclama "detente" — pero no por satisfacción egoísta sino por la visión de la utilidad futura. Los ángeles salvan su alma argumentando que su esfuerzo constante (streben) es lo que le hace merecedor.' }
-    ]}
-  },
 
 
 
@@ -16864,20 +16872,6 @@ const QUIZ_BANCO = {
   // ── Visual: 8 títulos ───────────────────────────────────────────
 
 
-  'Las Montañas de la Locura': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el descubrimiento central que los personajes hacen en La antártida en la obra de Lovecraft?',
-        opciones:['Nuevas especies de vida marina nunca catalogadas','Los restos de una civilización de seres prehumanos (los Antiguos) de millones de años de antigüedad que podrían ser los verdaderos creadores de la vida en la Tierra','Un depósito de petróleo enorme bajo el hielo','Una base secreta de una potencia extranjera'],
-        respuesta:1,
-        explicacion:'Los Antiguos (Seres Elípticos) son una raza alienígena que llegó a la Tierra hace cientos de millones de años y creó la vida, incluyendo a los humanos, como experimento. Ese descubrimiento provoca el terror central de Lovecraft: los humanos no somos especiales ni el centro del universo.' },
-      { tipo:'curriculo',
-        p:'¿Cómo adapta Gou Tanabe la prosa densa de Lovecraft al lenguaje visual del manga?',
-        opciones:['Simplificando la trama y eliminando los elementos filosóficos','Usando el blanco y negro de forma expresionista, con arquitecturas imposibles y atmósferas de opresión creciente que traducen visualmente la prosa de Lovecraft sin traicionarla','Añadiendo personajes nuevos y tramas de acción que no están en el original','Convirtiendo el relato en una historia de ciencia ficción de aventuras sin horror'],
-        respuesta:1,
-        explicacion:'Tanabe es el adaptador de Lovecraft al manga más respetado. Su clave: no ilustrar sino traducir. La opresión atmosférica de Lovecraft se convierte en arquitectura imposible, en el trazo que acumula sombra hasta lo insoportable, en personajes que se hacen pequeños en páginas que los aplastan.' }
-    ]}
-  },
 
 
 
