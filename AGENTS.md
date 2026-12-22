@@ -20,6 +20,8 @@ Este repositorio contiene una aplicación educativa PWA titulada "El manga como 
 - No insertar HTML generado por IA sin sanitización.
 - No romper la instalación PWA.
 - No modificar el diseño visual global salvo que la tarea lo indique.
+- Regla de edad: una obra con aviso 16+ o 18+ no se propone para Infantil, Primaria ni Secundaria, tampoco en su guía o cuestionario. `tools/validate-catalog.mjs` lo comprueba en las fichas.
+- Los cuestionarios se dirigen al alumnado: preguntan por la obra, no por el currículo ni por cómo enseñarla.
 
 ## Comandos esperados
 
