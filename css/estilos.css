@@ -6472,11 +6472,16 @@ body.modo-proyeccion .emocion-bar { display: none; }
 .sa-rub thead th { background: rgba(42,58,122,.1); }
 .sa-rub tbody th { width: 16%; }
 .sa-rub td { width: 21%; }
+.sa-apoyos tbody th { width: 24%; }
+.sa-apoyos td { width: 52%; }
+.sa-apoyos td:last-child { width: 24%; }
+.sa-block h5 { font-size: 1rem; margin: 1rem 0 .3rem; }
 @media screen and (max-width: 760px) {
   .sa-rub, .sa-rub tbody, .sa-rub tr, .sa-rub tbody th, .sa-rub td { display: block; width: auto; }
   .sa-rub thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sa-rub tr { margin-bottom: .8rem; }
   .sa-rub tbody th { background: rgba(42,58,122,.1); }
+  .sa-apoyos tbody th, .sa-apoyos td, .sa-apoyos td:last-child { width: auto; }
   .sa-rub td { border-top: 0; }
   .sa-rub td::before { content: attr(data-nivel); display: block; font-weight: 700; }
 }
