@@ -1,7 +1,12 @@
 {
-  "version": "5.81.0",
+  "version": "5.82.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.82.0",
+      "fecha": "2026-12-22",
+      "cambio": "La situacion de aprendizaje de Primaria remite a los criterios de evaluacion del Decreto 211/2022 de Canarias."
+    },
     {
       "version": "5.81.0",
       "fecha": "2026-12-22",

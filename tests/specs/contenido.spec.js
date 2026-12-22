@@ -61,6 +61,23 @@ test('cada situación de aprendizaje incluye rúbrica y apoyos', async ({ page }
   }
 });
 
+test('Infantil y Primaria remiten a criterios canarios que existen', async ({ page }) => {
+  await page.goto(RECURSO);
+  const texto = id => page.locator(`#sa-${id} .sa-two-col li strong`).evaluateAll(
+    els => els.map(e => e.textContent).filter(x => /\d\.\d/.test(x)).join(' | '));
+  const nums = s => s.match(/\d+\.\d/g) || [];
+  // Decreto 196/2022, Comunicación y Representación de la Realidad, 2.º ciclo
+  const inf = { 1: 4, 2: 3, 3: 8, 4: 5, 5: 8 };
+  const i = nums(await texto('sa1'));
+  expect(i.length).toBeGreaterThanOrEqual(8);
+  for (const n of i) { const [c, k] = n.split('.').map(Number); expect(k, n).toBeLessThanOrEqual(inf[c] ?? 0); }
+  // Decreto 211/2022, tercer ciclo
+  const p = await texto('sa2');
+  const lengua = ['1.1', '2.1', '3.1', '3.2', '4.1', '4.2', '5.1', '6.1', '7.1', '7.2', '8.1', '8.2', '9.1', '9.2', '10.1'];
+  expect(nums(p).length).toBeGreaterThanOrEqual(7);
+  for (const n of nums(p)) expect(lengua, n).toContain(n);
+});
+
 test('el generador de rúbricas usa la escala de cada etapa y no inserta HTML', async ({ page }) => {
   await page.goto(RECURSO);
   const r = await page.evaluate(() => [...document.getElementById('rubricaNivel').options].map(o => {
