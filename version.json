@@ -1,7 +1,12 @@
 {
-  "version": "5.72.0",
+  "version": "5.73.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.73.0",
+      "fecha": "2026-12-22",
+      "cambio": "Regla de edad confirmada y comprobada de forma automatica: ninguna obra con aviso 16+ o 18+ en Infantil, Primaria o Secundaria. Mas de treinta preguntas dirigidas al profesorado pasan a tratar la obra. 3 x 3 eyes cambia a Filosofia y etica. Contraste de otras veintiuna fichas de Bachillerato; Manga : ritos y adivinaciones no era un estudio academico, sino un juego de cartas."
+    },
     {
       "version": "5.72.0",
       "fecha": "2026-12-22",

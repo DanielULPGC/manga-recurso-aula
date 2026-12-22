@@ -134,6 +134,14 @@ catalog.forEach((item, index) => {
   if (item.sensitive === true && !String(item.sens_label || '').trim()) {
     warnings.push(`${label}: sensitive=true sin sens_label`);
   }
+  // Regla de edad (decisión 10): un aviso 16+ o 18+ excluye las etapas anteriores a Bachillerato.
+  if (/\b(16|18)\+/.test(String(item.sens_label || ''))) {
+    const etapas = [...levelTokens, ...(Array.isArray(item.niveles) ? item.niveles.map(normalize) : [])];
+    const previas = [...new Set(etapas.filter(e => ['infantil', 'primaria', 'secundaria', 'eso'].includes(e)))];
+    if (previas.length) {
+      errors.push(`${label}: aviso "${item.sens_label}" incompatible con ${previas.join(', ')}`);
+    }
+  }
   if (item.sens_label && item.sensitive !== true) {
     warnings.push(`${label}: sens_label informado sin sensitive=true`);
   }

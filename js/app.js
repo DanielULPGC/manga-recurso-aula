@@ -3806,9 +3806,9 @@ function generateQuestions(tip, uso, title) {
       '¿Cómo utilizarías este libro como fuente histórica sobre la cultura pop y la edición en España?'
     ],
     'Manga : ritos y adivinaciones': [
-      '¿Qué relación inesperada establece este estudio entre el manga y la espiritualidad japonesa?',
-      '¿Cómo puede un estudio académico sobre cultura popular ser útil en clase de Ciencias Sociales o Religión?',
-      '¿Qué aspectos del folklore japonés presentes en el manga son comparables a tradiciones populares españolas o canarias?'
+      '¿Qué diferencia hay entre este estuche de cartas y un estudio sobre religiosidad popular?',
+      '¿Qué imagen de Oriente transmite y con qué fin?',
+      '¿Cómo distinguirías una tradición documentada de un tópico comercial?'
     ],
     'Pokémon y feminismo : la gran revolución transmedia': [
       '¿Qué argumentos usa el autor para vincular Pokémon con el feminismo? ¿Estás de acuerdo?',
@@ -3870,14 +3870,14 @@ function generateQuestions(tip, uso, title) {
       '¿Qué visión de la ciencia y del futuro ofrecen estas historias, escritas poco después de la guerra?'
     ],
     'El espejo : antología de historias cortas': [
-      '¿Qué rasgos reconocibles de Takahashi aparecen en géneros distintos dentro de esta antología?',
-      '¿Cómo trabaja una autora su identidad creativa cuando cambia de género (romance, terror, comedia) en la misma obra?',
-      '¿Qué cuenta el título "El espejo" sobre la función que Takahashi otorga a sus historias?'
+      '¿Qué rasgos de Takahashi reconoces en géneros distintos dentro de esta antología?',
+      '¿Cómo cambia el ritmo cuando un relato pasa del terror a la comedia?',
+      '¿Qué otro objeto cotidiano podría dar lugar a una historia inquietante?'
     ],
     'Historias cortas de Satoshi Kon': [
-      '¿Qué elementos de las películas posteriores de Kon (Perfect Blue, Paprika, Tokyo Godfathers) reconoces ya en estas historias tempranas?',
-      '¿Cómo revela la obra temprana de un autor el germen de su estilo maduro?',
-      '¿Qué diferencia hay entre el manga y el anime como medio para las obsesiones narrativas de Kon?'
+      '¿Qué rasgos de sus películas reconoces en estos relatos? ¿Cuáles no aparecen?',
+      '¿Qué se aprende al leer las primeras obras de un autor?',
+      '¿Qué puede hacer el manga que no pueda hacer la animación, y al revés?'
     ],
 
     // ── OBRAS SOBRE ARTE Y LENGUAJE VISUAL ──────────────────────
@@ -3902,9 +3902,9 @@ function generateQuestions(tip, uso, title) {
       '¿Cómo cambia el dibujo cuando la historia entra en Jiletta?'
     ],
     'Los locos del Gekiga': [
-      '¿Qué razones llevaron a Matsumoto y los autores de Gekiga a romper con el manga "amable" de posguerra?',
-      '¿Qué relación hay entre el contexto político de los años 60 en Japón y el nacimiento del manga adulto?',
-      '¿Puede un movimiento artístico underground convertirse en corriente principal sin traicionar sus principios? ¿Qué pasó con el Gekiga?'
+      '¿Qué querían cambiar Matsumoto, Tatsumi y Saito en el manga de los años cincuenta?',
+      '¿Qué papel tuvieron las librerías de alquiler en el nacimiento del gekiga?',
+      '¿Cómo influye en el relato que el autor escriba más de veinte años después?'
     ],
 
     // ── REPRESENTACIÓN LGBTQ+ ────────────────────────────────────
@@ -5804,7 +5804,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Dark Angel':                        [4],     // historia del manga
     'Leviatán':                          [16,3],  // violencia y supervivencia
     'Mundo salvaje':                     [15,13], // naturaleza, ecosistemas
-    'Mundo perdido':                     [15,13], // naturaleza, biodiversidad
+    'Mundo perdido':                     [10,11], // desigualdad, vida urbana
     'El País de Tanabata':               [11,16], // comunidad, violencia
 
     // ── HISTORIA ─────────────────────────────────────────────
@@ -9339,6 +9339,215 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'Historias cortas de Satoshi Kon': {
+    lomloe: ['CCEC', 'CCL'],
+    nota_docente: 'Quince relatos de los años ochenta, anteriores a la carrera de Satoshi Kon como director de cine. Hay ciencia ficción, comedia, deporte, misterio y recreación histórica. Sirven para comparar los comienzos de un autor con su obra madura, sin dar por hecho que todo estaba ya anunciado.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué películas de Satoshi Kon conoces?', '¿Qué esperas encontrar en las primeras obras de un autor?'],
+      durante: ['¿Qué géneros aparecen?', '¿Qué recursos te recuerdan al cine?', '¿Qué relato parece más alejado de sus películas?'],
+      despues: ['Compara un relato con una escena de una película de Kon adecuada a tu edad.', 'Elige los tres relatos que incluirías en una exposición y justifica la elección.', 'Debate: ¿se deben publicar las obras de juventud de un autor que ya ha muerto?'],
+      visual: '¿Cómo cambia el dibujo de unos relatos a otros?',
+    }}
+  },
+  'El espejo : antología de historias cortas': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Tomo único de 2020. Relatos independientes de Rumiko Takahashi, entre el terror, la comedia y la ciencia ficción, y una historia autobiográfica hecha con Mitsuru Adachi. Adecuada para comparar géneros y tonos en una misma autora.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué obras de Rumiko Takahashi conoces?', '¿Qué hace que un relato breve dé miedo?'],
+      durante: ['¿Qué poder o maldición tiene el espejo del primer relato?', '¿A qué género pertenece cada historia? ¿Cómo lo sabes?', '¿Dónde aparece el humor en los relatos de terror?'],
+      despues: ['Escribe una reseña comparada de dos relatos.', 'Transforma una escena de terror en una escena cómica.', 'Debate: ¿es más difícil contar una historia en treinta páginas o en treinta tomos?'],
+      visual: '¿Cambia el dibujo según el género del relato?',
+    }}
+  },
+  'Manga : ritos y adivinaciones': {
+    lomloe: ['CC', 'CCL', 'CD'],
+    nota_docente: 'No es un manga ni un estudio académico: es un estuche de cartas de adivinación con un manual de 96 páginas, publicado por Libsa. La adivinación no tiene respaldo científico. Solo tiene interés como objeto de cultura popular: cómo un producto usa la imagen del manga y una idea vaga de «espiritualidad oriental» para vender.',
+    niveles: { universidad: {
+      label: 'Universidad',
+      antes: ['¿Qué sabes del origen del tarot?', '¿Qué imágenes asocia la publicidad con Oriente?'],
+      durante: ['¿Qué promete el texto del estuche? ¿Aporta alguna prueba?', '¿Qué rasgos del dibujo se identifican como manga?', '¿Qué elementos japoneses son reales y cuáles son un tópico?'],
+      despues: ['Analiza el estuche con el concepto de orientalismo de Edward Said.', 'Explica qué es el efecto Forer y diseña una prueba sencilla para mostrarlo.', 'Debate: ¿debe una biblioteca universitaria conservar obras de este tipo? ¿Con qué criterio?'],
+      visual: '¿Qué convenciones gráficas del manga adoptan las cartas?',
+    }}
+  },
+  'Santuario': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Guion de Sho Fumimura y dibujo de Ryoichi Ikegami (1990-1995). Akira Hojo y Chiaki Asami sobrevivieron de niños a los campos de los Jemeres Rojos en Camboya. De vuelta en Japón, uno asciende en la yakuza y el otro en la política para cambiar el país. Obra para adultos por su violencia y sus escenas sexuales; atender a cómo se representa a las mujeres. Reservada al profesorado o a fragmentos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué ocurrió en Camboya entre 1975 y 1979?', '¿Qué es la corrupción política?'],
+      durante: ['¿Qué quieren cambiar Hojo y Asami?', '¿Qué métodos usa cada uno? ¿Son tan distintos?', '¿Quién paga las consecuencias de su plan?'],
+      despues: ['Resume con una fuente histórica qué fue el régimen de los Jemeres Rojos.', 'Escribe un argumento a favor y otro en contra de su estrategia.', 'Debate: ¿un buen fin justifica métodos ilegales?'],
+      visual: '¿Cómo contribuye el dibujo realista a hacer creíble la historia?',
+    }}
+  },
+  'Gericault': {
+    lomloe: ['CCEC', 'CC', 'CCL'],
+    nota_docente: 'Tomo único. Vida de Théodore Géricault, centrada en la creación de La balsa de la Medusa. En 1816 encalló la fragata Méduse; unas 150 personas quedaron en una balsa y solo se rescató con vida a quince. Hubo asesinatos y canibalismo, y la obra los trata. Combina documentación e invención.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['Observa La balsa de la Medusa. ¿Qué crees que está ocurriendo?', '¿Quién gobernaba en Francia en 1816?'],
+      durante: ['¿Cómo se documenta Géricault antes de pintar?', '¿Qué le cuesta terminar el cuadro?', '¿Qué escenas parecen inventadas?'],
+      despues: ['Analiza la composición del cuadro: diagonales, luz y tamaño de las figuras.', 'Contrasta dos escenas del manga con una biografía o con la web del Louvre.', 'Debate: ¿es lícito convertir una tragedia reciente en una obra de arte?'],
+      visual: '¿Cómo cambia el dibujo cuando se representa la pintura?',
+    }}
+  },
+  'Mujirushi : el signo de los sueños': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Volumen único de 2017-2018, realizado en colaboración con el Museo del Louvre. Kamoda, arruinado, y su hija Kasumi siguen a un cuervo y un signo hasta el Instituto de Investigación de Francia, cuyo director les propone un plan: llevarse La encajera, de Vermeer. Comedia de enredo adecuada para hablar de originales, copias y museos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['Busca La encajera, de Vermeer. ¿Qué te llama la atención?', '¿Qué diferencia hay entre una copia y una falsificación?'],
+      durante: ['¿Por qué acepta Kamoda el plan?', '¿Qué piensa Kasumi de las decisiones de su padre?', '¿Es de fiar el director? ¿Qué pistas da la obra?'],
+      despues: ['Investiga cómo se comprueba que un cuadro es auténtico.', 'Diseña un signo sin palabras para un lugar de tu centro y explica su sentido.', 'Debate: ¿disfrutarías igual de una copia perfecta?'],
+      visual: '¿Cómo dibuja Urasawa las salas del Louvre?',
+    }}
+  },
+  'Nieve roja': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Relatos sobre el Japón rural del siglo XX, con ecos de la región natal de Susumu Katsumata. Junto al trabajo duro aparecen seres del folclore. Obtuvo en 2006 el gran premio de la Asociación de Dibujantes de Japón. Incluye sexualidad y violencia contra las mujeres: lectura previa y mediación.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo imaginas la vida en una aldea sin máquinas ni carreteras?', '¿Qué es un kappa?'],
+      durante: ['¿De qué vive la gente en cada relato?', '¿Qué lugar ocupan las mujeres y qué violencia sufren?', '¿Qué función tienen los seres fantásticos?'],
+      despues: ['Compara un relato con un testimonio sobre la vida rural en Canarias.', 'Compara el campo de Katsumata con la ciudad de Tatsumi.', 'Debate: ¿puede mostrarse una costumbre violenta sin justificarla?'],
+      visual: '¿Cómo se representan el frío y la nieve en blanco y negro?',
+    }}
+  },
+  'Mundo perdido de Tatsumi': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Veinte relatos publicados en su mayoría entre 1967 y 1970. Personas solitarias, a menudo mudas, en los márgenes del crecimiento económico japonés. Tono muy duro y sin esperanza. Atender a cómo se representa a las mujeres. Elegir los relatos después de una lectura completa.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué fue el llamado milagro económico japonés?', '¿Quién queda fuera de un período de prosperidad?'],
+      durante: ['¿En qué trabaja el protagonista y dónde vive?', '¿Qué significa que apenas hable?', '¿Cómo aparecen las mujeres en el relato?'],
+      despues: ['Compara la imagen de la ciudad con datos sobre el Japón de los años sesenta.', 'Relaciona un relato con una película o novela realista española.', 'Debate: ¿una obra sin esperanza puede ayudar a entender una época?'],
+      visual: '¿Qué papel tienen las multitudes en las viñetas?',
+    }}
+  },
+  'Opus': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Dos tomos. Publicada en 1995-1996 y sin terminar porque cerró la revista. El dibujante Chikara Nagai decide matar a un personaje de su serie Resonance; el personaje roba la página y Nagai cae dentro de su propia historia. Muy útil para explicar la metaficción. Contiene violencia de acción.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Conoces una obra en la que el autor hable con sus personajes?', '¿Qué significa metaficción?'],
+      durante: ['¿Qué descubre Nagai sobre el mundo que ha dibujado?', '¿Qué le reprocha Satoko?', '¿Qué consecuencias tiene un detalle dibujado sin pensar?'],
+      despues: ['Compara la situación con Niebla, de Unamuno.', 'Escribe el final que falta en una página.', 'Debate: ¿tiene un autor obligaciones con sus personajes?'],
+      visual: '¿Cómo muestra Kon que el mundo de los personajes está hecho de papel?',
+    }}
+  },
+  'Flores rojas': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Catorce relatos publicados en la revista Garo entre 1966 y 1968. Muchos parten de los viajes de Yoshiharu Tsuge por el Japón rural y mezclan lo cotidiano con lo extraño sin explicarlo. Lectura previa recomendada: algunos personajes viven situaciones de pobreza y desigualdad.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era la revista Garo?', '¿Qué efecto produce una historia que no se explica del todo?'],
+      durante: ['¿Qué busca el viajero en cada relato? ¿Qué encuentra?', '¿Cómo viven las personas de los pueblos que visita?', '¿En qué momento lo normal se vuelve extraño?'],
+      despues: ['Compara un relato de Tsuge con uno de Kafka o de Cortázar.', 'Escribe el diario de un viaje breve en el que ocurra algo sin explicación.', 'Debate: ¿mira Tsuge el campo con nostalgia o con ironía?'],
+      visual: '¿Qué contraste hay entre los personajes sencillos y los paisajes detallados?',
+    }}
+  },
+  'Los locos del Gekiga': {
+    lomloe: ['CCEC', 'CCL', 'CC'],
+    nota_docente: 'Manga autobiográfico publicado en 1979. Masahiko Matsumoto recuerda la Osaka de los años cincuenta, cuando él, Yoshihiro Tatsumi y Takao Saito dibujaban para librerías de alquiler y buscaban un manga para lectores mayores. Es una memoria escrita más de veinte años después de los hechos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué eran las librerías de alquiler japonesas?', '¿Qué necesita un grupo de artistas para cambiar las reglas de su oficio?'],
+      durante: ['¿En qué condiciones trabajan los dibujantes?', '¿Qué quieren hacer de manera distinta?', '¿Qué relación tienen entre amistad y rivalidad?'],
+      despues: ['Compara este recuerdo con Una vida errante, de Tatsumi, si tienes acceso a ella.', 'Haz una línea del tiempo del gekiga entre 1956 y 1964.', 'Debate: ¿podemos fiarnos de la memoria de un protagonista?'],
+      visual: '¿Qué recursos del cine reconoces en las páginas?',
+    }}
+  },
+  'The Legend of Kamui The Island of Sugaru': {
+    lomloe: ['CC', 'CCL', 'CP'],
+    nota_docente: 'Edición en inglés. Recoge un episodio de Kamui Gaiden, la serie que Sanpei Shirato retomó en los años ochenta, no el Kamui-den que se publicó en la revista Garo desde 1964. Kamui, que ha abandonado su clan, naufraga en una isla de pescadores donde vive Sugaru, otra ninja fugitiva. La edición estadounidense se dirigía a lectores adultos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué grupos sociales había en el Japón del período Edo?', '¿Qué riesgo corre quien abandona una organización secreta?'],
+      durante: ['¿Por qué desconfía Sugaru de Kamui?', '¿Cómo se organiza el trabajo en la aldea de pescadores?', '¿Qué diferencia hay entre los fugitivos y los vecinos?'],
+      despues: ['Resume en español, con tus palabras, una escena leída en inglés.', 'Busca información sobre los ninjas en una obra de historia y compárala con la ficción.', 'Debate: ¿se puede confiar en alguien cuando se vive huyendo?'],
+      visual: '¿Cómo alterna Shirato las escenas de pesca con las de combate?',
+    }}
+  },
+  'Bárbara': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Publicada en 1973-1974. El novelista Yosuke Mikura encuentra en la estación de Shinjuku a Bárbara, una joven sin hogar que bebe y recita poesía francesa. Su presencia aviva la creación y precipita la caída del escritor. Contiene alcoholismo, escenas sexuales y violencia. Uso reservado al profesorado o a páginas elegidas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era una musa en la Antigüedad?', '¿De dónde viene la imagen del artista maldito?'],
+      durante: ['¿Qué busca Mikura en Bárbara y qué le da a cambio?', '¿Cuándo empieza el lector a dudar de lo que ve?', '¿Tiene Bárbara voluntad propia o solo sirve al escritor?'],
+      despues: ['Compara a Bárbara con otra musa de la literatura o del cine.', 'Busca datos actuales sobre alcohol y salud, y contrástalos con el mito del genio que bebe.', 'Debate: ¿hace falta sufrir para crear?'],
+      visual: '¿Cómo dibuja Tezuka las alucinaciones de Mikura?',
+    }}
+  },
+  'Ichi Efu': {
+    lomloe: ['CC', 'CCL', 'STEM'],
+    nota_docente: 'Tres tomos. Kazuto Tatsuta, seudónimo del autor, trabajó en la central de Fukushima Daiichi, a la que los operarios llaman Ichi-Efu, tras el accidente de 2011. Relato en primera persona sobre el trabajo diario, la protección y las subcontratas. No toma partido sobre el futuro de la energía nuclear. La edición estadounidense la recomienda desde los 16 años.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué ocurrió en la costa de Tohoku el 11 de marzo de 2011?', '¿Quién crees que trabaja en una central accidentada?'],
+      durante: ['¿Qué pasos siguen los operarios antes y después de cada turno?', '¿Cómo se mide y se limita la radiación que reciben?', '¿Qué opina el autor de la imagen que dan los medios?'],
+      despues: ['Contrasta un dato del manga con un informe del OIEA o de UNSCEAR.', 'Dibuja en una página una jornada de trabajo poco conocida.', 'Debate: ¿qué aporta un testigo que oculta su nombre y qué dudas plantea?'],
+      visual: '¿Qué detalles técnicos dibuja el autor y para qué sirven?',
+    }}
+  },
+  'La canción de Apolo': {
+    lomloe: ['CPSAA', 'CCL', 'CCEC'],
+    nota_docente: 'Publicada en 1970. Shogo, marcado por una infancia de abandono, odia el amor y mata animales que muestran afecto. Internado en un centro psiquiátrico, sueña que la diosa Atenea lo condena a amar y perder en distintas vidas. Incluye violencia y sexualidad; los tratamientos que muestra no reflejan la psiquiatría actual.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quiénes son Apolo y Dafne en la mitología griega?', '¿Qué se sabía de la salud mental en 1970 y qué ha cambiado?'],
+      durante: ['¿De dónde nace el odio de Shogo?', '¿Qué condena recibe y qué aprende en cada vida?', '¿Cómo aparecen las mujeres en la historia?'],
+      despues: ['Compara el mito de Apolo y Dafne con la versión de Tezuka.', 'Busca información actual sobre cómo pedir ayuda psicológica en tu centro.', 'Debate: ¿una infancia difícil explica una conducta violenta o la justifica?'],
+      visual: '¿Cómo distingue Tezuka el hospital de los sueños de Shogo?',
+    }}
+  },
+  'El olmo del Cáucaso y otras historias': {
+    lomloe: ['CPSAA', 'CCEC', 'CCL'],
+    nota_docente: 'Ocho relatos de Ryuichiro Utsumi adaptados por Jiro Taniguchi en 1993. Vidas corrientes: vecinos, familias separadas, reencuentros. Cada relato puede leerse en una sesión y permite comparar formas de contar un cambio pequeño.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué lugar u objeto guarda recuerdos importantes para ti?', '¿Puede haber un buen relato sin grandes aventuras?'],
+      durante: ['¿Qué cambia en el protagonista entre la primera y la última página?', '¿Qué se dice y qué se calla en las conversaciones?', '¿Qué temas se repiten en varios relatos?'],
+      despues: ['Escribe un relato de 300 palabras sobre un árbol o un lugar de tu barrio.', 'Elige dos relatos y compara cómo terminan.', 'Debate: ¿hay que conservar un árbol que molesta a los vecinos?'],
+      visual: '¿Qué momentos cuenta Taniguchi solo con miradas y paisajes?',
+    }}
+  },
+  'Los años dulces': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Dos tomos. Jiro Taniguchi adapta El cielo es azul, la tierra blanca, de Hiromi Kawakami. Tsukiko, de 37 años, se reencuentra en una taberna con quien fue su profesor de japonés, un hombre treinta años mayor. La relación es entre dos adultos; conviene distinguirla de la que podría darse entre docente y alumna.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué papel pueden tener la comida y la bebida en una relación?', '¿Qué cambia cuando dos personas se reencuentran muchos años después?'],
+      durante: ['¿Qué hacen juntos Tsukiko y el maestro? ¿De qué hablan y qué callan?', '¿Cómo marcan las estaciones el paso del tiempo?', '¿Qué dudas tiene cada uno sobre la relación?'],
+      despues: ['Lee un capítulo de la novela y compáralo con su versión dibujada.', 'Escribe una escena de la obra desde el punto de vista del maestro.', 'Debate: ¿cómo influyen en una pareja la edad y la experiencia de cada uno?'],
+      visual: '¿Cómo expresa Taniguchi lo que los personajes no dicen?',
+    }}
+  },
+  'Master Keaton : re-Master': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Continuación en un tomo, con guion de Takashi Nagasaki y Naoki Urasawa. Han pasado años desde la serie original y Keaton intenta dejar los seguros para dedicarse a la arqueología. Puede leerse sin conocer la serie, aunque se entiende mejor después de ella.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué recuerdas de Master Keaton? Si no lo has leído, ¿qué te sugiere la portada?', '¿Qué huellas dejan las guerras años después de terminar?'],
+      durante: ['¿Qué ha cambiado en la vida de Keaton?', '¿Qué conflicto europeo reciente está detrás del episodio?', '¿Qué parte del pasado quiere ocultar o recuperar alguien?'],
+      despues: ['Investiga el contexto histórico de un episodio con dos fuentes fiables.', 'Compara a Keaton con otro investigador de ficción.', 'Debate: ¿debe un personaje envejecer con sus lectores?'],
+      visual: 'Compara el dibujo con el de la serie original. ¿Qué ha cambiado?',
+    }}
+  },
+  'Master Keaton': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'Dibujo de Naoki Urasawa y guion de Hokusei Katsushika y Takashi Nagasaki (1988-1994). Doce tomos en la edición de Planeta. Taichi Hiraga Keaton, hijo de padre japonés y madre inglesa, es arqueólogo, exmiembro del SAS e investigador de seguros. Episodios casi siempre independientes: permite elegir uno según el tema.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué estudia la arqueología y con qué métodos?', '¿Qué cambió en Europa entre 1988 y 1994?'],
+      durante: ['¿Qué conocimiento usa Keaton para resolver el caso?', '¿Qué lugar y qué conflicto histórico aparecen en el episodio?', '¿Qué pierde Keaton por no poder dedicarse a la arqueología?'],
+      despues: ['Comprueba con dos fuentes un dato histórico del episodio elegido.', 'Escribe el resumen de un caso ambientado en un yacimiento de Canarias.', 'Debate: ¿para qué sirven los saberes que no dan dinero?'],
+      visual: '¿Cómo combina Urasawa los paisajes reales con las escenas de acción?',
+    }}
+  },
   'Dark Angel': {
     lomloe: ['CCEC', 'CCL'],
     nota_docente: 'Fantasía de los años noventa, inacabada, con elementos de ciencia ficción. Dark, joven espadachín, es el sucesor del guardián del Fénix Rojo en un mundo regido por espíritus y magia. No tiene protagonista femenina ni es una distopía futurista. Interesa sobre todo para la historia del manga y sus símbolos.',
@@ -9650,23 +9859,6 @@ const LECTURA_TITULOS = {
     lomloe: ['CCL', 'CCEC', 'CD'],
     nota_docente: 'Usar páginas seleccionadas (primeros capítulos, sin los más perturbadores). La espiral como motivo gráfico omnipresente es un caso de estudio magistral sobre cómo el lenguaje visual construye significado. Avisar al alumnado del tono perturbador antes de la lectura.',
     niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Qué es una obsesión? ¿Conoces algún caso real o ficticio de alguien que se obsesionó con algo?',
-          '¿Puede una forma geométrica dar miedo? ¿Por qué?',
-        ],
-        durante: [
-          '¿Cómo introduce Ito la espiral en la historia? ¿Cuándo aparece por primera vez como amenaza?',
-          'Fíjate en el uso del blanco y negro: ¿qué momentos tienen mucho negro? ¿Qué momentos tienen mucho blanco? ¿Coincide con la tensión narrativa?',
-          '¿Qué recursos usa Ito para crear inquietud sin mostrar directamente lo sobrenatural?',
-        ],
-        despues: [
-          'La espiral aparece en la naturaleza (caracol, tifón, ADN, galaxias). ¿Por qué crees que Ito eligió este motivo para su historia de terror?',
-          'Conecta con Lengua: ¿qué recursos del texto escrito usa Ito que también existen en la narrativa literaria del horror (Poe, Lovecraft)?',
-        ],
-        visual: 'Elige una página donde la espiral forme parte de la composición. Calca o describe la estructura visual: ¿dónde está la espiral? ¿Cómo guía la mirada del lector?',
-      },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -10101,30 +10293,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Ichi Efu': {
-    lomloe: ['CC', 'CCL', 'STEM'],
-    nota_docente: 'Documento de no ficción excepcional. Tatsuta trabajó como operario en la zona de exclusión de Fukushima y recoge su experiencia real. Contrastar siempre con fuentes científicas sobre el accidente (IAEA, NRC). Útil en Ciencias para trabajar energía nuclear y riesgo tecnológico; en Historia para catástrofes recientes.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué ocurrió en Fukushima en marzo de 2011? Busca los hechos básicos antes de leer.',
-          '¿Qué crees que ocurre en una zona de exclusión nuclear? ¿Quién trabaja allí?',
-        ],
-        durante: [
-          '¿Qué protocolo de seguridad describe el autor? ¿Te parece suficiente?',
-          '¿Cómo reacciona la sociedad japonesa ante los trabajadores de Fukushima según el manga?',
-          '¿Qué emociones transmite el autor sobre su experiencia? ¿Miedo, orgullo, indiferencia?',
-        ],
-        despues: [
-          'Contrasta los datos del manga con el informe de la IAEA sobre Fukushima. ¿Coinciden? ¿Qué añade el manga que el informe no dice?',
-          'Debate: ¿debe Japón mantener la energía nuclear? Argumenta con datos reales.',
-          'Conecta con Ciencias: ¿qué es la radiación ionizante? ¿Cuáles son sus efectos en el cuerpo humano?',
-        ],
-        visual: 'El autor usa un estilo de trazo realista y contenido. ¿Por qué esa elección estética es coherente con el tipo de historia que quiere contar?',
-      },
-    },
-  },
 
   'Flores de piedra': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
@@ -10203,30 +10371,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Santuario': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Dos supervivientes del genocidio camboyano (1975-1979) vuelven a Japón adultos: uno entra en política, otro en el crimen organizado. Ambos comparten el mismo sueño: cambiar el sistema corrompido desde dentro. Para bachillerato avanzado. Contiene violencia y lenguaje adulto: usar fragmentos seleccionados en clase.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue el genocidio camboyano y los Jemeres Rojos? Investiga antes de leer.',
-          '¿Se puede cambiar el sistema desde dentro? ¿Y desde fuera? ¿Cuál es más efectivo?',
-        ],
-        durante: [
-          'Azuma y Hojo tienen el mismo objetivo pero métodos opuestos. ¿Cuál te parece más legítimo?',
-          '¿En qué momentos la obra muestra que el crimen y la política se parecen más de lo que queremos creer?',
-          '¿Qué dice la obra sobre el poder y la corrupción institucional?',
-        ],
-        despues: [
-          'Conecta con Historia: ¿qué ocurrió en Camboya entre 1975 y 1979? ¿Cuántas personas murieron?',
-          'Conecta con Filosofía Política: ¿hay situaciones en que el fin justifica los medios? Argumenta con ejemplos de la obra.',
-          'Redacta un argumento a favor y otro en contra de la estrategia de cada protagonista.',
-        ],
-        visual: 'El trazo de Ikegami es realista y cinematográfico. ¿Cómo afecta eso a la credibilidad de la historia? ¿Podría contarse igual con un estilo más estilizado?',
-      },
-    },
-  },
 
   'Patlabor': {
     lomloe: ['STEM', 'CCL', 'CPSAA'],
@@ -10253,29 +10397,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Nieve roja': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Obra fundamental del Gekiga (manga adulto alternativo). Katsumata retrata el Japón rural de posguerra con trazo expresionista crudo y sin romanticismo. Útil para historia social del siglo XX y para estudios del manga como documento sociohistórico. No apto para menores de 14 años.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue el movimiento Gekiga? ¿Por qué surgió como alternativa al manga convencional?',
-          '¿Cómo imaginabas el Japón rural de posguerra antes de leer la obra?',
-        ],
-        durante: [
-          '¿Cómo son los personajes de Katsumata? ¿Son heroicos? ¿Simpáticos?',
-          '¿Qué papel juegan las mujeres en los relatos?',
-          '¿Cómo usa el trazo expresionista para transmitir estados emocionales?',
-        ],
-        despues: [
-          'Compara el Japón rural de Katsumata con el Japón urbano de Tatsumi: ¿qué tienen en común y qué diferencias hay en cómo retratan la sociedad de posguerra?',
-          'Conecta con Historia: ¿qué fue la reforma agraria de la ocupación americana en Japón? ¿Cómo afectó al campo?',
-        ],
-        visual: 'Analiza una página de Katsumata: ¿cómo usa la mancha negra, las texturas y la línea para crear atmósfera? Compara con una página de Taniguchi sobre el mismo período.',
-      },
-    },
-  },
 
 
   // ── FIX 4: 10 fichas adicionales — títulos en currículo sin cobertura ──
@@ -10458,23 +10579,6 @@ const LECTURA_TITULOS = {
     lomloe: ['CCL', 'STEM', 'CC', 'CCEC'],
     nota_docente: 'Frankenstein de Mary Shelley (1818) es el texto fundacional de la ciencia ficción y una advertencia sobre la responsabilidad científica que es más urgente en la era de la IA y la edición genética. La adaptación de Ito traslada el horror gótico al lenguaje visual japonés. Usar en Literatura Universal, Biología y Filosofía.',
     niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Conoces la historia de Frankenstein? ¿Qué imagen tienes del monstruo? ¿De dónde viene esa imagen?',
-          'Si pudieras crear vida en un laboratorio, ¿lo harías? ¿Qué responsabilidad tendrías sobre esa criatura?',
-        ],
-        durante: [
-          '¿La criatura de Frankenstein es monstruosa por naturaleza o por cómo la tratan?',
-          '¿En qué momento sientes empatía por la criatura? ¿Por qué?',
-          '¿Qué reprocha la criatura a su creador?',
-        ],
-        despues: [
-          'La criatura nunca tiene nombre en la novela. ¿Por qué crees que Shelley tomó esa decisión?',
-          'Conecta con actualidad: ¿qué tecnología actual recuerda al dilema de Frankenstein? (IA, edición genética, clonación…)',
-        ],
-        visual: 'Ito tiene un estilo de horror muy reconocible. Compara una página de Frankenstein con una de Uzumaki: ¿qué diferencias hay en la representación del horror?',
-      },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -11013,30 +11117,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Flores rojas': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Yoshiharu Tsuge es uno de los autores más importantes de la historia del manga alternativo. Sus historias mezclan lo autobiográfico con lo onírico sin señalar cuándo cambia de uno a otro. Obra para Bachillerato y Universidad. Conectar con el surrealismo y con el manga de autor como forma artística.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el surrealismo? ¿Conoces obras surrealistas (Dalí, Buñuel, Magritte)? ¿Qué tienen en común?',
-          '¿Puede un cómic ser surrealista? ¿Qué necesitaría para serlo?',
-        ],
-        durante: [
-          'Tsuge mezcla lo cotidiano con lo extraño sin avisar. ¿En qué momento exacto cambia la realidad en cada historia?',
-          '¿Qué emociones generan esos cambios bruscos entre lo normal y lo surreal? ¿Inquietud? ¿Humor? ¿Las dos?',
-          '¿Hay un hilo conductor entre los diferentes relatos? ¿Qué temas se repiten?',
-        ],
-        despues: [
-          'Conecta con la Revista Garo: ¿qué fue? ¿Qué autores publicaron en ella? ¿Por qué fue importante para la historia del manga?',
-          'Compara un relato de Tsuge con un relato de Kafka: ¿qué estrategias comparten para crear extrañeza en lo cotidiano?',
-          'Reflexión: ¿qué distingue "arte de autor" de "entretenimiento"? ¿Importa esa distinción?',
-        ],
-        visual: 'El trazo de Tsuge es deliberadamente "tosco" comparado con el manga comercial de su época. ¿Es eso un defecto o una elección estética? ¿Qué comunica esa textura visual?',
-      },
-    },
-  },
 
   'Hokusai manga': {
     lomloe: ['CCEC', 'CCL', 'CC'],
@@ -11520,30 +11600,6 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Los años dulces': {
-    lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Adaptación de Taniguchi de la novela «El cielo es azul, la tierra blanca», de Hiromi Kawakami. La relación asimétrica en edad entre los protagonistas genera necesariamente una lectura crítica además de afectiva. Usar con madurez: el objetivo no es aprobar o desaprobar la relación sino analizarla con complejidad.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué hace que una relación sea "igualitaria"? ¿Qué factores pueden crear desequilibrio?',
-          '¿Puede existir una relación genuina entre personas con una diferencia de edad y de posición muy grande?',
-        ],
-        durante: [
-          '¿Qué tiene el Sensei de atractivo para Tsukiko más allá del aspecto físico?',
-          '¿Hay momentos donde la diferencia de poder entre ellos se hace visible? ¿Cómo los representa Taniguchi?',
-          '¿Cómo evoluciona la relación a lo largo del tiempo? ¿Hacia dónde va?',
-        ],
-        despues: [
-          'La obra puede leerse como historia de amor o como análisis de una dinámica de poder. ¿Ambas lecturas son válidas simultáneamente?',
-          'Conecta con Literatura: la relación asimétrica en edad es un tema literario recurrente (Lolita, El amante de Duras). ¿Cómo se diferencia Los años dulces de esas obras?',
-          'Reflexión: ¿puede una obra literaria romantizar algo problemático y aun así tener valor artístico y pedagógico?',
-        ],
-        visual: 'Taniguchi tiene un trazo muy delicado para las expresiones faciales. ¿Cómo representa la emoción contenida de Tsukiko? ¿Y la melancolía del Sensei?',
-      },
-    },
-  },
 
   'Oen': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -11635,7 +11691,6 @@ const LECTURA_TITULOS = {
   'La pequeña forastera': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
 
 
-  'Master Keaton': {lomloe:['CCL','CC','CCEC'],nota_docente:'Cada capítulo es autónomo y abarca un tema histórico diferente. Ideal en fragmentos según el tema de clase.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tiene de especial que un arqueólogo trabaje como agente de seguros?','¿Qué es la arqueología como disciplina? ¿Qué métodos usa?'],durante:['¿Cómo aplica Keaton su conocimiento académico al caso práctico del capítulo?','¿Qué dice la obra sobre el valor del conocimiento humanístico?','¿Qué contexto histórico trabaja el capítulo elegido?'],despues:['¿Qué conocimientos de historia o arte aplicarías tú a un problema cotidiano?','Compara el estilo de Urasawa aquí con Monster o Pluto.'],virtual:'¿Cómo se diferencia el estilo visual de Keaton del de otras obras de Urasawa?'}}},
   'Eagle': {
     lomloe: ['CC', 'CCL'],
     nota_docente: 'Publicada entre 1997 y 2001. El periodista Takashi Jo cubre la campaña del senador demócrata Kenneth Yamaoka en unas elecciones del año 2000 ficticias, y descubre que es su padre. Útil para explicar primarias y campañas; los datos deben actualizarse.',
@@ -11720,7 +11775,6 @@ const LECTURA_TITULOS = {
       visual: '¿Qué diferencias ves entre el dibujo de Nagayasu y el de Otomo en Akira?',
     }}
   },
-  'Gericault': {lomloe:['CCEC','CC','CCL'],nota_docente:'El proceso de creación de La balsa de la Medusa. Extraordinario para Historia del Arte y el arte como compromiso político.',niveles:{bachillerato:{label:'Bachillerato',antes:['Busca una imagen de La balsa de la Medusa. ¿Qué ves? ¿Qué emociones produce?','¿Puede el arte cambiar algo políticamente?'],durante:['¿Qué investigación hace Géricault antes de pintar?','¿Cómo afecta esa investigación al resultado final?','¿Hay tensión entre arte político y arte estético?'],despues:['Analiza el cuadro real: composición, luz, escala.','¿Por qué el cuadro era políticamente peligroso?'],visual:'¿Cómo representa el manga el proceso de pintar? ¿Cuadro y realidad se superponen?'}}},
   'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
   'Operación muerte': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
@@ -11866,7 +11920,6 @@ const LECTURA_TITULOS = {
 
   // ── Emocional batch ────────────────────────────────────────────
 
-  'La canción de Apolo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Tezuka sobre la incapacidad de amar. Introspectivo e inusual. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Se puede aprender a amar? ¿Es el amor una habilidad o un sentimiento innato?','¿Qué relación tiene Apolo con el amor en la mitología griega?'],durante:['¿Por qué Shogo es incapaz de amar? ¿Qué se lo impide?','¿Qué aprende en cada vida que atraviesa?','¿Hay un momento en que algo cambia?'],despues:['¿Qué dice la obra sobre el amor como algo aprendido en la relación con los demás?','Conecta con Psicología del Apego: ¿cómo influye la infancia en la capacidad de amar?'],visual:'¿Cómo representa Tezuka el "before" y "after" emocional en Shogo visualmente?'}}},
   'La montaña mágica': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
     nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo.',
@@ -11878,7 +11931,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo cambia el color entre las escenas cotidianas y las fantásticas?',
     }}
   },
-  'Bárbara': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'Tezuka en su faceta más adulta. La musa como figura parasítica y creativa. Para bachillerato avanzado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una musa? ¿Qué relación tienen los artistas con sus musas históricamente?','¿Puede el sufrimiento ser necesario para crear?'],durante:['¿Qué aporta Bárbara a la obra del novelista?','¿La relación entre ellos es sana? ¿Por qué continúan?','¿Hay parasitismo o simbiosis?'],despues:['¿Qué dice la obra sobre el mito romántico del "artista maldito"?','¿Puede una obra criticar un mito mientras lo reproduce?'],visual:'¿Cómo dibuja Tezuka la decadencia física y moral del protagonista?'}}},
   'El barrio de La Luz': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
     nota_docente: 'Historias enlazadas de los vecinos de una urbanización construida sobre una colina. El suicidio recorre la obra: un niño, Tasuku, acompaña a personas que quieren morir. No usar sin lectura previa completa ni con alumnado en situación de riesgo; coordinar con orientación. Más adecuada para el profesorado que para lectura en grupo.',
@@ -11975,7 +12027,6 @@ const LECTURA_TITULOS = {
   },
   'La tragedia de P': {lomloe:['CCL','CCEC'],nota_docente:'Antología de relatos cortos, entre la comedia y lo cotidiano. En el que da título al libro, una familia esconde un pingüino en un edificio donde no se admiten mascotas. No es un thriller. Útil para el relato breve y la vida urbana japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace que una situación cotidiana resulte cómica?','¿Qué normas de convivencia hay en tu edificio?'],durante:['¿Qué problema desencadena cada relato?','¿Cómo se comportan los vecinos?','¿Qué cambia al final?'],despues:['Elige un relato y resume su estructura en tres frases.','Escribe el argumento de un relato breve a partir de una norma de convivencia.'],visual:'¿Qué gestos y pausas utiliza Takahashi para crear humor?'}}},
   'MW': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Uno de los mangas más oscuros de Tezuka. El mal como consecuencia de la violencia sufrida. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede una persona ser "irremediablemente mala"? ¿O el mal siempre tiene causas?','¿Conoces el historial de armas químicas en el siglo XX?'],durante:['¿Hay algún momento en que sientes empatía por Michio a pesar de sus actos?','¿El arma química que lo corrompió lo convierte en víctima además de villano?','¿Hay personajes que podrían haberle salvado?'],despues:['Conecta con el debate sobre el determinismo: ¿tiene Michio responsabilidad moral?','¿Qué Convención Internacional prohíbe las armas químicas?'],visual:'¿Cómo diferencia el manga visualmente el "antes" y el "después" del contagio?'}}},
-  'Mujirushi : el signo de los sueños': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Encargada por el Louvre. El símbolo vacío como motor de búsqueda. París como espacio de tránsito.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede existir un símbolo sin significado?','¿Qué relación tienen padre e hija al inicio de la obra?'],durante:['¿Qué busca realmente el padre en París (más allá del símbolo)?','¿Encuentran lo que buscaban o algo diferente?','¿El mujirushi tiene significado al final o sigue siendo vacío?'],despues:['Conecta con la narratología: ¿qué es un MacGuffin? ¿Mujirushi es uno?','¿Qué dice la obra sobre la búsqueda como proceso más que como resultado?'],visual:'¿Cómo usa el blanco y el espacio vacío para representar el "sin sentido"?'}}},
   'El precio de mi vida': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
     nota_docente: 'Shōichi Taguchi adapta una novela de Sugaru Miaki. Kusunoki, de veinte años y sin dinero, vende los años que le quedan y conserva solo tres meses, vigilado por Miyagi. Trata la desesperanza y la muerte próxima: lectura previa y coordinación con orientación si hay alumnado vulnerable.',
@@ -12253,17 +12304,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'El olmo del Cáucaso y otras historias': {
-    lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Antología de relatos cortos de Taniguchi: el formato ideal para clase. Cada relato puede leerse en una sesión. Usar para escritura creativa descriptiva y para el análisis del cuento como género.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué árbol conoces que te parezca especialmente imponente o significativo? ¿Por qué?', '¿Puede un árbol tener "memoria"? ¿Qué tipo de memoria?'],
-      durante: ['¿Cómo construye Taniguchi la emoción en un relato sin casi diálogos y sin conflicto dramático?', '¿Qué papel tiene la naturaleza (el árbol, el paisaje) como elemento narrativo activo?', '¿Hay un tema común que puedas identificar entre los diferentes relatos de la antología?'],
-      despues: ['Escribe un relato de 300 palabras que tenga a un árbol o a un paisaje como elemento central de la narración.', 'Conecta con el cuento literario japonés: ¿qué similitudes hay entre el estilo de Taniguchi y el de los cuentos del período Meiji (Akutagawa, Natsume)?', 'Reflexión: ¿hay algún lugar de la naturaleza que sea especial para ti? ¿Qué dice eso de tu relación con el entorno?'],
-      visual: 'Taniguchi es famoso por sus fondos naturalistas. Analiza una página donde el árbol o el paisaje domina visualmente: ¿cuánto espacio ocupa respecto a los personajes? ¿Qué dice esa proporción?',
-    }}
-  },
 
   'Regreso al mar.': {
     lomloe: ['CCL', 'CCEC', 'CC'],
@@ -12423,17 +12463,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Opus': {
-    lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Metaficción visual en estado puro. Ideal para Bachillerato como texto sobre cómo se construye una obra. Usar después de haber visto otras formas de metaficción (Niebla de Unamuno, Si una noche de invierno un viajero de Calvino).',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has leído alguna obra donde el autor aparezca dentro de la propia historia? ¿Qué efecto produce?', '¿Los personajes de ficción tienen algún tipo de realidad? ¿Qué tipo?'],
-      durante: ['¿Qué ocurre cuando Nagai entra en su propio manga? ¿Cómo reaccionan los personajes?', '¿Los personajes son conscientes de ser personajes? ¿Cómo lo muestra Kon?', '¿Qué dice la obra sobre la responsabilidad del autor hacia sus personajes?'],
-      despues: ['Conecta con la metaficción literaria: Unamuno (Niebla), Borges (Las ruinas circulares), Calvino (Si una noche de invierno un viajero). ¿Qué añade Opus a esa tradición?', 'Reflexión: ¿tiene el autor responsabilidad moral sobre lo que les pasa a sus personajes?', 'Escribe un párrafo desde el punto de vista de un personaje de ficción que sabe que es un personaje.'],
-      visual: '¿Cómo distingue visualmente Kon el mundo "real" (el estudio del mangaka) del mundo del manga? ¿Qué recursos usa para marcar esa frontera?',
-    }}
-  },
 
   'Tombs': {
     lomloe: ['CCL', 'CCEC', 'CPSAA'],
@@ -12449,17 +12478,6 @@ const LECTURA_TITULOS = {
 
   'Arte': {lomloe:['CCEC','CC','CPSAA'],nota_docente:'Relato de aprendizaje situado en la Florencia de comienzos del siglo XVI: Arte, joven de familia aristocrática, quiere ser pintora en un oficio reservado a los hombres. Útil para el Renacimiento, el funcionamiento de los talleres y la historia de las mujeres artistas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué era un taller de pintura en el Renacimiento y quién podía entrar en él?','¿A cuántas pintoras de los siglos XV a XVII puedes nombrar?'],durante:['¿Qué obstáculos encuentra Arte por ser mujer y cuáles por su origen social?','¿Qué aprende del oficio, además de pintar?','¿Qué detalles de la ciudad y del vestuario sitúan la acción?'],despues:['Investiga a una pintora real, como Sofonisba Anguissola o Artemisia Gentileschi, y compárala con el personaje.','¿Qué hay de histórico y qué de ficción en la obra?'],visual:'¿Cómo muestra el dibujo los materiales y las técnicas de la pintura renacentista?'}}},
 
-  'Historias cortas de Satoshi Kon': {
-    lomloe: ['CCEC', 'CCL'],
-    nota_docente: 'Ver la génesis de un artista a través de sus primeras obras. Usar en relación con las películas de Kon (Perfect Blue, Millennium Actress, Paprika) si el alumnado las conoce.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Hay algún artista (director, escritor, músico) cuya evolución hayas podido seguir desde sus primeras obras?', '¿Qué se aprende de un artista cuando se ven sus primeros pasos?'],
-      durante: ['¿Qué técnicas narrativas de los relatos tempranos de Kon reconoces en su cine posterior?', '¿Qué diferencias hay entre estas historias y el manga más maduro de autores como Urasawa?', '¿Hay un tema que ya se repite en estos relatos tempranos?'],
-      despues: ['Si puedes, ve Perfect Blue o Millennium Actress y conecta con lo que encontraste en los relatos. ¿Qué evolucionó? ¿Qué permaneció?', 'Escribe un análisis comparativo de un relato de Kon y una escena de una de sus películas.', 'Reflexión: ¿los primeros trabajos de un artista son siempre "peores"? ¿Pueden tener algo que las obras maduras perdieron?'],
-      visual: '¿Cómo fragmenta Kon el espacio y el tiempo en sus relatos visuales? ¿Reconoces esa técnica en el cine?',
-    }}
-  },
 
   // ── Historia fichas ──────────────────────────────────────────────
 
@@ -12587,7 +12605,7 @@ const LECTURA_TITULOS = {
 
   '3 x 3 eyes': {
     lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Aventura de terror y fantasía de Yuzo Takada, publicada entre 1987 y 2002 en revistas para público adulto. Combina referencias a mitologías y tradiciones de Asia con violencia explícita: la edición estadounidense se recomienda a partir de 16 años. Lectura previa y mediación. Permite comparar los mitos con su uso en la ficción.',
+    nota_docente: 'Aventura de terror y fantasía de Yuzo Takada, publicada entre 1987 y 2002 en revistas para público adulto. Combina referencias a mitologías y tradiciones de Asia con violencia explícita: la edición estadounidense se recomienda a partir de 16 años. Lectura previa y mediación. Permite comparar los mitos con su uso en la ficción y preguntarse qué significa ser mortal.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué personajes de las mitologías de la India, el Tíbet o China conoces?', '¿Por qué tantas ficciones presentan la inmortalidad como una carga?'],
@@ -12794,17 +12812,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Mundo perdido de Tatsumi': {
-    lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'Yoshihiro Tatsumi es el padre del Gekiga. Esta obra recoge sus historias tempranas o su etapa de madurez. Usar para el estudio del movimiento Gekiga y la historia del manga adulto alternativo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es el Gekiga? ¿Por qué surgió como alternativa al manga convencional?', '¿Qué diferencias hay entre el manga para niños de los años 50 y las primeras obras del Gekiga?'],
-      durante: ['¿Qué temas aborda Tatsumi que serían imposibles en el manga infantil de su época?', '¿Cómo usa el trazo expresionista para transmitir estados emocionales difíciles?', '¿Los personajes de Tatsumi tienen esperanza o son fundamentalmente derrotados?'],
-      despues: ['Investiga la revista Garo (1964): ¿qué publicó? ¿Por qué fue importante para el manga de autor?', 'Compara Tatsumi con Katsumata (Nieve roja): dos pilares del Gekiga con estilos diferentes. ¿Qué tienen en común?', 'Reflexión: ¿puede el cómic tratar el mismo rango de temas que la novela o el cine? ¿Qué límites tiene?'],
-      visual: 'El trazo de Tatsumi evolucionó a lo largo de su carrera. ¿Puedes detectar diferencias entre sus primeras obras y las más tardías?',
-    }}
-  },
 
   'Relatos de Sabu e ichi': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -12893,17 +12900,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'El espejo : antología de historias cortas': {
-    lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Antología de Takahashi que muestra su versatilidad. Usar para el análisis comparativo de tonos narrativos dentro de la obra de un mismo autor y para la escritura de relato breve.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es la "voz narrativa"? ¿Cómo puede cambiar dentro de la obra de un mismo autor?', '¿Un espejo refleja siempre lo mismo? ¿Puede una antología reflejar distintas facetas del mismo autor?'],
-      durante: ['Elige dos relatos muy diferentes del volumen. ¿Qué los une (tono, tema, estilo) y qué los diferencia?', '¿Hay algún relato que te haya sorprendido viniendo de Takahashi?', '¿Cuál es la "voz" que más reconoces como característica de Takahashi?'],
-      despues: ['Escribe una reseña comparativa de dos relatos de la antología (300 palabras).', 'Conecta con la crítica literaria: ¿qué hace que un autor tenga una "voz propia" reconocible aunque cambie de género o tono?', 'Reflexión: ¿hay algún aspecto de ti mismo que sorprendería a las personas que creen conocerte?'],
-      visual: '¿Cambia el trazo de Takahashi entre relatos de distinto tono? ¿El dibujo se adapta al contenido o permanece constante?',
-    }}
-  },
 
   'Mascotas': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
@@ -12917,17 +12913,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Master Keaton : re-Master': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Continuación de Master Keaton por Urasawa. Usar para Historia Contemporánea europea y para el análisis del personaje del investigador como arquetipo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué sabes de la serie original de Master Keaton? ¿Has leído algún caso?', '¿Puede un investigador de seguros ser un héroe literario?'],
-      durante: ['¿Los nuevos casos añaden algo a la caracterización de Keaton respecto a la serie original?', '¿Qué países y contextos históricos europeos explora esta entrega?', '¿Cómo combina Urasawa el caso policial con la reflexión histórica y cultural?'],
-      despues: ['Conecta con Historia: identifica el contexto histórico real de uno de los casos de la obra.', 'Analiza el método de Keaton: ¿es más inductivo (observación → conclusión) o deductivo (hipótesis → verificación)?', 'Reflexión: ¿qué tipo de conocimiento necesita alguien que tenga que entender culturas muy diferentes a la propia?'],
-      visual: 'Urasawa tiene un trazo reconocible. ¿Hay diferencias visuales entre la serie original y re-Master? ¿Ha evolucionado el estilo?',
-    }}
-  },
 
   'El último vuelo de las mariposas.': {
     lomloe: ['CC', 'CCL', 'CCEC'],
@@ -12953,43 +12938,10 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'The Legend of Kamui The Island of Sugaru': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Manga político de Shirato sobre la opresión de clases en el Japón Edo. Fue obra de culto en el movimiento estudiantil japonés. Usar para Historia Social y para el análisis del manga como instrumento político.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puede una obra de entretenimiento ser simultáneamente un instrumento político? ¿Conoces ejemplos?', '¿Qué es el sistema de castas del Japón Edo? ¿Qué lugar ocupaban los ninjas en ese sistema?'],
-      durante: ['¿Qué injusticias del sistema de castas muestra la obra a través de los casos de Kamui?', '¿Cómo usa Shirato la narrativa de ninjas para hablar de opresión de clase?', '¿Hay personajes que representen al sistema? ¿Cómo los retrata?'],
-      despues: ['Conecta con el movimiento estudiantil japonés de los 60 (ANPO): ¿qué protestaban? ¿Cómo conectaron con Kamui?', 'Analiza: ¿puede una obra de género (ninjas, samuráis) ser políticamente radical? ¿Cómo?', 'Redacta: elige una injusticia actual y diseña un personaje de género (detective, superhéroe, ninja) que la luche desde adentro del sistema.'],
-      visual: 'Shirato tiene un trazo expresionista muy físico. ¿Cómo representa el combate de Kamui de forma que transmite tanto habilidad técnica como urgencia política?',
-    }}
-  },
 
   'Garoden': {lomloe:['CPSAA','CCL'],nota_docente:'Adaptación de las novelas de Baku Yumemakura: Bunshichi Tanba, luchador contemporáneo, busca el desquite contra el hombre que lo derrotó. No está ambientada en el período Edo. Útil para hablar de obsesión, derrota y límites. Contiene violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre querer superarse y necesitar vencer a otro?','¿Cómo reaccionamos ante una derrota?'],durante:['¿Qué busca realmente Tanba?','¿Qué precio paga por su obsesión?','¿Cómo se presenta a los adversarios?'],despues:['¿Gana quien vence el combate? Argumenta con escenas de la obra.','Compara este Taniguchi con el de sus obras contemplativas.'],visual:'¿Cómo transmite el dibujo el peso, el impacto y el cansancio en los combates?'}}},
 
-  'Los locos del Gekiga': {
-    lomloe: ['CCEC', 'CCL', 'CC'],
-    nota_docente: 'La historia interna del manga adulto alternativo japonés. Usar para Historia del Arte y del cómic y para el análisis de cómo los movimientos artísticos se forman en contraposición a lo establecido.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es un movimiento artístico de "vanguardia"? ¿Qué tiene en común con el Gekiga?', '¿Cómo surge un nuevo lenguaje artístico cuando el existente ya no basta para decir lo que se quiere decir?'],
-      durante: ['¿Qué necesidad artística empujó a los autores del Gekiga a alejarse del manga infantil dominante?', '¿Qué temas aborda el manga de Matsumoto que no podían tratarse en el manga convencional?', '¿Hay tensión entre el deseo de hacer arte serio y la necesidad económica de vender?'],
-      despues: ['Investiga el movimiento Dadaísta o el Expresionismo: ¿qué tienen en común con el Gekiga en su relación con el "arte oficial"?', 'Conecta con la revista Garo: ¿qué espacio creó para los autores del Gekiga? ¿Qué significa un espacio editorial alternativo?', 'Reflexión: ¿puedes identificar un lenguaje artístico contemporáneo que esté rompiendo con las convenciones establecidas?'],
-      visual: '¿Qué diferencias visuales reconoces entre el manga infantil de los años 60 (Tezuka) y el Gekiga de Matsumoto?',
-    }}
-  },
 
-  'Manga : ritos y adivinaciones': {
-    lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'Texto académico sobre manga y rituales. Usar en Universidad o Bachillerato avanzado como introducción a los estudios culturales del manga.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puede un producto de entretenimiento masivo contener un sistema de creencias?', '¿Qué rituales o prácticas simbólicas reconoces en el manga que hayas leído?'],
-      durante: ['¿Qué conexiones establece el autor entre el manga y las prácticas rituales japonesas?', '¿Cómo funciona el análisis semiótico del manga como texto cultural?', '¿Estás de acuerdo con la metodología del análisis académico de la cultura popular?'],
-      despues: ['Aplica la metodología del texto a un manga que conozcas: ¿qué símbolos, rituales o sistemas de creencias puedes identificar?', 'Conecta con Roland Barthes (Mitologías, 1957): ¿qué significa desmitificar la cultura popular?', 'Redacta un análisis de 400 palabras de un elemento simbólico recurrente en un manga que conozcas.'],
-      visual: '¿Qué elementos visuales del manga podrían analizarse como símbolos rituales? (los ojos grandes, las líneas de velocidad, el silencio entre viñetas)',
-    }}
-  },
 
   'Monster : [Kanzenban I]': {
     lomloe: ['CCL', 'CC', 'CPSAA'],
@@ -13810,6 +13762,234 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'Historias cortas de Satoshi Kon': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿De qué etapa de Satoshi Kon son estos relatos?',
+        opciones:['De la anterior a sus películas', 'De los meses finales de su vida', 'De cuando era un niño de Primaria', 'De después de estrenar Paprika'],
+        respuesta:0,
+        explicacion:'Son historias de los años ochenta. Su primera película como director, Perfect Blue, llegó más tarde, en 1997.' },
+      { tipo:'curriculo', p:'¿Qué precaución exige buscar en ellos el germen de su cine?',
+        opciones:['No fijarse solo en lo que confirma la idea', 'No leer más de un relato cada semana', 'No comparar nunca manga y animación', 'No tener en cuenta el año de publicación'],
+        respuesta:0,
+        explicacion:'Conocer el final de una trayectoria invita a ver señales por todas partes. Hay que atender también a lo que no encaja.' }
+    ]}
+  },
+  'El espejo : antología de historias cortas': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué reúne este libro?',
+        opciones:['Relatos cortos de géneros distintos', 'Los primeros capítulos de Ranma', 'Cartas de la autora a sus lectores', 'Recetas de cocina ilustradas'],
+        respuesta:0,
+        explicacion:'Hay terror, comedia y ciencia ficción. En el relato del título, un chico recibe un espejo ligado a la eliminación de demonios.' },
+      { tipo:'curriculo', p:'¿Qué distingue a un relato breve de una serie larga?',
+        opciones:['Debe terminar siempre con un final feliz', 'Concentra el conflicto en pocas páginas', 'Necesita más personajes y escenarios', 'No puede mezclar humor y terror'],
+        respuesta:1,
+        explicacion:'Cada escena cuenta más cuando hay poco espacio. Por eso el final suele tener mucho peso.' }
+    ]}
+  },
+  'Manga : ritos y adivinaciones': {
+    niveles: { universidad: [
+      { tipo:'comprension', p:'¿Qué es Manga: ritos y adivinaciones?',
+        opciones:['Un estudio universitario sobre religiones', 'Un juego de cartas con un manual de uso', 'Una serie de manga publicada en Japón', 'Un catálogo de una exposición de arte'],
+        respuesta:1,
+        explicacion:'El estuche reúne 42 cartas ilustradas y un libro breve. Se vende como material de adivinación, no como investigación.' },
+      { tipo:'curriculo', p:'¿Qué se puede analizar con rigor en este objeto?',
+        opciones:['La capacidad de las cartas para predecir', 'El uso comercial de una imagen de Oriente', 'La historia del sintoísmo desde su origen', 'La vida de los dibujantes más famosos'],
+        respuesta:1,
+        explicacion:'No hay pruebas de que las cartas anticipen el futuro. En cambio, sí puede estudiarse qué imagen de Japón construyen y con qué fin.' }
+    ]}
+  },
+  'Santuario': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué camino elige cada protagonista?',
+        opciones:['Hojo entra en la yakuza y Asami en la política', 'Hojo se hace monje y Asami abre un gran hospital', 'Los dos ingresan en la policía de Tokio', 'Los dos vuelven a Camboya como maestros'],
+        respuesta:0,
+        explicacion:'Son amigos desde la infancia y colaboran en secreto. Comparten un mismo objetivo: renovar Japón.' },
+      { tipo:'curriculo', p:'¿Qué problema de la ética plantea la obra?',
+        opciones:['Si el fin justifica los medios', 'Si los animales tienen derechos', 'Si se puede conocer el futuro', 'Si el arte debe imitar la vida'],
+        respuesta:0,
+        explicacion:'Los protagonistas aceptan el delito para llegar a una sociedad que creen mejor. La obra permite discutir si eso la legitima.' }
+    ]}
+  },
+  'Gericault': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hecho real inspira el cuadro central de la obra?',
+        opciones:['El naufragio de la fragata Méduse', 'El incendio del palacio de las Tullerías', 'La batalla naval de Trafalgar', 'La toma de la prisión de la Bastilla'],
+        respuesta:0,
+        explicacion:'La fragata encalló frente a la costa de Mauritania en 1816. Quienes no cabían en los botes fueron abandonados en una balsa.' },
+      { tipo:'curriculo', p:'¿Por qué tuvo el naufragio consecuencias políticas?',
+        opciones:['Porque el barco llevaba un tesoro robado', 'Porque se culpó a quien nombró al capitán', 'Porque provocó una guerra contra Mauritania', 'Porque murieron varios ministros franceses'],
+        respuesta:1,
+        explicacion:'El mando se había confiado a un oficial con poca práctica reciente en el mar y cercano a la monarquía restaurada. El caso se usó para criticar al Gobierno.' }
+    ]}
+  },
+  'Mujirushi : el signo de los sueños': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué plan propone el director a Kamoda?',
+        opciones:['Llevarse del Louvre un cuadro de Vermeer', 'Pintar un retrato del presidente francés', 'Comprar una torre abandonada en París', 'Traducir un manuscrito escrito en latín'],
+        respuesta:0,
+        explicacion:'El cuadro es La encajera. El director es un personaje poco fiable y Kasumi, la hija, ve los riesgos antes que su padre.' },
+      { tipo:'curriculo', p:'¿Qué relación tiene el Louvre con la obra?',
+        opciones:['Prohibió que se vendiera en Francia', 'Colaboró con el autor en el proyecto', 'La expuso como un cuadro del siglo XVII', 'No aparece nunca en la historia'],
+        respuesta:1,
+        explicacion:'Forma parte de una colección en la que el museo invita a autores de cómic a imaginar historias en sus salas.' }
+    ]}
+  },
+  'Nieve roja': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde transcurren los relatos de Nieve roja?',
+        opciones:['En aldeas del Japón rural', 'En los rascacielos de Osaka', 'En una base de la Antártida', 'En los palacios de Kioto'],
+        respuesta:0,
+        explicacion:'Katsumata creció en el norte de Japón y dibuja oficios, estaciones y creencias del campo.' },
+      { tipo:'curriculo', p:'¿Qué combina la obra?',
+        opciones:['Crudeza cotidiana y seres del folclore', 'Ciencia ficción y batallas espaciales', 'Crónica deportiva y humor escolar', 'Teatro clásico y novela de espías'],
+        respuesta:0,
+        explicacion:'La dureza de la vida convive con kappas y otras criaturas. Lo fantástico no suaviza la desigualdad que se muestra.' }
+    ]}
+  },
+  'Mundo perdido de Tatsumi': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cómo son los protagonistas de estos relatos?',
+        opciones:['Guerreros famosos por todas sus victorias', 'Personas solitarias que apenas hablan', 'Niños con poderes extraordinarios', 'Políticos que dirigen el país'],
+        respuesta:1,
+        explicacion:'Tatsumi retrata a trabajadores y personas al margen. Su silencio expresa la falta de comunicación con quienes los rodean.' },
+      { tipo:'curriculo', p:'¿Con qué proceso histórico contrasta la obra?',
+        opciones:['Con el crecimiento económico de Japón', 'Con la llegada de los portugueses', 'Con la Revolución Industrial inglesa', 'Con la caída del Imperio romano'],
+        respuesta:0,
+        explicacion:'Los relatos coinciden con años de rápido crecimiento. Tatsumi muestra a quienes no participan de él o pagan su precio.' }
+    ]}
+  },
+  'Opus': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué le ocurre a Chikara Nagai?',
+        opciones:['Entra en el manga que está dibujando', 'Descubre que su editor es un robot', 'Hereda el estudio de un pintor famoso', 'Pierde la vista antes de una entrega'],
+        respuesta:0,
+        explicacion:'Lin se niega a morir y se lleva la página del desenlace. Al perseguirlo, Nagai llega al mundo de Resonance.' },
+      { tipo:'curriculo', p:'¿Con qué obra comparte su idea central?',
+        opciones:['Con Niebla, de Miguel de Unamuno', 'Con Platero y yo, de Juan Ramón Jiménez', 'Con La colmena, de Camilo José Cela', 'Con Campos de Castilla, de Machado'],
+        respuesta:0,
+        explicacion:'En Niebla, el protagonista visita a Unamuno y discute su propio final. Las dos obras hacen visible la relación entre creador y personaje.' }
+    ]}
+  },
+  'Flores rojas': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿De dónde proceden los relatos de Flores rojas?',
+        opciones:['De la revista Garo, entre 1966 y 1968', 'De un periódico infantil de los años veinte', 'De un concurso de guiones de televisión', 'De unas memorias escritas en el siglo XXI'],
+        respuesta:0,
+        explicacion:'Garo dio libertad a autores que no encajaban en las revistas comerciales. Allí maduró el estilo de Tsuge.' },
+      { tipo:'curriculo', p:'¿Qué ambiente predomina en el libro?',
+        opciones:['El Japón rural de la posguerra', 'Las oficinas del Tokio actual', 'La corte imperial del siglo XI', 'Una colonia espacial del futuro'],
+        respuesta:0,
+        explicacion:'Posadas, aldeas y caminos sirven de escenario. El viajero mira ese mundo con curiosidad y también con distancia.' }
+    ]}
+  },
+  'Los locos del Gekiga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué cuenta Matsumoto en esta obra?',
+        opciones:['Los comienzos del gekiga en Osaka', 'La fundación de los estudios Ghibli', 'Su infancia durante la era Meiji', 'El rodaje de una película de ninjas'],
+        respuesta:0,
+        explicacion:'Matsumoto, Tatsumi y Saito compartieron trabajo en la editorial Hinomaru Bunko. En 1959 formaron con otros autores el Gekiga Kōbō.' },
+      { tipo:'curriculo', p:'¿Qué buscaban estos autores?',
+        opciones:['Hacer manga para lectores de más edad', 'Copiar los cómics de superhéroes', 'Volver a la pintura en rollo medieval', 'Dibujar solo chistes para periódicos'],
+        respuesta:0,
+        explicacion:'La palabra gekiga significa «imágenes dramáticas». Sus autores tomaron recursos del cine y de la novela negra para contar historias más duras.' }
+    ]}
+  },
+  'The Legend of Kamui The Island of Sugaru': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué tienen en común Kamui y Sugaru?',
+        opciones:['Han huido de su clan y son perseguidos', 'Son hijos secretos del mismo señor feudal', 'Buscan un tesoro hundido en el mar', 'Trabajan en secreto para el sogún'],
+        respuesta:0,
+        explicacion:'Los dos son ninjas fugitivos. La isla parece un refugio, pero Sugaru teme que Kamui haya venido a matarla.' },
+      { tipo:'curriculo', p:'¿A qué serie pertenece este episodio?',
+        opciones:['A la que inauguró la revista Garo en 1964', 'A Kamui Gaiden, de los años ochenta', 'A una novela escrita en el siglo XVII', 'A una serie infantil sobre animales'],
+        respuesta:1,
+        explicacion:'Kamui-den, la serie de Garo, tuvo gran eco entre los estudiantes de los años sesenta. Este relato procede de una serie posterior con el mismo protagonista.' }
+    ]}
+  },
+  'Bárbara': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde conoce Mikura a Bárbara?',
+        opciones:['En una estación de tren de Tokio', 'En una embajada de París', 'En un templo de las montañas de Nara', 'En un hospital de Osaka'],
+        respuesta:0,
+        explicacion:'La encuentra en Shinjuku, entre la multitud. Ella parece una vagabunda, pero recita versos franceses.' },
+      { tipo:'curriculo', p:'¿Qué mito pone a prueba la obra?',
+        opciones:['El del héroe que funda una ciudad', 'El del artista que crea porque sufre', 'El del sabio que renuncia al poder', 'El del viajero que no envejece nunca'],
+        respuesta:1,
+        explicacion:'La obra muestra el precio que paga Mikura. El lector decide si Tezuka critica el mito, lo alimenta o hace ambas cosas.' }
+    ]}
+  },
+  'Ichi Efu': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién cuenta la historia?',
+        opciones:['Un operario que trabajó en la central', 'Un ministro que dirigió la evacuación', 'Un turista que visitó la zona en 2020', 'Un ingeniero que diseñó los reactores'],
+        respuesta:0,
+        explicacion:'Tatsuta es un seudónimo. El autor entró en la central contratado por una empresa subcontratada y dibujó después lo que vio.' },
+      { tipo:'curriculo', p:'¿Qué valor tiene como fuente histórica?',
+        opciones:['Es un informe oficial del Gobierno japonés', 'Es un testimonio que hay que contrastar', 'Es una novela sin relación con los hechos', 'Es un estudio médico sobre la radiación'],
+        respuesta:1,
+        explicacion:'Aporta detalles que solo conoce quien estuvo allí, pero desde un único punto de vista. Se completa con informes científicos y otros testimonios.' }
+    ]}
+  },
+  'La canción de Apolo': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué condena impone la diosa Atenea a Shogo?',
+        opciones:['Vagar para siempre sin memoria por el mar', 'Amar y perder a quien ama, una y otra vez', 'Construir un templo sin ayuda de nadie', 'Cantar cada noche delante de los dioses'],
+        respuesta:1,
+        explicacion:'Shogo rechaza toda muestra de amor. En cada sueño vive en una época distinta y vuelve a perder a la persona amada.' },
+      { tipo:'curriculo', p:'¿Qué mito griego recuerda el título?',
+        opciones:['El de Teseo y el laberinto de Creta', 'El de Apolo enamorado de Dafne', 'El de Ícaro y sus alas de cera', 'El de Ulises frente a las sirenas'],
+        respuesta:1,
+        explicacion:'Apolo persigue a la ninfa Dafne, que se convierte en laurel para escapar. El amor que no puede cumplirse recorre toda la obra.' }
+    ]}
+  },
+  'El olmo del Cáucaso y otras historias': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién escribió las historias que dibuja Taniguchi en este libro?',
+        opciones:['Hiromi Kawakami', 'Ryuichiro Utsumi', 'Natsuo Sekikawa', 'Masayuki Kusumi'],
+        respuesta:1,
+        explicacion:'Son ocho relatos elegidos entre los muchos que Utsumi dedicó a la gente corriente. Taniguchi los adaptó al manga.' },
+      { tipo:'curriculo', p:'¿Qué tienen en común los relatos del libro?',
+        opciones:['Tratan de samuráis y batallas famosas', 'Suceden en planetas todavía sin explorar', 'Se fijan en la vida de personas corrientes', 'Explican leyendas sobre dioses del bosque'],
+        respuesta:2,
+        explicacion:'Los conflictos son pequeños en apariencia: una mudanza, un reencuentro, una familia que se distancia. El interés está en cómo los viven los personajes.' }
+    ]}
+  },
+  'Los años dulces': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde empieza la relación entre Tsukiko y su antiguo profesor?',
+        opciones:['En una taberna donde coinciden por azar', 'En el instituto donde ella estudia todavía', 'En un viaje organizado por una empresa', 'En la presentación de un libro de poemas'],
+        respuesta:0,
+        explicacion:'Tsukiko tiene 37 años y él está jubilado. El trato nace de encuentros casuales, comidas y paseos.' },
+      { tipo:'curriculo', p:'¿De qué obra parte el manga?',
+        opciones:['De una novela de Hiromi Kawakami', 'De un diario de la madre del dibujante', 'De una película de Yasujiro Ozu', 'De un poema del monje Matsuo Basho'],
+        respuesta:0,
+        explicacion:'La novela se tradujo al español como El cielo es azul, la tierra blanca y recibió el premio Tanizaki.' }
+    ]}
+  },
+  'Master Keaton : re-Master': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué intenta hacer Keaton en esta continuación?',
+        opciones:['Dejar los seguros y volver a la arqueología', 'Volver al ejército para entrenar a reclutas', 'Abrir una librería de viejo en Londres', 'Escribir una novela sobre su juventud'],
+        respuesta:0,
+        explicacion:'Su sueño es excavar unas ruinas que podrían cambiar lo que se sabe de los orígenes de Europa. El trabajo de investigador se lo pone difícil.' },
+      { tipo:'reflexion', p:'Keaton aplaza una y otra vez su vocación. ¿Cómo lo interpretas?',
+        opciones:['Como un fracaso que no sabe reconocer', 'Como una forma de fidelidad a lo que ama', 'Como la consecuencia de necesitar un sueldo', 'Como una manera de vivir más experiencias'],
+        respuesta:null,
+        explicacion:'Hay argumentos para cada lectura. Apóyate en una escena del tomo.' }
+    ]}
+  },
+  'Master Keaton': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A qué se dedica Taichi Keaton?',
+        opciones:['A la medicina y a la novela policíaca', 'A la arqueología y a investigar seguros', 'A la enseñanza del judo y de la cocina', 'Al periodismo y a la fotografía de guerra'],
+        respuesta:1,
+        explicacion:'Investiga reclamaciones para la aseguradora Lloyd’s, aunque su vocación es la arqueología. Antes perteneció al SAS, una unidad del ejército británico.' },
+      { tipo:'curriculo', p:'¿Qué hay que hacer con los datos históricos de un episodio?',
+        opciones:['Darlos por ciertos si suenan convincentes', 'Descartarlos porque todo cómic es inventado', 'Comprobarlos con obras de especialistas', 'Preguntar a otros lectores si les gustaron'],
+        respuesta:2,
+        explicacion:'La serie está bien ambientada, pero es ficción: mezcla lugares y hechos reales con casos inventados.' }
+    ]}
+  },
   'Dark Angel': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Quién es Dark?',
@@ -13852,7 +14032,7 @@ const QUIZ_BANCO = {
         opciones:['En el diario de una enfermera militar', 'En dos cuentos de Ango Sakaguchi', 'En unas entrevistas a supervivientes', 'En una película de los años cincuenta'],
         respuesta:1,
         explicacion:'Sakaguchi escribió los dos relatos tras la derrota de 1945, uno con voz masculina y otro con voz femenina. Kondo los entrelaza en una sola historia.' },
-      { tipo:'curriculo', p:'¿Cómo puede usarse esta obra en Historia?',
+      { tipo:'curriculo', p:'¿Qué valor tiene la obra para conocer la guerra?',
         opciones:['Como recreación literaria de la vida bajo las bombas', 'Como prueba directa de lo ocurrido en los bombardeos', 'Como estadística fiable de las víctimas de la guerra', 'Como crónica oficial del final del conflicto de 1945'],
         respuesta:0,
         explicacion:'Ayuda a imaginar la experiencia de la población civil, pero es una adaptación de ficción. Para establecer hechos hacen falta documentos, testimonios y estudios.' }
@@ -13888,13 +14068,10 @@ const QUIZ_BANCO = {
           respuesta: 1,
           explicacion: 'El aprendizaje de la lengua de signos es la primera acción concreta que Shōya toma hacia la reparación. Oima lo muestra sin diálogo explicativo: el gesto habla por sí solo.'
         },
-        {
-          tipo: 'curriculo',
-          p: '¿Con qué competencia clave LOMLOE conecta principalmente esta obra?',
-          opciones: ['Matemática y en ciencia, tecnología e ingeniería (STEM)', 'Digital, aplicada a la creación de contenidos (CD)', 'Personal, social y de aprender a aprender (CPSAA)', 'Emprendedora, aplicada a proyectos propios (CE)'],
-          respuesta: 2,
-          explicacion: 'CPSAA trabaja la gestión emocional, la empatía y la reparación de vínculos dañados: los tres ejes del arco narrativo de A Silent Voice.'
-        },
+        { tipo:'reflexion', p:'Shoya intenta reparar el daño que hizo años atrás. ¿Qué ayuda más a reparar un acoso?',
+        opciones:['Pedir perdón y aceptar la respuesta que llegue', 'Cambiar de conducta, además de disculparse', 'Escuchar lo que necesita la persona dañada', 'Contar lo ocurrido a quien puede ayudar'],
+        respuesta:null,
+        explicacion:'Todas las opciones pueden contribuir y ninguna borra lo sucedido. Apoya tu respuesta en una escena de la obra.' },
         {
           tipo: 'reflexion',
           p: 'Shōya causó un daño real. Años después trata de pedir perdón. ¿Es suficiente? ¿Puede el arrepentimiento reparar cualquier daño?',
@@ -13918,13 +14095,10 @@ const QUIZ_BANCO = {
           respuesta: 1,
           explicacion: 'El silencio visual es el recurso central de la obra. Al privar al lector de texto en los momentos clave, Oima hace que quien lee experimente de forma aproximada la realidad comunicativa de Shōko.'
         },
-        {
-          tipo: 'curriculo',
-          p: '¿Qué ley española regula actualmente la atención al alumnado con discapacidad auditiva en centros ordinarios?',
-          opciones: ['Ley Orgánica 2/2006 (LOE) sin modificar', 'Ley Orgánica 3/2020 (LOMLOE), artículos sobre educación inclusiva', 'Real Decreto 157/2022 sobre currículo de Primaria', 'Ley 39/2006 de Promoción de la Autonomía Personal'],
-          respuesta: 1,
-          explicacion: 'La LOMLOE (2020) establece el marco de educación inclusiva que obliga a los centros a adoptar medidas para el alumnado con NEE, incluyendo la discapacidad auditiva.'
-        },
+        { tipo:'curriculo', p:'¿Qué barrera encuentra Shoko en su clase de Primaria?',
+        opciones:['La clase apenas adapta su forma de comunicarse', 'El centro no admite a alumnas con audífonos', 'La lengua de signos está prohibida por la ley', 'Los demás alumnos tienen también sordera'],
+        respuesta:0,
+        explicacion:'La sordera no explica por sí sola el aislamiento de Shoko: pesa la falta de adaptación del entorno. En España, la LOMLOE establece la inclusión educativa como principio del sistema.' },
         {
           tipo: 'reflexion',
           p: 'La obra muestra que el grupo de clase participó pasivamente del acoso. ¿Tiene el grupo responsabilidad moral aunque no actuara directamente?',
@@ -14045,7 +14219,7 @@ const QUIZ_BANCO = {
 
   'Uzumaki': {
     niveles: {
-      secundaria: [
+      bachillerato: [
         {
           tipo: 'comprension',
           p: '¿Cuál es el motivo visual que se repite de forma obsesiva en toda la obra de Ito?',
@@ -14060,13 +14234,10 @@ const QUIZ_BANCO = {
           respuesta: 3,
           explicacion: 'Es el principio del "horror fuera de campo" que usan Lovecraft en literatura y Hitchcock en cine. Lo sugerido activa la imaginación del lector; lo mostrado siempre es menos terrorífico que lo que uno mismo completa.'
         },
-        {
-          tipo: 'curriculo',
-          p: '¿Con qué área curricular conecta más directamente el análisis de la espiral en Uzumaki?',
-          opciones: ['Matemáticas y Biología: las espirales en la naturaleza', 'Educación Física: el giro en los deportes de contacto', 'Geografía e Historia: las rutas de las migraciones', 'Música: la escala cromática y sus intervalos'],
-          respuesta: 0,
-          explicacion: 'La espiral de Fibonacci aparece en caracoles (que protagonizan capítulos enteros), girasoles, galaxias y ADN. Uzumaki puede usarse como punto de partida para explorar la geometría en la naturaleza.'
-        },
+        { tipo:'curriculo', p:'La espiral de la obra existe también en la naturaleza. ¿Dónde puede observarse?',
+        opciones:['En las conchas de algunos caracoles', 'En las celdas de un panal de abejas', 'En las caras de un cristal de sal', 'En los estratos de una ladera'],
+        respuesta:0,
+        explicacion:'La concha de muchos caracoles crece en espiral. Las celdas del panal son hexagonales, los cristales de sal tienden al cubo y los estratos forman capas.' },
         {
           tipo: 'reflexion',
           p: 'El pueblo de Kurozu-cho es destruido por una obsesión colectiva que nadie puede detener. ¿Conoces algún ejemplo real de "pánico colectivo" o comportamiento de masas que recuerde eso?',
@@ -14192,12 +14363,14 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿Qué sistema social rígido regía la India en la que nació Siddharta según el manga?',
           opciones:['El feudalismo europeo','El sistema de castas','La democracia griega','El califato árabe'],
           respuesta:1, explicacion:'El sistema de castas (varna) dividía la sociedad india en sacerdotes, guerreros, comerciantes y siervos. Siddharta nació en la casta guerrera (kshatriya), pero Tezuka muestra cómo esa estructura genera sufrimiento y exclusión.' },
-        { tipo:'inferencia', p:'Tezuka toma grandes libertades históricas con la vida del Buda. ¿Qué ventaja pedagógica tiene eso?',
-          opciones:['Ninguna: desvirtúa la historia real','Hace la historia más dramática sin valor educativo','Permite explorar temas filosóficos sin la rigidez del documento histórico','Facilita la memorización de fechas y nombres'],
-          respuesta:2, explicacion:'Tezuka subordina la precisión histórica a la reflexión filosófica. La obra no busca ser un manual de historia del budismo, sino una meditación sobre el sufrimiento, la compasión y la búsqueda de sentido.' },
-        { tipo:'curriculo', p:'¿Con qué área del currículo de bachillerato conecta más directamente la filosofía del dukkha (sufrimiento) en Buda?',
-          opciones:['Matemáticas','Historia del Arte','Filosofía y Ética','Biología'],
-          respuesta:2, explicacion:'El dukkha (sufrimiento) es el primero de los conceptos filosóficos centrales del budismo. Conecta directamente con la ética y la filosofía existencial de bachillerato, especialmente con el problema del mal y el sentido de la vida.' },
+        { tipo:'inferencia', p:'Tezuka añade personajes y episodios inventados a la vida del Buda. ¿Qué consigue con ello?',
+        opciones:['Demostrar que el Buda nunca existió', 'Reproducir palabra por palabra los textos', 'Dar rostro a los conflictos de una sociedad', 'Ofrecer una cronología exacta de la época'],
+        respuesta:2,
+        explicacion:'Los personajes inventados muestran la desigualdad, la guerra y el sufrimiento desde vidas concretas. Por eso la obra no debe leerse como una biografía histórica.' },
+        { tipo:'curriculo', p:'¿Qué significa dukkha en el pensamiento budista?',
+        opciones:['La alegría que proporciona la riqueza', 'La condición insatisfactoria de la vida', 'El castigo que los dioses imponen a todos', 'La obediencia debida a los reyes'],
+        respuesta:1,
+        explicacion:'Suele traducirse por «sufrimiento», pero abarca también la insatisfacción que acompaña a todo lo que cambia. Es la primera de las cuatro nobles verdades.' },
         { tipo:'reflexion', p:'Siddharta abandona su vida de privilegios para buscar la verdad. ¿Qué renunciarías tú si creyeras que eso daría sentido a tu vida?',
           opciones:['Respondería que nada merece esa renuncia','Depende de qué entienda por "sentido de la vida"','Cualquier cosa material, pero no las relaciones personales','No lo sé, y esa incertidumbre ya es una respuesta filosófica'],
           respuesta:null, explicacion:'Pregunta de reflexión personal. No hay respuesta única. El objetivo es que el alumno confronte sus propias prioridades y valores.' }
@@ -14799,30 +14972,14 @@ const QUIZ_BANCO = {
           respuesta:1,
           explicacion:'Nana O. tiene determinación pero le falta calidez; Nana K. tiene calidez pero le falta dirección. Yazawa construye su vínculo como una complementariedad: cada una tiene lo que la otra necesita, creando una dependencia emocional que la obra explora sin romantizarla.' },
         { tipo:'reflexion',
-          p:'Nana está inconclusa desde 2009 por problemas de salud de la autora. ¿Puede una obra sin final ser pedagógicamente valiosa?',
-          opciones:['No, una obra incompleta no puede usarse en el aula','Sí, la inconclusión abre la reflexión sobre qué nos quedaría y qué esperaríamos','Solo si el editor añade un final alternativo','Depende de si los alumnos saben de antemano que está incompleta'],
+          p:'Nana está inconclusa desde 2009 por problemas de salud de la autora. ¿Puede ser valiosa una obra sin final?',
+          opciones:['No, una historia sin final no puede entenderse','Sí, la inconclusión abre la reflexión sobre qué nos quedaría y qué esperaríamos','Solo si el editor añade un final alternativo','Depende de si se sabe de antemano que está incompleta'],
           respuesta:null,
           explicacion:'Reflexión metacrítica. Una obra inconclusa puede generar preguntas muy valiosas: ¿qué necesitamos de un final? ¿Qué dice ese deseo sobre nosotros como lectores? ¿Puede una historia quedar "abierta" y seguir siendo significativa?' }
       ]
     }
   },
 
-  'Nieve roja': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué movimiento artístico del manga representa la obra de Susumu Katsumata?',
-          opciones:['El shōjo manga de los años 60','El Gekiga: manga adulto y alternativo que surgió como reacción al manga infantil dominante','El manga académico de divulgación','El manga de ciencia ficción de la era espacial'],
-          respuesta:1,
-          explicacion:'El Gekiga (imagen dramática) fue un movimiento de los años 50-70 liderado por artistas como Yoshihiro Tatsumi, Masahiko Matsumoto y Susumu Katsumata, que querían hacer manga para adultos con temáticas sociales, sin la ingenuidad del manga convencional.' },
-        { tipo:'curriculo',
-          p:'¿Qué dice la existencia del Gekiga sobre la naturaleza del manga como medio?',
-          opciones:['Que el manga solo sirve para el entretenimiento infantil','Que el manga tiene la capacidad de abordar cualquier tema con la misma seriedad que la literatura o el cine adultos','Que el Gekiga fracasó comercialmente y no tuvo impacto','Que el manga alternativo solo interesa a académicos'],
-          respuesta:1,
-          explicacion:'El Gekiga es la demostración histórica de que el manga puede ser un medio tan serio y complejo como cualquier otro. Su existencia fundamenta el uso del manga en el aula: no como entretenimiento menor, sino como forma artística y documental de primer orden.' }
-      ]
-    }
-  },
 
   'Patlabor': {
     niveles: {
@@ -14865,22 +15022,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Santuario': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué tienen en común Azuma y Hojo a pesar de que sus métodos son completamente opuestos?',
-          opciones:['Ambos son criminales sin ningún código moral','Ambos son supervivientes del genocidio camboyano con el mismo sueño: transformar Japón desde dentro, uno desde la política y otro desde el crimen','Ambos fueron agentes de inteligencia japoneses','Ambos quieren vengarse del gobierno que permitió el genocidio'],
-          respuesta:1,
-          explicacion:'Los dos protagonistas vivieron el genocidio camboyano y decidieron que Japón, el país que les acogió, necesitaba cambiar. Sus métodos diferentes — política vs. crimen organizado — son el eje filosófico de la obra: ¿puede cambiarse un sistema corrompido desde dentro? ¿A qué precio?' },
-        { tipo:'curriculo',
-          p:'La obra plantea que política y crimen organizado comparten estructuras similares. ¿Con qué concepto filosófico-político conecta?',
-          opciones:['La teoría del contrato social de Rousseau','El pensamiento de Weber sobre el Estado como monopolio de la violencia legítima, y la pregunta de dónde está el límite entre violencia legítima e ilegítima','El existencialismo de Sartre','La democracia deliberativa de Habermas'],
-          respuesta:1,
-          explicacion:'Weber definió el Estado como la institución que tiene el monopolio del uso legítimo de la fuerza. Santuario pregunta: ¿qué pasa cuando ese Estado es corrupto? ¿Queda alguna forma de violencia legítima fuera del Estado?' }
-      ]
-    }
-  },
 
   'Tengo cáncer terminal, pero estoy bien': {
     niveles: {
@@ -14962,26 +15103,10 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Ichi Efu': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension',
-          p:'¿Por qué los trabajadores de Fukushima que describe la obra son "invisibles" para la sociedad?',
-          opciones:['Porque trabajaban solo de noche y nadie podía verlos entrar ni salir', 'Porque los medios hablaban del accidente, pero no de quienes limpiaban', 'Porque el gobierno negó que hubiera personas trabajando en la central', 'Porque eran robots y el autor los dibuja como si fueran seres humanos'],
-          respuesta:1,
-          explicacion:'Los medios cubren Fukushima como dato (niveles de radiación, coste económico) pero rara vez como experiencia humana concreta. Tatsuta hace visible lo invisible: el trabajo cotidiano, el tedio, el miedo gestionado, la dignidad de la tarea.' },
-        { tipo:'curriculo',
-          p:'Ichi Efu usa el formato manga para documentar algo que normalmente documenta el periodismo. ¿Qué ventajas tiene el manga sobre el reportaje escrito para contar esta historia?',
-          opciones:['Evita que el autor tenga que comprobar los datos que cuenta', 'Se publica siempre antes que cualquier noticia de prensa', 'Muestra el cuerpo, el espacio y el ambiente desde dentro', 'Garantiza que el relato sea neutral y carezca de punto de vista'],
-          respuesta:2,
-          explicacion:'El manga de no ficción (también llamado "documental gráfico") tiene una ventaja cognitiva: el lector visualiza el espacio y el cuerpo de una forma que el texto solo difícilmente puede igualar. Ver el interior del traje protector, la angustia del medidor de radiación, genera empatía diferente.' }
-      ]
-    }
-  },
 
   'Vinland Saga': {
     niveles: {
-      secundaria: [
+      bachillerato: [
         { tipo:'comprension',
           p:'Los vikingos de Vinland Saga hablan de llegar a "Vinland". ¿Qué es ese lugar y existe realmente?',
           opciones:['La costa de Norteamérica a la que llegaron los nórdicos hacia el año 1000', 'Un lugar mítico donde los guerreros nórdicos vivían después de la muerte', 'Un reino que los vikingos fundaron en Escocia durante el siglo IX', 'El nombre que los vikingos daban a Islandia antes de colonizarla'],
@@ -15019,7 +15144,7 @@ const QUIZ_BANCO = {
         opciones:['Vende sedas de casa en casa por Edo', 'Busca a un samurái que le debe dinero', 'Pasea por Edo y mide la ciudad a pasos', 'Dibuja retratos de actores de kabuki'],
         respuesta:2,
         explicacion:'Es un hombre ya retirado, sin nombre en la obra e inspirado en Inō Tadataka, el cartógrafo que elaboró el primer mapa moderno de Japón.' },
-      { tipo:'curriculo', p:'¿Qué valor tiene la obra para estudiar la ciudad de Edo?',
+      { tipo:'curriculo', p:'¿Qué muestra la obra de la ciudad de Edo?',
         opciones:['Recrea su vida cotidiana y su espacio urbano', 'Reproduce documentos oficiales del sogunato', 'Demuestra que la ciudad apenas ha cambiado', 'Explica las causas de la restauración Meiji'],
         respuesta:0,
         explicacion:'Taniguchi recrea calles, oficios y paisajes de una ciudad que no llegó a fotografiarse en esa época. Es una reconstrucción artística, que puede compararse con grabados y planos.' }
@@ -15062,7 +15187,7 @@ const QUIZ_BANCO = {
         opciones:['Un niño creado con el ADN de Hitler', 'Un soldado alemán que deserta en 1944', 'Un espía británico oculto en Berlín', 'Un médico que salva a unos presos'],
         respuesta:0,
         explicacion:'Es el noveno de trece niños creados por el régimen. Cuando se ordena eliminarlos, escapa por Alemania con Theo Becker, encargado de protegerlo.' },
-      { tipo:'curriculo', p:'¿Cómo conviene leer la obra en clase de Historia?',
+      { tipo:'curriculo', p:'¿Cómo hay que leer la obra para aprender Historia?',
         opciones:['Como un testimonio directo de la guerra', 'Como ficción que debe contrastarse', 'Como una biografía de Adolf Hitler', 'Como un manual sobre el Holocausto'],
         respuesta:1,
         explicacion:'El escenario es histórico, pero los niños y la persecución son inventados. Sirve para preguntar por la eugenesia y la obediencia, siempre con fuentes históricas al lado.' }
@@ -15075,29 +15200,13 @@ const QUIZ_BANCO = {
         opciones:['Una viuda que debe criar a su hija', 'Una espía al servicio del sogún', 'Una estudiante que huye de casa', 'Una cantante que triunfa en París'],
         respuesta:0,
         explicacion:'Es la protagonista del relato más largo del volumen. Ha perdido a su marido y vive en una sociedad pensada por y para los hombres.' },
-      { tipo:'curriculo', p:'¿Qué valor tiene el libro para la historia del manga?',
+      { tipo:'curriculo', p:'¿Por qué interesa el libro para conocer la historia del manga?',
         opciones:['Contiene el primer manga impreso a color', 'Muestra los comienzos de un autor destacado', 'Recoge las viñetas de un diario deportivo', 'Demuestra que el manga nació en Francia'],
         respuesta:1,
         explicacion:'Reúne trabajos tempranos en los que Ikegami prueba géneros y formas de componer la página antes de sus series más conocidas.' }
     ]}
   },
 
-  'Flores rojas': {
-    niveles: {
-      universidad: [
-        { tipo:'comprension',
-          p:'¿A qué corriente del manga pertenece Yoshiharu Tsuge y por qué es relevante en la historia del medio?',
-          opciones:['Al manga shōnen de los años 70','Al manga alternativo y de autor japonés, con influencia de la literatura surrealista y del manga de vanguardia de Garo','Al manga de ciencia ficción dura','Al manga de entretenimiento masivo del Weekly Shōnen Jump'],
-          respuesta:1,
-          explicacion:'Tsuge publicó principalmente en la revista Garo (1964-1997), que fue el espacio del manga de autor japonés, alternativo al mercado masivo. Su obra es onírica, autobiográfica y experimental, con conexiones con el surrealismo y la literatura de vanguardia.' },
-        { tipo:'curriculo',
-          p:'Las historias de Tsuge en Flores rojas combinan lo cotidiano con lo surreal sin avisar. ¿Con qué corriente literaria occidental conecta esa estrategia narrativa?',
-          opciones:['El realismo decimonónico francés (Balzac, Flaubert)','El realismo mágico latinoamericano y el surrealismo europeo','El naturalismo de Zola','La novela de ciencia ficción hard'],
-          respuesta:1,
-          explicacion:'La mezcla de cotidiano y surreal sin señalarlo explícitamente es característica del realismo mágico (García Márquez, Borges) y del surrealismo. Tsuge llega a esa estrategia de forma independiente pero los paralelismos son evidentes y productivos pedagógicamente.' }
-      ]
-    }
-  },
 
   'Tierra, sangre, conocimiento': {
     niveles: { bachillerato: [
@@ -15105,7 +15214,7 @@ const QUIZ_BANCO = {
         opciones:['Que la Tierra gira alrededor del Sol', 'Que existe un continente al oeste', 'Que la sangre circula por el cuerpo', 'Que los metales pueden hacerse oro'],
         respuesta:0,
         explicacion:'Es la teoría heliocéntrica. Los personajes la transmiten de unos a otros a pesar de la persecución.' },
-      { tipo:'curriculo', p:'¿Cómo conviene contrastar la obra con la historia de la ciencia?',
+      { tipo:'curriculo', p:'¿Cómo se puede comparar la obra con la historia de la ciencia?',
         opciones:['Dando por exacta cada escena del manga', 'Distinguiendo la ficción de casos como el de Galileo', 'Suponiendo que nadie estudió el cielo antes de 1900', 'Leyendo solo las opiniones de otros lectores en internet'],
         respuesta:1,
         explicacion:'El reino y los personajes son inventados. Copérnico publicó su libro en 1543 y Galileo fue juzgado en 1633, después de la época de la obra.' }
@@ -15121,7 +15230,7 @@ const QUIZ_BANCO = {
         opciones:['Un cocinero compite por ganar un premio', 'Un comerciante descubre un sitio donde comer', 'Un crítico escribe una reseña para su revista', 'Un estudiante aprende una receta de su abuela'],
         respuesta:1,
         explicacion:'Goro Inokashira viaja para ver a sus clientes y entra a comer donde le apetece. El relato recoge lo que observa, recuerda y piensa.' },
-      { tipo:'curriculo', p:'¿Qué recurso narrativo permite estudiar la obra?',
+      { tipo:'curriculo', p:'¿Qué recurso narrativo sostiene la obra?',
         opciones:['El monólogo interior del protagonista', 'El narrador que engaña a los lectores', 'La estructura de una novela policíaca', 'El diálogo teatral en verso y en prosa'],
         respuesta:0,
         explicacion:'Apenas hay acción ni conversación: los pensamientos de Goro sostienen cada capítulo. Los diálogos son pocos y el dibujo describe los lugares.' }
@@ -15154,22 +15263,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Los años dulces': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué tipo de relación se desarrolla entre los protagonistas de Los años dulces?',
-          opciones:['Una relación de amistad platónica entre dos jóvenes universitarios','Una relación amorosa asimétrica y extraña entre una mujer joven y su antiguo profesor de mediana edad','Una relación padre-hija sin vínculo sanguíneo','Una relación de rivalidad entre dos escritores'],
-          respuesta:1,
-          explicacion:'Tsukiko es una mujer de 30 años que encuentra por casualidad a su antiguo profesor de japonés y desarrollan una relación gradual, extraña y profundamente tierna. La adaptación de Taniguchi de la novela de Hiromi Kawakami trabaja la asimetría de edad y poder con delicadeza.' },
-        { tipo:'reflexion',
-          p:'La diferencia de edad entre Tsukiko y su profesor es muy grande. ¿Qué dice eso sobre la atracción y sobre las formas que puede tomar el amor?',
-          opciones:['Que el amor no entiende de edades y cualquier relación es válida','Que la obra romantiza relaciones que pueden tener dinámicas de poder problemáticas','Que Kawakami/Taniguchi exploran una forma de relación que existe y merece ser narrada, aunque sea compleja','Las respuestas 2 y 3 son compatibles'],
-          respuesta:null,
-          explicacion:'Reflexión crítica sobre representaciones del amor en la literatura. La obra puede leerse simultáneamente como relato genuino de una forma de amor y como texto que merece una lectura crítica sobre sus dinámicas de poder. No hay respuesta única.' }
-      ]
-    }
-  },
 
   'Diario de una desaparición': {
     niveles: {
@@ -15300,10 +15393,10 @@ const QUIZ_BANCO = {
         opciones:['La carrera de una dibujante de éxito', 'La presión estética que sufre una mujer', 'La rivalidad entre dos equipos escolares', 'La vida de una cocinera en su restaurante'],
         respuesta:1,
         explicacion:'La protagonista es un personaje de ficción. La obra muestra el daño que causan la burla, la exigencia estética y la falta de apoyo.' },
-      { tipo:'curriculo', p:'¿Qué enfoque es más adecuado para trabajarla en clase?',
-        opciones:['Comentar el cuerpo de los personajes', 'Pedir al alumnado que cuente su caso', 'Analizar los mensajes de los medios', 'Recomendar pautas para cambiar de aspecto'],
+      { tipo:'curriculo', p:'¿Quién aparece como responsable del malestar de Noko?',
+        opciones:['Solo ella, por su falta de voluntad', 'Solo un médico que se equivoca', 'Varias personas y mensajes del entorno', 'Nadie, porque la historia es una comedia'],
         respuesta:2,
-        explicacion:'El análisis de los medios permite hablar del problema sin exponer a nadie. Ante una preocupación personal, lo adecuado es acudir a orientación o a un profesional sanitario.' }
+        explicacion:'La autora reparte la responsabilidad: el acoso en el trabajo, una relación desigual y la presión de la imagen. Lo que cuenta es una ficción, no un modelo de conducta.' }
     ]}
   },
 
@@ -15332,11 +15425,10 @@ const QUIZ_BANCO = {
           opciones:['De guerrera entrenada desde niña a gobernante que prefiere la diplomacia', 'De princesa protegida a luchadora que conoce los problemas de su pueblo', 'De sirvienta de palacio a princesa que descubre su verdadero origen', 'De campesina sin recursos a sacerdotisa que renuncia a las armas'],
           respuesta:1,
           explicacion:'Yona empieza la obra como una princesa mimada que no conoce la realidad de su reino. La traición y el exilio la obligan a aprender: a pelear, a escuchar, a ver el sufrimiento de los que viven fuera del palacio. Es un arco de toma de conciencia y agencia.' },
-        { tipo:'curriculo',
-          p:'¿Con qué competencia LOMLOE y qué contenido curricular conecta especialmente el arco narrativo de Yona?',
-          opciones:['Matemática y tecnológica (STEM): la tecnología como fuente de poder', 'Digital (CD): el uso de dispositivos para comunicarse a distancia', 'Personal y social (CPSAA) y ciudadana (CC): identidad y responsabilidad', 'Plurilingüe (CP): el aprendizaje de las lenguas de otros reinos'],
-          respuesta:2,
-          explicacion:'El arco de Yona trabaja CPSAA (construcción de la identidad, pasar de la dependencia a la autonomía) y CC (descubrimiento de la responsabilidad social de quien tiene poder). Conecta con los contenidos de ciudadanía, justicia social y liderazgo del currículo.' }
+        { tipo:'curriculo', p:'¿Qué descubre Yona al recorrer su reino?',
+        opciones:['Que todos los pueblos viven en la abundancia', 'Que hay pobreza e injusticias que desconocía', 'Que nadie recuerda ya quién era su padre', 'Que los demás reinos han desaparecido'],
+        respuesta:1,
+        explicacion:'Fuera del palacio conoce la vida de la población. Ese contacto cambia su idea de lo que significa gobernar.' }
       ]
     }
   },
@@ -15344,18 +15436,6 @@ const QUIZ_BANCO = {
 
   // ── Historia: 50 títulos nuevos ─────────────────────────────────
 
-  'Master Keaton': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la doble profesión de Taichi Keaton?',
-        opciones:['Médico y detective','Arqueólogo y agente de seguros','Espía y profesor universitario','Militar y periodista'],
-        respuesta:1,
-        explicacion:'Keaton es Doctor en Arqueología y agente de Lloyd\'s of London. Esa combinación le lleva por el mundo resolviendo casos con un enfoque humanista e histórico poco convencional.' },
-      { tipo:'curriculo', p:'Keaton aplica el conocimiento arqueológico a situaciones de supervivencia. ¿Qué dice eso sobre el valor del conocimiento humanístico?',
-        opciones:['Que la arqueología es más útil que las ciencias','Que el conocimiento del pasado y de las culturas humanas tiene aplicaciones prácticas imprevistas','Que los arqueólogos son mejores agentes secretos que los espías','Que los estudios humanísticos no sirven para el mercado laboral'],
-        respuesta:1,
-        explicacion:'Master Keaton es una reivindicación del conocimiento humanístico como herramienta de comprensión del mundo real. La arqueología, la historia y la antropología le dan a Keaton una ventaja cognitiva que la formación técnica no proporciona.' }
-    ]}
-  },
 
   'Eagle': {
     niveles: { bachillerato: [
@@ -15441,7 +15521,7 @@ const QUIZ_BANCO = {
         opciones:['Una geisha célebre del Kioto de los años veinte', 'Una huérfana que sobrevive en el Tokio de la posguerra', 'Una periodista que investiga los crímenes de la guerra', 'Una obrera que dirige una huelga en una fábrica textil'],
         respuesta:1,
         explicacion:'Shōko Takano es hija de una geisha y de un opositor político. Huérfana desde niña, tiene que sobrevivir por sus propios medios en el Japón de la posguerra.' },
-      { tipo:'curriculo', p:'¿Qué permite estudiar la obra en Historia?',
+      { tipo:'curriculo', p:'¿Qué muestra la obra sobre la historia de Japón?',
         opciones:['Los efectos de la guerra sobre la infancia y las mujeres', 'Las campañas militares de Japón en el sudeste asiático', 'Las relaciones comerciales de Japón con los Países Bajos', 'La organización política y militar del sogunato Tokugawa'],
         respuesta:0,
         explicacion:'El relato muestra bombardeos, orfandad, pobreza y represión desde la vida de una niña. Es ficción, y conviene contrastarla con testimonios y estudios históricos.' }
@@ -15454,10 +15534,10 @@ const QUIZ_BANCO = {
         opciones:['El creador del manga shōnen moderno','El padre del Gekiga: el manga adulto y alternativo que rompió con la tradición de entretenimiento infantil dominante en los años 50','El primer mangaka japonés publicado en Occidente','El creador del sistema de serialización en revistas semanales'],
         respuesta:1,
         explicacion:'Tatsumi acuñó el término "Gekiga" (imagen dramática) para distinguir su trabajo del manga convencional. Sus historias de trabajadores, marginados y gente ordinaria en el Japón de posguerra son documentos sociales de primer orden.' },
-      { tipo:'curriculo', p:'¿Qué grupo social retrata Tatsumi en sus historias y por qué es relevante pedagógicamente?',
-        opciones:['La aristocracia japonesa y sus tradiciones','Los trabajadores, los marginados y la gente ordinaria del Japón urbano de posguerra, invisible para el entretenimiento convencional','Los militares japoneses durante la Segunda Guerra Mundial','Los empresarios del milagro económico japonés'],
+      { tipo:'curriculo', p:'¿Qué grupo social retrata Tatsumi en sus historias?',
+        opciones:['La nobleza y las familias de la corte imperial', 'La gente corriente y los marginados de la ciudad', 'Los oficiales del ejército durante la guerra', 'Los empresarios que dirigen grandes fábricas'],
         respuesta:1,
-        explicacion:'Tatsumi da voz a los invisibles: el trabajador de fábrica, la prostituta, el fracasado. Esa mirada desde los márgenes es un contrapunto esencial al discurso del "milagro económico japonés" que ocultaba la miseria y alienación de gran parte de la población.' }
+        explicacion:'Tatsumi se fija en trabajadores y personas solitarias que no se benefician del crecimiento económico. El resultado contrasta con la imagen de prosperidad de aquellos años.' }
     ]}
   },
 
@@ -15480,7 +15560,7 @@ const QUIZ_BANCO = {
         opciones:['Un ninja del período Edo que trabaja como espía para el sogún', 'Un estudiante humano que aprende magia de sus profesores', 'Un cazador de fantasmas que quiere eliminar a todos los yōkai', 'Un niño yōkai, nacido en una tumba, que protege a los humanos'],
         respuesta:3,
         explicacion:'Kitaro (GeGeGe no Kitarō) es la creación más conocida de Shigeru Mizuki: un niño yōkai, último de su tribu, que media en los conflictos entre humanos y yōkai. El personaje es del manga; muchos de los seres con los que se encuentra proceden del folclore.' },
-      { tipo:'curriculo', p:'Los yōkai de Mizuki provienen de la tradición folklórica japonesa real. ¿Qué valor tiene documentar el folklore sobrenatural en formato manga?',
+      { tipo:'curriculo', p:'Los yōkai de Mizuki proceden de la tradición popular japonesa. ¿Qué consigue al llevarlos al manga?',
         opciones:['Conserva una tradición oral y la acerca a nuevas generaciones', 'Demuestra que los seres de las leyendas existieron realmente', 'Sustituye las investigaciones de los especialistas en folklore', 'Impide que las leyendas cambien al pasar de unos a otros'],
         respuesta:0,
         explicacion:'Mizuki investigó exhaustivamente el folklore sobrenatural japonés (yōkai) para sus obras. Kitaro ha sido decisivo para preservar ese patrimonio cultural inmaterial, al acercarlo a un público muy amplio. Esa tradición ya contaba con recopilaciones escritas e ilustradas, como las de Toriyama Sekien en el siglo XVIII.' }
@@ -15532,25 +15612,13 @@ const QUIZ_BANCO = {
         opciones:['La búsqueda de sus hijos perdidos', 'El encargo de cartografiar el planeta', 'La venta de medicinas a los soldados', 'El deseo de gobernar la estación'],
         respuesta:0,
         explicacion:'Un ataque separa a la familia durante la huida. Sarah viaja con un vendedor ambulante y se enfrenta a las facciones que controlan los asentamientos.' },
-      { tipo:'curriculo', p:'¿Qué consecuencia de la guerra permite trabajar?',
+      { tipo:'curriculo', p:'¿Qué consecuencia de la guerra ocupa el centro de la obra?',
         opciones:['La carrera por fabricar satélites', 'La separación de las familias', 'La subida del precio del petróleo', 'La división del trabajo industrial'],
         respuesta:1,
         explicacion:'Es ficción, pero el problema es real. Puede compararse con testimonios de personas refugiadas.' }
     ]}
   },
 
-  'Gericault': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué obra pictórica de Géricault es el centro narrativo del manga?',
-        opciones:['El entierro de Atala','La balsa de la Medusa (1819): el cuadro más polémico del romanticismo francés, basado en un naufragio real y un escándalo político','Los fusilamientos del 3 de mayo (Goya)','La libertad guiando al pueblo (Delacroix)'],
-        respuesta:1,
-        explicacion:'La balsa de la Medusa (1818-1819) retrata el naufragio de la fragata Méduse (1816), donde 147 náufragos a la deriva en una balsa murieron en su mayoría por hambre, sed y violencia. El gobierno francés intentó ocultar el escándalo. Géricault investigó y pintó la tragedia como acusación política.' },
-      { tipo:'curriculo', p:'¿Por qué La balsa de la Medusa fue un escándalo político además de artístico?',
-        opciones:['Por su tamaño descomunal para un cuadro de la época','Porque el naufragio de la Méduse fue consecuencia de la incompetencia de un noble sin experiencia nombrado capitán por favoritismo político en la Restauración monárquica; Géricault lo convirtió en acusación pública','Porque Géricault usó modelos reales de clases bajas','Porque era el primer cuadro que mostraba personas negras en igualdad de trato'],
-        respuesta:1,
-        explicacion:'La incompetencia del capitán Hugues Duroy de Chaumareys (nombrado por contactos políticos de la monarquía restaurada) causó el desastre. Géricault entrevistó a supervivientes, visitó morgues para retratar cadáveres con precisión, y el cuadro se convirtió en crítica de la Restauración.' }
-    ]}
-  },
 
   'Lady Snowblood': {
     niveles: { bachillerato: [
@@ -15598,7 +15666,7 @@ const QUIZ_BANCO = {
         opciones:['La amistad de dos soldados que combaten en bandos opuestos', 'La construcción de una fortaleza para defender la ciudad', 'El viaje de un periodista por el Japón de los años setenta', 'La vida de un estudiante que dibuja manga durante la guerra'],
         respuesta:3,
         explicacion:'Es un relato de inspiración autobiográfica. Su protagonista, trasunto del propio Tezuka, es movilizado siendo estudiante para trabajar en un arsenal de Osaka y sigue dibujando a escondidas en plena Segunda Guerra Mundial, bajo los bombardeos estadounidenses.' },
-      { tipo:'curriculo', p:'La fortaleza de papel se inspira en las vivencias de Tezuka. ¿Cómo conviene leerla en clase de Historia?',
+      { tipo:'curriculo', p:'La fortaleza de papel se inspira en las vivencias de Tezuka. ¿Cómo hay que leerla para conocer la guerra?',
         opciones:['Como un testimonio personal que hay que contrastar con otras fuentes', 'Como un documento oficial que recoge los hechos con total exactitud', 'Como una fantasía inventada que no aporta nada sobre la guerra', 'Como un manual que explica las causas militares del conflicto'],
         respuesta:0,
         explicacion:'Una obra autobiográfica transmite cómo se vivió un hecho, pero selecciona, ordena e inventa. El propio Tezuka advirtió de que contenía bastante ficción. Por eso conviene compararla con testimonios, fotografías, prensa y estudios históricos sobre los bombardeos de Osaka.' }
@@ -15738,7 +15806,7 @@ const QUIZ_BANCO = {
         opciones:['Preparar una nueva publicación de manga', 'Abrir una librería en su pueblo natal', 'Escribir sus memorias como dibujante', 'Demandar a la editorial que lo despidió'],
         respuesta:0,
         explicacion:'Dimite después de treinta años porque se siente responsable de un fracaso. Más tarde busca a varios autores para un último proyecto.' },
-      { tipo:'curriculo', p:'¿Qué permite conocer la obra?',
+      { tipo:'curriculo', p:'¿Qué oficio o mundo muestra la obra?',
         opciones:['La historia de los barrios antiguos de Tokio', 'El trabajo de quienes hacen y editan manga', 'La vida de los estudiantes de arquitectura', 'El funcionamiento de los trenes de la capital'],
         respuesta:1,
         explicacion:'Muestra las dudas, los plazos y la relación entre editor y autor. Tokio es el lugar donde ocurre, no el tema principal.' }
@@ -15800,18 +15868,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Mundo perdido de Tatsumi': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué temas dominan los relatos de Yoshihiro Tatsumi en "Mundo perdido"?',
-        opciones:['La aventura y el heroísmo en el Japón de posguerra','La soledad urbana, la alienación, el fracaso y la miseria de los trabajadores y marginados del Japón de posguerra, sin ninguna concesión al sentimentalismo','La crítica política directa al gobierno japonés','Las historias de amor y reconciliación en el Japón moderno'],
-        respuesta:1,
-        explicacion:'Tatsumi retrata los perdedores del milagro económico japonés: prostitutas, trabajadores desplazados, hombres que no consiguen cumplir las expectativas de masculinidad de su época, mujeres atrapadas en sistemas que las reducen a objetos. Su trazo expresionista y su ausencia de juicio moral son marcas de estilo.' },
-      { tipo:'curriculo', p:'¿En qué sentido Tatsumi es un "escritor de perdedores" y qué valor pedagógico tiene esa perspectiva?',
-        opciones:['No tiene valor pedagógico: las historias de fracasados son deprimentes sin enseñanza','Tatsumi da visibilidad narrativa a los excluidos del discurso dominante, lo que permite a los alumnos entender que la "gran historia" esconde millones de historias individuales de fracaso y resistencia','Solo sirve para estudiar la psicología del fracaso','Es valioso solo para estudiantes de literatura comparada avanzada'],
-        respuesta:1,
-        explicacion:'Dar voz a los invisibles es una de las funciones más importantes de la literatura: permite que el lector empatice con experiencias radicalmente diferentes a la suya. En el caso de Tatsumi, esos "perdedores" son la mayoría de la población real del Japón que el discurso oficial del milagro económico ocultaba.' }
-    ]}
-  },
 
   'Relatos de Sabu e ichi': {
     niveles: { bachillerato: [
@@ -15819,7 +15875,7 @@ const QUIZ_BANCO = {
         opciones:['Resuelven crímenes juntos en la vieja Edo', 'Compiten para llegar a ser jefe de su clan', 'Viajan por mar vendiendo medicinas chinas', 'Enseñan esgrima a los hijos de los nobles'],
         respuesta:0,
         explicacion:'Sabu investiga por encargo de un agente del orden y cuenta con Ichi, que es ciego, trabaja de masajista y domina la espada.' },
-      { tipo:'curriculo', p:'¿Qué género permite estudiar mejor la obra?',
+      { tipo:'curriculo', p:'¿A qué género pertenece la obra?',
         opciones:['La novela de aprendizaje de corte escolar', 'El relato policíaco de ambiente histórico', 'La epopeya de dioses y héroes fundadores', 'El diario íntimo de un escritor enfermo'],
         respuesta:1,
         explicacion:'Cada episodio plantea un caso, reparte pistas y ofrece una solución. La ciudad de Edo no es solo un fondo: explica muchos de los conflictos.' }
@@ -15907,18 +15963,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Bárbara': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quiénes son los protagonistas de Bárbara y qué tipo de relación desarrollan?',
-        opciones:['Un estudiante y su profesora que se enamoran','Un escritor de éxito y una mujer sin hogar alcohólica que resulta ser una lectora extraordinaria y que transforma su vida creativa','Un detective y su informante en el mundo del crimen organizado','Un médico y una paciente terminal'],
-        respuesta:1,
-        explicacion:'Bárbara (1973) es uno de los mangas más atípicos de Tezuka: el novelista Yosuke Mikura encuentra a Bárbara, una mujer sin hogar alcohólica que vive bajo un puente, y descubre que ha leído toda la literatura clásica. Su relación — parasítica, creativa, destructiva — explora el vínculo entre el artista y su musa.' },
-      { tipo:'curriculo', p:'¿Qué pregunta filosófica plantea Bárbara sobre el arte y el artista?',
-        opciones:['Que los artistas siempre necesitan un mecenas económico','La pregunta sobre la fuente de la inspiración creativa y el precio que paga el artista por ella: ¿el arte requiere sufrimiento, marginalidad o experiencias extremas para ser auténtico?','Que el arte solo puede hacerse en contextos de prosperidad económica','Que las mujeres son siempre musas y nunca creadoras'],
-        respuesta:1,
-        explicacion:'El mito romántico del artista-maldito (que necesita sufrimiento para crear) es una construcción cultural cuestionable pero persistente. Bárbara la explora sin afirmarla ni negarla: muestra las consecuencias de creerla, dejando al lector juzgar.' }
-    ]}
-  },
 
   'El barrio de La Luz': {
     niveles: { bachillerato: [
@@ -15947,18 +15991,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'La canción de Apolo': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el tema central que explora Tezuka en La canción de Apolo?',
-        opciones:['La mitología griega narrada en formato manga','La incapacidad de amar y sus consecuencias: un joven que no puede sentir amor es condenado a repetir la tragedia de la pérdida en distintas vidas y épocas como castigo y como aprendizaje','La música clásica como forma de curación del trauma','El viaje de un músico por distintas culturas del mundo'],
-        respuesta:1,
-        explicacion:'La canción de Apolo (1970) es uno de los mangas más introspectivos de Tezuka: Shogo, un joven incapaz de amar, es enviado por la diosa griega a través de diversas vidas donde siempre pierde a quien ama. Es una meditación sobre el amor como capacidad aprendida, no innata.' },
-      { tipo:'curriculo', p:'Tezuka trata la sexualidad con una franqueza inusual para un manga de 1970. ¿Qué dice eso sobre la evolución del manga como medio?',
-        opciones:['Que el manga de los años 70 era más permisivo que el actual','Que Tezuka fue un pionero en tratar temas que el entretenimiento japonés convencional evitaba: la sexualidad, el amor no correspondido, la incapacidad de conectar emocionalmente, desde una perspectiva humanista que no juzga','Que en Japón no había censura para el manga en los años 70','Que La canción de Apolo era solo una obra comercial para adultos'],
-        respuesta:1,
-        explicacion:'Tezuka usó siempre el manga para explorar territorios que el entretenimiento convencional evitaba: en los años 70, con obras como La canción de Apolo, MW o Bárbara, exploró el erotismo, la homosexualidad y la violencia desde una perspectiva filosófica y sin moralismos.' }
-    ]}
-  },
 
   'Mermaid Saga': {
     niveles: { bachillerato: [
@@ -16189,18 +16221,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Mujirushi : el signo de los sueños': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué buscan el padre y la hija de Mujirushi en el París del manga?',
-        opciones:['Una obra de arte robada de un museo parisino','Un símbolo sin significado (mujirushi en japonés) que aparece en los sueños de la hija y que el padre, convencido de que llevará la suerte, decide buscar por todo París','Un familiar desaparecido durante la Segunda Guerra Mundial','La fortuna del abuelo escondida en algún lugar de Francia'],
-        respuesta:1,
-        explicacion:'Mujirushi (sin sentido) es la última obra acabada de Urasawa, encargada por el Louvre. El "signo sin significado" que buscan es una meditación sobre la búsqueda de sentido: ¿puede haber un símbolo vacío? ¿O toda búsqueda proyecta sentido sobre lo que encuentra?' },
-      { tipo:'curriculo', p:'¿Cómo conecta Mujirushi con la tradición del "viaje como búsqueda de sentido" en la literatura universal?',
-        opciones:['No conecta con ninguna tradición literaria previa','El viaje como herramienta de autoconocimiento es una estructura narrativa universal: desde Ulises buscando volver a casa hasta Siddhartha buscando la iluminación; Urasawa actualiza esa estructura con padre e hija buscando un símbolo que define su propia relación','El viaje en Mujirushi es solo un pretexto turístico','Urasawa rechaza conscientemente todas las tradiciones literarias anteriores'],
-        respuesta:1,
-        explicacion:'La búsqueda del símbolo sin significado es una forma de la búsqueda de sentido: lo que el padre y la hija encuentran en París no es el símbolo sino la relación entre ellos. El MacGuffin (el objeto que impulsa la búsqueda pero cuyo contenido no importa) es un dispositivo clásico que Urasawa usa con sofisticación.' }
-    ]}
-  },
 
   'El precio de mi vida': {
     niveles: { bachillerato: [
@@ -16422,10 +16442,10 @@ const QUIZ_BANCO = {
         opciones:['Los juegos unen a tres compañeras de instituto en Kioto', 'Los juegos enfrentan a dos institutos en un torneo nacional', 'Los juegos sirven para ganar dinero y salvar una tienda', 'Los juegos transportan a sus personajes a un mundo mágico'],
         respuesta:0,
         explicacion:'La obra usa los juegos de mesa como espejo de las dinámicas sociales: aprender a jugar es también aprender a relacionarse. Aya acaba de llegar a la ciudad, Miki es muy tímida y Midori trabaja en la tienda. Los juegos les dan un espacio común con reglas claras.' },
-      { tipo:'curriculo', p:'¿Qué competencias trabajan los juegos de mesa en el contexto educativo?',
-        opciones:['La memoria de las reglas, sin necesidad de tomar decisiones', 'La estrategia, la cooperación y el control de la frustración', 'La rapidez para calcular, sin relación con los demás', 'La suerte, que decide siempre el resultado de la partida'],
+      { tipo:'curriculo', p:'¿Qué hace falta para jugar bien con otras personas?',
+        opciones:['Ganar siempre y no dar explicaciones', 'Respetar las reglas y saber perder', 'Hablar en secreto con un solo jugador', 'Cambiar las reglas cuando se va perdiendo'],
         respuesta:1,
-        explicacion:'Los juegos de mesa trabajan CC (turno, reglas, fair play), CPSAA (gestión emocional ante la derrota), STEM (lógica, probabilidad, estrategia) y CCL (leer reglas, comunicar estrategias). El movimiento de "gamificación educativa" reconoce su potencial pedagógico.' }
+        explicacion:'Un juego de mesa funciona cuando todos aceptan las mismas reglas. También enseña a pensar antes de decidir y a llevar bien una derrota.' }
     ]}
   },
 
@@ -16628,7 +16648,7 @@ const QUIZ_BANCO = {
   'Emilio : el manga': {
     niveles: { bachillerato: [
       { tipo:'comprension',
-        p:'¿Cuál es la tesis pedagógica central del Emilio de Rousseau?',
+        p:'¿Qué idea sobre la educación defiende Rousseau en el Emilio?',
         opciones:['El niño es un adulto pequeño que debe ser moldeado desde el principio según las normas sociales','El niño nace bueno y naturalmente curioso; la educación debe respetar ese desarrollo natural en lugar de imponer conocimientos prematuros','La educación debe centrarse en la memorización de textos clásicos desde la infancia','El niño debe aprender solo por imitación de los adultos'],
         respuesta:1,
         explicacion:'Rousseau propone la "educación negativa": no imponer conocimientos sino proteger al niño de la corrupción social y permitir que su naturaleza se desarrolle. Emilio aprende de la experiencia directa, no de libros. Esta idea influyó enormemente en la pedagogía moderna (Pestalozzi, Montessori, Dewey).' },
@@ -16718,20 +16738,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'El olmo del Cáucaso y otras historias': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué caracteriza los relatos de Taniguchi en esta antología?',
-        opciones:['Son historias de acción y samurái en el Japón feudal','Son relatos cortos sobre la soledad, los recuerdos y la relación con la naturaleza, con ritmo contemplativo y personajes que recuerdan y reflexionan','Son historias de ciencia ficción sobre el futuro de la humanidad','Son adaptaciones de cuentos populares japoneses'],
-        respuesta:1,
-        explicacion:'Taniguchi es el maestro del manga contemplativo: personajes que caminan, recuerdan, observan. La naturaleza como interlocutor, el tiempo como tema central, la soledad como espacio de autoconocimiento. Estos relatos cortos son quintaesencia de su estilo.' },
-      { tipo:'curriculo',
-        p:'¿Con qué tradición literaria japonesa conectan las historias contemplativas de Taniguchi?',
-        opciones:['El teatro Noh, con su énfasis en la acción rápida y el espectáculo','El haiku y el género del nikki (diario literario): la observación precisa de lo efímero, la emoción contenida y el valor de lo cotidiano','La literatura épica del período Heian (El Genji)','El manga de acción (shōnen) de los años 70'],
-        respuesta:1,
-        explicacion:'El haiku (Bashō, Issa, Buson) valora la brevedad, la imagen precisa y la emoción sugerida sin explicar. Los diarios literarios japoneses (Diario de Tosa, Pillow Book) hacen de lo cotidiano literatura. Taniguchi es el heredero visual de esa tradición.' }
-    ]}
-  },
 
   'Regreso al mar.': {
     niveles: { bachillerato: [
@@ -16739,7 +16745,7 @@ const QUIZ_BANCO = {
         opciones:['Un huevo que debe volver al mar', 'Un mapa de barcos hundidos', 'Una campana traída de Kioto', 'Un diario del fundador del pueblo'],
         respuesta:0,
         explicacion:'Según la leyenda, una sirena lo confió al pueblo a cambio de mar en calma y buena pesca. Pasados sesenta años hay que devolverlo.' },
-      { tipo:'curriculo', p:'¿Qué conflicto actual permite tratar?',
+      { tipo:'curriculo', p:'¿Con qué conflicto actual puede compararse?',
         opciones:['El acceso a la vivienda en las capitales', 'La defensa del litoral ante el turismo', 'La seguridad en los viajes espaciales', 'El uso del teléfono móvil en las aulas'],
         respuesta:1,
         explicacion:'El pueblo se divide entre el desarrollo y la tradición. Es un buen punto de partida para estudiar casos canarios con datos reales.' }
@@ -16841,11 +16847,10 @@ const QUIZ_BANCO = {
         opciones:['Animales que cuidan de las casas y nunca salen de ellas', 'Animales inventados hace poco para un videojuego japonés', 'Animales con poderes mágicos que pueden cambiar de forma', 'Animales muy antiguos que ya no existen en ningún lugar'],
         respuesta:2,
         explicacion:'El kitsune (zorro) y el tanuki (perro mapache) son dos de las criaturas más importantes del folclore japonés. El kitsune es inteligente, astuto y a veces traicionero; el tanuki es más bonachón, con poderes de transformación y asociado a la buena suerte.' },
-      { tipo:'curriculo',
-        p:'¿Qué permite trabajar pedagógicamente una obra basada en el folklore japonés con alumnado de Primaria?',
-        opciones:['Memorizar los nombres de los animales en japonés', 'Estudiar la alimentación de los animales salvajes', 'Aprender las reglas de los juegos tradicionales', 'Comparar los seres mágicos de distintas culturas'],
-        respuesta:3,
-        explicacion:'El folklore comparado es una herramienta excepcional para la interculturalidad en Primaria: el zorro astuto japonés conecta con el zorro de las fábulas de Esopo o La Fontaine; el tanuki bromista con el duende o el trickster de muchas culturas. La comparación hace visible lo universal.' }
+      { tipo:'curriculo', p:'En los cuentos japoneses, ¿qué saben hacer los zorros y los tanukis?',
+        opciones:['Cambiar de forma', 'Volar muy alto', 'Respirar bajo el agua', 'Hacer que llueva'],
+        respuesta:0,
+        explicacion:'El folclore japonés cuenta que ambos animales pueden transformarse y engañar a las personas. En otros países hay cuentos con animales astutos: ¿conoces alguno?' }
     ]}
   },
 
@@ -16937,20 +16942,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Opus': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el concepto central de Opus de Satoshi Kon?',
-        opciones:['Un autor de manga entra físicamente dentro de su propia obra para cambiar el final antes de la entrega','Un editor que descubre que los personajes de sus mangas son reales y viven vidas propias','Un mangaka que pierde el control de su historia cuando los personajes se rebelan','Las historias 1 y 3 son la misma: el autor entra en su obra, que cobra vida'],
-        respuesta:0,
-        explicacion:'El mangaka Chikara Nagai entra literalmente en las páginas de su manga para cambiar el destino de un personaje antes de entregarlo a la editorial. Dentro de la obra, los personajes son conscientes de que son personajes. Es metaliteratura visual: una obra sobre cómo se crea una obra.' },
-      { tipo:'curriculo',
-        p:'¿Con qué concepto de teoría literaria y narración conecta Opus?',
-        opciones:['El realismo: la representación fiel de la realidad cotidiana','La metaficción: la obra que reflexiona sobre su propia construcción como obra, haciéndose consciente de ser ficción','El stream of consciousness: la narración desde el interior de la mente del personaje','El estructuralismo: el análisis de las estructuras narrativas universales'],
-        respuesta:1,
-        explicacion:'La metaficción pone en crisis el pacto realista entre obra y lector: en lugar de fingir que lo que se cuenta es real, hace visible el artificio de su propia construcción. Opus es metaficción visual: el autor dentro de la obra, los personajes conscientes de ser dibujos.' }
-    ]}
-  },
 
   'Tombs': {
     niveles: { bachillerato: [
@@ -16980,20 +16971,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Historias cortas de Satoshi Kon': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué temas ya presentes en sus historias cortas desarrolló Satoshi Kon en su carrera como director?',
-        opciones:['El manga deportivo y la competición','La identidad fragmentada, el límite entre realidad y sueño, la memoria que distorsiona el presente y el poder de las imágenes mediáticas','La ciencia ficción dura sobre exploración espacial','La crítica política directa al gobierno japonés'],
-        respuesta:1,
-        explicacion:'Perfect Blue (identidad actriz vs. personaje), Millennium Actress (memoria y cine que se funden), Tokyo Godfathers (redención y familia), Paprika (sueño que invade la realidad) — todos los temas de Kon están en embrión en sus historias cortas de los años 80-90.' },
-      { tipo:'curriculo',
-        p:'¿Qué aporta el estudio de los primeros trabajos de un artista al aprendizaje de Bellas Artes o Literatura?',
-        opciones:['Nada: los trabajos tempranos son siempre inferiores y no vale la pena estudiarlos','La posibilidad de ver el proceso de maduración artística: cómo un estilo se desarrolla, qué influencias se absorben y cómo emergen los temas propios de forma gradual','Solo interesan a los coleccionistas y no tienen valor pedagógico','Solo son útiles para estudiar el período histórico en que se produjeron'],
-        respuesta:1,
-        explicacion:'El estudio de obras tempranas es una herramienta clásica en crítica artística y literaria: permite identificar el "núcleo creativo" del artista, ver cómo se formó su voz, qué influencias asimiló y cómo las superó. Conecta con el currículo de creación artística e historia del arte.' }
-    ]}
-  },
 
   // ── Historia: 8 títulos ─────────────────────────────────────────
 
@@ -17077,11 +17054,10 @@ const QUIZ_BANCO = {
         opciones:['Dioses principales a los que se dedican los grandes templos', 'Fantasmas de personas que murieron en una batalla concreta', 'Seres sobrenaturales del folklore, muchos con nombre propio', 'Personajes creados por el manga a finales del siglo XX'],
         respuesta:2,
         explicacion:'Los yokai son una categoría amplísima del folklore japonés: desde el kappa (criatura de agua) al tengu (ser alado de montaña), la kitsune (zorra mágica), el oni (demonio), el tanuki (perro mapache mágico). Cada yokai tiene características, poderes y comportamientos definidos por siglos de tradición.' },
-      { tipo:'curriculo',
-        p:'¿Cómo conecta el estudio de los yokai con el currículo de Cultura Clásica o Lengua y Literatura?',
-        opciones:['Permite sustituir el estudio de los mitos griegos y romanos', 'Permite aprender la gramática japonesa a partir de los nombres', 'Permite demostrar que todas las leyendas nacieron en Japón', 'Permite compararlos con seres como las sirenas o los cíclopes'],
+      { tipo:'curriculo', p:'¿Qué tienen en común los yokais y seres como las sirenas o los cíclopes?',
+        opciones:['Todos aparecieron en el mismo país', 'Todos fueron inventados en un cómic', 'Todos vivieron de verdad hace siglos', 'Todos dan forma a miedos y preguntas'],
         respuesta:3,
-        explicacion:'La mitología comparada (Campbell, Eliade) estudia cómo culturas sin contacto crean criaturas con funciones similares: el monstruo acuático (kappa/Escila), el ser que se transforma (kitsune/Circe), el demonio tentador (oni/diablo). Esa comparación activa el pensamiento transversal.' }
+        explicacion:'Culturas distintas han imaginado seres para hablar de lo desconocido o lo temido. Compararlos ayuda a ver semejanzas y diferencias, sin suponer un origen común.' }
     ]}
   },
 
@@ -17122,10 +17098,10 @@ const QUIZ_BANCO = {
         p:'¿Qué reúne Cráter, de Osamu Tezuka?',
         opciones:['Las primeras tiras cómicas que publicó en la prensa de posguerra', 'Relatos independientes de terror, misterio y ciencia ficción', 'Capítulos autobiográficos sobre su infancia durante la guerra', 'Adaptaciones al manga de novelas clásicas de Europa y América'],
         respuesta:1, explicacion:'Son diecisiete relatos autoconclusivos publicados en 1969 y 1970 en una revista juvenil. Alternan el terror, el misterio y la ciencia ficción, y su tono es más sombrío que el de Astroboy.' },
-      { tipo:'curriculo',
-        p:'¿Qué ventaja ofrece una antología de relatos breves para trabajar en el aula?',
-        opciones:['Que todos los relatos tienen los mismos personajes y un único desenlace', 'Que permite prescindir del análisis porque los argumentos son sencillos', 'Que cada relato puede leerse y analizarse completo en una sola sesión', 'Que garantiza que el contenido es adecuado para cualquier edad lectora'],
-        respuesta:2, explicacion:'La unidad de cada relato permite estudiar planteamiento, giro y desenlace en poco tiempo, y comparar géneros. La brevedad no exime de la lectura previa: algunos relatos son duros.' }
+      { tipo:'curriculo', p:'¿Qué ventaja ofrece una antología de relatos breves a quien la lee?',
+        opciones:['Que todos los relatos comparten protagonistas', 'Que cada relato puede entenderse por separado', 'Que los argumentos no necesitan interpretación', 'Que sirve para lectores de cualquier edad'],
+        respuesta:1,
+        explicacion:'Cada historia plantea y cierra su propio conflicto. Al compararlas aparecen los temas y los recursos que el autor repite.' }
     ]}
   },
 
@@ -17136,11 +17112,10 @@ const QUIZ_BANCO = {
         opciones:['Una chica adicta a los videojuegos que pierde contacto con la realidad','Una gamer americana descubre en un MMORPG a un minero chino que trabaja de forma real por dinero virtual, lo que abre una reflexión sobre la economía digital y la desigualdad global','Un torneo de videojuegos que determina el destino del mundo','La historia del diseñador de un videojuego que descubre que sus personajes tienen vida propia'],
         respuesta:1,
         explicacion:'En la vida real trabaja la economía de los videojuegos en línea: los "gold farmers" (personas que trabajan en países con salarios bajos para vender moneda virtual a jugadores ricos de países desarrollados) son una realidad documentada. La obra la usa para hablar de desigualdad global, trabajo digital y solidaridad.' },
-      { tipo:'curriculo',
-        p:'¿Con qué ODS y temas curriculares conecta directamente En la vida real?',
-        opciones:['ODS 3 (Salud): el impacto de los videojuegos en la salud mental','ODS 10 (Reducción de desigualdades) y ODS 8 (Trabajo decente): la economía digital global y sus consecuencias para los trabajadores de países en desarrollo','ODS 4 (Educación de calidad): el uso de videojuegos en el aula','ODS 9 (Industria e innovación): el desarrollo de los videojuegos como industria'],
+      { tipo:'curriculo', p:'¿Qué problema laboral descubre Anda dentro del juego?',
+        opciones:['El cierre de las tiendas de videojuegos', 'El trabajo precario de quien juega por dinero', 'La falta de programadoras en las empresas', 'El salario de los deportistas profesionales'],
         respuesta:1,
-        explicacion:'Los gold farmers son un ejemplo real de cómo la economía digital reproduce las desigualdades del mundo físico: trabajo intensivo y mal pagado en países pobres para el entretenimiento de países ricos. ODS 10 (desigualdad), ODS 8 (trabajo decente) y ODS 16 (justicia) conectan directamente.' }
+        explicacion:'Anda conoce a Raymond, un joven chino que reúne objetos del juego para venderlos y trabaja en malas condiciones. El conflicto une ocio, desigualdad y derechos laborales.' }
     ]}
   },
 
@@ -17179,8 +17154,8 @@ const QUIZ_BANCO = {
         opciones:['Una guerra entre robots y humanos', 'Una sequía que dura ya un siglo', 'Una epidemia que produce visiones', 'Un meteorito que se acerca a Asia'],
         respuesta:2,
         explicacion:'La «enfermedad del ángel» causa visiones y transforma el cuerpo de los enfermos. Un pequeño grupo viaja para averiguar su origen.' },
-      { tipo:'curriculo', p:'¿Por qué conviene avisar antes de leerla?',
-        opciones:['Porque está escrita en verso', 'Porque la obra quedó sin terminar', 'Porque solo contiene bocetos', 'Porque se leyó antes en la radio'],
+      { tipo:'curriculo', p:'¿Qué hay que saber antes de empezar a leerla?',
+        opciones:['Que está escrita en verso', 'Que la obra quedó sin terminar', 'Que solo contiene bocetos', 'Que se leyó antes en la radio'],
         respuesta:1,
         explicacion:'La serie se interrumpió en 1995 y Kon murió en 2010. Es un buen caso para hablar de autoría, colaboración y obras incompletas.' }
     ]}
@@ -17236,11 +17211,10 @@ const QUIZ_BANCO = {
         opciones:['Un manual de artes marciales del Japón feudal','Un tratado sánscrito del siglo III-IV d.C. sobre el amor, la sexualidad, la vida doméstica y la ciudadanía en la sociedad india clásica, no solo sobre posiciones sexuales como se lo reduce popularmente','Un texto sagrado del hinduismo equivalente al Corán','Un poema épico indio sobre la guerra entre dioses y demonios'],
         respuesta:1,
         explicacion:'El Kamasutra (escrito entre los siglos III-IV d.C.) no es solo un manual sexual: es un tratado sobre el kama (el placer como uno de los cuatro objetivos de la vida según el hinduismo), que incluye sobre etiqueta social, la vida en pareja, la psicología del amor y las artes de la seducción.' },
-      { tipo:'curriculo',
-        p:'¿Qué aporta el estudio del Kamasutra como texto clásico en el currículo de Bachillerato?',
-        opciones:['Una guía práctica de sexualidad para adolescentes','La posibilidad de estudiar una cultura no occidental (India clásica) en sus propios términos, con una visión de la sexualidad y el cuerpo radicalmente diferente a la tradición judeocristiana europea','Solo puede usarse en asignaturas de educación sexual','Es únicamente un texto de interés histórico sin relevancia contemporánea'],
+      { tipo:'curriculo', p:'¿Qué tipo de texto es el Kamasutra de Vatsyayana?',
+        opciones:['Un poema épico sobre una guerra entre dioses', 'Un tratado sobre el placer y la vida en sociedad', 'Un código de leyes redactado por un emperador', 'Un manual de medicina para tratar enfermedades'],
         respuesta:1,
-        explicacion:'El Kamasutra es un texto clásico de la tradición india como el Mahabharata o los Vedas. Estudiarlo permite la comparación cultural en Filosofía, Historia de las Religiones y Educación en Valores Cívicos y Éticos: ¿qué dice una cultura sobre el placer? ¿Cómo se relaciona eso con la ética, el cuerpo y la identidad?' }
+        explicacion:'Solo una parte se ocupa de la unión sexual. El resto trata del cortejo, el matrimonio y la vida del ciudadano acomodado en la India antigua, y refleja las desigualdades de su tiempo.' }
     ]}
   },
 
@@ -17263,8 +17237,8 @@ const QUIZ_BANCO = {
         opciones:['Entrevistas a tatuadoras de la actualidad', 'Ocho relatos de finales de los años sesenta', 'Una novela sobre la infancia de una pintora', 'Dibujos preparatorios para una exposición'],
         respuesta:1,
         explicacion:'Son historias del mundo de la yakuza y del tatuaje. Bonten Taro, además de dibujante, fue tatuador.' },
-      { tipo:'reflexion', p:'¿Qué precaución conviene tomar al estudiar sus personajes femeninos?',
-        opciones:['Atender a quién dibuja y para qué público', 'Comparar la obra con otras de su época', 'Distinguir el protagonismo de la igualdad', 'Preguntarse qué se muestra y qué se omite'],
+      { tipo:'reflexion', p:'¿Qué pregunta ayuda más a leer críticamente a sus personajes femeninos?',
+        opciones:['¿Quién los dibuja y para qué público?', '¿Cómo eran en otras obras de su época?', '¿Ser protagonista equivale a ser igual?', '¿Qué se muestra y qué se omite de ellos?'],
         respuesta:null,
         explicacion:'Las cuatro precauciones ayudan. Aplica una a una página concreta y explica qué descubres.' }
     ]}
@@ -17372,7 +17346,7 @@ const QUIZ_BANCO = {
         opciones:['Una serie deportiva sobre un equipo de kendo', 'Una antología de nueve historias cortas', 'Una novela larga de ciencia ficción espacial', 'Una biografía de la autora en cuatro tomos'],
         respuesta:1,
         explicacion:'Reúne relatos de distintos momentos de la carrera de Rumiko Takahashi. En el que da título al libro, un suceso paranormal hace volver al kendo a un alumno que quería dejarlo.' },
-      { tipo:'curriculo', p:'¿Qué permite trabajar esta antología en Lengua?',
+      { tipo:'curriculo', p:'¿Qué género literario se parece más a esta antología?',
         opciones:['El relato breve de humor y sus cambios de tono', 'La épica medieval y sus fórmulas repetidas', 'El ensayo histórico y el uso de las fuentes', 'El teatro clásico y la regla de tres unidades'],
         respuesta:0,
         explicacion:'En pocas páginas la autora presenta una situación, la complica y la resuelve, casi siempre con humor. Es un buen modelo para escribir relatos propios.' }
@@ -17387,7 +17361,7 @@ const QUIZ_BANCO = {
         respuesta:2,
         explicacion:'Rainbow Parakeet (Nanairo Inko) es un actor extraordinario, especializado en suplencias, que aprovecha las funciones para robar a espectadores adinerados. La policía Mariko Senri lo persigue. Tezuka lo publicó por entregas a partir de 1981.' },
       { tipo:'curriculo',
-        p:'Rainbow Parakeet toma como referencia obras de teatro célebres. ¿Qué permite trabajar en clase?',
+        p:'Rainbow Parakeet toma como referencia obras de teatro célebres. ¿Qué se puede comparar gracias a ello?',
         opciones:['El funcionamiento económico de las compañías de circo', 'La historia de los instrumentos musicales de Japón', 'La diferencia entre los animales reales y los fantásticos', 'La relación entre una obra dramática y su versión en manga'],
         respuesta:3,
         explicacion:'Tezuka construyó la serie con fragmentos y argumentos de piezas conocidas, desde Shakespeare hasta el kabuki. Comparar un episodio con la obra de la que parte ayuda a estudiar la adaptación y la intertextualidad, y también la identidad del actor que siempre interpreta a otros.' }
@@ -17413,7 +17387,7 @@ const QUIZ_BANCO = {
         opciones:['La vida de un estudiante durante la reconstrucción de la posguerra', 'La búsqueda de una prometida por un joven rōnin a finales de Edo', 'La formación de un ninja al servicio de la familia Tokugawa', 'El viaje de un médico rural por los pueblos del Japón Meiji'],
         respuesta:1,
         explicacion:'Kei es un samurái sin señor que recorre Japón buscando a su prometida, caída en una red de prostitución. La obra, de Koike y Kojima, se sitúa al final del período Edo.' },
-      { tipo:'curriculo', p:'¿Qué permite estudiar la obra en Historia?',
+      { tipo:'curriculo', p:'¿Qué muestra la obra sobre la historia de Japón?',
         opciones:['La vida en el campo y la desprotección de las mujeres a finales de Edo', 'Las batallas navales y la industria militar de la guerra ruso-japonesa', 'La ocupación estadounidense y la reforma agraria de la posguerra', 'Las reformas escolares y el servicio militar de la era Meiji'],
         respuesta:0,
         explicacion:'El viaje de Kei recorre pueblos, caminos y posadas, lejos de la corte. Es ficción: sirve para plantear preguntas que después hay que contrastar con fuentes históricas.' }
@@ -17426,27 +17400,13 @@ const QUIZ_BANCO = {
         opciones:['Una novela larga sobre una sola mujer', 'Una selección de doce relatos cortos', 'Un manual de dibujo de retratos', 'Una biografía de una actriz japonesa'],
         respuesta:1,
         explicacion:'Reúne historias de los años noventa elegidas por el propio Ikegami. Yuko es el título de una de ellas, no la protagonista de todas.' },
-      { tipo:'curriculo', p:'¿Qué permite estudiar en Literatura Universal?',
-        opciones:['La adaptación de cuentos de autores como Akutagawa', 'La poesía de los monjes del período Heian', 'El teatro político de la posguerra japonesa', 'La novela rosa publicada por entregas en internet'],
+      { tipo:'curriculo', p:'¿Qué relación tiene la obra con la literatura?',
+        opciones:['Adapta cuentos de autores como Akutagawa', 'Recoge la poesía de los monjes de Heian', 'Resume el teatro político de posguerra', 'Copia una novela rosa publicada en internet'],
         respuesta:0,
         explicacion:'Tres relatos parten de Akutagawa, Kikuchi e Izumi Kyōka. Compararlos con los textos permite ver qué elige y qué transforma el dibujante.' }
     ]}
   },
 
-  'El espejo : antología de historias cortas': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué muestra una antología de Rumiko Takahashi sobre su alcance como autora?',
-        opciones:['Que Takahashi solo sabe hacer comedia romántica','Que Takahashi domina múltiples géneros y tonos: desde la comedia pura hasta el drama emocional genuino, con la misma precisión técnica','Que sus historias cortas son borradores de sus series largas','Que la autora prefiere el formato corto al de la serie larga'],
-        respuesta:1,
-        explicacion:'Las antologías de autores muy identificados con un género (Takahashi = comedia romántica) suelen sorprender: Takahashi es igualmente precisa en el drama, el horror suave o la reflexión filosófica. Las antologías revelan la versatilidad que las series largas ocultan.' },
-      { tipo:'curriculo',
-        p:'El título "El espejo" sugiere que las historias reflejan algo. ¿Qué refleja típicamente la buena literatura corta?',
-        opciones:['Principalmente el estilo literario del autor','Aspectos de la realidad humana o social que el lector puede reconocer, con la suficiente distancia ficcional para verlos con claridad. El espejo muestra lo que no queremos o podemos ver directamente','Solo las convenciones del género en que trabaja el autor','La autobiografía del autor con disfraces ficticios'],
-        respuesta:1,
-        explicacion:'La literatura como espejo (mimesis aristotélica) propone que la ficción imita la realidad para permitirnos verla. El espejo literario tiene una ventaja sobre el real: la distancia de la ficción permite ver con más claridad lo que en la realidad directa resulta demasiado cercano o doloroso.' }
-    ]}
-  },
 
   'Mascotas': {
     niveles: { primaria: [
@@ -17455,30 +17415,15 @@ const QUIZ_BANCO = {
         opciones:['El cariño, el cuidado y la pena cuando un animal muere', 'El entrenamiento de perros para ganar competiciones', 'El peligro de los animales salvajes en las montañas', 'El trabajo de los veterinarios en un gran zoológico'],
         respuesta:0,
         explicacion:'Taniguchi retrata el vínculo humano-animal con la misma delicadeza con que retrata los paisajes y los silencios. La mascota no es un objeto sino un ser con su propio tiempo y sus propias necesidades, y los humanos que la cuidan aprenden algo sobre el cuidado y la pérdida.' },
-      { tipo:'curriculo',
-        p:'¿Qué competencias trabaja pedagógicamente una obra como Mascotas con alumnado de Primaria?',
-        opciones:['El cálculo del dinero que cuesta tener un animal', 'La empatía y la responsabilidad con los seres vivos', 'El uso de aplicaciones para cuidar mascotas virtuales', 'El aprendizaje de los nombres científicos de los animales'],
+      { tipo:'curriculo', p:'¿Qué necesita un animal que vive con una familia?',
+        opciones:['Ropa nueva para cada estación del año', 'Cuidados, compañía y visitas al veterinario', 'Quedarse solo para acostumbrarse antes', 'Comer lo mismo que las personas de la casa'],
         respuesta:1,
-        explicacion:'CPSAA (empatía, responsabilidad, gestión emocional) y CC (ética del cuidado, bienestar animal) son las competencias centrales. Mascotas trabaja además la muerte de manera accesible para la infancia: la pérdida de un animal es frecuentemente la primera experiencia de duelo de un niño.' }
+        explicacion:'Convivir con un animal es una responsabilidad de cada día. Cada especie necesita una alimentación y unos cuidados propios.' }
     ]}
   },
 
   // ── Historia: 8 títulos ──────────────────────────────────────────
 
-  'Master Keaton : re-Master': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Quién es Master Keaton y qué lo convierte en un personaje único en el manga?',
-        opciones:['Un samurái del período Edo que se convierte en detective moderno','Un investigador de seguros inglés-japonés con formación en arqueología y entrenamiento en las SAS británicas: la mezcla de inteligencia intelectual y habilidad de supervivencia extrema','Un detective privado japonés especializado en casos de robo de arte','Un espía de la Guerra Fría reconvertido en académico'],
-        respuesta:1,
-        explicacion:'Master Keaton (Urasawa + Katsushiro) es un personaje sui generis: mitad arqueólogo, mitad superviviente de élite. Investiga reclamaciones de seguros por toda Europa pero cada caso es una excusa para explorar historia, cultura y dilemas éticos.' },
-      { tipo:'curriculo',
-        p:'¿Qué hace especialmente rico a Master Keaton como recurso para trabajar Historia Contemporánea europea?',
-        opciones:['Que todos los casos ocurren en Japón y permiten conocer la cultura japonesa','Que cada caso transcurre en un país europeo diferente con su contexto histórico específico: los Balcanes, la guerra fría, el pasado colonial, el Mediterráneo antiguo — Europa como puzzle histórico','Que es el único manga que documenta la Segunda Guerra Mundial desde la perspectiva europea','Que los casos siempre tienen una solución basada en datos arqueológicos verificables'],
-        respuesta:1,
-        explicacion:'Urasawa usa a Keaton como excusa para explorar rincones de la historia europea: el legado de la WWII en distintos países, las tensiones de la Guerra Fría, las culturas mediterráneas antiguas. Cada caso es una cápsula de historia y antropología cultural.' }
-    ]}
-  },
 
   'El último vuelo de las mariposas.': {
     niveles: { bachillerato: [
@@ -17501,27 +17446,13 @@ const QUIZ_BANCO = {
         respuesta:2,
         explicacion:'Kasajirō Sakane es un agente de la ley en el Edo de los Tokugawa. El sobrenombre alude a su forma de capturar a los delincuentes, no a un oficio artesanal. La obra enlaza con Kubikiri Asa, de Kazuo Koike y Goseki Kojima, y comparte con ella al verdugo Yamada Asaemon.' },
       { tipo:'curriculo',
-        p:'¿Qué aspecto de la sociedad del período Edo permite estudiar Kasajirō?',
+        p:'¿Qué aspecto de la sociedad del período Edo muestra Kasajirō?',
         opciones:['La fabricación artesanal de tatamis y otros enseres del hogar', 'La enseñanza de la lectura en las aldeas más apartadas', 'El comercio marítimo de Japón con los países de Europa', 'La persecución del delito y la aplicación de los castigos'],
         respuesta:3,
         explicacion:'A través de las investigaciones de un policía y de la figura de un verdugo, la obra muestra cómo se perseguía y castigaba el delito en el Edo. Conviene contrastar esa representación, que es ficción, con estudios históricos sobre la justicia de la época.' }
     ]}
   },
 
-  'The Legend of Kamui The Island of Sugaru': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Quién es Kamui y cuál es el conflicto central de esta obra de Sanpei Shirato?',
-        opciones:['Un samurái que huye de la justicia del shogunato Tokugawa','Un ninja de origen humilde que intenta romper las cadenas del sistema de castas del Japón feudal, perseguido tanto por el sistema como por los compañeros que traicionó','Un pescador que descubre poderes sobrenaturales en una isla remota','Un agente del gobierno Meiji que combate la resistencia tradicional'],
-        respuesta:1,
-        explicacion:'Kamui (Sanpei Shirato, 1964) es una de las obras fundacionales del manga político japonés. Kamui es un ninja de origen campesino que escapa del sistema de castas del Edo tardío: la obra trabaja la opresión de clase de forma explícita y fue muy influyente en el movimiento estudiantil japonés de los 60.' },
-      { tipo:'curriculo',
-        p:'¿Por qué La leyenda de Kamui fue una obra políticamente importante en el Japón de los años 60?',
-        opciones:['Porque fue censurada por el gobierno japonés, lo que la hizo famosa','Porque su representación de la opresión de clase y la resistencia individual conectó con el movimiento estudiantil y las protestas contra el Tratado de Seguridad EEUU-Japón (ANPO)','Porque fue la primera obra de manga adaptada al cine japonés','Porque su autor Shirato era un conocido activista político que fue encarcelado'],
-        respuesta:1,
-        explicacion:'Kamui se publicó en la revista Garo desde 1964, en plena agitación estudiantil japonesa. El ninja de origen humilde que se rebela contra el sistema de castas era una metáfora transparente de la lucha contra el capitalismo y el imperialismo americano que los estudiantes identificaron inmediatamente.' }
-    ]}
-  },
 
   'Garoden': {
     niveles: { bachillerato: [
@@ -17536,35 +17467,7 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Los locos del Gekiga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué fue el movimiento Gekiga y quién lo fundó?',
-        opciones:['Un movimiento político de los mangakas contra las editoriales en los años 80','Un movimiento artístico de los años 50-60 liderado por Yoshihiro Tatsumi, Masahiko Matsumoto y otros que querían crear manga adulto, con temáticas sociales y trazo expresionista, como alternativa al manga infantil dominante','Un movimiento internacional de cómic de autor que incluyó autores japoneses y europeos','El estilo visual del manga de los años 70 caracterizado por personajes con ojos grandes y trazo limpio'],
-        respuesta:1,
-        explicacion:'Gekiga (imagen dramática) fue una revolución interna del manga: Tatsumi, Matsumoto, Shirato y otros querían hacer el equivalente del cine de autor o la novela literaria en formato manga. Publicaron en Garo y en revistas underground, fuera del circuito editorial dominante.' },
-      { tipo:'curriculo',
-        p:'¿Qué demuestra la existencia del Gekiga sobre la naturaleza del manga como medio?',
-        opciones:['Que el manga siempre ha sido exclusivamente entretenimiento infantil','Que el manga tiene la capacidad de funcionar como arte de autor, literatura social y documento histórico, con el mismo rango de posibilidades que el cine de autor o la novela literaria','Que el Gekiga fracasó y demostró que el manga no puede ser serio','Que solo los japoneses pueden crear manga de calidad artística'],
-        respuesta:1,
-        explicacion:'El Gekiga es la prueba histórica de que el manga puede ser cualquier cosa que un artista quiera que sea. Esa versatilidad del medio — que puede ser Astroboy o Kanikosenō, Doraemon o Flores rojas — es lo que justifica su estudio académico y pedagógico.' }
-    ]}
-  },
 
-  'Manga : ritos y adivinaciones': {
-    niveles: { universidad: [
-      { tipo:'comprension',
-        p:'¿Qué estudia Manga: ritos y adivinaciones como texto académico?',
-        opciones:['La historia comercial del manga desde 1945','La relación entre el manga y las prácticas rituales y adivinatorias japonesas (onmyōdō, shinto, astrología china) como sistema simbólico que atraviesa el medio desde sus orígenes','El impacto económico del manga en la industria cultural global','Las técnicas de dibujo del manga de fantasía sobrenatural'],
-        respuesta:1,
-        explicacion:'Este texto académico analiza cómo el manga no es solo entretenimiento sino un sistema simbólico que codifica prácticas rituales, creencias y formas de comprender el mundo que tienen raíces muy profundas en la cultura japonesa.' },
-      { tipo:'curriculo',
-        p:'¿Qué metodología de los estudios culturales aplica este tipo de análisis académico del manga?',
-        opciones:['El análisis cuantitativo de las ventas de manga por género','La semiótica cultural: el estudio del manga como sistema de signos que codifica valores, creencias y prácticas de una cultura específica, decodificables mediante el análisis académico riguroso','La psicología del comportamiento del consumidor de manga','La historia económica de la industria del entretenimiento japonesa'],
-        respuesta:1,
-        explicacion:'La semiótica cultural (Roland Barthes, Umberto Eco, Stuart Hall) analiza los productos culturales como sistemas de signos que codifican y transmiten valores. El manga es un sistema semiótico complejo que puede analizarse para entender la cultura japonesa de la misma forma que un texto literario o una pintura.' }
-    ]}
-  },
 
   // ── Filosofia: 5 títulos ─────────────────────────────────────────
 
@@ -17661,11 +17564,10 @@ const QUIZ_BANCO = {
         opciones:['Que la magia se hace dibujando y se puede aprender', 'Que la magia es un truco hecho con máquinas ocultas', 'Que la magia solo funciona durante la noche de su cumpleaños', 'Que la magia ha desaparecido y ya nadie la recuerda'],
         respuesta:0,
         explicacion:'La gran revelación de Atelier: la magia no es para elegidos, es una disciplina que se aprende como el dibujo o la música. Eso democratiza el acceso a la magia y convierte el aprendizaje técnico (practicar, equivocarse, mejorar) en el núcleo del relato.' },
-      { tipo:'curriculo',
-        p:'¿Qué mensaje pedagógico fundamental transmite la magia-como-dibujo de Atelier of Witch Hat?',
-        opciones:['Que las habilidades dependen solo del talento con el que se nace', 'Que las habilidades crecen con práctica, errores y buenos maestros', 'Que es mejor aprender en secreto y no pedir nunca ayuda a nadie', 'Que dibujar bien es más importante que cualquier otra asignatura'],
+      { tipo:'curriculo', p:'¿Qué aprende Coco sobre la magia en el taller?',
+        opciones:['Que solo depende de haber nacido con talento', 'Que mejora con práctica, errores y ayuda', 'Que conviene aprenderla sola y en secreto', 'Que no hacen falta reglas para usarla'],
         respuesta:1,
-        explicacion:'Atelier trabaja explícitamente el concepto de "growth mindset" (mentalidad de crecimiento) de Carol Dweck: la inteligencia y las habilidades no son fijas sino desarrollables con esfuerzo. Ese mensaje es especialmente valioso en Primaria, cuando se forman las actitudes hacia el aprendizaje.' }
+        explicacion:'La magia de la obra se dibuja, y dibujar se aprende. Equivocarse y contar con quien enseña forman parte del camino.' }
     ]}
   },
 
