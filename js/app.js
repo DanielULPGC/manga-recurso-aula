@@ -3879,9 +3879,9 @@ function generateQuestions(tip, uso, title) {
 
     // ── OBRAS SOBRE ARTE Y LENGUAJE VISUAL ──────────────────────
     'Arte': [
-      '¿Qué crítica hace esta obra al mercado del arte contemporáneo? ¿Puedes relacionarla con casos reales?',
-      '¿Qué paradoja plantea que un manga —forma popular y masiva— sea el medio elegido para criticar el arte de élite?',
-      '¿Cuándo tiene valor un objeto artístico? ¿El valor es intrínseco o lo construye el mercado y la institución?'
+      '¿Qué obstáculos encuentra Arte para formarse como pintora y a qué se deben?',
+      '¿Cómo funciona el taller renacentista que muestra la obra?',
+      '¿Qué diferencias hay entre la historia de Arte y la de una pintora real de la época?'
     ],
     'Uzumaki : espiral': [
       '¿Cómo usa Ito la espiral como estructura narrativa además de como motivo visual? ¿La forma cuenta la historia o solo la illustra?',
@@ -5796,7 +5796,6 @@ document.addEventListener('DOMContentLoaded', function() {
     'Gantz':                             [16,9],  // violencia, ética ciencia ficción
     'Gyo':                               [13,3],  // horror ambiental marino
     'La invasión de los hongos del espacio': [13,15], // ecología, amenaza natural
-    'Grashros':                          [15,13], // naturaleza prehistórica
     'La casa de los insectos':           [15,9],  // entomología, biodiversidad
     'Les envahisseurs':                  [9,16],  // ciencia ficción, paz
     'Big X':                             [16,9],  // guerra, experimentos
@@ -5804,7 +5803,6 @@ document.addEventListener('DOMContentLoaded', function() {
     'Leviatán':                          [13,16], // ecología y conflicto
     'Mundo salvaje':                     [15,13], // naturaleza, ecosistemas
     'Mundo perdido':                     [15,13], // naturaleza, biodiversidad
-    'Cielos radiantes':                  [15,13], // naturaleza, paisaje
     'El País de Tanabata':               [15,11], // naturaleza, comunidad
 
     // ── HISTORIA ─────────────────────────────────────────────
@@ -6166,7 +6164,7 @@ var catalogExpanded = false;
 const DOCENTE_RUTAS = {
   primeros: {
     label: 'Iniciar manga sin fricción',
-    titles: ['Yotsuba!', 'El ratón de biblioteca', 'Mascotas', 'La pequeña forastera', '¡Kota, ven!', 'Astroboy'],
+    titles: ['Yotsuba!', 'El ratón de biblioteca', 'Mascotas', '¡Kota, ven!', 'Astroboy'],
     note: 'Selección suave para leer el código visual antes de entrar en obras densas.'
   },
   memoria: {
@@ -10114,30 +10112,7 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'El club de los libros prohibidos': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'La censura de libros en la Corea de posguerra bajo el régimen de Park Chung-hee. Obra de autora coreana, lo que la hace relevante para trabajar literatura comparada no japonesa y perspectivas asiáticas diversas. Especialmente útil en relación con el Día Internacional de la Libertad de Prensa (3 de mayo).',
-    niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Qué significa que un libro esté "prohibido"? ¿Quién decide qué se puede leer?',
-          '¿Hay libros que no deberían existir? ¿Hay circunstancias en que prohibir un libro sería justificado?',
-        ],
-        durante: [
-          '¿Por qué los libros son peligrosos para algunos regímenes?',
-          '¿Cómo reacciona la protagonista ante la censura? ¿Y su abuela?',
-          '¿Qué diferencia hay entre la mirada de la niña y la de los adultos ante los libros prohibidos?',
-        ],
-        despues: [
-          'Busca tres libros que hayan sido prohibidos en distintos países y por qué. ¿Qué tienen en común?',
-          'Conecta con Historia: ¿qué ocurría en Corea del Sur en los años 70 y 80? ¿Cómo era el régimen de Park?',
-          'Debate: ¿debe haber límites a lo que se puede publicar? ¿Cuáles y quién los decide?',
-        ],
-        visual: 'La obra usa el blanco y negro con mucho contraste. ¿Cómo refleja eso el ambiente de represión que describe?',
-      },
-    },
-  },
+  'El club de los libros prohibidos': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Memoria gráfica de Kim Hyun Sook: en 1983 empieza la universidad en la Corea del Sur de la dictadura y entra en un club que lee libros prohibidos. Útil para censura, movimiento estudiantil y memoria democrática. Incluye represión policial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué prohíbe libros un régimen autoritario?','¿Qué sabes de la dictadura en Corea del Sur?'],durante:['¿Cómo cambia la mirada de Hyun Sook desde que entra en el club?','¿Qué riesgos asumen los estudiantes?','¿Qué postura tiene su familia ante los estudios y la política?'],despues:['Compara la censura de la obra con la del franquismo.','¿Se prohíben hoy libros en países democráticos? Busca un caso y contrástalo.'],visual:'¿Cómo representa el dibujo el miedo y la vigilancia?'},bachillerato:{label:'Bachillerato',antes:['¿Por qué prohíbe libros un régimen autoritario?','¿Qué sabes de la dictadura en Corea del Sur?'],durante:['¿Cómo cambia la mirada de Hyun Sook desde que entra en el club?','¿Qué riesgos asumen los estudiantes?','¿Qué postura tiene su familia ante los estudios y la política?'],despues:['Compara la censura de la obra con la del franquismo.','¿Se prohíben hoy libros en países democráticos? Busca un caso y contrástalo.'],visual:'¿Cómo representa el dibujo el miedo y la vigilancia?'}}},
 
   'Hirayasumi': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
@@ -10762,30 +10737,7 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Happy!': {
-    lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Happy! trabaja la resiliencia, el sacrificio familiar y la injusticia del sistema desde el formato del manga deportivo (spokon). Umino es una protagonista excepcional: sin talento natural, sin apoyo institucional, con obstáculos reales. Usar en tutoría para trabajar resiliencia y motivación.',
-    niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Has hecho alguna vez algo para lo que no tenías talento natural pero te esforzaste mucho? ¿Cómo fue?',
-          'Miyuki empieza a jugar al tenis sin haber tocado una raqueta nunca. ¿Crees que el esfuerzo puede compensar la falta de talento?',
-        ],
-        durante: [
-          '¿Qué obstáculos enfrenta Miyuki que no son deportivos? ¿Cómo afectan a su rendimiento?',
-          '¿Qué papel tienen sus hermanos en la historia? ¿Es solo una carga o hay algo más?',
-          '¿Qué dice la obra sobre el sistema de becas y apoyo al deporte en Japón?',
-        ],
-        despues: [
-          'El deporte como vía de ascenso social es un tema universal. ¿Conoces casos reales parecidos?',
-          'Conecta con Educación Física: ¿qué cualidades necesita un deportista de alto rendimiento además de las físicas?',
-          'Reflexión: ¿hay algo en tu vida en lo que te hayas esforzado aunque no se te diera bien? ¿Qué aprendiste de eso?',
-        ],
-        visual: 'El manga deportivo usa convenciones visuales propias: líneas de velocidad, expresiones extremas, páginas de doble viñeta para los puntos clave. Identifica tres de esas convenciones en Happy! y explica su función.',
-      },
-    },
-  },
+  'Happy!': {lomloe:['CPSAA','CC'],nota_docente:'Miyuki Umino, huérfana y estudiante de último curso, cuida de sus hermanos pequeños y se hace tenista profesional para pagar la deuda que deja su hermano mayor. Los acreedores la presionan para que ejerza la prostitución: requiere preparación y mediación.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Quién debería responder por las deudas de un familiar?','¿Qué responsabilidades puede asumir una persona de 17 años?'],durante:['¿Qué decisiones toma Miyuki y cuáles le imponen?','¿Cómo la tratan la prensa, las rivales y el público?','¿Qué papel desempeñan sus hermanos?'],despues:['¿Es justo el sacrificio que hace? Argumenta.','¿Cómo se presentan el dinero y la fama en el deporte profesional?'],visual:'¿Cómo mantiene la tensión Urasawa durante un partido de tenis?'}}},
 
   'Joe del mañana': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
@@ -11248,30 +11200,7 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Bestiarius': {
-    lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'Manga medieval ambientado en el mundo de los bestiarios y la ciencia natural medieval. Útil para trabajar historia de la ciencia (la diferencia entre conocimiento medieval y científico moderno) y para Historia del Arte (iluminación de manuscritos). Conectar con el Libro de las Maravillas de Marco Polo.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Cómo distinguían los medievales entre animales reales e imaginarios? ¿Por qué no les importaba esa distinción de la misma forma que a nosotros?',
-          'Un bestiario medieval mezcla el unicornio con el caballo y el elefante sin jerarquía. ¿Qué dice eso sobre la epistemología medieval?',
-        ],
-        durante: [
-          '¿Qué criterio usa el protagonista para clasificar los animales que encuentra? ¿Es científico, moral, o algo diferente?',
-          'Identifica un animal claramente fantástico y otro claramente real en la obra. ¿Cómo los trata el autor de manera diferente?',
-          '¿Qué función moral tienen los animales en los bestiarios medievales? ¿Aparece esa función en el manga?',
-        ],
-        despues: [
-          'Conecta con Historia de la Ciencia: ¿qué distingue la "historia natural" medieval de la biología moderna? ¿Cuándo y cómo ocurrió ese cambio?',
-          'Investiga el Bestiario de Aberdeen o el Physiologus: ¿qué animales incluyen? ¿Qué moralejas extraen?',
-          'Reflexión: ¿hay formas de conocimiento actuales que mezclan observación con valores morales? ¿Es eso necesariamente un problema?',
-        ],
-        visual: 'Los bestiarios medievales eran libros iluminados con colores brillantes. ¿Cómo adapta el manga esa tradición visual? ¿Qué toma del estilo de los manuscritos medievales?',
-      },
-    },
-  },
+  'Bestiarius': {lomloe:['CC','CCL','CCEC'],nota_docente:'Fantasía histórica en la Roma del siglo I: gladiadores obligados a luchar contra fieras y criaturas fantásticas del bando de los vencidos. No trata sobre los bestiarios medievales. Útil para los espectáculos romanos y para separar historia y fantasía. Contiene violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Quiénes eran los gladiadores y los bestiarios en Roma?','¿Qué función política tenían los espectáculos del anfiteatro?'],durante:['¿Qué elementos son históricos y cuáles fantásticos?','¿Cómo se representa el poder imperial?','¿Qué vínculo une a humanos y criaturas?'],despues:['Contrasta la arena de la obra con una fuente sobre los espectáculos romanos.','¿Qué dice la obra sobre los pueblos conquistados?'],visual:'¿Qué recursos toma el dibujo del cine histórico?'}}},
 
   'Historias cortas de Naoki Urasawa': {
     lomloe: ['CCL', 'CCEC', 'CPSAA'],
@@ -11679,30 +11608,7 @@ const LECTURA_TITULOS = {
 
   // ── Cierre final: 10 fichas para solo-quiz restantes ─────────────
 
-  'Cielos radiantes': {
-    lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Taniguchi en las montañas: obra de contemplación pura. Cada capítulo es una expedición diferente, con ritmo meditativo y detalle paisajístico extraordinario. Usar para trabajar la atención plena, la escritura descriptiva y el concepto de "ma" (pausa) en la estética japonesa.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Tienes algún espacio o actividad que te "resetea"? ¿Qué tiene que te devuelve a ti mismo?',
-          '¿Qué diferencia hay entre "naturaleza como fondo" y "naturaleza como tema" en una obra artística?',
-        ],
-        durante: [
-          '¿Qué lleva a los protagonistas a la montaña? ¿Es solo el deporte o hay algo más?',
-          'Taniguchi dibuja el silencio: secuencias sin texto, solo paisaje. ¿Qué dice ese silencio?',
-          '¿Hay momentos donde la montaña parece "responder" o "comunicarse"? ¿Cómo los representa?',
-        ],
-        despues: [
-          'Conecta con el concepto budista zen de "shoshin" (mente de principiante): ver el paisaje como si fuera la primera vez. ¿Aparece eso en la obra?',
-          'Escribe una descripción de 150 palabras de un espacio natural que conozcas, usando el mismo nivel de atención que Taniguchi.',
-          'Reflexión: ¿hay algo que solo puedes pensar cuando estás en movimiento o en silencio? ¿Por qué?',
-        ],
-        visual: 'Taniguchi usa páginas de una sola viñeta para los paisajes más imponentes. ¿Qué dice esa decisión de composición sobre la relación entre escala humana y escala natural?',
-      },
-    },
-  },
+  'Cielos radiantes': {lomloe:['CPSAA','CCL'],nota_docente:'Drama fantástico: tras un accidente de tráfico, la conciencia de Kazuhiro Kubota, padre de familia de 42 años fallecido, despierta en el cuerpo de Takuya, el joven motorista. Útil para hablar de prioridades, familia y duelo. Consultar con orientación si hay pérdidas recientes en el grupo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué te gustaría haber dicho a alguien y no dijiste?','¿Cómo influye el exceso de trabajo en la vida familiar?'],durante:['¿Qué comprende Kubota sobre la vida que llevaba?','¿Qué conflicto crea que dos personas compartan un cuerpo?','¿Cómo reacciona la familia?'],despues:['¿Qué función cumple el elemento fantástico en una historia tan cotidiana?','Compara la obra con Barrio lejano: ¿qué segunda oportunidad recibe cada protagonista?'],visual:'¿Cómo distingue el dibujo a Kubota de Takuya cuando comparten el mismo cuerpo?'}}},
 
   'Diario de una desaparición': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
@@ -11879,36 +11785,13 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'La pequeña forastera': {
-    lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Hay dos obras con ese título en el catálogo: La pequeña forastera de Nagabe y La pequeña forastera: Siúil, a Rún de Nagabe. Esta ficha es para la de Nagabe sobre Chise y el profesor. Usar para trabajar la diferencia, la aceptación y el proceso de integración en comunidad. Muy accesible para ESO.',
-    niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Has sido alguna vez el "nuevo" en un grupo? ¿O has visto llegar a alguien nuevo? ¿Cómo fue?',
-          'Chise tiene cuernos y es físicamente diferente. ¿Qué diferencias visibles generan rechazo social en tu entorno?',
-        ],
-        durante: [
-          '¿Cuál es la primera reacción de los aldeanos ante Chise? ¿Cambia? ¿Por qué?',
-          '¿Qué hace el maestro que otros no hacen para ayudar a Chise a integrarse?',
-          '¿Hay personajes que nunca llegan a aceptar a Chise? ¿Por qué Nagabe los incluye?',
-        ],
-        despues: [
-          'Conecta con tu experiencia escolar: ¿qué hace que alguien "diferente" se integre en un grupo? ¿Qué lo impide?',
-          'Reflexión: ¿hay algo en ti que escondes para no parecer "diferente"? ¿Qué coste tiene eso?',
-          'Conecta con el currículo de inclusión: ¿qué medidas exige la LOMLOE para atender a la diversidad del alumnado?',
-        ],
-        visual: 'Nagabe usa un estilo de trazo suave y fondos muy atmosféricos. ¿Cómo contribuye ese estilo visual al tono de la obra? ¿Qué sensación produce?',
-      },
-    },
-  },
+  'La pequeña forastera': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
 
 
   'Master Keaton': {lomloe:['CCL','CC','CCEC'],nota_docente:'Cada capítulo es autónomo y abarca un tema histórico diferente. Ideal en fragmentos según el tema de clase.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tiene de especial que un arqueólogo trabaje como agente de seguros?','¿Qué es la arqueología como disciplina? ¿Qué métodos usa?'],durante:['¿Cómo aplica Keaton su conocimiento académico al caso práctico del capítulo?','¿Qué dice la obra sobre el valor del conocimiento humanístico?','¿Qué contexto histórico trabaja el capítulo elegido?'],despues:['¿Qué conocimientos de historia o arte aplicarías tú a un problema cotidiano?','Compara el estilo de Urasawa aquí con Monster o Pluto.'],virtual:'¿Cómo se diferencia el estilo visual de Keaton del de otras obras de Urasawa?'}}},
   'Eagle': {lomloe:['CC','CCL'],nota_docente:'Recurso excepcional para trabajar el sistema político americano. Usar para Ciudadanía de bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo funciona el sistema electoral de EEUU? ¿En qué se diferencia del español?','¿Puede un candidato de origen inmigrante llegar a la presidencia americana?'],durante:['¿Qué obstáculos enfrenta Yamaoka que no enfrentaría un candidato angloamericano?','¿Cómo explica el manga las primarias y el Colegio Electoral?','¿Qué papel tiene el dinero en las campañas?'],despues:['Contrasta el sistema americano con el español.','Busca candidatos reales de origen asiático en las elecciones americanas.'],visual:'¿Cómo representa el manga la escala de las campañas americanas?'}}},
   'El arte de la guerra : el manga': {lomloe:['CC','CCL'],nota_docente:'Conectar con pensamiento estratégico contemporáneo (negociación, gestión). El texto original tiene solo 6.000 caracteres chinos.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre estrategia y táctica?','Sun Tzu dice que vencer sin combatir es la victoria más alta. ¿Conoces ejemplos?'],durante:['¿Cuáles son los cinco factores de evaluación de Sun Tzu?','¿Cómo aplica el principio "conoce al enemigo y conócete a ti mismo"?','¿Hay principios aplicables a contextos no militares?'],despues:['¿En qué batallas históricas reconoces principios de Sun Tzu?','¿Es ético aplicar principios bélicos a los negocios?'],visual:'¿Cómo ilustra el manga conceptos abstractos como "engaño" o "vacío"?'}}},
-  'Tomoji': {lomloe:['CC','CCL','CE'],nota_docente:'Historia de una mujer emprendedora real del Japón de posguerra. Útil para orientación profesional y rol de la mujer en la economía japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué oportunidades tenía una mujer emprendedora en el Japón de posguerra?','¿Conoces mujeres emprendedoras históricas que superaran obstáculos por su género?'],durante:['¿Qué obstáculos enfrenta Tomoji que un hombre en la misma situación no tendría?','¿Cómo construye Taniguchi la figura de Tomoji: ¿heroica o compleja?','¿El Japón de la reconstrucción crea oportunidades o solo obstáculos?'],despues:['¿Qué cualidades de Tomoji identificarías como emprendedoras?','Busca estadísticas actuales sobre brecha de género en el emprendimiento.'],visual:'¿Qué detalles del Japón de posguerra identificas en los fondos?'}}},
+  'Tomoji': {lomloe:['CC','CCEC','CCL'],nota_docente:'Relato inspirado en la vida de Tomoji Uchida: su infancia y adolescencia en el Japón rural de la era Taishō, hasta su matrimonio con Fumiaki Itō. No trata sobre la posguerra ni sobre una empresaria. Útil para la vida campesina y la situación de las mujeres.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la era Taishō?','¿Cómo era la vida de una niña en el campo a comienzos del siglo XX?'],durante:['¿Qué pérdidas marcan la infancia de Tomoji?','¿Qué papel tienen el trabajo y la escuela en su vida?','¿Cómo se representan las costumbres del pueblo?'],despues:['Compara la infancia de Tomoji con la de una persona mayor de tu entorno.','¿Qué diferencia una biografía de una ficción inspirada en una vida real?'],visual:'¿Cómo muestra Taniguchi el paso de las estaciones?'}}},
   'Venecia': {lomloe:['CCEC','CCL'],nota_docente:'Manga de contemplación artística: Taniguchi sigue los pasos de un pintor por Venecia. Útil para Historia del Arte y el concepto de Grand Tour.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es Venecia como ciudad artística? ¿Qué pintores la inmortalizaron?','¿Por qué Venecia es símbolo de belleza y decadencia simultáneas?'],durante:['¿Qué obras de arte o artistas reales aparecen?','¿Cómo convierte el recorrido en reflexión sobre arte y tiempo?','¿Qué dice la presencia de Venecia sobre la relación de Japón con la cultura occidental?'],despues:['Investiga un pintor veneciano (Tiziano, Tintoretto). ¿Aparece en la obra?','¿Qué ciudad visitarías para "seguir los pasos" de un artista?'],visual:'¿Cómo recrea Taniguchi la luz de Venecia en blanco y negro?'}}},
   'Los guardianes del Louvre': {lomloe:['CCEC','CCL','CP'],nota_docente:'Encargada por el Louvre. La fiebre como metáfora del viaje entre presente y pasado del arte europeo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué obras del Louvre conoces? ¿Cuáles te gustaría ver?','¿Puede el manga japonés hablar del arte europeo sin apropiárselo?'],durante:['¿Qué obras del Louvre aparecen? Identifícalas.','¿Qué dice la obra sobre la universalidad del arte?','¿Cómo dialoga Taniguchi con las tradiciones artísticas europeas?'],despues:['Busca una obra que aparezca y profundiza en su contexto.','¿Puede un japonés "entender" a Vermeer igual que un neerlandés?'],visual:'¿Qué se pierde y qué se gana al reproducir pintura en formato manga?'}}},
   'Sky Hawk': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Wéstern de ficción con base histórica: dos samuráis exiliados tras la guerra Boshin (1868) conviven con los oglala de Caballo Loco y combaten junto a ellos en Little Bighorn (1876). Útil para la expansión de Estados Unidos hacia el Oeste y la modernización Meiji. Separar siempre los hechos documentados de la invención del autor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la guerra Boshin y qué supuso para los samuráis?','¿Qué sabes de la expansión de Estados Unidos hacia el Oeste y de sus efectos en los pueblos indígenas?'],durante:['¿Qué valores comparten los samuráis y los oglala según la obra?','¿Qué personajes son históricos y cuáles inventados?','¿Desde qué punto de vista se narra el conflicto?'],despues:['Contrasta la batalla de Little Bighorn de la obra con una fuente histórica: ¿qué coincide y qué no?','¿Qué aporta y qué riesgos tiene que un autor japonés narre la historia de los lakota?'],visual:'¿Cómo utiliza Taniguchi el paisaje para situar a los personajes y el conflicto?'}}},
@@ -11969,7 +11852,7 @@ const LECTURA_TITULOS = {
   // ── Ciencia batch ─────────────────────────────────────────────
 
   'Alabaster': {lomloe:['CC','CCL','CCEC'],nota_docente:'La invisibilidad como metáfora de la marginación racial. Tezuka y el racismo en 1970.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la invisibilidad social? ¿A quién se hace invisible en tu sociedad?','¿Cómo se llama la novela de Ralph Ellison sobre la invisibilidad racial?'],durante:['¿Cuándo decide James Block hacerse invisible? ¿Qué le ha ocurrido?','¿La invisibilidad le da poder o le aisla más?','¿Cómo reacciona la sociedad ante su presencia invisible?'],despues:['Compara con El hombre invisible de Ellison: invisibilidades paralelas desde culturas distintas.','¿Qué grupos sociales son "invisibles" en el Japón contemporáneo?'],visual:'¿Cómo representa gráficamente la invisibilidad? ¿Qué recursos usa Tezuka?'}}},
-  'Crónicas de la era glacial': {lomloe:['STEM','CCL','CCEC'],nota_docente:'El Paleolítico Superior con rigor arqueológico. La pregunta "¿qué nos hace humanos?" como motor.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo apareció el Homo sapiens anatómicamente moderno?','¿Qué es la "revolución cognitiva" del Paleolítico Superior?'],durante:['¿Qué prácticas culturales del Paleolítico retrata la obra?','¿Cómo interactúan Homo sapiens y neandertales?','¿Qué diferencias cognitivas plantea la obra entre ambas especies?'],despues:['Busca las pinturas de Altamira o Lascaux. ¿Qué nos dicen sobre la mente humana del Paleolítico?','¿Cuándo y cómo desaparecieron los neandertales?'],visual:'¿Qué recursos usa el manga para representar un mundo sin tecnología?'}}},
+  'Crónicas de la era glacial': {lomloe:['STEM','CCL','CC'],nota_docente:'Ciencia ficción: en un futuro indeterminado, la humanidad sobrevive a duras penas en una nueva glaciación. No es una obra sobre el Paleolítico. Útil para clima, recursos y supervivencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una glaciación y qué factores influyen en el clima a largo plazo?','¿Qué necesitaría una sociedad para sobrevivir en un planeta helado?'],durante:['¿Cómo se organiza el trabajo y quién controla los recursos?','¿Qué cambia en Takeru a lo largo del viaje?','¿Qué relación se plantea entre humanidad y naturaleza?'],despues:['¿Qué aspectos del mundo de la obra son científicamente plausibles?','Compara este futuro helado con los escenarios actuales de calentamiento global.'],visual:'¿Cómo contrasta el dibujo la maquinaria con los paisajes naturales?'}}},
   'I am a hero': {lomloe:['CCL','CC','CPSAA'],nota_docente:'El zombie como metáfora social. El antihéroe inadecuado como protagonista. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué esperarías del protagonista de un manga zombie?','¿Qué dice de una sociedad que produce como héroe a alguien como Hideo?'],durante:['¿En qué situaciones Hideo demuestra que es incapaz de actuar como héroe convencional?','¿Qué hace de todas formas a pesar de sus limitaciones?','¿Qué dice la obra sobre la masculinidad y el fracaso?'],despues:['¿Qué crítica social hace el género zombie? ¿Qué dice I am a hero específicamente?','Compara con Resident Evil: ¿qué tipo de protagonistas domina cada obra?'],visual:'¿Cómo representa el manga el horror de los zombis para que sea perturbador?'}}},
   'Capitán Harlock': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'El héroe byrónico espacial. Libertad, soledad y rebelión contra una sociedad sin ideales.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es un pirata? ¿Por qué el pirata es un arquetipo de rebelde romántico?','¿Conoces otros "héroes rebeldes" en la cultura popular?'],durante:['¿Por qué Harlock rechaza a la humanidad?','¿Qué defiende en cambio?','¿El Arcadia (su nave) es un hogar o una prisión?'],despues:['Conecta con el héroe romántico byrónico. ¿Qué tienen en común Harlock y Lord Byron?','¿Es Harlock un modelo de conducta positivo o negativo?'],visual:'¿Cómo diseña Matsumoto el Arcadia para transmitir la soledad y la grandeza?'}}},
   'Mundo salvaje': {lomloe:['STEM','CCL','CCEC'],nota_docente:'Taniguchi y la naturaleza salvaje como espacio de alteridad. Útil para Biología y Filosofía del Entorno.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo fue la última vez que estuviste en un entorno completamente natural?','¿Qué diferencia hay entre un parque urbano y la naturaleza salvaje?'],durante:['¿Cómo se comportan los animales en la obra? ¿Tienen agencia propia?','¿El protagonista se adapta a la naturaleza o intenta dominarla?','¿Hay momentos de peligro que hacen reflexionar sobre la fragilidad humana?'],despues:['Conecta con el debate sobre los derechos de los animales.','¿Qué dice Taniguchi sobre la distancia que la urbanización crea entre humanos y naturaleza?'],visual:'¿Cómo representa el comportamiento animal con precisión etológica?'}}},
@@ -11978,7 +11861,7 @@ const LECTURA_TITULOS = {
   // ── Filosofia batch ────────────────────────────────────────────
 
   'El libro de los insectos humanos': {lomloe:['CCL','CPSAA','CC'],nota_docente:'Tezuka sobre la identidad vacía. Pregunta filosófica central: ¿puede haber identidad sin "interior" propio?',niveles:{bachillerato:{label:'Bachillerato',antes:['¿La identidad es algo dado e interior o algo que construimos en relación?','¿Puedes imitar tan bien a alguien que ya no sabes quién eres tú?'],durante:['¿Cuándo empieza a preocuparte la falta de identidad de Tomoko?','¿Hay algo que genuinamente sea de ella?','¿Otros personajes se dan cuenta de lo que hace?'],despues:['Conecta con Butler: la identidad como performatividad.','¿Cuál sería el "insecto" que te describiría a ti por imitación?'],visual:'¿Cómo representa Tezuka visualmente el vacío interior de Tomoko?'}}},
-  'La tragedia de P': {lomloe:['CCL','CCEC'],nota_docente:'Thriller psicológico de Takahashi. La versatilidad del género en el manga.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué convenciones esperas de un thriller psicológico?','¿Qué diferencia un thriller de misterio de un thriller psicológico?'],durante:['¿Qué giro cambia tu lectura de la obra?','¿Había pistas antes del giro que no habías visto?','¿Cómo construye Takahashi la tensión?'],despues:['Conecta con la teoría del cuento de Poe: el "único efecto" al que apunta todo.','¿Cómo podría usarse un capítulo de este manga para enseñar la estructura del thriller?'],visual:'¿Qué recursos visuales usa Takahashi para crear atmósfera de suspense?'}}},
+  'La tragedia de P': {lomloe:['CCL','CCEC'],nota_docente:'Antología de relatos cortos, entre la comedia y lo cotidiano. En el que da título al libro, una familia esconde un pingüino en un edificio donde no se admiten mascotas. No es un thriller. Útil para el relato breve y la vida urbana japonesa.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace que una situación cotidiana resulte cómica?','¿Qué normas de convivencia hay en tu edificio?'],durante:['¿Qué problema desencadena cada relato?','¿Cómo se comportan los vecinos?','¿Qué cambia al final?'],despues:['Elige un relato y resume su estructura en tres frases.','Escribe el argumento de un relato breve a partir de una norma de convivencia.'],visual:'¿Qué gestos y pausas utiliza Takahashi para crear humor?'}}},
   'MW': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Uno de los mangas más oscuros de Tezuka. El mal como consecuencia de la violencia sufrida. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede una persona ser "irremediablemente mala"? ¿O el mal siempre tiene causas?','¿Conoces el historial de armas químicas en el siglo XX?'],durante:['¿Hay algún momento en que sientes empatía por Michio a pesar de sus actos?','¿El arma química que lo corrompió lo convierte en víctima además de villano?','¿Hay personajes que podrían haberle salvado?'],despues:['Conecta con el debate sobre el determinismo: ¿tiene Michio responsabilidad moral?','¿Qué Convención Internacional prohíbe las armas químicas?'],visual:'¿Cómo diferencia el manga visualmente el "antes" y el "después" del contagio?'}}},
   'Mujirushi : el signo de los sueños': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Encargada por el Louvre. El símbolo vacío como motor de búsqueda. París como espacio de tránsito.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede existir un símbolo sin significado?','¿Qué relación tienen padre e hija al inicio de la obra?'],durante:['¿Qué busca realmente el padre en París (más allá del símbolo)?','¿Encuentran lo que buscaban o algo diferente?','¿El mujirushi tiene significado al final o sigue siendo vacío?'],despues:['Conecta con la narratología: ¿qué es un MacGuffin? ¿Mujirushi es uno?','¿Qué dice la obra sobre la búsqueda como proceso más que como resultado?'],visual:'¿Cómo usa el blanco y el espacio vacío para representar el "sin sentido"?'}}},
   'El precio de mi vida': {lomloe:['CC','CCL'],nota_docente:'El valor económico de la vida humana. Kant vs. el cálculo actuarial. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Puede tener precio algo que no tiene equivalente?','¿Qué organizaciones calculan el "valor estadístico de una vida humana"?'],durante:['¿Cómo reacciona el protagonista al descubrir su precio?','¿Acepta esa valoración o la rechaza?','¿Hay personas que valen más que otras en la lógica de la obra?'],despues:['Conecta con Kant: la persona como fin en sí misma.','¿Dónde usamos hoy el cálculo del valor de la vida? (seguros, regulación de seguridad vial)'],visual:'¿Cómo representa gráficamente el "precio"? ¿Qué símbolos usa?'}}},
@@ -12304,17 +12187,7 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'La pequeña forastera : Siúil, a Rún': {
-    lomloe: ['CPSAA', 'CP', 'CC'],
-    nota_docente: 'Obra del mismo autor que La pequeña forastera pero con un tono más intimista. Usar en Primaria para el trabajo de la identidad intercultural y el duelo por la partida.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Sabes alguna palabra en otro idioma que no sea el español? ¿De dónde la aprendiste?', '¿Has tenido alguna vez que despedirte de alguien que se iba muy lejos? ¿Cómo fue?'],
-      durante: ['¿Qué significa el título en irlandés? ¿Por qué crees que Nagabe eligió ese nombre?', '¿Cómo se siente la forastera en su nuevo lugar? ¿Cómo lo sabemos?', '¿Hay algún personaje que le ayude a sentirse bienvenida? ¿Qué hace ese personaje?'],
-      despues: ['Busca en internet la canción "Siúil, a Rún" en inglés e irlandés. ¿De qué habla? ¿Encaja con la historia del manga?', 'Dibuja cómo crees que se siente la forastera: usa colores, no palabras.', 'Reflexión: ¿qué harías tú para que alguien nuevo en tu clase o grupo se sintiera bienvenido?'],
-      visual: 'Nagabe usa colores muy suaves y líneas delicadas. ¿Qué sensación produce ese estilo? ¿Ayuda a contar esta historia?',
-    }}
-  },
+  'La pequeña forastera : Siúil, a Rún': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
 
   'El zorro y el pequeño tanuki': {
     lomloe: ['CCEC', 'CCL', 'CP'],
@@ -12424,17 +12297,7 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Arte': {
-    lomloe: ['CCEC', 'CCL'],
-    nota_docente: 'El debate sobre el valor del arte contemporáneo en formato manga. Muy accesible para Bachillerato y para el Grado de Bellas Artes. Usar como punto de entrada al debate sobre arte conceptual.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué hace que algo sea arte? ¿Cualquier cosa puede ser arte?', '¿Pagarías por un cuadro completamente en blanco? ¿Por qué sí o por qué no?'],
-      durante: ['¿Cuáles son los argumentos de los personajes sobre el valor del cuadro en blanco?', '¿Hay algún personaje con quien te identifiques más? ¿Cuál y por qué?', '¿La obra llega a una conclusión sobre qué es el arte, o deja la pregunta abierta?'],
-      despues: ['Investiga: busca obras de arte conceptual famosas (Duchamp, Kazimir Malévich, Klein). ¿Puedes argumentar su valor artístico?', 'Conecta con el mercado del arte: ¿qué determina el precio de una obra de arte? ¿Es lo mismo que su valor estético?', 'Debate: ¿puede algo que cualquiera podría hacer ser arte? ¿Qué lo hace arte entonces?'],
-      visual: '¿Cómo representa el manga el cuadro en blanco? ¿Puede un manga representar visualmente la nada?',
-    }}
-  },
+  'Arte': {lomloe:['CCEC','CC','CPSAA'],nota_docente:'Relato de aprendizaje situado en la Florencia de comienzos del siglo XVI: Arte, joven de familia aristocrática, quiere ser pintora en un oficio reservado a los hombres. Útil para el Renacimiento, el funcionamiento de los talleres y la historia de las mujeres artistas.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué era un taller de pintura en el Renacimiento y quién podía entrar en él?','¿A cuántas pintoras de los siglos XV a XVII puedes nombrar?'],durante:['¿Qué obstáculos encuentra Arte por ser mujer y cuáles por su origen social?','¿Qué aprende del oficio, además de pintar?','¿Qué detalles de la ciudad y del vestuario sitúan la acción?'],despues:['Investiga a una pintora real, como Sofonisba Anguissola o Artemisia Gentileschi, y compárala con el personaje.','¿Qué hay de histórico y qué de ficción en la obra?'],visual:'¿Cómo muestra el dibujo los materiales y las técnicas de la pintura renacentista?'}}},
 
   'Historias cortas de Satoshi Kon': {
     lomloe: ['CCEC', 'CCL'],
@@ -12533,18 +12396,6 @@ const LECTURA_TITULOS = {
       durante: ['¿Cuándo exactamente insinúa Ito la conexión entre los "peces mecánicos" y las armas biológicas japonesas de la WWII?', '¿Qué representa el hecho de que la amenaza venga del mar?', '¿Cómo usa Ito el asco y el horror físico para algo que va más allá del entretenimiento?'],
       despues: ['Investiga la Unidad 731: experimentos biológicos del ejército japonés en prisioneros chinos. ¿Cómo se trató ese tema en el Japón de posguerra?', 'Conecta con otros casos de "retorno del pasado no reconocido" en la historia. ¿Hay paralelos?', 'Debate: ¿tiene la ficción de horror responsabilidad hacia la historia que usa como material?'],
       visual: 'Ito representa el horror biológico con detalle muy explícito. ¿Dónde está el límite entre el horror que comunica algo y el gore que solo impacta visualmente?',
-    }}
-  },
-
-  'Grashros': {
-    lomloe: ['STEM', 'CPSAA', 'CC'],
-    nota_docente: 'Manga de dinosaurios para Primaria y ESO. Ideal para el estudio de ecosistemas, cadenas alimentarias y la relación entre humanos y entorno. Conectar con paleontología y biología evolutiva.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Cómo sabrías qué dinosaurios son peligrosos y cuáles no? ¿Cómo lo aprenden los personajes?', '¿Qué harías si vivieras en el mismo mundo que los dinosaurios?'],
-      durante: ['¿Cómo se protege la comunidad humana de los dinosaurios? ¿Trabajan solos o juntos?', '¿Hay dinosaurios que no son peligrosos? ¿Cómo los trata la obra?', '¿Qué aprenden los personajes del comportamiento de los dinosaurios?'],
-      despues: ['Busca información sobre tres dinosaurios que aparezcan en el manga. ¿Son reales? ¿Cuándo vivieron?', 'Dibuja la cadena alimentaria del ecosistema que muestra el manga.', 'Reflexión: ¿qué necesitaría una comunidad humana para sobrevivir en ese mundo?'],
-      visual: '¿Cómo dibuja el manga los dinosaurios? ¿Parecen reales? ¿Qué saben los autores sobre cómo se movían?',
     }}
   },
 
@@ -12964,17 +12815,7 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Garoden': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Las artes marciales como filosofía de vida. Usar en relación con el budismo zen y con la práctica del mindfulness como tema contemporáneo.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has practicado algún arte marcial o deporte que requiera concentración extrema? ¿Qué aprendiste?', '¿Puede un combate ser una forma de meditación?'],
-      durante: ['¿Qué busca el protagonista a través de las artes marciales? ¿Solo la victoria?', '¿Hay momentos en la obra donde la técnica se vuelve irrelevante y lo que importa es otro?', '¿Qué dice Hirata sobre el cuerpo como camino hacia algo que va más allá del cuerpo?'],
-      despues: ['Conecta con el Libro de los cinco anillos de Miyamoto Musashi: ¿qué dice sobre el combate como meditación?', 'El flow de Csikszentmihalyi describe el estado de absorción total en una tarea. ¿Coincide con el mushin del combate?', 'Reflexión: ¿hay alguna actividad en tu vida que te permita estar completamente presente, sin pensar en nada más?'],
-      visual: 'Hirata representa el combate con trazo clásico y gran economía de líneas. ¿Cómo transmite velocidad y precisión sin el dinamismo exagerado del manga de acción?',
-    }}
-  },
+  'Garoden': {lomloe:['CPSAA','CCL'],nota_docente:'Adaptación de las novelas de Baku Yumemakura: Bunshichi Tanba, luchador contemporáneo, busca el desquite contra el hombre que lo derrotó. No está ambientada en el período Edo. Útil para hablar de obsesión, derrota y límites. Contiene violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre querer superarse y necesitar vencer a otro?','¿Cómo reaccionamos ante una derrota?'],durante:['¿Qué busca realmente Tanba?','¿Qué precio paga por su obsesión?','¿Cómo se presenta a los adversarios?'],despues:['¿Gana quien vence el combate? Argumenta con escenas de la obra.','Compara este Taniguchi con el de sus obras contemplativas.'],visual:'¿Cómo transmite el dibujo el peso, el impacto y el cansancio en los combates?'}}},
 
   'Los locos del Gekiga': {
     lomloe: ['CCEC', 'CCL', 'CC'],
@@ -14434,16 +14275,16 @@ const QUIZ_BANCO = {
   },
 
   'Happy!': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension', p:'¿Por qué Umino Miyuki, sin experiencia previa, decide convertirse en tenista profesional?',
-          opciones:['Por amor al tenis desde pequeña','Para pagar las deudas de juego de su hermano que ponen en peligro a su familia','Para ganar fama y dinero','Por presión de sus padres'],
-          respuesta:1, explicacion:'Miyuki era una chica normal sin ningún talento especial para el tenis. La deuda de su hermano la obliga a convertirse en tenista profesional para sobrevivir. Urasawa usa esa premisa absurda para explorar la resiliencia y el sacrificio familiar.' },
-        { tipo:'curriculo', p:'Happy! pertenece al género del manga deportivo (spokon). ¿Qué valores trabaja este género de forma sistemática?',
-          opciones:['La competencia individual y el éxito a cualquier precio','La resiliencia, el trabajo en equipo y la superación de los límites propios','La critica al sistema capitalista del deporte','La comparación entre deportes tradicionales japoneses y occidentales'],
-          respuesta:1, explicacion:'El género spokon (sports + konjo, espíritu de lucha) trabaja sistemáticamente la superación personal, el esfuerzo como valor y la resiliencia frente a la adversidad. Es uno de los géneros más eficaces del manga para trabajar la educación emocional.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué se hace Miyuki tenista profesional?',
+        opciones:['Por vocación desde niña','Para pagar la deuda de su hermano mayor','Porque se lo pide su madre','Para viajar a Europa'],
+        respuesta:1,
+        explicacion:'Su hermano desaparece tras dejar una deuda de 250 millones de yenes.' },
+      { tipo:'comprension', p:'¿Quién depende de Miyuki?',
+        opciones:['Sus hijos','Sus hermanos pequeños','Sus abuelos','Nadie'],
+        respuesta:1,
+        explicacion:'Tras la muerte de sus padres, ella cuida de sus hermanos menores.' }
+    ]}
   },
 
   'Ayako': {
@@ -14558,20 +14399,16 @@ const QUIZ_BANCO = {
   },
 
   'La pequeña forastera': {
-    niveles: {
-      primaria: [
-        { tipo:'comprension',
-          p:'¿Por qué Chise es "forastera" en el pueblo?',
-          opciones:['Porque habla otro idioma','Porque tiene cuernos y los aldeanos no saben qué es','Porque llegó de otro país','Porque es la única niña del pueblo'],
-          respuesta:1,
-          explicacion:'Chise tiene cuernos y es diferente a los aldeanos del pueblo. Nagabe usa esa diferencia visible para explorar la exclusión, la curiosidad y el proceso de aceptación de lo desconocido.' },
-        { tipo:'reflexion',
-          p:'¿Cómo tratan al principio al personaje diferente? ¿Cómo cambia eso a lo largo de la historia?',
-          opciones:['Con miedo y rechazo al principio; con aceptación después','Con indiferencia total desde el principio','Con admiración desde el primer momento','Con hostilidad permanente'],
-          respuesta:0,
-          explicacion:'El arco narrativo de Chise refleja el proceso de integración: del miedo a lo desconocido hacia la amistad. Conecta con educación para la inclusión y la gestión de la diversidad.' }
-      ]
-    }
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quién cuida de Shiva?',
+        opciones:['Su madre','Un ser del exterior al que llama Maestro','Un grupo de vecinos','Una maestra de escuela'],
+        respuesta:1,
+        explicacion:'El Maestro es un ser maldito que evita tocarla para no contagiarle la maldición.' },
+      { tipo:'comprension', p:'¿Qué ocurre al tocar a los seres del exterior?',
+        opciones:['Se obtiene un deseo','Se contrae una maldición','Se vuelve invisible','Nada'],
+        respuesta:1,
+        explicacion:'Por ese miedo, los humanos viven separados en el país interior.' }
+    ]}
   },
 
   'La metamorfosis': {
@@ -14872,20 +14709,16 @@ const QUIZ_BANCO = {
   },
 
   'El club de los libros prohibidos': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension',
-          p:'¿Qué tipo de libros eran considerados "prohibidos" en la Corea del período que retrata la obra?',
-          opciones:['Libros de contenido sexual','Libros de ideología progresista, textos extranjeros o cualquiera que el régimen considerara subversivo','Libros de ciencia ficción por considerarlos anticientíficos','Libros en lengua japonesa'],
-          respuesta:1,
-          explicacion:'Bajo el régimen autoritario de Park Chung-hee (1963-1979), se censuraban amplias categorías de libros: textos de izquierda, literatura extranjera considerada peligrosa, y cualquier obra que cuestionara el orden establecido.' },
-        { tipo:'curriculo',
-          p:'¿Por qué la libertad de leer es un derecho que algunas instituciones han intentado siempre controlar?',
-          opciones:['Porque la lectura tiene efectos negativos para la salud','Porque los libros pueden generar pensamiento crítico, cuestionamiento del poder y solidaridad','Porque los libros son caros y su control es económico','Porque la lectura distraía del trabajo productivo'],
-          respuesta:1,
-          explicacion:'La censura de libros es una constante histórica porque la lectura activa el pensamiento crítico y la imaginación de alternativas al orden existente. El artículo 19 de la Declaración Universal de los Derechos Humanos protege la libertad de expresión y de acceso a la información.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde y cuándo transcurre la obra?',
+        opciones:['En Japón, en 1945','En la Corea del Sur de 1983','En Corea del Norte, en la actualidad','En China, en 1966'],
+        respuesta:1,
+        explicacion:'Kim Hyun Sook empieza la universidad en 1983, durante la dictadura militar.' },
+      { tipo:'curriculo', p:'¿Qué fue el levantamiento de Gwangju (1980)?',
+        opciones:['Una guerra con Japón','Una protesta contra la dictadura militar reprimida por el ejército','Unas elecciones','Un festival literario'],
+        respuesta:1,
+        explicacion:'La represión de Gwangju marcó al movimiento democrático surcoreano de los años ochenta.' }
+    ]}
   },
 
   'Flores de piedra': {
@@ -15069,20 +14902,16 @@ const QUIZ_BANCO = {
   },
 
   'Bestiarius': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué era un bestiario en la Edad Media y qué función tenía?',
-          opciones:['Un libro de venenos y antídotos para los médicos medievales','Una colección de ilustraciones y descripciones de animales reales e imaginarios con interpretaciones morales y religiosas','Un catálogo de armas de guerra medieval','Un manual de heráldica para los nobles'],
-          respuesta:1,
-          explicacion:'Los bestiarios medievales (siglos XII-XIV) describían animales con doble función: natural (morfología y hábitos) y moral (el unicornio como símbolo de pureza, el pelícano como sacrificio). Mezclan ciencia natural con teología y alegoría.' },
-        { tipo:'curriculo',
-          p:'¿Qué dice el bestiario medieval sobre la forma en que la Edad Media entendía la naturaleza?',
-          opciones:['Que los medievales eran ignorantes y no observaban la naturaleza real','Que la naturaleza era leída como un libro escrito por Dios, donde cada animal tenía un significado moral o espiritual','Que los bestiarios eran libros científicos rigurosos sin contenido religioso','Que solo los monjes podían leer bestiarios'],
-          respuesta:1,
-          explicacion:'Los medievales no separaban la observación natural de la interpretación moral. La naturaleza era un texto sagrado. Un bestiario no era solo zoología sino teología natural. Eso es muy diferente de nuestra separación moderna entre ciencia y valores.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué era un bestiarius en la antigua Roma?',
+        opciones:['Un libro de animales','Una persona que luchaba contra fieras en la arena','Un sacerdote','Un comerciante de animales'],
+        respuesta:1,
+        explicacion:'El título alude a quienes combatían contra animales en los espectáculos, no a los bestiarios medievales.' },
+      { tipo:'comprension', p:'¿Cómo mezcla la obra historia y fantasía?',
+        opciones:['No hay fantasía','Sitúa dragones, minotauros y otras criaturas en el Imperio romano','Traslada Roma al futuro','Narra la Edad Media'],
+        respuesta:1,
+        explicacion:'El marco es la Roma del siglo I, pero las criaturas son invención o proceden de la mitología.' }
+    ]}
   },
 
   'Kanikosen': {
@@ -15293,20 +15122,16 @@ bachillerato: [
   },
 
   'Cielos radiantes': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el escenario central de Cielos radiantes y qué función narrativa tiene?',
-          opciones:['Un barrio urbano de Tokio como espejo de la soledad moderna','Las montañas japonesas como espacio de silencio, belleza y meditación sobre el tiempo y la muerte','Un hospital donde el protagonista se recupera de una enfermedad','Un bosque mágico que conecta el mundo de los vivos con el de los muertos'],
-          respuesta:1,
-          explicacion:'Las montañas en Taniguchi no son solo escenario: son el tema. El silencio, la escala humana frente a la naturaleza, el tiempo geológico frente al tiempo biográfico son los verdaderos protagonistas. El alpinismo como contemplación, no como conquista.' },
-        { tipo:'curriculo',
-          p:'¿Con qué concepto filosófico de la tradición zen japonesa conecta la contemplación de la naturaleza en Taniguchi?',
-          opciones:['Con el karoshi (muerte por exceso de trabajo)','Con el mono no aware (la conciencia de la impermanencia de las cosas y su belleza precisamente por eso)','Con el ikigai (el propósito de vida)','Con el satori (la iluminación súbita del budismo zen)'],
-          respuesta:1,
-          explicacion:'Mono no aware es una expresión japonesa que describe la conciencia agridulce de la impermanencia: las cosas son bellas precisamente porque son pasajeras. Taniguchi visualiza ese concepto con la montaña, las estaciones y el cuerpo envejeciendo.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué ocurre tras el accidente?',
+        opciones:['Kubota pierde la memoria','La conciencia de Kubota despierta en el cuerpo de Takuya','Takuya viaja al pasado','Los dos se hacen amigos en el hospital'],
+        respuesta:1,
+        explicacion:'Kubota muere, pero despierta en el cuerpo del joven motorista y dispone de poco tiempo para despedirse de su familia.' },
+      { tipo:'comprension', p:'¿Qué quiere hacer Kubota antes de marcharse?',
+        opciones:['Vengarse','Transmitir a su mujer y a su hija que las quiere','Recuperar su empleo','Escalar una montaña'],
+        respuesta:1,
+        explicacion:'Lamenta haberlas descuidado y quiere decírselo antes de devolver el cuerpo a Takuya.' }
+    ]}
   },
 
   'Kokoro': {
@@ -15561,14 +15386,14 @@ bachillerato: [
 
   'Tomoji': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quién es Tomoji y por qué es un personaje histórico relevante?',
-        opciones:['Un general japonés de la Segunda Guerra Mundial','Una mujer emprendedora del período Shōwa que fundó una cadena de establecimientos de hostelería en el Japón de posguerra','La primera periodista japonesa que cubrió la Guerra del Pacífico','La fundadora del movimiento feminista en Japón'],
+      { tipo:'comprension', p:'¿Qué etapa de la vida de Tomoji narra la obra?',
+        opciones:['Su vejez','Su infancia y adolescencia, hasta el matrimonio','Su carrera empresarial','Su viaje a Europa'],
         respuesta:1,
-        explicacion:'Taniguchi retrata a Ine Tomoji, una mujer real que con muy pocos recursos construyó un negocio próspero en el Japón de posguerra. La obra es un retrato del espíritu emprendedor femenino en una sociedad que limitaba enormemente las oportunidades de las mujeres.' },
-      { tipo:'curriculo', p:'¿Qué condiciones del Japón de posguerra hacen especialmente notable el éxito de Tomoji?',
-        opciones:['El gobierno japonés financiaba a las mujeres emprendedoras','Las mujeres en el Japón de posguerra tenían limitado acceso al crédito, escasa representación jurídica y fuertes presiones sociales para quedarse en el hogar','El Japón de posguerra era una economía igualitaria sin diferencias de género','La ocupación americana garantizaba plenos derechos económicos a las mujeres'],
+        explicacion:'El relato sigue sus primeros años en una zona rural.' },
+      { tipo:'curriculo', p:'¿Entre qué años se extiende la era Taishō?',
+        opciones:['1868-1912','1912-1926','1926-1989','1603-1868'],
         respuesta:1,
-        explicacion:'Aunque la Constitución de 1947 garantizaba la igualdad formal, en la práctica las mujeres japonesas de posguerra tenían escaso acceso al crédito bancario y enfrentaban enormes presiones sociales para no trabajar fuera del hogar. Tomoji lo hizo contra ese sistema.' }
+        explicacion:'Taishō sigue a la era Meiji y precede a la era Shōwa.' }
     ]}
   },
 
@@ -16312,14 +16137,14 @@ bachillerato: [
 
   'Crónicas de la era glacial': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué período prehistórico retrata Crónicas de la era glacial y qué lo hace pedagógicamente valioso?',
-        opciones:['La era de los dinosaurios hace 65 millones de años','El Paleolítico Superior (c. 40.000-10.000 a.C.): el período en que los humanos modernos (Homo sapiens) coexistieron con los neandertales y desarrollaron el arte, el pensamiento simbólico y los primeros ritos','La evolución de los primates hace 5 millones de años','El período neolítico de la primera agricultura hace 10.000 años'],
+      { tipo:'comprension', p:'¿Cuándo transcurre la obra?',
+        opciones:['En el Paleolítico','En un futuro con una nueva era glacial','En la Edad Media','En la actualidad'],
         respuesta:1,
-        explicacion:'Taniguchi (con guión de Usui) retrata el Paleolítico Superior con notable rigor arqueológico: las pinturas rupestres, los útiles de piedra, la organización de los grupos de cazadores-recolectores y la coexistencia-competencia con los neandertales. Las preguntas sobre "qué nos hace humanos" son el motor narrativo.' },
-      { tipo:'curriculo', p:'¿Cuándo apareció el Homo sapiens anatómicamente moderno y qué innovaciones cognitivas lo distinguen?',
-        opciones:['Hace 5 millones de años, con la bipedación','Hace aproximadamente 300.000 años en África; hace 70.000-60.000 años se expandió fuera de África; la "revolución cognitiva" (arte, música, lenguaje simbólico complejo) se detecta arqueológicamente hace unos 40.000-50.000 años','Hace 10.000 años, con la agricultura','Hace 2 millones de años, con Homo erectus'],
+        explicacion:'La historia muestra a una humanidad futura que ha sobrevivido a una glaciación.' },
+      { tipo:'curriculo', p:'¿Qué es una glaciación?',
+        opciones:['Un invierno muy frío','Un período prolongado de temperaturas bajas y expansión de los hielos','El deshielo de los polos','Una tormenta de nieve'],
         respuesta:1,
-        explicacion:'La cronología del Homo sapiens es objeto de revisión constante con nuevos hallazgos. Los restos más antiguos de Homo sapiens anatómicamente moderno proceden de Marruecos (Jebel Irhoud, c. 315.000 a.C.). La "revolución del Paleolítico Superior" (arte rupestre, ornamentos, enterramientos complejos) aparece en el registro arqueológico hace 40.000-50.000 años.' }
+        explicacion:'Las glaciaciones duran miles de años y se relacionan, entre otros factores, con variaciones de la órbita terrestre.' }
     ]}
   },
 
@@ -16392,14 +16217,14 @@ bachillerato: [
 
   'La tragedia de P': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué género narrativo practica Rumiko Takahashi en La tragedia de P?',
-        opciones:['Manga de acción y aventuras convencional','Thriller psicológico con giros narrativos: una trama de suspense que usa la estructura del género negro para explorar la doble moral y la apariencia engañosa','Comedia romántica de instituto','Ciencia ficción sobre inteligencia artificial'],
+      { tipo:'comprension', p:'¿Qué animal altera la vida de la familia en el relato que da título al libro?',
+        opciones:['Un gato','Un pingüino','Un loro','Un perro'],
         respuesta:1,
-        explicacion:'Takahashi demuestra en sus obras cortas una versatilidad que sus series largas (Ranma, Inuyasha) no siempre muestran: el thriller psicológico es uno de sus registros más eficaces, con giros finales que recontextualizan todo lo anterior.' },
-      { tipo:'curriculo', p:'El género del thriller psicológico comparte estructura con el género de misterio clásico. ¿Cuáles son las convenciones que rompe o mantiene Takahashi?',
-        opciones:['Takahashi siempre mantiene todas las convenciones del género sin variaciones','El thriller psicológico desplaza el foco del "quién lo hizo" (whodunit) al "por qué lo hizo" y al estado mental del protagonista; Takahashi usa esa estructura pero la combina con el giro final del misterio clásico','Takahashi inventa un género completamente nuevo sin relación con el thriller o el misterio','El thriller psicológico no tiene convenciones reconocibles'],
+        explicacion:'La familia lo acoge en un edificio donde están prohibidas las mascotas.' },
+      { tipo:'comprension', p:'¿Qué tipo de libro es?',
+        opciones:['Una novela de suspense','Una antología de relatos cortos','Un ensayo','Una biografía'],
         respuesta:1,
-        explicacion:'El thriller psicológico (desde Hitchcock hasta Gillian Flynn) privilegia el estado mental sobre la investigación externa. Takahashi combina esa introspección con la mecánica del giro final del misterio clásico (el lector descubre que la premisa que asumía era falsa), creando una síntesis eficaz.' }
+        explicacion:'Reúne historias breves de tono cotidiano y humorístico.' }
     ]}
   },
 
@@ -17064,17 +16889,15 @@ bachillerato: [
   },
 
   'La pequeña forastera : Siúil, a Rún': {
-    niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Qué significa el título en irlandés "Siúil, a Rún"?',
-        opciones:['Ven aquí, forastera','Camina, amor mío — es el título de una canción tradicional irlandesa que habla de la partida y la despedida','Bienvenida al pueblo, extranjera','Regresa a tu casa, mi amor'],
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quién cuida de Shiva?',
+        opciones:['Su madre','Un ser del exterior al que llama Maestro','Un grupo de vecinos','Una maestra de escuela'],
         respuesta:1,
-        explicacion:'"Siúil, a Rún" es una balada tradicional irlandesa del siglo XVII sobre la separación y el anhelo. El título conecta la obra con el folklore irlandés y con el tema central: la identidad entre dos mundos, el dolor de pertenecer y no pertenecer.' },
-      { tipo:'reflexion',
-        p:'La pequeña forastera tiene raíces en otro mundo pero intenta integrarse en el pueblo humano. ¿Qué necesita cualquier persona que llega nueva a un lugar para sentirse aceptada?',
-        opciones:['Que todos le ignoren para no sentirse presionada','Que alguien le tienda la mano sin pedir nada a cambio, con curiosidad genuina en vez de miedo','Que sea exactamente igual a los demás para que no la vean diferente','Que demuestre que es útil antes de que la acepten'],
-        respuesta:null,
-        explicacion:'Reflexión sobre inclusión y acogida. No hay respuesta única, pero el debate en clase puede girar en torno a qué necesitamos los seres humanos para sentirnos acogidos: visibilidad, curiosidad genuina, respeto a la diferencia.' }
+        explicacion:'El Maestro es un ser maldito que evita tocarla para no contagiarle la maldición.' },
+      { tipo:'comprension', p:'¿Qué ocurre al tocar a los seres del exterior?',
+        opciones:['Se obtiene un deseo','Se contrae una maldición','Se vuelve invisible','Nada'],
+        respuesta:1,
+        explicacion:'Por ese miedo, los humanos viven separados en el país interior.' }
     ]}
   },
 
@@ -17217,16 +17040,14 @@ bachillerato: [
 
   'Arte': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué situación detonadora usa Ohkubo Kei para explorar el valor del arte en el manga Arte?',
-        opciones:['Un joven artista compite en un concurso internacional de pintura','Un hombre paga decenas de millones de yenes por un cuadro completamente en blanco, provocando que los personajes se pregunten qué es el valor artístico y quién lo determina','Un coleccionista descubre que sus obras de arte son falsificaciones','Un crítico de arte pierde la vista y tiene que reaprender a valorar el arte sin verlo'],
+      { tipo:'comprension', p:'¿Qué quiere conseguir Arte, la protagonista?',
+        opciones:['Heredar el negocio familiar','Ser pintora en la Florencia del siglo XVI','Casarse con un mecenas','Vender un cuadro en blanco'],
         respuesta:1,
-        explicacion:'El cuadro en blanco millonario es el detonador perfecto para la pregunta filosófica central: ¿qué es el valor artístico? ¿Lo determina el creador, el mercado, el crítico, el contexto institucional? Ohkubo usa una paradoja del mercado del arte contemporáneo para hacer filosofía accesible.' },
-      { tipo:'curriculo',
-        p:'¿Con qué debate real del mundo del arte conecta el cuadro en blanco de Arte?',
-        opciones:['El debate sobre la restauración de obras de arte dañadas','El debate sobre el arte conceptual (desde Duchamp, 1917) y la pregunta de si lo que hace arte a un objeto es el gesto del artista, el contexto institucional o alguna propiedad intrínseca del objeto','El debate sobre el copyright y los derechos de los artistas','El debate sobre la inteligencia artificial como herramienta de creación artística'],
+        explicacion:'Arte busca un taller que la acepte como aprendiz en una época en que el oficio de pintor era casi exclusivamente masculino.' },
+      { tipo:'curriculo', p:'¿Por qué fue difícil para las mujeres formarse como pintoras en el Renacimiento?',
+        opciones:['Porque no existían talleres','Porque el acceso al aprendizaje y a los gremios estaba en gran medida reservado a los hombres','Porque la pintura estaba prohibida','Porque solo se pintaba en monasterios'],
         respuesta:1,
-        explicacion:'Duchamp colocó un urinario en una galería (1917) y lo llamó Fuente: arte. Desde entonces, el arte conceptual pregunta: ¿qué es arte? ¿El objeto o el gesto? El cuadro en blanco de Arte conecta directamente con ese debate: Malevich (Cuadrado negro, 1915), Klein (monocromos), Rauschenberg (lienzos en blanco).' }
+        explicacion:'La formación pasaba por los talleres y los gremios. Muchas de las pintoras conocidas se formaron en el taller familiar.' }
     ]}
   },
 
@@ -17352,21 +17173,6 @@ bachillerato: [
         opciones:['La contaminación nuclear de Fukushima (2011)','El legado de las armas biológicas y mecánicas del ejército japonés de la WWII, que regresa desde el fondo del mar donde fue hundido','El miedo al tsunami tras el terremoto de 2011','La contaminación de los océanos por la industria pesquera japonesa'],
         respuesta:1,
         explicacion:'Ito incluye referencias explícitas a experimentos militares japoneses de la WWII. Las máquinas que emergen del mar son ese pasado no reconocido que regresa para destruir. Es horror como metáfora histórica: lo que una nación hunde en el olvido vuelve.' }
-    ]}
-  },
-
-  'Grashros': {
-    niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Qué hace especial a Grashros como manga de dinosaurios?',
-        opciones:['Que los dinosaurios hablan y tienen una sociedad política compleja','Que muestra una sociedad humana primitiva que convive con dinosaurios vivos, trabajando la supervivencia, la comunidad y el respeto a la naturaleza','Que los dinosaurios son las mascotas domesticadas de los personajes','Que es un manga de dinosaurios basado en datos paleontológicos del siglo XX actualizado con descubrimientos del siglo XXI'],
-        respuesta:1,
-        explicacion:'Grashros sitúa a humanos primitivos conviviendo con dinosaurios. La supervivencia, la cooperación del grupo y el respeto a un ecosistema donde los humanos no son los amos son los temas centrales. Conecta con Ciencias Naturales y con la educación ambiental.' },
-      { tipo:'curriculo',
-        p:'¿Con qué área curricular de Primaria conecta directamente Grashros?',
-        opciones:['Matemáticas: el cálculo de distancias y velocidades de los dinosaurios','Ciencias de la Naturaleza: los ecosistemas, las cadenas alimentarias y la adaptación al entorno natural, conectando con la paleontología y la biología evolutiva','Lengua Castellana: el análisis de la narración sin texto','Educación Física: la supervivencia como deporte extremo'],
-        respuesta:1,
-        explicacion:'Los dinosaurios en Primaria conectan con el currículo de Ciencias Naturales: diversidad de los seres vivos, adaptaciones, ecosistemas, extinción. Grashros añade la dimensión de la interacción humana con el entorno y la cooperación como estrategia de supervivencia.' }
     ]}
   },
 
@@ -17831,16 +17637,14 @@ bachillerato: [
 
   'Garoden': {
     niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué tema central trabaja Garoden de Hiroshi Hirata?',
-        opciones:['La política del shogunato Tokugawa desde la perspectiva de los daimios','Las artes marciales japonesas en el período Edo como camino filosófico: la búsqueda de la perfección técnica como forma de autoconocimiento y de comprensión del lugar del ser humano en el cosmos','Los mercaderes del período Edo y sus rutas comerciales','La medicina tradicional japonesa frente a la medicina occidental'],
+      { tipo:'comprension', p:'¿Qué mueve a Bunshichi Tanba?',
+        opciones:['Proteger a un señor feudal','Desquitarse de una derrota','Ganar dinero','Aprender meditación'],
         respuesta:1,
-        explicacion:'Garoden trabaja las artes marciales no como violencia sino como vía (dō): el camino que disciplina el cuerpo para liberar el espíritu. Hirata es el gran mangaka de la filosofía samurái: sus obras son meditaciones sobre el sentido de la perfección y la muerte.' },
-      { tipo:'curriculo',
-        p:'¿Con qué tradición filosófica japonesa conecta la concepción de las artes marciales como "camino" (dō)?',
-        opciones:['Con el shintoísmo: las artes marciales como ritual de veneración de los kami','Con el budismo zen: la práctica repetitiva como camino de iluminación (mushin, la mente sin mente), y la presencia plena en el momento como estado ideal tanto en el combate como en la meditación','Con el confucianismo: las artes marciales como expresión de la piedad filial','Con el taoísmo: la lucha sin luchar (wu wei) como forma suprema de combate'],
+        explicacion:'Tanba quiere volver a enfrentarse al hombre que lo venció.' },
+      { tipo:'comprension', p:'¿De dónde procede la historia?',
+        opciones:['De una crónica del período Edo','De una serie de novelas de Baku Yumemakura','De una película de Hollywood','De un cuento popular'],
         respuesta:1,
-        explicacion:'El budismo zen influyó profundamente en las artes marciales japonesas medievales: el estado de mushin (mente sin mente) durante el combate es el mismo estado que el monje busca en la meditación. Esa conexión entre combate y iluminación es el núcleo filosófico de obras como Garoden.' }
+        explicacion:'Taniguchi adaptó la novela de Yumemakura, con quien también trabajó en La cumbre de los dioses.' }
     ]}
   },
 
