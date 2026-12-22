@@ -1,7 +1,12 @@
 {
-  "version": "5.73.0",
+  "version": "5.74.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.74.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de otras veinte fichas de Bachillerato. Corregidos argumento, epoca, autoria, guia y cuestionario, entre otras, de Hanzo, Golden Kamuy, Pescadores de medianoche, Plinivs, Paseos de un gourmet solitario, Historias cortas de Naoki Urasawa y Neo Fausto. Guia y cuestionario nuevos de La barca de los cinco colores."
+    },
     {
       "version": "5.73.0",
       "fecha": "2026-12-22",
