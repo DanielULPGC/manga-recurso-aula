@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.61.0  (minificacion real, script de release, version unica)
+ * Versión: 5.62.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -15,16 +15,14 @@
  * Estrategia de caché:
  *   · Cache First  → assets estáticos propios (HTML, CSS, JS, datos).
  *   · Network Only → APIs de IA (Claude, Gemini) — nunca se cachean.
- *   · Cache First  → fuentes Google (fonts.gstatic.com) — se cachean
- *     en primera visita para habilitar uso offline. Si Google actualiza
- *     los binarios de fuente, la invalidación ocurrirá en la siguiente
- *     visita con red cuando se bump-ee CACHE_NAME.
+ *   · Las tipografías son locales (assets/fonts): las básicas se
+ *     precachean y el resto se guarda la primera vez que se usa.
  */
 
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.61.0';
+const CACHE_NAME = 'manga-ulpgc-v5.62.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -34,6 +32,15 @@ const PRECACHE_ASSETS = [
   './recurso.html',
   './ficha-trabajo-manga.html',
   './landing/htm-app.js',
+  './css/fuentes.css',
+  './assets/fonts/shippori-mincho-b1-latin-400-normal.woff2',
+  './assets/fonts/shippori-mincho-b1-latin-600-normal.woff2',
+  './assets/fonts/jetbrains-mono-latin-400-normal.woff2',
+  './assets/fonts/eb-garamond-latin-400-normal.woff2',
+  './assets/fonts/eb-garamond-latin-600-normal.woff2',
+  './assets/fonts/cinzel-latin-400-normal.woff2',
+  './assets/fonts/cinzel-latin-700-normal.woff2',
+  './assets/libs/qrcode.min.js',
   './css/estilos.css',
   './css/editorial.css',
   './css/editorial-extras.css',
@@ -58,7 +65,6 @@ const PRECACHE_ASSETS = [
   './js/overlay-fab-hide.js',
   './js/filter-collapse-sticky.js',
   './js/timeline-jump.js',
-  './js/lazy-fonts.js',
   './js/url-state.js',
   './js/ficha-pdf.js',
   './js/ficha-trabajo.js',
@@ -111,10 +117,8 @@ const PRECACHE_ASSETS = [
 
 /* ── Dominios que van SIEMPRE a red (nunca se cachean) ────────────
    · api.anthropic.com              → Claude API
-   · googleapis.com                 → Google Fonts CSS + Gemini
-   · generativelanguage.googleapis.com → Gemini API (explícito)
-   fonts.gstatic.com se omite intencionalmente: los binarios de
-   fuente se cachean para permitir uso offline en el aula. */
+   · googleapis.com                 → Google Books + Gemini
+   · generativelanguage.googleapis.com → Gemini API (explícito) */
 const NETWORK_ONLY_PATTERNS = [
   'api.anthropic.com',
   'googleapis.com',

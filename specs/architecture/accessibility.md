@@ -36,7 +36,7 @@
 | I-06 | 31 H2 | 12 demote-d a H3 → 21 H2 (12 estructurales + 9 dialog) |
 | I-07 | 1.675 botones | Verificado: todos mutan estado, semánticamente correctos |
 | I-08 | `.emocion-bar` color=fondo (negro/negro) | Color forzado a `var(--paper)` |
-| I-09 | 4 familias tipográficas | Cinzel + Noto JP cargadas diferidas via `lazy-fonts.js` |
+| I-09 | 4 familias tipográficas | Tipografías locales en `css/fuentes.css` |
 | I-10 | Eyebrow a 11.2 px | Subido a 12.5 px con +letter-spacing |
 | I-11 | Cuerpos a opacidad .70 | Subido a .82 (cuerpos largos) / .88 (sobre tinta) |
 

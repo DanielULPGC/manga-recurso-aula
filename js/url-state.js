@@ -98,7 +98,17 @@
       const input = document.getElementById('catalogSearch');
       if (input) {
         input.value = s.q;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
+        // Las tarjetas se dibujan despues: sin esperar, la busqueda no encuentra nada.
+        let intentos = 0;
+        const buscar = () => {
+          if (!document.querySelector('.cat-card') && intentos++ < 40) {
+            setTimeout(buscar, 150);
+            return;
+          }
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          if (s.q) document.getElementById('catalogo')?.scrollIntoView({ block: 'start' });
+        };
+        buscar();
       }
     }
   }

@@ -53,7 +53,7 @@ Service Worker con caché stale-while-revalidate para todo el recurso. Manifest 
 './js/left-dock.js',
 './js/overlay-fab-hide.js',
 './js/filter-collapse-sticky.js',
-'./js/lazy-fonts.js',
+'./css/fuentes.css',
 './js/url-state.js',
 './js/ficha-pdf.js',
 './manifest.json',
