@@ -1,7 +1,12 @@
 {
-  "version": "5.70.0",
+  "version": "5.71.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.71.0",
+      "fecha": "2026-12-22",
+      "cambio": "Aplicadas las decisiones docentes sobre etapa y edad. Siete obras se amplian a la ESO y tres a Primaria; la situacion de aprendizaje de 3.o y 4.o de ESO pasa de Adolf a La fortaleza de papel. Contraste con fuentes externas de otras diecisiete fichas, entre ellas La epoca de Botchan, Una mujer y la guerra y Adios, mi Odin. Ocho obras reciben advertencia."
+    },
     {
       "version": "5.70.0",
       "fecha": "2026-12-22",
