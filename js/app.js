@@ -6164,7 +6164,7 @@ var catalogExpanded = false;
 const DOCENTE_RUTAS = {
   primeros: {
     label: 'Iniciar manga sin fricción',
-    titles: ['Yotsuba!', 'El ratón de biblioteca', 'Mascotas', '¡Kota, ven!', 'Astroboy'],
+    titles: ['Yotsuba!', 'El ratón de biblioteca', '¡Kota, ven!', 'Astroboy'],
     note: 'Selección suave para leer el código visual antes de entrar en obras densas.'
   },
   memoria: {
@@ -9343,7 +9343,7 @@ const LECTURA_TITULOS = {
 
   '¡Kota, ven!': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Narración completamente visual; ideal para trabajar comprensión sin lectura convencional. Activar proyectando la portada y preguntando qué ve el alumnado antes de abrir el libro.',
+    nota_docente: 'Anécdotas reales, en tono cómico, de la familia del autor con Kota, un cachorro de shiba inu negro. No consta que sea una obra muda: conviene elegir páginas sin texto o tapar los bocadillos antes de proyectarlas.',
     niveles: {
       infantil: {
         label: 'Infantil',
@@ -9352,29 +9352,29 @@ const LECTURA_TITULOS = {
           'Mira la portada: ¿quiénes son los personajes? ¿Qué crees que va a pasar?',
         ],
         durante: [
-          '¿Qué está haciendo Kota en esta imagen? ¿Cómo lo sabes si no hay palabras?',
+          '¿Qué está haciendo Kota en esta imagen? ¿Cómo lo sabes sin leer las letras?',
           'Señala la imagen donde Kota parece contento y la donde parece asustado. ¿Qué ves en su cuerpo?',
-          '¿Qué hace el niño para llamar a Kota? ¿Y tú cómo llamarías a tu animal?',
+          '¿Qué hace la familia con Kota? ¿Y tú cómo llamarías a tu animal?',
         ],
         despues: [
           '¿Qué pasó al principio, en el medio y al final? Cuéntalo con tres dibujos.',
-          '¿Cómo se sentía Kota al final de la historia? ¿Y el niño?',
+          '¿Cómo se siente Kota al final de esta anécdota? ¿Y su familia?',
           '¿Te recuerda esta historia a algo que te haya pasado con un animal o con alguien a quien quieres?',
         ],
-        visual: 'Elige la imagen que más te haya gustado. ¿Qué colores usa el dibujante? ¿Es de día o de noche? ¿Hay mucho espacio o está todo lleno?',
+        visual: 'Elige la imagen que más te haya gustado. ¿Dónde está Kota? ¿Es de día o de noche? ¿Hay mucho espacio o está todo lleno?',
       },
       primaria: {
         label: 'Primaria',
         antes: [
-          '¿Qué formas tiene una historia? ¿Puede haber una historia sin ninguna palabra?',
-          'Observa la primera página durante 30 segundos. ¿Cuántas cosas puedes contar al grupo sin haber leído ninguna letra?',
+          '¿Qué sabes de la vida con un perro? ¿Qué cuidados necesita?',
+          'Observa la primera página durante 30 segundos. ¿Cuántas cosas puedes contar al grupo solo con el dibujo?',
         ],
         durante: [
-          '¿Cómo sabe el lector lo que sienten los personajes si no hay texto? Busca tres ejemplos concretos.',
+          '¿Cómo muestra el dibujo lo que siente Kota? Busca tres ejemplos concretos.',
           '¿El orden de las imágenes importa? Prueba a cambiar dos viñetas: ¿cambia el significado?',
         ],
         despues: [
-          '¿Qué ventajas tiene una historia sin palabras? ¿Y qué limitaciones?',
+          '¿Qué anécdota te ha hecho más gracia y por qué?',
           'Compara con un cuento que hayas leído recientemente: ¿qué puede hacer el dibujo que el texto no puede?',
         ],
         visual: 'Dibuja tu propio "koma" (viñeta) favorito de la historia y explica al grupo por qué lo elegiste y qué comunica.',
@@ -9424,7 +9424,7 @@ const LECTURA_TITULOS = {
 
   'El ratón de biblioteca': {
     lomloe: ['CCL', 'CCEC', 'CPSAA', 'CD'],
-    nota_docente: 'La historia del libro como tecnología narrada desde dentro de una biblioteca medieval. Conectar con el espacio real de la biblioteca del centro y con el Día del Libro (23 de abril). El proyecto de fabricar un libro puede llevarse al aula de plástica.',
+    nota_docente: 'Una lectora adulta muere sepultada por sus libros y renace como Myne, niña enferma de cinco años e hija de un soldado, en un mundo de aire medieval donde casi nadie tiene libros. Decide fabricarlos. Útil para la historia del libro como tecnología, desde el tercer ciclo de Primaria. Conectar con el espacio real de la biblioteca del centro y con el Día del Libro (23 de abril). El proyecto de fabricar un libro puede llevarse al aula de plástica.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -9933,7 +9933,7 @@ const LECTURA_TITULOS = {
 
   'Makanai': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Manga de ritmo lento, sin conflictos violentos y con gran calidez emocional. Ideal para Primaria y primer ciclo de ESO. El mundo de las maiko y la cultura culinaria japonesa son puntos de entrada excelentes para interdisciplinaridad (Geografía, Plástica, CCSS). Puede leerse en fragmentos: cada capítulo es autocontenido.',
+    nota_docente: 'Manga de ritmo lento, sin conflictos violentos y con gran calidez emocional. Desde el tercer ciclo de Primaria. Las protagonistas viven y trabajan en Kioto con 16 años, algo que conviene contextualizar. El mundo de las maiko y la cultura culinaria japonesa son puntos de entrada excelentes para interdisciplinaridad (Geografía, Plástica, CCSS). Puede leerse en fragmentos: cada capítulo es autocontenido.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -9974,7 +9974,7 @@ const LECTURA_TITULOS = {
 
   'Sailor Moon': {
     lomloe: ['CCEC', 'CPSAA', 'CCL'],
-    nota_docente: 'Referente histórico del manga shōjo y del género magical girl. Pedagogicamente, Sailor Moon es una obra sobre la amistad femenina como motor narrativo y sobre protagonistas activas que derrotan al mal con amor y valentía, no con violencia. Advertir que los primeros volúmenes tienen algunos rasgos de la época (años 90) que conviene contextualizar.',
+    nota_docente: 'Referente histórico del manga shōjo y del género magical girl. Pedagogicamente, Sailor Moon es una obra sobre la amistad femenina como motor narrativo y sobre protagonistas activas que se enfrentan al mal con valentía. El manga incluye combates y muertes, y la editorial estadounidense lo recomienda desde los 13 años: en Primaria conviene limitarse a páginas seleccionadas. Advertir que los primeros volúmenes tienen algunos rasgos de la época (años 90) que conviene contextualizar.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -10002,7 +10002,7 @@ const LECTURA_TITULOS = {
         durante: [
           'Identifica qué valores defiende cada Sailor Senshi. ¿Coinciden con valores que reconoces?',
           '¿Cómo representa Takeuchi la amistad femenina? ¿Se parece a como aparece en otros mangas?',
-          'Sailor Moon derrota a sus enemigos con amor. ¿Es eso una debilidad o una fortaleza narrativa?',
+          'Sailor Moon lucha por amor y lealtad. ¿Es eso una debilidad o una fortaleza narrativa?',
         ],
         despues: [
           'Busca información sobre el impacto cultural de Sailor Moon: ¿cómo influyó en la representación de heroínas en los 90 y 2000?',
@@ -11843,7 +11843,7 @@ const LECTURA_TITULOS = {
   'Tokyo revengers': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Viaje temporal y violencia juvenil. Útil para CPSAA y para trabajar el bullying y los ciclos de violencia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Si pudieras volver al pasado para cambiar algo, qué cambiarías?','¿Qué sabes sobre las pandillas juveniles en Japón?'],durante:['¿Qué aprende Takemichi cada vez que viaja al pasado?','¿Qué dice la obra sobre las causas de la violencia en las pandillas?','¿Hay personajes que te generen empatía aunque hagan cosas malas?'],despues:['Conecta con Psicología: ¿qué factores llevan a los jóvenes a unirse a pandillas?','¿Puede alguien "elegir" no ser violento cuando creció en un entorno violento?'],visual:'¿Cómo representa el manga la tensión y el miedo sin necesariamente mostrar la violencia explícita?'}}},
   'Amor es cuando cesa la lluvia': {lomloe:['CPSAA','CCL'],nota_docente:'Relación asimétrica en edad. Analizar críticamente sin aprobar ni condenar simplificando. Para bachillerato con madurez.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué hace igualitaria una relación? ¿Qué la hace desequilibrada?','¿Puede existir una relación genuina con una gran diferencia de poder y edad?'],durante:['¿Qué busca Akira en Kondō?','¿Hay momentos donde el desequilibrio de poder se hace visible?','¿Kondō actúa con integridad?'],despues:['¿Cómo trabajarías esta obra críticamente sin juzgar desde fuera?','Conecta con el concepto de "dinámica de poder" en las relaciones.'],visual:'¿Cómo representa la lluvia del título el estado emocional de los protagonistas?'}}},
   'Torpe de nacimiento': {lomloe:['CPSAA','CCL'],nota_docente:'Humor tierno sobre la torpeza social. Reivindicación de la imperfección como estado humano normal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Hay algo que hagas siempre mal sin importar cuánto lo intentes?','¿Por qué nos hace gracia ver a alguien torpe cuando en otras circunstancias lo juzgaríamos?'],durante:['¿Abe Yaro exagera la torpeza para el humor o la retrata de forma realista?','¿Hay consecuencias graves o todo queda en comedia?','¿Cómo reaccionan los demás personajes?'],despues:['¿Por qué las historias sobre personas imperfectas generan empatía?','Reflexiona: ¿qué habría de diferente en una sociedad que aceptara más la imperfección?'],visual:'¿Cómo representa visualmente la torpeza: caídas, expresiones, efectos?'}}},
-  'La posada de los objetos perdidos': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Los objetos como portadores de memoria y vínculo. La idea del tsukumogami en la cultura japonesa.',niveles:{primaria:{label:'Primaria',antes:['¿Has perdido algo que extrañaras mucho? ¿Qué lo hacía especial?','¿Crees que los objetos guardan los recuerdos de quienes los usaron?'],durante:['¿Qué objetos llegan a la posada? ¿Qué historias traen?','¿Están tristes o contentos? ¿Cómo lo sabes?','¿Qué hace la posada con los objetos que nadie reclama?'],despues:['Elige un objeto de tu casa con historia y cuéntala.','¿Qué objetos de tu vida guardas aunque no sirvan para nada? ¿Por qué?'],visual:'¿Cómo da el manga "expresión" a los objetos inanimados?'}}},
+  'La posada de los objetos perdidos': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'A una vieja posada llegan personas que buscan algo que perdieron, un objeto o algo menos tangible. Relatos enlazados, de tono melancólico, sobre el recuerdo y el arrepentimiento. Los huéspedes son personas, no objetos con espíritu. Requiere mediación por la tristeza de algunas historias.',niveles:{secundaria:{label:'Secundaria',antes:['¿Has perdido algo que no fuera un objeto?','¿Por qué guardamos cosas que ya no usamos?'],durante:['¿Qué busca cada huésped y qué encuentra?','¿Qué sabemos de quienes trabajan en la posada?','¿Qué pistas da la obra sobre el lugar?'],despues:['Elige a un huésped y explica qué representa su objeto.','Escribe la llegada de un huésped nuevo a la posada.'],visual:'¿Cómo crea el dibujo una atmósfera de calma y misterio?'}}},
   'El almanaque de mi padre': {lomloe:['CPSAA','CCL'],nota_docente:'Taniguchi y el padre como persona antes de ser padre. Útil para tutoría sobre relaciones familiares.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Conoces a tu padre/madre como persona además de como padre?','¿Crees que los roles familiares nos impiden ver al otro con plenitud?'],durante:['¿Qué descubre el protagonista cuando ve a su padre joven?','¿Cambia su relación con él tras ese encuentro?','¿Qué aspectos de su padre le sorprenden más?'],despues:['Reflexión: ¿qué conversación te gustaría tener con un familiar que ya no puedes tener?','Conecta con Psicología Familiar: ¿qué dice la teoría sistémica sobre los roles?'],visual:'¿Cómo diferencia visualmente el Japón del pasado del presente?'}}},
   'Solanin : Integral': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Los materiales adicionales de la edición integral muestran el proceso creativo. Desmitificación del proceso artístico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa la incertidumbre vocacional a los 22-25 años?','¿Qué crees que muestran los materiales de proceso en una edición integral?'],durante:['¿Qué decisiones previas de Asano se ven en los bocetos?','¿Cambió mucho la obra desde los primeros bocetos?','¿Qué dice sobre el arte que ninguna obra sale perfecta al primer intento?'],despues:['¿Cómo te cambia conocer el proceso saber que Asano dudó mucho antes de decidir?','Reflexión: ¿en qué aspecto de tu vida estás eligiendo seguridad sobre convicción?'],visual:'Compara un boceto con la página final. ¿Qué cambió?'}}},
   'Hokusai (biografía)': {lomloe:['CCEC','CCL','CC'],nota_docente:'La vida extraordinaria de Hokusai narrada por Ishinomori. Desde la pobreza a la influencia global.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes de Hokusai? ¿Conoces La gran ola?','¿Por qué Hokusai firmó con más de 30 nombres diferentes a lo largo de su vida?'],durante:['¿Cómo eran las condiciones de vida de Hokusai?','¿Qué relación tenía con sus discípulos y su hija O-Ei?','¿La pobreza impidió su trabajo o no?'],despues:['Conecta con Miss Hokusai: ¿qué añade la perspectiva de O-Ei a la imagen de Hokusai?','¿Cómo llegaron sus obras a influir en los impresionistas europeos?'],visual:'¿Cómo representa Ishinomori el proceso creativo de Hokusai?'}}},
@@ -11880,7 +11880,7 @@ const LECTURA_TITULOS = {
   'Romeo y Julieta.': {lomloe:['CCL','CCEC'],nota_docente:'La versión manga de Shakespeare más accesible para secundaria. Usar antes del texto original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Romeo y Julieta? ¿Es solo una historia de amor?','¿Por qué los Montesco y los Capuleto se odian?'],durante:['¿Qué impide a los protagonistas pedir ayuda a sus familias?','¿La tragedia era evitable? ¿Qué hubiera cambiado el final?','¿Hay personajes que intentan detener el conflicto?'],despues:['Lee el balcón (Acto II, Escena 2) en el texto original. ¿Qué pierde el manga del verso shakespeariano?','¿Por qué esta historia sigue siendo universal 400 años después?'],visual:'¿Cómo adapta el manga el formato teatral original?'}}},
   'Moby Dick: el manga': {lomloe:['CCL','CCEC'],nota_docente:'La obsesión como motor trágico. Útil para Literatura Universal y para trabajar el símbolo literario.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es un símbolo literario? ¿Qué puede representar una ballena blanca?','¿Conoces el argumento de Moby Dick?'],durante:['¿Qué representa la ballena blanca para Ahab?','¿Starbuck intenta detener a Ahab? ¿Por qué fracasa?','¿Ishmael sobrevive: ¿qué función narrativa tiene esa supervivencia?'],despues:['¿Por qué Moby Dick fue un fracaso comercial en 1851 y hoy es la gran novela americana?','Conecta con el símbolo: ¿qué tiene en común la ballena blanca con el Fausto de Goethe?'],visual:'¿Cómo representa el manga la escala de la ballena frente al barco y los hombres?'}}},
   'Macbeth': {lomloe:['CCL','CCEC','CC'],nota_docente:'El proceso de corrupción moral en Shakespeare. Útil para Literatura Universal y para trabajar la elección moral.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la hamartía (error trágico) en Aristóteles?','¿Cómo distingues a un personaje "malo" de uno "corrompido"?'],durante:['¿Hay un momento exacto en que Macbeth podría haber elegido no actuar?','¿Lady Macbeth es el motor real del crimen?','¿La espiral de violencia era inevitable?'],despues:['¿Cumple Macbeth el modelo trágico de Aristóteles?','Compara con Death Note: dos personajes que justifican sus crímenes con un fin superior.'],visual:'¿Cómo representa el manga la paranoia creciente de Macbeth?'}}},
-  'Helena y el Señor Lobo Malo': {lomloe:['CCL','CCEC'],nota_docente:'Reinterpretación del cuento del lobo desde la perspectiva del lobo. Punto de vista narrativo en Primaria.',niveles:{primaria:{label:'Primaria',antes:['¿Conoces cuentos donde el lobo es el malo? ¿Cuáles?','¿Pueden ser los "malos" de los cuentos en realidad personas normales vistos desde otro lado?'],durante:['¿Por qué el lobo de esta historia es "malo"?','¿Cómo entiende Helena al lobo que los demás no entienden?','¿Cambia el final respecto al cuento original?'],despues:['Escribe el mismo cuento desde la perspectiva de otro personaje secundario.','¿Qué dice esto sobre el punto de vista en las historias?'],visual:'¿Cómo diferencia el manga visualmente la perspectiva de Helena y la de los demás?'}}},
+  'Helena y el Señor Lobo Malo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Helena, una niña huérfana que lee y dibuja cuentos, conoce a su autor preferido, que firma como señor Lobo Malo y aparece con cabeza de lobo. No es una versión de Caperucita. Trata el duelo, la orfandad y el valor de las historias. Requiere mediación: muerte del padre, posible suicidio y hermano en coma.',niveles:{secundaria:{label:'Secundaria',antes:['¿Para qué sirven las historias en los momentos difíciles?','¿Qué esperas de una persona a la que admiras y no conoces?'],durante:['¿Por qué lee y dibuja cuentos Helena?','¿Cómo cambia la relación entre Helena y el autor?','¿Quién oculta información a Helena y por qué?'],despues:['¿Cuándo ayuda una historia y cuándo sirve para no ver la realidad? Argumenta.','Escribe el comienzo del cuento que dibujaría Helena.'],visual:'¿Qué expresa la cabeza de lobo que no expresaría un rostro humano?'}}},
 
   // ── Genero batch ──────────────────────────────────────────────
 
@@ -11892,7 +11892,7 @@ const LECTURA_TITULOS = {
 
   // ── Inclusion ─────────────────────────────────────────────────
 
-  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación.',niveles:{primaria:{label:'Primaria',antes:['¿Juegas a juegos de mesa? ¿Qué aprendes cuando juegas?','Aya llega a una ciudad nueva sin conocer a nadie. ¿Cómo se puede hacer amigos en esa situación?'],durante:['¿Qué juegos de mesa aparecen? ¿Los conoces?','¿Cómo ayudan los juegos a que Aya se sienta parte del grupo?','¿Hay conflictos en el grupo? ¿Cómo se resuelven?'],despues:['¿Qué competencias trabajan los juegos de mesa?','Propón un juego de mesa que usarías en clase para trabajar un tema específico.'],visual:'¿Cómo representa el manga el estado emocional de Aya al principio y al final?'}}},
+  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación.',niveles:{primaria:{label:'Primaria',antes:['¿Juegas a juegos de mesa? ¿Qué aprendes cuando juegas?','Aya acaba de mudarse a Kioto y Miki es muy tímida. ¿Cómo pueden hacerse amigas?'],durante:['¿Qué juegos de mesa aparecen? ¿Los conoces?','¿Cómo ayudan los juegos a que Miki, Aya y Midori se hagan amigas?','¿Hay conflictos en el grupo? ¿Cómo se resuelven?'],despues:['¿Qué competencias trabajan los juegos de mesa?','Propón un juego de mesa que usarías en clase para trabajar un tema específico.'],visual:'¿Cómo muestra el manga la timidez de Miki y su evolución?'}}},
 
 
   // ── Fichas filosofia manga series (16) ───────────────────────────
@@ -12191,10 +12191,10 @@ const LECTURA_TITULOS = {
 
   'El zorro y el pequeño tanuki': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Ideal para Infantil y primer ciclo de Primaria. Folklore japonés accesible con humor visual. Usar para comparar con el folklore occidental: el zorro astuto en Esopo vs. el kitsune japonés.',
+    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés.',
     niveles: { primaria: {
       label: 'Primaria',
-      antes: ['¿Conoces al zorro de Pinocho o de algún cuento? ¿Cómo es?', '¿Y el mapache? ¿Qué sabes de él?'],
+      antes: ['¿Conoces al zorro de Pinocho o de algún cuento? ¿Cómo es?', '¿Qué es un tanuki? ¿En qué se diferencia de un mapache?'],
       durante: ['¿Cómo es el zorro de esta historia? ¿Es bueno, malo, o algo intermedio?', '¿Qué poderes tiene el tanuki? ¿Cómo los usa?', '¿El zorro y el tanuki acaban siendo amigos? ¿Por qué?'],
       despues: ['Dibuja al zorro y al tanuki haciendo algo juntos. ¿Qué aventura inventarías para ellos?', 'Busca otros zorros en cuentos y fábulas de otras culturas. ¿Son todos astutos? ¿Hay diferencias?', 'Reflexión: ¿puedes ser amigo de alguien muy diferente a ti? ¿Qué hace que eso sea posible?'],
       visual: 'Los animales en el manga expresan sus emociones con gestos exagerados. Busca una página donde el zorro esté contento y otra donde esté sorprendido. ¿Qué diferencias hay?',
@@ -12401,7 +12401,7 @@ const LECTURA_TITULOS = {
 
   'Dinosan : Dinosaurs Sanctuary': {
     lomloe: ['STEM', 'CC'],
-    nota_docente: 'Un santuario de dinosaurios: ciencia ficción con rigor científico sobre cuidado animal y ética medioambiental. Conectar con los debates actuales sobre conservación de especies y parques naturales.',
+    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales.',
     niveles: { primaria: {
       label: 'Primaria',
       antes: ['¿Conoces algún parque natural o zoológico? ¿Qué diferencias hay entre los dos?', '¿Es posible cuidar bien a un animal muy grande y peligroso?'],
@@ -12757,7 +12757,7 @@ const LECTURA_TITULOS = {
 
   'Mascotas': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
-    nota_docente: 'Taniguchi y el vínculo humano-animal. Usar en Primaria para el duelo y el cuidado; en ESO para reflexionar sobre la responsabilidad y el amor como práctica.',
+    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil.',
     niveles: { primaria: {
       label: 'Primaria',
       antes: ['¿Tienes o has tenido una mascota? ¿Qué es lo que más recuerdas de ella?', '¿Qué necesita una mascota de las personas que la cuidan?'],
@@ -14811,9 +14811,9 @@ const QUIZ_BANCO = {
       primaria: [
         { tipo:'comprension',
           p:'¿Qué transforma a Usagi Tsukino en Sailor Moon?',
-          opciones:['Una pastilla especial','Un broche mágico que le da Artemis (el gato blanco) y la frase "Moon Prism Power, Make Up"','Un entrenamiento físico muy duro','Una herida en combate'],
+          opciones:['Una pastilla especial','Un broche mágico que le da Luna (una gata negra) y la frase "Moon Prism Power, Make Up"','Un entrenamiento físico muy duro','Una herida en combate'],
           respuesta:1,
-          explicacion:'La transformación de Sailor Moon es uno de los rituales narrativos más reconocibles del manga shōjo. El broche lunar, el gato parlante Artemis y la frase de transformación son elementos icónicos del género magical girl.' },
+          explicacion:'La transformación de Sailor Moon es uno de los rituales narrativos más reconocibles del manga shōjo. El broche lunar, la gata parlante Luna y la frase de transformación son elementos icónicos del género magical girl.' },
         { tipo:'reflexion',
           p:'Sailor Moon defiende el mundo con la ayuda de sus amigas. ¿Por qué crees que no puede hacerlo sola?',
           opciones:['Porque es demasiado torpe','Porque las Sailor Senshi son más poderosas que ella','Porque la amistad y el trabajo en equipo son más fuertes que el poder individual','Porque el villano solo puede ser derrotado con un ataque combinado'],
@@ -16082,15 +16082,15 @@ bachillerato: [
   },
 
   'La posada de los objetos perdidos': {
-    niveles: { primaria: [
-      { tipo:'comprension', p:'¿Cuál es la premisa mágica de La posada de los objetos perdidos?',
-        opciones:['Una tienda que vende objetos del futuro','Una posada donde llegan los objetos que la gente ha perdido, cada uno con la historia de quien los perdió y del vínculo que los unía','Un mercado de magia donde los objetos cobran vida','Una biblioteca donde los libros cuentan sus propias historias'],
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quiénes se alojan en la posada?',
+        opciones:['Objetos con espíritu','Personas que buscan algo que perdieron','Turistas extranjeros','Animales abandonados'],
         respuesta:1,
-        explicacion:'La premisa es poética y melancólica: los objetos perdidos tienen memoria del amor y el cuidado de quien los usó. La posada los acoge mientras esperan ser encontrados o recordados. Cada objeto es una historia de pérdida, vínculo y memoria.' },
-      { tipo:'curriculo', p:'¿Qué concepto japonés sobre la relación con los objetos refleja esta obra?',
-        opciones:['La cultura del desecho: los objetos sin uso se tiran inmediatamente','El tsukumogami: la idea de que los objetos adquieren espíritu propio cuando son usados con amor durante mucho tiempo; una expresión del animismo shinto que ve vida potencial en todo lo que existe','La acumulación de objetos como signo de estatus social','El consumismo moderno japonés'],
+        explicacion:'Los huéspedes son personas. Lo que buscan puede ser un objeto o algo menos tangible.' },
+      { tipo:'comprension', p:'¿Qué une los distintos relatos?',
+        opciones:['Una competición','La posada y quienes trabajan en ella','Un viaje en barco','Un juicio'],
         respuesta:1,
-        explicacion:'El tsukumogami (espíritu del objeto) es parte de la visión animista shinto: los objetos queridos y bien cuidados durante mucho tiempo pueden adquirir vida propia. Esa sensibilidad hacia los objetos como portadores de memoria y relación es muy diferente a la visión puramente funcional que la modernidad industrial impuso.' }
+        explicacion:'Cada huésped aporta su historia, y la posada les da unidad.' }
     ]}
   },
 
@@ -16400,15 +16400,15 @@ bachillerato: [
   },
 
   'Helena y el Señor Lobo Malo': {
-    niveles: { primaria: [
-      { tipo:'comprension', p:'¿Cómo usa la obra el cuento tradicional del lobo para contar algo diferente?',
-        opciones:['Reproduce el cuento tradicional sin cambios','Reinterpreta al lobo: en lugar del monstruo amenazante del cuento clásico, el lobo es un personaje más complejo que permite trabajar los estereotipos de "malo" y "bueno" en los cuentos','Solo cambia el nombre de los personajes pero mantiene la misma moraleja','El lobo es literalmente bueno sin ninguna complejidad'],
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quién es el señor Lobo Malo?',
+        opciones:['El lobo del cuento de Caperucita','El seudónimo de un autor de cuentos ilustrados','El hermano de Helena','Un monstruo del bosque'],
         respuesta:1,
-        explicacion:'Las reinterpretaciones de cuentos clásicos (como Shrek, o Caperucita Roja contada por el lobo) son recursos pedagógicos poderosos para trabajar el punto de vista narrativo: ¿quién cuenta la historia? ¿Podría ser diferente si el "malo" contara su versión?' },
-      { tipo:'curriculo', p:'¿Qué competencia lingüística trabaja leer una reinterpretación del cuento del lobo?',
-        opciones:['Solo la comprensión literal del texto','La perspectiva narrativa (punto de vista), la intertextualidad (reconocer la relación con el cuento original), y el pensamiento crítico (cuestionar los roles de "bueno" y "malo" en las historias que conocemos)','Solo la expresión escrita','Solo la memorización de cuentos tradicionales'],
+        explicacion:'Es el nombre con el que firma el autor favorito de Helena, que aparece con cabeza de lobo.' },
+      { tipo:'comprension', p:'¿Qué une a Helena y al autor?',
+        opciones:['El parentesco','El amor por los cuentos ilustrados','Una aventura en el bosque','La escuela'],
         respuesta:1,
-        explicacion:'Las reinterpretaciones activan simultáneamente: comprensión lectora (seguir la nueva historia), intertextualidad (reconocer el cuento original), pensamiento crítico (cuestionar quién narra y qué dice eso), y conciencia del género narrativo. Es un ejercicio de CCL muy completo para Primaria.' }
+        explicacion:'Los dos comparten la pasión por leer y dibujar historias.' }
     ]}
   },
 
@@ -16484,9 +16484,9 @@ bachillerato: [
   'After School Dice Club': {
     niveles: { primaria: [
       { tipo:'comprension', p:'¿Cómo usa "After School Dice Club" los juegos de mesa como motor narrativo?',
-        opciones:['Los juegos son solo el pretexto para una historia de romance','Aya, una chica tímida y nueva en la ciudad, encuentra su lugar en el grupo a través de los juegos de mesa: cada juego enseña una habilidad diferente (cooperación, estrategia, comunicación) y refleja la personalidad de cada jugador','Los juegos de mesa son una competición sin dimensión social','Los personajes usan los juegos de mesa para ganar dinero'],
+        opciones:['Los juegos son solo el pretexto para una historia de romance','Miki, Aya y Midori, estudiantes de instituto en Kioto, se hacen amigas en torno a los juegos de mesa de una tienda especializada','Los juegos de mesa son una competición sin dimensión social','Los personajes usan los juegos de mesa para ganar dinero'],
         respuesta:1,
-        explicacion:'La obra usa los juegos de mesa como espejo de las dinámicas sociales: aprender a jugar es aprender a relacionarse. Aya, que no sabe cómo hacer amigos, descubre que los juegos crean un espacio de interacción con reglas claras que le resulta más manejable que la vida social sin estructura.' },
+        explicacion:'La obra usa los juegos de mesa como espejo de las dinámicas sociales: aprender a jugar es también aprender a relacionarse. Aya acaba de llegar a la ciudad, Miki es muy tímida y Midori trabaja en la tienda. Los juegos les dan un espacio común con reglas claras.' },
       { tipo:'curriculo', p:'¿Qué competencias trabajan los juegos de mesa en el contexto educativo?',
         opciones:['Solo la competencia matemática para calcular puntos','Resolución de problemas, pensamiento estratégico, cooperación, gestión de la frustración, comunicación y habilidades sociales; los juegos de mesa son reconocidos como herramienta pedagógica en el currículo contemporáneo','Solo la competencia lingüística para entender las reglas','Ninguna: los juegos son solo entretenimiento'],
         respuesta:1,
@@ -17180,14 +17180,14 @@ bachillerato: [
     niveles: { primaria: [
       { tipo:'comprension',
         p:'¿Cuál es la premisa de Dinosan y cómo aborda el cuidado de los dinosaurios?',
-        opciones:['Los dinosaurios son monstruos que hay que eliminar para proteger a los humanos','Un santuario donde los dinosaurios (clonados o supervivientes) son cuidados y estudiados por veterinarios y científicos, planteando la gestión ética de animales en cautividad','Los dinosaurios trabajan como animales de trabajo en una granja futurista','Es una historia de competición entre distintos parques de dinosaurios'],
+        opciones:['Los dinosaurios son monstruos que hay que eliminar para proteger a los humanos','Un parque zoológico cuida dinosaurios, que en la ficción sobrevivieron en una isla hasta nuestros días, y muestra el trabajo diario con animales en cautividad','Los dinosaurios trabajan como animales de trabajo en una granja futurista','Es una historia de competición entre distintos parques de dinosaurios'],
         respuesta:1,
         explicacion:'Dinosan trabaja la ética del cuidado de animales desde la perspectiva de los trabajadores del santuario. Las necesidades de los dinosaurios, su bienestar, los dilemas de mantenerlos en cautividad — todo conecta con temas de ciencia, ética ambiental y trabajo científico.' },
       { tipo:'curriculo',
-        p:'¿Qué debates científicos y éticos introduce Dinosan que son relevantes para el currículo?',
-        opciones:['El debate sobre si los dinosaurios eran de sangre fría o caliente, exclusivamente','El debate sobre la clonación y el de-extinsión de especies (traer de vuelta especies extintas), con sus implicaciones éticas y ecológicas — igual que el debate sobre el Proyecto Mammoth Revival hoy','El debate sobre si los parques temáticos deben tener animales reales','El debate sobre la paleontología como ciencia exacta o especulativa'],
+        p:'¿Qué parte de Dinosan es ficción y no ciencia?',
+        opciones:['Que los dinosaurios existieron','Que algunos dinosaurios no avianos sobrevivieron hasta hoy en una isla','Que los fósiles permiten estudiar su anatomía','Que hubo especies herbívoras y carnívoras'],
         respuesta:1,
-        explicacion:'La de-extinción (recuperar especies extintas mediante clonación de ADN) es un debate científico real: Proyecto Mammoth Revival (Colossal Biosciences) trabaja en recuperar al mamut lanudo. Dinosan anticipa esas preguntas: ¿debemos? ¿podemos? ¿a qué coste ecológico?' }
+        explicacion:'La premisa es inventada: los dinosaurios no avianos se extinguieron hace unos 66 millones de años. La obra cuenta con un paleontólogo como asesor, así que conviene distinguir esa premisa de los datos sobre anatomía y conducta.' }
     ]}
   },
 
