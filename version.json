@@ -1,7 +1,12 @@
 {
-  "version": "5.63.0",
+  "version": "5.64.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.64.0",
+      "fecha": "2026-12-22",
+      "cambio": "Reescritas las opciones de las preguntas cerradas de Infantil, Primaria y Secundaria para que la correcta no destaque por su longitud. Corregidos argumento, guia y cuestionario de La fortaleza de papel, Historias color tierra, Rainbow Parakeet, Kasajiro, 3 calle de los misterios, Hirayasumi y El bosque milenario, y datos de Black Jack, El viaje de Shuna y Usagi Yojimbo: saga. Historias color tierra y Kasajiro pasan a Bachillerato con advertencia."
+    },
     {
       "version": "5.63.0",
       "fecha": "2026-12-22",

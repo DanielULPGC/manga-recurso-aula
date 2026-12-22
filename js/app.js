@@ -11639,7 +11639,7 @@ const LECTURA_TITULOS = {
 
   'El bosque milenario': {
     lomloe: ['CPSAA', 'CCEC', 'STEM'],
-    nota_docente: 'El bosque como personaje: Taniguchi trabaja la escala del tiempo geológico frente al tiempo humano. Útil para Biología (ecosistemas, ciclos naturales) y para Filosofía (el tiempo, la impermanencia). Cada capítulo es autocontenido. El ritmo es deliberadamente lento: preparar al alumnado para esa experiencia de lectura.',
+    nota_docente: 'El bosque como personaje: Taniguchi trabaja la escala del tiempo geológico frente al tiempo humano. Útil para Biología (ecosistemas, ciclos naturales) y para Filosofía (el tiempo, la impermanencia). El protagonista es Wataru, un niño de ciudad que se traslada a vivir con sus abuelos. Obra inacabada, publicada tras la muerte del autor: es un relato breve, no una serie de capítulos.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -11648,8 +11648,8 @@ const LECTURA_TITULOS = {
           '¿Qué diferencia hay entre un bosque "salvaje" y un parque urbano? ¿A cuál preferirías ir?',
         ],
         durante: [
-          '¿Qué cambios observa el protagonista en el bosque a lo largo del tiempo? ¿Qué permanece igual?',
-          '¿Cómo representa Taniguchi visualmente el paso de las estaciones? ¿Qué diferencias de luz, trazo y composición detectas?',
+          '¿Qué siente Wataru al entrar en el bosque? ¿Qué cree oír?',
+          '¿Cómo distingue Taniguchi con el color el bosque de los edificios?',
           '¿Hay animales en el bosque? ¿Qué función tienen en la narrativa?',
         ],
         despues: [
@@ -11657,14 +11657,14 @@ const LECTURA_TITULOS = {
           'Conecta con Biología: ¿qué servicios ecosistémicos provee un bosque? ¿Qué pasa cuando desaparece?',
           'Reflexión: si un árbol de 1000 años pudiera hablar, ¿qué te diría sobre la urgencia de tus problemas cotidianos?',
         ],
-        visual: 'Busca una página de invierno y una de verano en el manga. ¿Cómo cambia el trazo, el contraste y el uso del blanco? ¿Cómo visualiza Taniguchi el frío y el calor?',
+        visual: 'Compara una página del bosque con otra de la ciudad o de las casas. ¿Qué cambia en la acuarela, la línea y el formato de las viñetas?',
       },
     },
   },
 
   'Los años dulces': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
-    nota_docente: 'Adaptación de Taniguchi de la novela "El maestro y Margarita japonés" de Hiromi Kawakami. La relación asimétrica en edad entre los protagonistas genera necesariamente una lectura crítica además de afectiva. Usar con madurez: el objetivo no es aprobar o desaprobar la relación sino analizarla con complejidad.',
+    nota_docente: 'Adaptación de Taniguchi de la novela «El cielo es azul, la tierra blanca», de Hiromi Kawakami. La relación asimétrica en edad entre los protagonistas genera necesariamente una lectura crítica además de afectiva. Usar con madurez: el objetivo no es aprobar o desaprobar la relación sino analizarla con complejidad.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -11809,13 +11809,33 @@ const LECTURA_TITULOS = {
   'Lady Snowblood': {lomloe:['CC','CCL','CCEC'],nota_docente:'Obra violenta e históricamente rica. Usar fragmentos seleccionados. Influyó directamente en Kill Bill de Tarantino.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer en el Japón Meiji víctima de violencia?','¿Qué es la venganza como motor narrativo?'],durante:['¿La violencia de Yuki es justificada o perturbadora?','¿Qué dice sobre la herencia del trauma intergeneracional?','¿Hay momentos en que Yuki duda?'],despues:['Compara con Lobo solitario: dos obras sobre la venganza del mismo período.','¿Puede la venganza producir cierre emocional?'],visual:'¿Cómo representa el manga la violencia? ¿Estetizada o perturbadora?'}}},
   'Operación muerte': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Mizuki en la guerra, con el mismo enfoque que en su Autobiografía pero en historias cortas. Sin glorificación.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cómo se diferencia el testimonio del soldado raso del parte oficial?','Mizuki sobrevivió perdiendo un brazo. ¿Qué dice eso sobre cómo mira la guerra?'],durante:['¿Hay humor en cómo Mizuki retrata la guerra? ¿Por qué?','¿Cómo son los mandos militares?','¿Hay momentos de humanidad?'],despues:['¿Fue el ejército japonés competente en la WWII? ¿Qué dicen los historiadores?','Compara con Sin novedad en el frente de Remarque.'],visual:'¿Cómo representa los bombardeos y la muerte: realismo o abstracción?'}}},
   'El último vuelo de las mariposas': {lomloe:['CC','CCL','CPSAA'],nota_docente:'La WWII desde el frente interno femenino japonés. Amplía la perspectiva más allá de las operaciones militares.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el "frente interno" en un conflicto bélico?','¿Cómo afectó la guerra a las mujeres japonesas?'],durante:['¿Qué trabajos realizaban las mujeres durante la guerra?','¿Cómo gestionan la incertidumbre sobre sus familiares?','¿Hay resistencia o solo conformidad?'],despues:['¿Qué fue el sistema ianfu? ¿Cómo afectó a las mujeres asiáticas?','Compara con el frente interno europeo.'],visual:'¿Cómo muestra el miedo cotidiano sin batallar directamente?'}}},
-  'La fortaleza de papel': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Amistad entre niño japonés y coreano en la posguerra. Útil para trabajar el colonialismo japonés en Corea.',niveles:{secundaria:{label:'Secundaria',antes:['¿Sabes cuándo colonizó Japón Corea?','¿Qué es la discriminación hacia los coreanos en el Japón de posguerra?'],durante:['¿Cómo afecta la identidad nacional a la amistad?','¿Qué actitudes tienen los adultos?','¿Qué tiene que perder cada niño para mantener la amistad?'],despues:['¿Ha mejorado la situación de los zainichi en Japón desde los años 50?','¿Qué fue la colonización japonesa de Corea (1910-1945)?'],visual:'¿Cómo representa la diferencia entre las dos comunidades visualmente?'}}},
+  'La fortaleza de papel': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Relato de inspiración autobiográfica: un estudiante movilizado en un arsenal de Osaka dibuja a escondidas durante los bombardeos de 1944-1945. Tezuka advirtió de que contiene bastante ficción. Útil para la memoria de la guerra y para trabajar el testimonio como fuente. Incluye imágenes duras de los bombardeos.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué sabes de los bombardeos sobre las ciudades japonesas en 1944 y 1945?', '¿Qué diferencia hay entre una autobiografía y un relato inspirado en la propia vida?'],
+      durante: ['¿Por qué sigue dibujando el protagonista, aunque se lo prohíban?', '¿Cómo se combinan el humor y las escenas de guerra?', '¿Qué trabajo realizan los estudiantes movilizados?'],
+      despues: ['Contrasta un episodio de la obra con una fuente histórica sobre los bombardeos de Osaka. ¿Qué coincide y qué no?', 'Debate: ¿qué aporta un testimonio personal que no aporta un manual?'],
+      visual: '¿Cómo cambia el dibujo entre las escenas cómicas y las que muestran la destrucción?',
+    }}
+  },
   'Trágica derrota': {lomloe:['CC','CCL'],nota_docente:'Manga bélico sobre la experiencia japonesa de la WWII desde abajo. Sin glorificación del heroísmo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa "perder una guerra" para los soldados que combatieron?','¿Cómo recuerda Japón la WWII comparado con Alemania?'],durante:['¿Hay heroísmo en la obra o solo supervivencia?','¿Los soldados saben que están perdiendo? ¿Cómo lo gestionan?','¿Qué dice sobre órdenes militares irracionales?'],despues:['¿Cuándo y cómo terminó la guerra en el Pacífico?','¿Qué responsabilidad tienen los soldados rasos por las acciones del ejército?'],visual:'¿Cómo representa el manga la derrota: gradual, súbita, dramática?'}}},
   'Antología de Tezuka': {lomloe:['CCEC','CCL'],nota_docente:'Visión panorámica de la evolución de Tezuka. Seleccionar relatos según el tema de clase.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Osamu Tezuka?','¿Puedes ver una evolución en un artista comparando obras de distintas épocas?'],durante:['Elige dos relatos de épocas diferentes. ¿Qué diferencias de estilo identificas?','¿Qué temas se repiten? ¿Qué obsesiones?','¿Hay relatos que te sorprendan viniendo de Tezuka?'],despues:['¿Qué convenciones del manga contemporáneo inventó Tezuka?','Crea tu propia "antología imaginaria" de cinco relatos sobre un tema específico.'],visual:'Compara el trazo de un relato de los 50 con uno de los 80.'}}},
   'Shingen Takeda : el tigre de Kai': {lomloe:['CC','CCL'],nota_docente:'Manga histórico sobre el período Sengoku. Útil para Historia de Japón medieval y feudalismo comparado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes del período Sengoku (1467-1615)? ¿Con qué período europeo es contemporáneo?','¿Qué es un daimio?'],durante:['¿Cómo toma decisiones Takeda Shingen?','¿El código de honor entra en conflicto con la efectividad militar?','¿Cómo retrata la relación señor-vasallos?'],despues:['¿En qué se parece y diferencia el feudalismo japonés del europeo?','Busca las batallas de Kawanakajima.'],visual:'¿Son históricamente precisas las armaduras del período Sengoku?'}}},
-  'El Viaje De Shuna': {lomloe:['CCEC','CCL','CC'],nota_docente:'El único libro de imágenes de Miyazaki, anterior a Nausicaä. Accesible a niveles muy diferentes.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la estructura del Viaje del Héroe de Campbell?','¿Qué es una obra en acuarela?'],durante:['¿Qué busca Shuna? ¿Lo consigue exactamente como esperaba?','¿Qué precio paga?','¿Reconoces etapas del Viaje del Héroe?'],despues:['Compara con Nausicaä: ¿qué temas comparte este libro?','¿Qué hace universal una historia de búsqueda?'],visual:'¿Cómo usa el color para diferenciar estados emocionales?'}}},
+  'El Viaje De Shuna': {lomloe:['CCEC','CCL','CC'],nota_docente:'Relato ilustrado en acuarela (emonogatari) de 1983, anterior a la película de Nausicaä, aunque posterior al inicio de su manga. Trata la esclavitud y el hambre: conviene prever una mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la estructura del Viaje del Héroe de Campbell?','¿Qué es una obra en acuarela?'],durante:['¿Qué busca Shuna? ¿Lo consigue exactamente como esperaba?','¿Qué precio paga?','¿Reconoces etapas del Viaje del Héroe?'],despues:['Compara con Nausicaä: ¿qué temas comparte este libro?','¿Qué hace universal una historia de búsqueda?'],visual:'¿Cómo usa el color para diferenciar estados emocionales?'}}},
   'IM. El sumo sacerdote Imhotep': {lomloe:['CC','CCL','STEM'],nota_docente:'Manga de aventuras en el Egipto del Imperio Antiguo. Imhotep es el primer genio polímata documentado.',niveles:{secundaria:{label:'Secundaria',antes:['¿Cuándo fue el Imperio Antiguo de Egipto?','¿Qué es un sumo sacerdote?'],durante:['¿Qué habilidades tiene el Imhotep del manga? ¿Cuáles son históricamente verificables?','¿Cómo representa la religión y la magia egipcia?','¿Quiénes son los antagonistas y cuáles son sus motivaciones?'],despues:['¿Por qué fue divinizado el Imhotep histórico?','¿Qué conocimientos científicos tenían los médicos del Imperio Antiguo?'],visual:'¿Cómo recrea el manga la arquitectura y el arte del Antiguo Egipto?'}}},
-  '3, calle de los misterios': {lomloe:['CCEC','CCL','CC'],nota_docente:'Mizuki mezcla autobiografía con folklore. La calle natal como espacio de transmisión cultural.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es el folklore? ¿Cómo se transmite?','¿Conoces historias sobrenaturales de tu barrio o pueblo?'],durante:['¿Qué mezcla Mizuki: autobiografía o folklore? ¿Cómo lo distingues?','¿Qué yōkai aparecen? ¿Son los mismos que en Kitaro?','¿Qué dice la obra sobre la memoria local?'],despues:['¿Por qué el barrio natal es un espacio cargado de significado cultural?','Conecta con la transmisión oral del folklore.'],visual:'¿Cómo distingue Mizuki visualmente el mundo cotidiano del sobrenatural?'}}},
+  '3, calle de los misterios': {
+    lomloe: ['CCEC', 'CCL', 'CC'],
+    nota_docente: 'Relatos inquietantes de Mizuki que combinan humor negro, drama y moraleja. No debe confundirse con sus obras autobiográficas, como NonNonBa. Útil para el cuento fantástico y de terror. Conviene seleccionar los relatos antes de usarlos en clase.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué diferencia hay entre un relato de miedo y uno fantástico?', '¿Conoces historias inquietantes que se cuenten en tu barrio o pueblo?'],
+      durante: ['¿En qué momento aparece lo extraño en el relato?', '¿Qué papel tiene el humor?', '¿Hay una moraleja? ¿La compartes?'],
+      despues: ['Escribe un relato breve en el que algo inquietante ocurra en un lugar cotidiano.', 'Compara un relato con un cuento fantástico que hayas leído en clase.'],
+      visual: '¿Cómo contrasta Mizuki los personajes caricaturescos con los fondos detallados?',
+    }}
+  },
   'Mi vida en barco': {lomloe:['CCL','CPSAA','CCEC'],nota_docente:'Crónica autobiográfica de Tsuge Tadao por los canales de Japón. El barco como hogar itinerante.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué tradición literaria del viaje conoces?','¿Qué es la "marginalidad elegida"?'],durante:['¿Por qué vive Tsuge en un barco? ¿Es una elección o una circunstancia?','¿Qué observa en su recorrido por los ríos y canales?','¿Hay reflexión filosófica o solo observación?'],despues:['Conecta con Bashō (Oku no hosomichi): el viaje como autoconocimiento.','¿Qué dice la obra sobre vivir al margen del sistema económico?'],visual:'¿Cómo representa el agua como espacio de contemplación?'}}},
   'El País de Tanabata': {lomloe:['CCEC','CCL','STEM'],nota_docente:'El festival de las estrellas y el folklore astronómico japonés. Útil para Historia del folklore y para Astronomía.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es el festival de Tanabata? ¿Cuándo se celebra?','¿Conoces leyendas relacionadas con estrellas?'],durante:['¿Qué leyenda de las estrellas Vega y Altair describe Tanabata?','¿Cómo se celebra el festival según la obra?','¿Hay conexión entre el folklore y los fenómenos astronómicos reales?'],despues:['¿Dónde puedes ver Vega y Altair en el cielo de verano?','Compara con leyendas de constelaciones de otras culturas (griega, maya, aborigen).'],visual:'¿Cómo representa el manga el cielo estrellado y las constelaciones?'}}},
   'Black box Integral': {lomloe:['CC','CCL'],nota_docente:'Thriller político sobre la corrupción y los poderes ocultos. Función cívica del género policial.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la corrupción política? ¿Qué mecanismos la facilitan?','¿Puede el entretenimiento de thriller tener función cívica?'],durante:['¿Qué "caja negra" del poder político desenmascara la obra?','¿Cómo usa el manga los recursos del género negro?','¿Qué dice sobre la transparencia democrática?'],despues:['¿Conoces casos reales de corrupción política que recuerde la trama?','¿Cómo pueden los ciudadanos controlar el ejercicio del poder?'],visual:'¿Cómo crea el thriller político tensión visual sin acción física?'}}},
@@ -12552,13 +12572,13 @@ const LECTURA_TITULOS = {
 
   'Usagi Yojimbo: saga': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Continuación de Usagi Yojimbo con arcos narrativos más complejos. Usar para el análisis del manga como forma narrativa larga y para el estudio del período Edo con rigor histórico.',
+    nota_docente: 'Recopilación en tomos extensos de los cómics publicados por Dark Horse; continúa los dos volúmenes de Fantagraphics. Usar para el análisis del manga como forma narrativa larga y para el estudio del período Edo con rigor histórico.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Has leído la serie original de Usagi Yojimbo? ¿Qué personajes recuerdas?', '¿Puede una saga larga mantener la coherencia de personajes y mundo durante décadas?'],
-      durante: ['¿Cómo han evolucionado los personajes secundarios desde la serie original?', '¿Los nuevos arcos históricos son más complejos que los de los primeros volúmenes?', '¿Qué nuevos elementos del período Edo introduce la saga?'],
+      antes: ['¿Has leído otros tomos de Usagi Yojimbo? ¿Qué personajes recuerdas?', '¿Puede una saga larga mantener la coherencia de personajes y mundo durante décadas?'],
+      durante: ['¿Cómo han evolucionado los personajes secundarios desde los primeros tomos?', '¿Los nuevos arcos históricos son más complejos que los de los primeros volúmenes?', '¿Qué nuevos elementos del período Edo introduce la saga?'],
       despues: ['Identifica un arco narrativo completo de la saga. ¿Cuál es su estructura? ¿Cómo se relaciona con la historia general de Usagi?', 'Conecta con Historia: ¿qué eventos históricos reales del período Edo aparecen en la saga?', 'Reflexión: ¿qué hace que un personaje siga siendo interesante durante 30 años de publicación?'],
-      visual: '¿Ha evolucionado el estilo visual de Sakai entre la serie original y la saga? ¿Qué ha cambiado y qué permanece?',
+      visual: '¿Ha evolucionado el estilo visual de Sakai desde los primeros tomos? ¿Qué ha cambiado y qué permanece?',
     }}
   },
 
@@ -12675,13 +12695,13 @@ const LECTURA_TITULOS = {
 
   'Historias color tierra': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Kim Dong-hwa y la memoria de la Corea rural. Obra de gran delicadeza visual y narrativa. Usar para trabajar la transmisión intergeneracional del conocimiento y la memoria como forma de identidad cultural.',
-    niveles: { secundaria: {
-      label: 'Secundaria',
-      antes: ['¿Tienes algún familiar mayor que te haya contado historias de cuando era joven? ¿Qué recuerdas?', '¿Qué diferencia hay entre la vida rural y la urbana? ¿Qué se pierde y qué se gana en cada una?'],
-      durante: ['¿Qué historias cuenta la abuela? ¿Son tristes, alegres, o de otro tipo?', '¿La nieta escucha con atención? ¿Qué aprende de esas historias?', '¿Cómo usa Kim el paisaje y las estaciones para estructurar la narración?'],
-      despues: ['Entrevista a un familiar mayor sobre algo que vivió que te parezca importante. Recógelo por escrito o en audio.', 'Conecta con Historia: ¿qué ocurría en la Corea rural de la primera mitad del siglo XX? ¿Qué cambios vivió?', 'Reflexión: ¿hay historias de tu familia que corren el riesgo de perderse si no las recoges?'],
-      visual: '¿Cómo usa Kim el blanco y negro para representar el paso de las estaciones? ¿Hay diferencias de trazo entre el presente y los recuerdos?',
+    nota_docente: 'Manhwa de Kim Dong-hwa sobre el paso a la edad adulta de Ihwa, hija de una tabernera viuda en una aldea coreana. Trata el despertar del amor y la sexualidad con lirismo y metáforas de la naturaleza. Requiere lectura previa y mediación. Útil para la educación afectivo-sexual, los estudios de género y la simbología.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo ha cambiado la forma de hablar de amor y sexualidad entre generaciones?', '¿Qué expectativas pesaban sobre las mujeres en una sociedad rural tradicional?'],
+      durante: ['¿Cómo juzgan los vecinos a la madre por ser viuda y llevar una taberna?', '¿Qué confidencias comparten madre e hija?', '¿Qué flores y elementos naturales se asocian a las emociones?'],
+      despues: ['Analiza qué idea de feminidad presenta la obra y qué aspectos discutirías hoy.', 'Compara la relación entre madre e hija con la de otra obra literaria que conozcas.'],
+      visual: '¿Cómo utiliza Kim el paisaje, las flores y las estaciones para expresar lo que no se dice?',
     }}
   },
 
@@ -12699,13 +12719,13 @@ const LECTURA_TITULOS = {
 
   'Rainbow Parakeet': {
     lomloe: ['CCEC', 'CCL', 'CC'],
-    nota_docente: 'Tezuka y el mundo del espectáculo japonés de posguerra. Usar como documento cultural de un Japón que está desapareciendo y para el análisis de la identidad del artista.',
+    nota_docente: 'Rainbow Parakeet es un actor genial, especialista en suplencias, que roba a espectadores ricos mientras actúa. Tezuka parte de obras teatrales célebres, de Shakespeare al kabuki. Útil para el teatro, la intertextualidad y la identidad. Publicada por entregas desde 1981.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Qué tipos de espectáculo popular existen en tu cultura? ¿Cuáles están desapareciendo?', '¿Qué diferencia hay entre un artista de elite y un artista popular?'],
-      durante: ['¿Qué tipo de espectáculos aparecen en la obra? ¿Siguen existiendo hoy?', '¿Qué dice Tezuka sobre la vida de los artistas populares? ¿Es romántica o dura?', '¿Cómo usa el espectáculo como espejo de la sociedad japonesa de posguerra?'],
-      despues: ['Investiga el teatro de variedades (yose) en Japón: ¿sigue existiendo? ¿Qué artes incluye?', 'Compara con el music hall europeo o el vodevil americano: ¿hay paralelos?', 'Reflexión: ¿hay formas de entretenimiento popular de tu cultura que están en peligro de desaparecer?'],
-      visual: 'Tezuka usa el escenario como espacio visual dinámico. ¿Cómo representa los números de varietés con el lenguaje del manga?',
+      antes: ['¿Qué obras de teatro conoces? ¿Has visto alguna representada?', '¿Puede resultarnos simpático un ladrón de ficción? ¿Por qué?'],
+      durante: ['¿Qué obra de teatro sirve de base al episodio?', '¿Cómo aprovecha el protagonista su talento para robar?', '¿Qué relación mantiene con la policía Mariko Senri?'],
+      despues: ['Lee una escena de la obra teatral de la que parte un episodio y compárala con el manga.', 'Debate: ¿justifica la obra los robos del protagonista?'],
+      visual: '¿Cómo diferencia Tezuka lo que ocurre en el escenario de lo que pasa entre bastidores?',
     }}
   },
 
@@ -12795,13 +12815,13 @@ const LECTURA_TITULOS = {
 
   'Kasajirô, el clava-tatamis': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'El tatami como documento cultural. Usar para Historia de la Cultura Material japonesa y para la reflexión sobre el oficio artesanal como forma de conocimiento.',
-    niveles: { secundaria: {
-      label: 'Secundaria',
-      antes: ['¿Qué es el tatami? ¿Qué papel tiene en la vida y la arquitectura japonesa?', '¿Conoces algún oficio artesanal que esté en peligro de desaparecer en Canarias o España?'],
-      durante: ['¿Qué conocimiento técnico tiene el protagonista? ¿Cómo lo adquirió?', '¿Cómo lo tratan los clientes? ¿El artesano tiene un estatus social claro?', '¿Qué dice la obra sobre el valor del trabajo artesanal?'],
-      despues: ['Investiga el proceso de fabricación de un tatami. ¿Qué materiales usa? ¿Cuánto tiempo lleva?', 'Conecta con el concepto japonés de shokunin (maestría artesanal): ¿qué implica ese ideal?', 'Reflexión: ¿hay algún oficio artesanal que te gustaría aprender? ¿Por qué ese y no otro?'],
-      visual: '¿Cómo representa el manga el trabajo manual del protagonista? ¿Muestra el proceso con detalle o lo omite?',
+    nota_docente: 'El protagonista es un policía del Edo, no un artesano: el sobrenombre alude a su forma de capturar delincuentes. Enlaza con Kubikiri Asa, de Koike y Kojima, obra para público adulto. Puede contener violencia y sexualidad: lectura previa obligatoria. Útil para la historia de la justicia y los castigos en el período Edo.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo se perseguía el delito antes de que existiera la policía actual?', '¿Qué sabes de la ciudad de Edo?'],
+      durante: ['¿Qué métodos utiliza Kasajirō para detener a los delincuentes?', '¿Cómo trata la justicia a las personas según su posición social?', '¿Qué papel desempeña el verdugo Yamada Asaemon?'],
+      despues: ['Contrasta el sistema de castigos de la obra con una fuente histórica sobre el Japón Tokugawa.', 'Debate: ¿justicia o venganza?'],
+      visual: '¿Cómo se representan el movimiento y la tensión en las escenas de captura?',
     }}
   },
 
@@ -13669,21 +13689,21 @@ const QUIZ_BANCO = {
         {
           tipo: 'comprension',
           p: '¿Por qué Shōko Nishimiya abandona la escuela al principio de la historia?',
-          opciones: ['Por los malos resultados académicos', 'Por el acoso sistemático que sufre de sus compañeros', 'Porque su familia se muda de ciudad', 'Por decisión propia para asistir a una escuela especial'],
-          respuesta: 1,
+          opciones: ['Por el acoso continuado de sus compañeros', 'Por sus malos resultados en los exámenes', 'Por el traslado de su familia a otra ciudad', 'Por la oferta de una beca en otro centro'],
+          respuesta: 0,
           explicacion: 'Shōko sufre acoso escolar liderado principalmente por Shōya a causa de su sordera. Este hecho es el punto de partida de toda la historia.'
         },
         {
           tipo: 'inferencia',
           p: 'Años después, Shōya aprende lengua de signos en secreto. ¿Qué nos revela eso sobre su estado emocional?',
-          opciones: ['Que quiere convertirse en intérprete profesional', 'Que siente culpa y necesita reparar el daño causado', 'Que lo obliga el sistema educativo como castigo', 'Que ha olvidado lo ocurrido y actúa por curiosidad'],
+          opciones: ['Que quiere trabajar como intérprete profesional', 'Que siente culpa y quiere reparar el daño', 'Que cumple un castigo impuesto por el colegio', 'Que ha olvidado lo ocurrido y siente curiosidad'],
           respuesta: 1,
           explicacion: 'El aprendizaje del lenguaje de signos es la primera acción concreta que Shōya toma hacia la reparación. Oima lo muestra sin diálogo explicativo: el gesto habla por sí solo.'
         },
         {
           tipo: 'curriculo',
           p: '¿Con qué competencia clave LOMLOE conecta principalmente esta obra?',
-          opciones: ['Competencia matemática (STEM)', 'Competencia digital (CD)', 'Competencia personal, social y aprender a aprender (CPSAA)', 'Competencia emprendedora (CE)'],
+          opciones: ['Matemática y en ciencia, tecnología e ingeniería (STEM)', 'Digital, aplicada a la creación de contenidos (CD)', 'Personal, social y de aprender a aprender (CPSAA)', 'Emprendedora, aplicada a proyectos propios (CE)'],
           respuesta: 2,
           explicacion: 'CPSAA trabaja la gestión emocional, la empatía y la reparación de vínculos dañados: los tres ejes del arco narrativo de A Silent Voice.'
         },
@@ -13909,22 +13929,22 @@ const QUIZ_BANCO = {
         {
           tipo: 'comprension',
           p: '¿Cuál es el motivo visual que se repite de forma obsesiva en toda la obra de Ito?',
-          opciones: ['El círculo perfecto como símbolo de perfección', 'La espiral, presente en objetos, cuerpos y la propia ciudad', 'La línea recta que divide el mundo de los vivos y los muertos', 'El cuadrado como representación de la rigidez humana'],
-          respuesta: 1,
+          opciones: ['El círculo cerrado, en ventanas, ojos y pozos', 'La línea recta, en calles, horizontes y muros', 'La espiral, en objetos, cuerpos y edificios', 'El cuadrado, en casas, habitaciones y puertas'],
+          respuesta: 2,
           explicacion: 'La espiral (uzumaki en japonés) es el protagonista real de la obra. Aparece en caracoles, tifones, ADN, remolinos, cabellos y finalmente en la propia estructura de la ciudad: lo microscópico y lo cósmico comparten la misma forma.'
         },
         {
           tipo: 'inferencia',
           p: '¿Por qué resulta más perturbador lo que no se muestra directamente que lo que sí aparece en pantalla?',
-          opciones: ['Porque Ito carece de habilidad para dibujar ciertas escenas', 'Porque la imaginación del lector completa los horrores de forma más personalizada que cualquier imagen', 'Porque las normas editoriales japonesas prohibían ciertos contenidos', 'Porque el blanco y negro limita las posibilidades expresivas del horror'],
-          respuesta: 1,
+          opciones: ['Porque Ito evita dibujar las escenas que le resultan difíciles', 'Porque las normas editoriales impedían enseñar esas escenas', 'Porque el blanco y negro no permite representar bien el horror', 'Porque el lector imagina lo que falta según sus propios miedos'],
+          respuesta: 3,
           explicacion: 'Es el principio del "horror fuera de campo" que usan Lovecraft en literatura y Hitchcock en cine. Lo sugerido activa la imaginación del lector; lo mostrado siempre es menos terrorífico que lo que uno mismo completa.'
         },
         {
           tipo: 'curriculo',
           p: '¿Con qué área curricular conecta más directamente el análisis de la espiral en Uzumaki?',
-          opciones: ['Educación Física: el movimiento espiral en deportes de contacto', 'Matemáticas y Ciencias Naturales: la espiral de Fibonacci en la naturaleza', 'Historia: los remolinos como símbolo de las migraciones humanas', 'Música: la espiral como metáfora de la escala cromática'],
-          respuesta: 1,
+          opciones: ['Matemáticas y Biología: las espirales en la naturaleza', 'Educación Física: el giro en los deportes de contacto', 'Geografía e Historia: las rutas de las migraciones', 'Música: la escala cromática y sus intervalos'],
+          respuesta: 0,
           explicacion: 'La espiral de Fibonacci aparece en caracoles (que protagonizan capítulos enteros), girasoles, galaxias y ADN. Uzumaki puede usarse como punto de partida para explorar la geometría en la naturaleza.'
         },
         {
@@ -13979,22 +13999,22 @@ const QUIZ_BANCO = {
         {
           tipo: 'comprension',
           p: '¿Por qué Tezuka titula la obra "Adolf" y no con el nombre del protagonista principal?',
-          opciones: ['Porque no tiene protagonista principal definido', 'Porque hay tres personajes llamados Adolf y la historia los entrelaza', 'Es un error editorial corregido en ediciones posteriores', 'Porque Adolf Hitler aparece como protagonista principal de la trama'],
+          opciones: ['Porque Adolf Hitler es el único protagonista de la trama', 'Porque tres personajes con ese nombre entrelazan sus vidas', 'Porque el editor cambió el título original de la obra', 'Porque el protagonista adopta ese nombre como espía'],
           respuesta: 1,
           explicacion: 'Los tres Adolf son: Adolf Hitler, Adolf Kaufmann (hijo de diplomático alemán criado en Japón) y Adolf Kamil (judío amigo de la infancia de Kaufmann). Tezuka usa el mismo nombre para mostrar cómo el contexto histórico puede llevar a destinos completamente diferentes.'
         },
         {
           tipo: 'inferencia',
-          p: 'Tezuka publicó Adolf en Japón en 1983, casi 40 años después del fin de la guerra. ¿Por qué crees que esperó tanto?',
-          opciones: ['Porque no tenía los documentos históricos necesarios hasta los años 80', 'Porque la censura japonesa de posguerra prohibía obras críticas con el período militarista', 'Porque necesitaba la distancia temporal para que la sociedad japonesa pudiera recibirla sin defensividad', 'No hay evidencia de que esperara deliberadamente: simplemente tardó en tener la idea'],
+          p: 'Tezuka publicó Adolf entre 1983 y 1985, casi cuarenta años después de la guerra. ¿Qué lectura histórica es más prudente?',
+          opciones: ['Que esperó a propósito, porque la censura aún lo prohibía', 'Que la fecha demuestra que el tema no interesaba en Japón', 'Que esa distancia pudo influir, aunque habría que documentarlo', 'Que la distancia temporal garantiza que todo lo narrado es exacto'],
           respuesta: 2,
-          explicacion: 'Japón tardó décadas en procesar públicamente su responsabilidad en la Segunda Guerra Mundial. El debate sobre los libros de texto de historia, la memoria de Hiroshima y la responsabilidad imperial fue intenso en los 80. Tezuka publica en ese momento de apertura.'
+          explicacion: 'Un dato cronológico no prueba por sí solo la intención de un autor. En los años ochenta hubo en Japón debates intensos sobre la memoria de la guerra y los libros de texto, y es razonable relacionar la obra con ese contexto. Para afirmar que Tezuka esperó deliberadamente harían falta declaraciones suyas u otra documentación.'
         },
         {
           tipo: 'curriculo',
           p: '¿Cuál de estas fuentes académicas es más fiable para contrastar los hechos históricos que aparecen en Adolf?',
-          opciones: ['Wikipedia en cualquier idioma', 'Yad Vashem (yadvashem.org): Centro Mundial de Conmemoración de la Shoá', 'Una búsqueda general en YouTube', 'El propio manga de Tezuka, que es muy preciso históricamente'],
-          respuesta: 1,
+          opciones: ['Un vídeo divulgativo sin referencias en YouTube', 'El propio manga de Tezuka, como obra documentada', 'Un foro de aficionados a la historia militar', 'El archivo y los recursos históricos de Yad Vashem'],
+          respuesta: 3,
           explicacion: 'Yad Vashem es el repositorio de documentación histórica más riguroso sobre el Holocausto y la Segunda Guerra Mundial. Para verificar hechos históricos en Adolf, es la fuente primaria de referencia (junto con el USHMM: ushmm.org).'
         },
         {
@@ -14014,22 +14034,22 @@ const QUIZ_BANCO = {
         {
           tipo: 'comprension',
           p: '¿Qué tiene de especial Yotsuba comparada con los niños de su edad en la historia?',
-          opciones: ['Tiene poderes mágicos que usa en secreto', 'Todo le parece nuevo y sorprendente; se asombra con cosas cotidianas', 'Es la más inteligente de su clase y resuelve todos los problemas', 'Viene de otro país y no habla el idioma local'],
-          respuesta: 1,
+          opciones: ['Se asombra con las cosas cotidianas, como si fueran nuevas', 'Tiene poderes mágicos y los usa a escondidas de su padre', 'Es la más lista de su clase y resuelve todos los problemas', 'Prefiere estar sola y casi nunca habla con sus vecinos'],
+          respuesta: 0,
           explicacion: 'El asombro de Yotsuba ante las cosas cotidianas (el aire acondicionado, la lluvia, los girasoles) es el motor emocional de la obra. Azuma usa esa inocencia para mostrar la belleza de lo ordinario.'
         },
         {
           tipo: 'inferencia',
           p: 'El manga no tiene una trama de aventuras ni un villano. ¿Por qué sigue siendo interesante de leer?',
-          opciones: ['Porque los dibujos son muy bonitos y eso es suficiente', 'Porque el asombro de Yotsuba hace que el lector redescubra su propia vida cotidiana', 'Porque tiene muchos chistes y humor físico en cada página', 'Porque los personajes secundarios tienen historias muy dramáticas'],
+          opciones: ['Porque cada capítulo termina con un misterio sin resolver', 'Porque su asombro nos hace mirar de otra forma lo cotidiano', 'Porque los vecinos viven aventuras muy peligrosas cada día', 'Porque enseña las normas de comportamiento de un colegio'],
           respuesta: 1,
           explicacion: 'Yotsuba es un ejercicio de "defamiliarización" (Shklovsky, 1917): la mirada fresca de la protagonista devuelve al lector la capacidad de ver lo ordinario como extraordinario. No necesita trama porque la emoción viene de la percepción.'
         },
         {
           tipo: 'curriculo',
           p: 'Yotsuba es ideal para aprender japonés como lengua extranjera. ¿Por qué?',
-          opciones: ['Porque tiene mucho vocabulario técnico y académico', 'Porque usa japonés cotidiano y sencillo con situaciones visuales que ayudan a entender el contexto', 'Porque viene con un glosario en español en cada volumen', 'Porque el japonés de Yotsuba es incorrecto y fácil de aprender'],
-          respuesta: 1,
+          opciones: ['Porque emplea vocabulario técnico y lo explica en notas al pie', 'Porque cada volumen incluye un glosario y ejercicios de gramática', 'Porque usa un lenguaje cotidiano y las imágenes ayudan a entenderlo', 'Porque sus personajes hablan despacio y repiten todas las frases'],
+          respuesta: 2,
           explicacion: 'Yotsuba es reconocida en la comunidad de aprendientes de japonés como uno de los mejores materiales auténticos para niveles iniciales: vocabulario accesible, gramática sencilla y contexto visual que facilita la comprensión sin traducción.'
         },
         {
@@ -14068,9 +14088,9 @@ const QUIZ_BANCO = {
   'Black Jack': {
     niveles: {
       secundaria: [
-        { tipo:'comprension', p:'¿Por qué Black Jack opera sin licencia médica oficial?',
-          opciones:['Porque suspendió el examen de medicina','Porque es un criminal buscado','Porque fue expulsado del colegio médico por denunciar corrupción','Porque prefiere trabajar en negro para ganar más'],
-          respuesta:2, explicacion:'Black Jack fue expulsado del sistema médico oficial por enfrentarse a la corrupción institucional. Tezuka lo usa para cuestionar si las licencias garantizan la ética médica o solo la conformidad burocrática.' },
+        { tipo:'comprension', p:'¿Cómo ejerce la medicina Black Jack?',
+          opciones:['Con licencia, como director de un hospital público', 'Como estudiante, bajo la supervisión de un cirujano', 'Como médico militar, en zonas de guerra y conflicto', 'Sin licencia, al margen del sistema médico oficial'],
+          respuesta:3, explicacion:'Black Jack es un cirujano extraordinario que opera sin licencia, cobra cifras muy altas y vive al margen de la institución médica. Las razones de esa falta de licencia varían según el episodio y la versión. Tezuka, que era médico, usa al personaje para preguntarse si un título garantiza la ética profesional.' },
         { tipo:'reflexion', p:'Black Jack cobra precios desorbitados por sus operaciones, pero a veces opera gratis. ¿Es ético cobrar por salvar una vida?',
           opciones:['Nunca: la vida no tiene precio','Sí, el trabajo especializado merece compensación','Depende de la capacidad económica del paciente','Es una pregunta sobre justicia sanitaria, no sobre Black Jack'],
           respuesta:null, explicacion:'Pregunta abierta sobre ética médica y justicia sanitaria. Conecta con debates reales sobre sistemas de salud públicos y privados.' }
@@ -14137,11 +14157,11 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿Qué representa el Mar de la Podredumbre en la historia?',
-          opciones:['Un océano tóxico sin ningún valor','Un ecosistema que parece dañino pero en realidad purifica el mundo','El hogar de los enemigos de Nausicaä','Una zona prohibida por razones religiosas'],
-          respuesta:1, explicacion:'El Mar de la Podredumbre parece mortalmente tóxico, pero Nausicaä descubre que en realidad está descontaminando el mundo. Es una metáfora poderosa sobre cómo percibimos lo que no entendemos como amenaza.' },
+          opciones:['Un océano contaminado que ya no puede albergar vida', 'El territorio donde se ocultan los enemigos de Nausicaä', 'Una zona sagrada a la que está prohibido entrar', 'Un ecosistema que parece dañino, pero purifica el mundo'],
+          respuesta:3, explicacion:'El Mar de la Podredumbre parece mortalmente tóxico, pero Nausicaä descubre que en realidad está descontaminando el mundo. Es una metáfora poderosa sobre cómo percibimos lo que no entendemos como amenaza.' },
         { tipo:'curriculo', p:'¿Con qué tema de Biología y Ciencias de la Tierra conecta directamente Nausicaä?',
-          opciones:['La genética y la herencia','Los ecosistemas, la contaminación y los ciclos de recuperación ambiental','La estructura celular','La evolución de los primates'],
-          respuesta:1, explicacion:'Nausicaä trata sobre ecosistemas degradados que se recuperan, ciclos biogeoquímicos y la relación entre especies y ambiente. Conecta directamente con el currículo de Biología y Ciencias de la Tierra.' }
+          opciones:['Los ecosistemas y su recuperación', 'La herencia genética y las mutaciones', 'La estructura y las partes de la célula', 'La evolución de los primates'],
+          respuesta:0, explicacion:'Nausicaä trata sobre ecosistemas degradados que se recuperan, ciclos biogeoquímicos y la relación entre especies y ambiente. Conecta directamente con el currículo de Biología y Ciencias de la Tierra.' }
       ]
     }
   },
@@ -14189,8 +14209,8 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿En qué región del mundo y período histórico se ambienta Bride Stories?',
-          opciones:['Japón feudal, siglo XVI','Asia Central (actuales Kazajistán y Uzbekistán), siglo XIX','India colonial, siglo XVIII','China imperial, siglo X'],
-          respuesta:1, explicacion:'La obra está ambientada en Asia Central del siglo XIX con extraordinario rigor etnográfico: vestimenta, bordados, arquitectura, gastronomía y rituales de los pueblos nómadas y sedentarios de la región.' },
+          opciones:['En el Japón feudal, durante el siglo XVI', 'En la India colonial, durante el siglo XVIII', 'En Asia Central, durante el siglo XIX', 'En la China imperial, durante el siglo X'],
+          respuesta:2, explicacion:'La obra está ambientada en Asia Central del siglo XIX con extraordinario rigor etnográfico: vestimenta, bordados, arquitectura, gastronomía y rituales de los pueblos nómadas y sedentarios de la región.' },
         { tipo:'reflexion', p:'La protagonista Amir llega como novia a un pueblo distinto al suyo. ¿Qué dice esa situación sobre la diversidad cultural en un mismo territorio?',
           opciones:['Que las culturas distintas no pueden convivir','Que el matrimonio siempre es intercultural','Que la diversidad cultural puede ser fuente de riqueza y también de conflicto','Que las mujeres eran todas iguales en el siglo XIX'],
           respuesta:null, explicacion:'Reflexión sobre interculturalidad. La obra muestra cómo culturas distintas pueden coexistir, aprender unas de otras y generar tensiones. Conecta con ciudadanía y educación intercultural.' }
@@ -14202,11 +14222,11 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿Qué mecanismo fantástico usa la obra para conectar la Roma antigua con el Japón actual?',
-          opciones:['Una máquina del tiempo','Un sistema de tuberías que conecta los baños romanos con los onsen japoneses','Un sueño profético','Un diario que cruza el tiempo'],
-          respuesta:1, explicacion:'El arquitecto romano Lucius es transportado al Japón moderno a través de las tuberías de los baños. Yamazaki usa este pretexto cómico para comparar las culturas balnearias romana y japonesa con humor y documentación histórica real.' },
+          opciones:['Una máquina del tiempo construida por el protagonista', 'Un sueño profético que se repite todas las noches', 'Un diario antiguo que cambia al leerlo en voz alta', 'El agua de los baños, que lo lleva de una época a otra'],
+          respuesta:3, explicacion:'El arquitecto romano Lucius es transportado al Japón moderno a través de las tuberías de los baños. Yamazaki usa este pretexto cómico para comparar las culturas balnearias romana y japonesa con humor y documentación histórica real.' },
         { tipo:'curriculo', p:'¿Qué paralelismo histórico-cultural establece Thermae Romae?',
-          opciones:['Entre la arquitectura romana y la japonesa medieval','Entre la cultura del baño en Roma antigua y en el Japón contemporáneo','Entre la cocina romana y la japonesa','Entre los idiomas latín y japonés'],
-          respuesta:1, explicacion:'Ambas culturas desarrollaron sofisticados sistemas de baño colectivo con función social, higiénica y religiosa. El manga hace historia comparada de la cultura material con humor.' }
+          opciones:['El de la cultura del baño en ambas sociedades', 'El de la arquitectura militar de ambos imperios', 'El de las recetas de cocina de ambos países', 'El del origen común del latín y el japonés'],
+          respuesta:0, explicacion:'Ambas culturas desarrollaron sofisticados sistemas de baño colectivo con función social, higiénica y religiosa. El manga hace historia comparada de la cultura material con humor.' }
       ]
     }
   },
@@ -14267,8 +14287,8 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿En qué barrio y contexto social comienza la historia de Joe Yabuki?',
-          opciones:['En una escuela de artes marciales de clase alta','En los barrios bajos del Japón de posguerra, entre la miseria y la delincuencia','En un buque de pesca en Hokkaido','En una academia militar'],
-          respuesta:1, explicacion:'Joe llega a Doya-cho, un barrio de chabolas de Tokio en los años 50, donde viven los excluidos de la recuperación económica japonesa. Takamori retrata con dureza la pobreza del Japón de posguerra.' },
+          opciones:['En una escuela privada de artes marciales', 'En un puerto pesquero del norte de Hokkaidō', 'En un barrio pobre del Japón de posguerra', 'En una academia militar durante la guerra'],
+          respuesta:2, explicacion:'Joe llega a Doya-cho, un barrio de chabolas de Tokio en los años 50, donde viven los excluidos de la recuperación económica japonesa. Takamori retrata con dureza la pobreza del Japón de posguerra.' },
         { tipo:'reflexion', p:'Joe pelea con rabia y sin control al principio. ¿Qué le aporta el boxeo más allá de la técnica?',
           opciones:['Dinero y fama','Una forma de canalizar la rabia y construir una identidad propia','Un escape del barrio hacia el extranjero','Nada: el boxeo no cambia a las personas'],
           respuesta:null, explicacion:'Reflexión sobre el deporte como vía de desarrollo personal. El boxeo da a Joe estructura, metas y una identidad cuando todo lo demás es caos.' }
@@ -14306,8 +14326,8 @@ const QUIZ_BANCO = {
     niveles: {
       primaria: [
         { tipo:'comprension', p:'¿Quién creó a Astroboy y por qué?',
-          opciones:['Un científico que quería tener un robot esclavo','El Dr. Tenma para reemplazar a su hijo muerto en un accidente','Una empresa que quería vender robots a los niños','El gobierno para usar como arma militar'],
-          respuesta:1, explicacion:'El Dr. Tenma creó a Astroboy con la forma de su hijo Tobio, que murió en un accidente. Pero cuando el robot no puede crecer como un niño real, Tenma lo abandona. Astroboy es adoptado por otro científico y decide usar sus poderes para ayudar a los humanos.' },
+          opciones:['El profesor Ochanomizu, para ganar un concurso', 'Una empresa de juguetes, para venderlo a los niños', 'El ejército, para usarlo como arma en la guerra', 'El doctor Tenma, para sustituir a su hijo muerto'],
+          respuesta:3, explicacion:'El Dr. Tenma creó a Astroboy con la forma de su hijo Tobio, que murió en un accidente. Pero cuando el robot no puede crecer como un niño real, Tenma lo abandona. Astroboy es adoptado por otro científico y decide usar sus poderes para ayudar a los humanos.' },
         { tipo:'reflexion', p:'Astroboy ayuda a los humanos aunque algunos no le tratan bien por ser robot. ¿Por qué lo hace?',
           opciones:['Porque está programado para obedecer','Porque quiere demostrar que los robots son mejores que los humanos','Porque cree que hacer el bien es lo correcto, independientemente de cómo le traten','Porque tiene miedo de que lo destruyan si no ayuda'],
           respuesta:null, explicacion:'Reflexión sobre la bondad como valor intrínseco. Tezuka usa a Astroboy para explorar si la ética puede existir en un ser artificial — y para sugerir que sí.' }
@@ -14319,8 +14339,8 @@ const QUIZ_BANCO = {
     niveles: {
       primaria: [
         { tipo:'comprension', p:'¿Qué descubre Kiyo que se le da mejor que convertirse en maiko?',
-          opciones:['Tocar el shamisen','Cocinar para todas las chicas de la okiya','Bailar danzas tradicionales','Aprender inglés para hablar con turistas'],
-          respuesta:1, explicacion:'Kiyo no tiene el talento innato para convertirse en maiko, pero descubre que cocinar para sus compañeras le da una alegría genuina. La obra celebra la vocación cotidiana como forma de felicidad.' },
+          opciones:['Cocinar para sus compañeras de la casa', 'Tocar el shamisen en las celebraciones', 'Bailar las danzas tradicionales de Kioto', 'Hablar inglés con los turistas que llegan'],
+          respuesta:0, explicacion:'Kiyo no tiene el talento innato para convertirse en maiko, pero descubre que cocinar para sus compañeras le da una alegría genuina. La obra celebra la vocación cotidiana como forma de felicidad.' },
         { tipo:'reflexion', p:'Kiyo no consigue su primer sueño pero encuentra algo que le hace feliz. ¿Crees que siempre hay que perseguir el primer sueño que tienes?',
           opciones:['Sí, rendirse es fracasar','No, los sueños pueden cambiar y eso no es malo','Solo si tienes talento natural para ello','Depende de si te pagan bien por ello'],
           respuesta:null, explicacion:'Reflexión sobre la flexibilidad de los sueños y la felicidad en lo cotidiano. Conecta con orientación vocacional en Primaria y ESO.' }
@@ -14332,11 +14352,11 @@ const QUIZ_BANCO = {
     niveles: {
       infantil: [
         { tipo:'comprension', p:'Gon no dice ninguna palabra en todo el manga. ¿Cómo sabemos lo que siente?',
-          opciones:['Porque otro personaje lo explica','Porque sus expresiones, gestos y acciones lo muestran sin necesidad de palabras','Porque hay bocadillos con sonidos','Porque el narrador lo cuenta'],
+          opciones:['Por lo que otro personaje cuenta de él', 'Por sus gestos, su cara y lo que hace', 'Por los textos escritos bajo los dibujos', 'Por las canciones que canta en cada página'],
           respuesta:1, explicacion:'Gon es un manga completamente mudo: no hay texto, solo imágenes. Masashi Tanaka usa el lenguaje visual puro — expresiones, tamaños, composición — para que el lector entienda cada emoción. Es el mejor ejemplo de narración visual sin palabras.' },
         { tipo:'curriculo', p:'¿Para qué sirve que un libro cuente historias sin palabras?',
-          opciones:['No sirve para nada, los libros necesitan palabras','Puede ser leído por personas de cualquier idioma y por quienes aún no saben leer','Es solo para artistas visuales','Es una moda pasajera sin valor'],
-          respuesta:1, explicacion:'Los libros sin palabras son accesibles para todos: pueden "leerlos" niños que no saben leer, personas con dificultades lectoras, y lectores de cualquier lengua. Gon puede entenderse en Tokio, Madrid o Nairobi sin traducción.' }
+          opciones:['Para que lo usen solo quienes saben dibujar muy bien', 'Para que se pueda terminar sin mirar los dibujos', 'Para que puedan leerlo personas de cualquier idioma y edad', 'Para que una persona adulta invente siempre la historia'],
+          respuesta:2, explicacion:'Los libros sin palabras son accesibles para todos: pueden "leerlos" niños que no saben leer, personas con dificultades lectoras, y lectores de cualquier lengua. Gon puede entenderse en Tokio, Madrid o Nairobi sin traducción.' }
       ]
     }
   },
@@ -14345,8 +14365,8 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿De dónde viene Mitsumi y por qué eso importa en la historia?',
-          opciones:['De una ciudad grande que la hace sentir superior','De un pueblo rural de la costa de Ishikawa, lo que le da una perspectiva diferente a sus compañeros de Tokio','De otro país, lo que genera barreras de idioma','De una familia muy rica que desconoce los problemas cotidianos'],
-          respuesta:1, explicacion:'Mitsumi viene de un pueblo pequeño y su asombro ante Tokio es genuino. Pero lejos de ser ingenua, tiene una forma de ver el mundo más directa y menos cínica que sus compañeros urbanos. Su origen es su fortaleza.' },
+          opciones:['De otra gran ciudad, y por eso se siente superior a sus nuevos compañeros', 'De otro país, y por eso le cuesta entender el idioma de sus compañeros', 'De una familia muy rica, y por eso desconoce los problemas cotidianos', 'De un pueblo de la costa de Ishikawa, y eso cambia su mirada sobre Tokio'],
+          respuesta:3, explicacion:'Mitsumi viene de un pueblo pequeño y su asombro ante Tokio es genuino. Pero lejos de ser ingenua, tiene una forma de ver el mundo más directa y menos cínica que sus compañeros urbanos. Su origen es su fortaleza.' },
         { tipo:'reflexion', p:'Mitsumi es torpe y comete errores frecuentes, pero mantiene una actitud positiva. ¿Crees que eso es realista o es una fantasía?',
           opciones:['Es fantasía: nadie puede ser siempre positivo','Es realista: hay personas que genuinamente encuentran alegría en lo cotidiano','Es un estereotipo del manga shōjo','Depende de si tienes apoyo a tu alrededor'],
           respuesta:null, explicacion:'Reflexión sobre optimismo, resiliencia y temperamento. Conecta con psicología positiva y con el trabajo de las emociones en tutoría.' }
@@ -14358,8 +14378,8 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'¿Cuál es la situación vital de Hiroto al comienzo de la obra?',
-          opciones:['Trabaja 70 horas semanales en una empresa japonesa','Está en paro, vive en la casa de su tía y pasa los días sin prisa ni plan','Acaba de llegar de estudiar en el extranjero','Está escribiendo una novela en secreto'],
-          respuesta:1, explicacion:'Hiroto lleva una vida sin urgencias, que en la sociedad japonesa se llama "freeter" — sin empleo fijo, sin carrera definida. Shinzo retrata esa vida sin juzgarla, explorando qué significa el descanso y la suficiencia en una sociedad de alto rendimiento.' },
+          opciones:['Tiene un trabajo a tiempo parcial y hereda la casa de una vecina anciana', 'Trabaja muchas horas en una gran empresa y vive en un piso compartido', 'Acaba de volver del extranjero y busca una casa donde poder estudiar', 'Vive con sus padres y escribe una novela sin que nadie más lo sepa'],
+          respuesta:0, explicacion:'Hiroto Ikuta tiene 29 años, trabaja a tiempo parcial en un estanque de pesca y no hace planes a largo plazo. Hanae, una vecina anciana de la que se ha hecho amigo, le deja su casa al morir, y allí acoge a su prima Natsumi. En Japón se llama «freeter» a quien encadena empleos temporales. Shinzo retrata esa forma de vida sin juzgarla.' },
         { tipo:'reflexion', p:'La sociedad japonesa tiene el concepto de "karoshi" (muerte por exceso de trabajo). Hiroto parece lo opuesto. ¿Cuál de los dos extremos te parece más peligroso?',
           opciones:['El exceso de trabajo','La falta de objetivos','Ambos extremos son igualmente peligrosos','Depende de la persona'],
           respuesta:null, explicacion:'Reflexión sobre el equilibrio entre trabajo y descanso, entre ambición y suficiencia. Conecta con bienestar emocional y orientación vital.' }
@@ -14371,7 +14391,7 @@ const QUIZ_BANCO = {
     niveles: {
       secundaria: [
         { tipo:'comprension', p:'Frieren pasó décadas con sus amigos aventureros pero apenas los conocía. ¿Por qué ocurrió eso?',
-          opciones:['Porque era muy introvertida y no le gustaba hablar','Porque los elfos tienen una percepción del tiempo tan extensa que décadas les parecen días','Porque vivían en países distintos y rara vez se veían','Porque tenía pérdida de memoria'],
+          opciones:['Porque era muy tímida y evitaba hablar con sus compañeros', 'Porque, para una elfa, unas décadas son apenas un instante', 'Porque vivían en países distintos y rara vez se encontraban', 'Porque un hechizo le había borrado los recuerdos del viaje'],
           respuesta:1, explicacion:'Para Frieren, que vivirá siglos, una vida humana es brevísima. No prestó suficiente atención a sus amigos porque el tiempo que pasaron juntos le parecía insignificante. Tras su muerte, comprende que ese tiempo era todo lo que tenían.' },
         { tipo:'reflexion', p:'Frieren dedica años de su vida inmortal a aprender pequeños hechizos que le gustaban a Himmel. ¿Por qué crees que lo hace?',
           opciones:['Para mantener vivo el recuerdo de alguien que ya no está','Porque esos hechizos son útiles en combate','Porque su maestro se lo ordenó','Para demostrar que los elfos pueden aprender magia humana'],
@@ -14403,12 +14423,12 @@ const QUIZ_BANCO = {
   'La pequeña forastera': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quién cuida de Shiva?',
-        opciones:['Su madre','Un ser del exterior al que llama Maestro','Un grupo de vecinos','Una maestra de escuela'],
+        opciones:['Una anciana del pueblo que la encontró', 'Un ser del exterior al que llama Maestro', 'Un soldado que ha huido del país interior', 'Una maestra que vive sola en el bosque'],
         respuesta:1,
         explicacion:'El Maestro es un ser maldito que evita tocarla para no contagiarle la maldición.' },
       { tipo:'comprension', p:'¿Qué ocurre al tocar a los seres del exterior?',
-        opciones:['Se obtiene un deseo','Se contrae una maldición','Se vuelve invisible','Nada'],
-        respuesta:1,
+        opciones:['Se concede un gran deseo', 'Se olvida el pasado', 'Se contrae una maldición', 'Se aprende su idioma'],
+        respuesta:2,
         explicacion:'Por ese miedo, los humanos viven separados en el país interior.' }
     ]}
   },
@@ -14418,17 +14438,17 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿En qué se transforma Gregor Samsa al comienzo de La metamorfosis?',
-          opciones:['En un pájaro','En un insecto gigante','En una planta','En una máquina'],
-          respuesta:1,
+          opciones:['En un pájaro negro', 'En un perro callejero', 'En una estatua de piedra', 'En un insecto enorme'],
+          respuesta:3,
           explicacion:'Gregor Samsa amanece convertido en un insecto gigante (Ungeziefer). Kafka no especifica el tipo exacto de insecto, dejando la transformación en un espacio deliberadamente ambiguo.' },
         { tipo:'inferencia',
           p:'La transformación de Gregor es física, pero ¿qué transformación ocurre también en su familia?',
-          opciones:['La familia se une más que nunca para apoyarle','La familia revela su dependencia de Gregor y, poco a poco, lo rechaza','La familia intenta curarle a cualquier precio','La familia abandona el hogar desde el primer día'],
-          respuesta:1,
+          opciones:['Pasa de depender de él a rechazarlo poco a poco', 'Se une más que nunca para cuidarlo y protegerlo', 'Busca a los mejores médicos hasta que se cura', 'Abandona la casa el mismo día de la transformación'],
+          respuesta:0,
           explicacion:'La transformación de Gregor expone la estructura real de la familia: vivían de su trabajo sin reconocerlo. Al no poder trabajar, Gregor se vuelve una carga. La metamorfosis es también la de la familia.' },
         { tipo:'curriculo',
           p:'¿Qué concepto sociológico ilustra la obra de Kafka con la situación de Gregor?',
-          opciones:['La teoría de la relatividad','La alienación: el trabajador como instrumento, no como persona','La globalización económica','La teoría de la evolución'],
+          opciones:['La globalización: el comercio entre países lejanos', 'La alienación: la persona reducida a su trabajo', 'La urbanización: el paso del campo a la ciudad', 'La movilidad social: el ascenso gracias al estudio'],
           respuesta:1,
           explicacion:'La alienación (Marx, Weber) describe la reducción del trabajador a su función productiva. Gregor era útil mientras producía; al dejar de hacerlo, pierde su lugar en la familia y en la sociedad.' }
       ]
@@ -14698,13 +14718,13 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Por qué Hyakkimaru nació sin ojos, nariz, boca ni extremidades?',
-          opciones:['Nació con una enfermedad genética','Su padre ofreció 48 partes de su cuerpo a demonios antes de nacer para obtener poder','Fue víctima de un ataque sobrenatural al nacer','Es el resultado de un experimento médico feudal'],
-          respuesta:1,
+          opciones:['Porque sufrió una enfermedad durante el embarazo', 'Porque unos bandidos lo hirieron al poco de nacer', 'Porque un médico experimentó con él en secreto', 'Porque su padre ofreció su cuerpo a unos demonios'],
+          respuesta:3,
           explicacion:'El padre de Hyakkimaru hizo un pacto con 48 entidades demoníacas para obtener poder político. El precio fue el cuerpo de su hijo nonato. Tezuka usa ese pacto como metáfora de cómo los adultos sacrifican a los jóvenes por sus ambiciones.' },
         { tipo:'reflexion',
           p:'Cada demonio que Hyakkimaru derrota le devuelve una parte de su cuerpo. ¿Qué representa ese proceso narrativamente?',
-          opciones:['Que la violencia siempre es la solución','La recuperación de la propia identidad y humanidad a través del esfuerzo','Que los demonios son literalmente reales en el Japón feudal','Que el padre eventualmente se arrepiente'],
-          respuesta:1,
+          opciones:['La recuperación de su identidad y su humanidad', 'La venganza de su padre contra los demonios', 'La pérdida progresiva de todos sus recuerdos', 'La demostración de que la violencia es útil'],
+          respuesta:0,
           explicacion:'La búsqueda de sus propias partes del cuerpo es una metáfora del proceso de construcción de la identidad. Cada recuperación es una afirmación de que Hyakkimaru existe y merece existir, a pesar del rechazo paterno.' }
       ]
     }
@@ -14796,8 +14816,8 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Cuál es la característica que distingue a Patlabor de otros mangas de robots de su época?',
-          opciones:['Los robots vuelan en el espacio exterior','Los robots son vehículos de trabajo cotidiano (labors), no armas de guerra, y los problemas son más burocráticos que épicos','Los robots tienen consciencia propia y se rebelan','Los robots son miniaturas controladas por niños'],
-          respuesta:1,
+          opciones:['Los robots combaten en el espacio contra otras civilizaciones', 'Los robots tienen conciencia propia y se rebelan contra la ley', 'Los robots son juguetes en miniatura que manejan unos niños', 'Los robots son vehículos de trabajo en una ciudad corriente'],
+          respuesta:3,
           explicacion:'Patlabor humaniza los robots de ciencia ficción: son excavadoras y grúas mejoradas, no super-armas. Los problemas del equipo son más de papeleo, jerarquía y mantenimiento que de combate épico. Esa normalización es una elección muy consciente de Yuki.' },
         { tipo:'reflexion',
           p:'¿Quién es responsable si un labor (robot de trabajo) causa un accidente sin que el operador cometa un error?',
@@ -14813,8 +14833,8 @@ const QUIZ_BANCO = {
       primaria: [
         { tipo:'comprension',
           p:'¿Qué transforma a Usagi Tsukino en Sailor Moon?',
-          opciones:['Una pastilla especial','Un broche mágico que le da Luna (una gata negra) y la frase "Moon Prism Power, Make Up"','Un entrenamiento físico muy duro','Una herida en combate'],
-          respuesta:1,
+          opciones:['Un broche mágico que le entrega la gata Luna', 'Una pastilla que encuentra camino del colegio', 'Un entrenamiento secreto con otras guerreras', 'Una espada antigua que hereda de su abuela'],
+          respuesta:0,
           explicacion:'La transformación de Sailor Moon es uno de los rituales narrativos más reconocibles del manga shōjo. El broche lunar, la gata parlante Luna y la frase de transformación son elementos icónicos del género magical girl.' },
         { tipo:'reflexion',
           p:'Sailor Moon defiende el mundo con la ayuda de sus amigas. ¿Por qué crees que no puede hacerlo sola?',
@@ -14825,7 +14845,7 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'curriculo',
           p:'Sailor Moon fue una de las primeras protagonistas de manga de acción que era claramente femenina y no masculinizada. ¿Qué importancia tiene eso?',
-          opciones:['Ninguna: el género del personaje no importa en una ficción','Muestra que las niñas y adolescentes pueden ser protagonistas activas, valientes y vulnerables al mismo tiempo','Solo importa comercialmente porque el público objetivo era femenino','Significa que el manga shōjo es más progresista que otros géneros'],
+          opciones:['Demuestra que las heroínas deben comportarse como los héroes', 'Muestra a una heroína que es valiente y también vulnerable', 'Indica que la obra solo puede interesar a las lectoras', 'Prueba que antes no existían personajes femeninos en el manga'],
           respuesta:1,
           explicacion:'Sailor Moon (1991) cambió la representación de las heroínas: Usagi es poderosa pero también llora, tiene miedo y comete errores. No es una heroína masculinizada. Esa representación tuvo un impacto enorme en generaciones de lectoras.' }
       ]
@@ -14921,7 +14941,7 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Qué tipo de trabajo describe la historia de Kanikosen?',
-          opciones:['Trabajadores en una fábrica textil de Osaka','Obreros en un barco procesador de cangrejos en el Mar de Okhotsk con condiciones brutales','Mineros en las islas del norte de Japón','Constructores del ferrocarril transsiberiano'],
+          opciones:['El de las tejedoras de una fábrica de seda en la ciudad de Osaka', 'El de los obreros de un barco que procesa cangrejo en alta mar', 'El de los mineros de carbón en las islas del norte de Japón', 'El de los constructores del ferrocarril en la costa de Siberia'],
           respuesta:1,
           explicacion:'Kanikosen (barco cangrejo) procesaba cangrejos en alta mar durante semanas. Los trabajadores vivían y trabajaban en condiciones miserables, sin posibilidad de escapar, controlados por capataces violentos.' },
         { tipo:'reflexion',
@@ -14938,13 +14958,13 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Por qué los trabajadores de Fukushima que describe la obra son "invisibles" para la sociedad?',
-          opciones:['Porque trabajan de noche y nadie los ve','Porque los medios de comunicación solo mostraban el accidente como catástrofe abstracta, no las personas que limpiaban','Porque firmaron contratos de confidencialidad absoluta','Porque vivían dentro de la zona de exclusión permanentemente'],
+          opciones:['Porque trabajaban solo de noche y nadie podía verlos entrar ni salir', 'Porque los medios hablaban del accidente, pero no de quienes limpiaban', 'Porque el gobierno negó que hubiera personas trabajando en la central', 'Porque eran robots y el autor los dibuja como si fueran seres humanos'],
           respuesta:1,
           explicacion:'Los medios cubren Fukushima como dato (niveles de radiación, coste económico) pero rara vez como experiencia humana concreta. Tatsuta hace visible lo invisible: el trabajo cotidiano, el tedio, el miedo gestionado, la dignidad de la tarea.' },
         { tipo:'curriculo',
           p:'Ichi Efu usa el formato manga para documentar algo que normalmente documenta el periodismo. ¿Qué ventajas tiene el manga sobre el reportaje escrito para contar esta historia?',
-          opciones:['Ninguna, el periodismo escrito siempre es más fiable','El manga puede mostrar el cuerpo, el espacio y la atmósfera de forma más inmediata; permite que el lector esté "dentro" del traje de protección','El manga se puede publicar más rápido que un libro de no ficción','El manga no tiene ventajas sobre el periodismo para estos temas'],
-          respuesta:1,
+          opciones:['Evita que el autor tenga que comprobar los datos que cuenta', 'Se publica siempre antes que cualquier noticia de prensa', 'Muestra el cuerpo, el espacio y el ambiente desde dentro', 'Garantiza que el relato sea neutral y carezca de punto de vista'],
+          respuesta:2,
           explicacion:'El manga de no ficción (también llamado "documental gráfico") tiene una ventaja cognitiva: el lector visualiza el espacio y el cuerpo de una forma que el texto solo difícilmente puede igualar. Ver el interior del traje protector, la angustia del medidor de radiación, genera empatía diferente.' }
       ]
     }
@@ -14955,12 +14975,12 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'Los vikingos de Vinland Saga hablan de llegar a "Vinland". ¿Qué es ese lugar y existe realmente?',
-          opciones:['Un lugar mítico del folclore nórdico equivalente al Valhalla','Las costas de América del Norte, alcanzadas por Leif Erikson hacia el año 1000, unos 500 años antes que Colón','Un reino nórdico que existió brevemente en Escocia','El nombre vikingo de Islandia'],
-          respuesta:1,
+          opciones:['La costa de Norteamérica a la que llegaron los nórdicos hacia el año 1000', 'Un lugar mítico donde los guerreros nórdicos vivían después de la muerte', 'Un reino que los vikingos fundaron en Escocia durante el siglo IX', 'El nombre que los vikingos daban a Islandia antes de colonizarla'],
+          respuesta:0,
           explicacion:'Vinland (tierra del vino o de las vides) es el nombre nórdico de las costas de Norteamérica. El yacimiento de L\'Anse aux Meadows (Terranova, Canadá), descubierto en 1960, confirma la presencia vikinga en América hacia el año 1000 d.C.' },
         { tipo:'curriculo',
           p:'La imagen popular de los vikingos es de guerreros y saqueadores. ¿Qué otros aspectos de la cultura vikinga muestra Vinland Saga?',
-          opciones:['Que los vikingos eran fundamentalmente pacíficos y nunca saqueaban','Que los vikingos eran también comerciantes, exploradores, agricultores y colonizadores con estructuras sociales complejas','Que los vikingos tenían una cultura artística muy avanzada pero sin tradición guerrera','Que los vikingos solo vivieron durante el siglo IX'],
+          opciones:['Que eran pueblos pacíficos y nunca participaron en saqueos', 'Que también eran comerciantes, exploradores y agricultores', 'Que vivían aislados y apenas conocían otros territorios', 'Que carecían de leyes, jerarquías y organización social'],
           respuesta:1,
           explicacion:'Los vikingos eran, según el contexto, guerreros, mercaderes, colonos y exploradores. La imagen del saqueador violento proviene principalmente de las fuentes europeas atacadas, que no registraron el resto de la actividad vikinga. Vinland Saga muestra esa complejidad.' }
       ]
@@ -15006,13 +15026,13 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Qué hace especial a Usagi Yojimbo dentro del manga de ambientación histórica japonesa?',
-          opciones:['Que es el manga más vendido del período Edo','Que fue creado por un autor estadounidense (Stan Sakai) con profundo respeto y documentación sobre el Japón feudal','Que el protagonista es el único samurái animal de toda la historia del manga','Que la obra está basada en documentos históricos reales sobre Miyamoto Musashi'],
-          respuesta:1,
+          opciones:['Su protagonista vivió realmente y dejó escritas sus memorias', 'Se publicó por primera vez en Japón durante el período Edo', 'Su autor es estadounidense y se documentó sobre el Japón feudal', 'Sus guiones adaptan los diarios del samurái Miyamoto Musashi'],
+          respuesta:2,
           explicacion:'Stan Sakai es hawaiano de origen japonés. Usagi Yojimbo es un ejemplo notable de cómo un autor occidental puede aproximarse a la cultura japonesa con respeto y rigor. La obra es apreciada en Japón precisamente por su precisión histórica y cultural.' },
         { tipo:'curriculo',
           p:'Usagi Yojimbo mezcla animales con ambientación histórica japonesa rigurosa. ¿Qué función cumple el uso de animales como protagonistas?',
-          opciones:['Hace la obra más cómica y menos seria','Permite trabajar temas como el honor, la lealtad y la justicia de forma más accesible, sin la carga de identificación racial o cultural que tendría con humanos','Es solo una convención del cómic americano sin función narrativa específica','Permite a Sakai eludir la necesidad de documentación histórica rigurosa'],
-          respuesta:1,
+          opciones:['Evitar que la obra tenga que documentar la época que representa', 'Convertir todas las escenas de combate en situaciones cómicas', 'Explicar el comportamiento real de los animales en su medio', 'Acercar temas como el honor o la justicia al modo de una fábula'],
+          respuesta:3,
           explicacion:'El uso de animales para contar historias humanas (fábula) tiene una tradición antiquísima. Permite que el lector proyecte valores y emociones sin la carga de la identificación identitaria. Los animales son universales.' }
       ]
     }
@@ -15091,8 +15111,8 @@ const QUIZ_BANCO = {
       secundaria: [
         { tipo:'comprension',
           p:'¿Por qué la pérdida de la lengua de un pueblo es considerada una pérdida cultural de primer orden?',
-          opciones:['Porque sin lengua propia no pueden tener nombre oficialmente','Porque la lengua no es solo comunicación: contiene conocimiento, historia, cosmovisión y formas de ver el mundo que no existen en ninguna otra lengua','Porque las lenguas minoritarias son más eficientes que las mayoritarias','Porque la UNESCO obliga a proteger todas las lenguas del mundo'],
-          respuesta:1,
+          opciones:['Porque sin lengua propia un pueblo no puede tener nombre oficial', 'Porque las lenguas minoritarias son más fáciles de aprender', 'Porque con ella se pierden saberes y formas de entender el mundo', 'Porque las leyes internacionales impiden sustituirla por otra'],
+          respuesta:2,
           explicacion:'Cada lengua que desaparece lleva consigo un sistema de clasificar la realidad, de nombrar el tiempo, el espacio, las relaciones y los fenómenos naturales que no existe en ningún otro idioma. Los lingüistas y antropólogos hablan de "extinción cognitiva" cuando muere una lengua.' },
         { tipo:'reflexion',
           p:'¿Qué debería hacer el Estado respecto a las lenguas de pueblos que fueron colonizados dentro de sus fronteras?',
@@ -15191,10 +15211,10 @@ bachillerato: [
     niveles: {
       secundaria: [
         { tipo:'comprension',
-          p:'¿Qué relación establece la obra entre el protagonista y el bosque que visita?',
-          opciones:['El protagonista es un leñador que destruye el bosque para ganarse la vida','El protagonista encuentra en el bosque milenario un espacio de silencio y conexión con el tiempo largo que contrasta con la urgencia de la vida moderna','El protagonista investiga crímenes ocurridos en el bosque','El protagonista está perdido en el bosque y busca salir'],
-          respuesta:1,
-          explicacion:'Taniguchi trabaja el bosque como contrapunto temporal: la vida de los árboles centenarios frente a la brevedad de la vida humana. El protagonista llega con sus urgencias cotidianas y el bosque las pone en perspectiva. Es una obra de contemplación, no de acción.' },
+          p:'¿Qué relación se crea en la obra entre Wataru, el niño protagonista, y el bosque?',
+          opciones:['Se siente atraído por él y cree entender a sus animales y plantas', 'Le tiene miedo y convence a sus abuelos para volver a la ciudad', 'Trabaja en él como leñador para ayudar a pagar las deudas familiares', 'Lo investiga para resolver un crimen que ocurrió hace muchos años'],
+          respuesta:0,
+          explicacion:'Wataru, un niño de ciudad, se traslada a vivir con sus abuelos en una zona rural y descubre un bosque que le fascina e inquieta. Tiene la impresión de comprender las voces de los animales y de las plantas. Es la última obra de Taniguchi, que quedó inacabada y se publicó tras su muerte.' },
         { tipo:'reflexion',
           p:'¿Qué significa que un árbol tenga cientos de años mientras que una persona vive 80? ¿Cambia eso cómo vemos el tiempo de nuestra propia vida?',
           opciones:['No cambia nada: el tiempo es el mismo para todos','Pone en perspectiva la brevedad de la vida humana y puede generar tanto ansiedad como calma, dependiendo de cómo lo miremos','Los árboles viven más porque tienen menos problemas que las personas','Solo los ecologistas piensan en el tiempo de los árboles'],
@@ -15332,13 +15352,13 @@ bachillerato: [
       secundaria: [
         { tipo:'comprension',
           p:'¿Qué transición experimenta Yona a lo largo de la obra?',
-          opciones:['De princesa ignorante y protegida a luchadora activa que aprende sobre el sufrimiento de su pueblo','De guerrera entrenada a gobernante diplomática','De sirviente a princesa tras descubrir su origen real','De niña en un pueblo pobre a heroína de leyenda'],
-          respuesta:0,
+          opciones:['De guerrera entrenada desde niña a gobernante que prefiere la diplomacia', 'De princesa protegida a luchadora que conoce los problemas de su pueblo', 'De sirvienta de palacio a princesa que descubre su verdadero origen', 'De campesina sin recursos a sacerdotisa que renuncia a las armas'],
+          respuesta:1,
           explicacion:'Yona empieza la obra como una princesa mimada que no conoce la realidad de su reino. La traición y el exilio la obligan a aprender: a pelear, a escuchar, a ver el sufrimiento de los que viven fuera del palacio. Es un arco de toma de conciencia y agencia.' },
         { tipo:'curriculo',
           p:'¿Con qué competencia LOMLOE y qué contenido curricular conecta especialmente el arco narrativo de Yona?',
-          opciones:['STEM: la tecnología como herramienta de poder político','CPSAA y CC: la construcción de la identidad, la responsabilidad social y la ciudadanía activa','CD: el uso de la tecnología para comunicarse','CCL: la escritura como herramienta de cambio social'],
-          respuesta:1,
+          opciones:['Matemática y tecnológica (STEM): la tecnología como fuente de poder', 'Digital (CD): el uso de dispositivos para comunicarse a distancia', 'Personal y social (CPSAA) y ciudadana (CC): identidad y responsabilidad', 'Plurilingüe (CP): el aprendizaje de las lenguas de otros reinos'],
+          respuesta:2,
           explicacion:'El arco de Yona trabaja CPSAA (construcción de la identidad, pasar de la dependencia a la autonomía) y CC (descubrimiento de la responsabilidad social de quien tiene poder). Conecta con los contenidos de ciudadanía, justicia social y liderazgo del currículo.' }
       ]
     }
@@ -15480,12 +15500,12 @@ bachillerato: [
   'Kitaro': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quién es Kitaro y de dónde viene?',
-        opciones:['Un ninja del período Edo','Un niño nacido de una tumba cuyo único ojo visible y sus poderes le convierten en el protector de los humanos frente a los yōkai malignos','Un superhéroe occidental reimaginado en contexto japonés','Un estudiante con poderes mágicos heredados de sus profesores'],
-        respuesta:1,
+        opciones:['Un ninja del período Edo que trabaja como espía para el sogún', 'Un estudiante humano que aprende magia de sus profesores', 'Un cazador de fantasmas que quiere eliminar a todos los yōkai', 'Un niño yōkai, nacido en una tumba, que protege a los humanos'],
+        respuesta:3,
         explicacion:'Kitaro (GeGeGe no Kitarō) es el personaje más importante del folklore sobrenatural en el manga japonés. Creado por Shigeru Mizuki, Kitaro es un yōkai benevolente que protege el mundo humano de las criaturas del folklore japonés.' },
       { tipo:'curriculo', p:'Los yōkai de Mizuki provienen de la tradición folklórica japonesa real. ¿Qué valor tiene documentar el folklore sobrenatural en formato manga?',
-        opciones:['Ninguno: el folklore es solo superstición sin valor educativo','Preserva una tradición oral y cultural en riesgo de desaparecer, y hace el folklore accesible a nuevas generaciones','Solo es valioso para antropólogos especialistas','El manga distorsiona el folklore original al adaptarlo'],
-        respuesta:1,
+        opciones:['Conserva una tradición oral y la acerca a nuevas generaciones', 'Demuestra que los seres de las leyendas existieron realmente', 'Sustituye las investigaciones de los especialistas en folklore', 'Impide que las leyendas cambien al pasar de unos a otros'],
+        respuesta:0,
         explicacion:'Mizuki investigó exhaustivamente el folklore sobrenatural japonés (yōkai) para sus obras. Kitaro ha sido decisivo para preservar ese patrimonio cultural inmaterial, haciendo accesible a millones de lectores una tradición que de otro modo hubiera permanecido oral y regional.' }
     ]}
   },
@@ -15506,12 +15526,12 @@ bachillerato: [
   'La heroica leyenda de Arslan': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué hace especial a Arslan como protagonista de un manga épico histórico?',
-        opciones:['Es un guerrero invencible desde el primer volumen','Es un príncipe que empieza sin habilidades militares y debe aprender a gobernar y a cuestionar las injusticias del sistema en el que nació','Es un héroe elegido por los dioses con poderes sobrenaturales','Es el protagonista más fuerte de su generación desde el inicio'],
+        opciones:['Es un guerrero invencible que gana todas las batallas desde el principio', 'Es un príncipe inexperto que aprende a gobernar y a cuestionar injusticias', 'Es un elegido de los dioses que recibe poderes sobrenaturales al nacer', 'Es un general veterano que conquista el trono con ayuda de su ejército'],
         respuesta:1,
         explicacion:'Arslan no es el héroe convencional: es un joven príncipe compasivo que debe enfrentarse a la esclavitud, la conquista y la injusticia de su propio reino. Su arco narrativo es el de alguien que aprende que gobernar bien es más difícil y más importante que combatir bien.' },
       { tipo:'curriculo', p:'La obra trabaja el tema de la esclavitud en el mundo antiguo. ¿Qué dice el sistema de valores de Arslan al respecto comparado con el de su época?',
-        opciones:['Arslan acepta la esclavitud como algo natural de su tiempo','Arslan cuestiona la esclavitud cuando la conoce de cerca, lo que lo sitúa éticamente por delante del consenso de su época ficticia','La obra no toma posición sobre la esclavitud','Arslan mantiene la esclavitud para ganar aliados militares'],
-        respuesta:1,
+        opciones:['Que Arslan la acepta como algo propio de su tiempo', 'Que Arslan la mantiene para ganar aliados militares', 'Que Arslan la cuestiona cuando la conoce de cerca', 'Que Arslan ignora que exista en su propio reino'],
+        respuesta:2,
         explicacion:'Arakawa usa a Arslan para plantear preguntas éticas atemporales: ¿puede una persona de buena voluntad mantener un sistema injusto por herencia? ¿Qué responsabilidad tiene el que tiene poder? Conecta con debates históricos reales sobre abolicionismo.' }
     ]}
   },
@@ -15609,14 +15629,14 @@ bachillerato: [
 
   'La fortaleza de papel': {
     niveles: { secundaria: [
-      { tipo:'comprension', p:'¿Cuál es la amistad central que narra La fortaleza de papel?',
-        opciones:['Dos niños soldados en la guerra de Corea','Un niño japonés y uno coreano que se hacen amigos en el Japón de posguerra, en un contexto de discriminación hacia la minoría zainichi (coreanos en Japón)','Dos niños de bandos opuestos durante la invasión americana de Japón','Un niño japonés y un niño americano durante la ocupación'],
-        respuesta:1,
-        explicacion:'La obra aborda la situación de los zainichi: los coreanos que vivían en Japón, muchos de ellos llevados durante la colonización (1910-1945), que enfrentaron discriminación sistemática en la posguerra. La amistad entre los dos niños ilustra esa tensión histórica a nivel humano.' },
-      { tipo:'curriculo', p:'¿Qué son los zainichi y por qué su situación es un tema históricamente sensible en Japón?',
-        opciones:['Los japoneses que emigraron a Corea durante la colonización','Los coreanos que vivieron en Japón durante y después de la colonización japonesa de Corea (1910-1945), muchos de ellos de forma involuntaria, que enfrentaron décadas de discriminación en Japón','Los hijos de soldados americanos y mujeres japonesas nacidos durante la ocupación','Los japoneses que huyeron a Corea tras la derrota de 1945'],
-        respuesta:1,
-        explicacion:'La colonización japonesa de Corea (1910-1945) llevó a cientos de miles de coreanos a Japón, muchos como trabajadores forzados. Tras la independencia, muchos permanecieron en Japón como apátridas o con residencia precaria, enfrentando discriminación laboral, educativa y social durante décadas.' }
+      { tipo:'comprension', p:'¿Qué cuenta La fortaleza de papel?',
+        opciones:['La amistad de dos soldados que combaten en bandos opuestos', 'La construcción de una fortaleza para defender la ciudad', 'El viaje de un periodista por el Japón de los años setenta', 'La vida de un estudiante que dibuja manga durante la guerra'],
+        respuesta:3,
+        explicacion:'Es un relato de inspiración autobiográfica. Su protagonista, trasunto del propio Tezuka, es movilizado siendo estudiante para trabajar en un arsenal de Osaka y sigue dibujando a escondidas en plena Segunda Guerra Mundial, bajo los bombardeos estadounidenses.' },
+      { tipo:'curriculo', p:'La fortaleza de papel se inspira en las vivencias de Tezuka. ¿Cómo conviene leerla en clase de Historia?',
+        opciones:['Como un testimonio personal que hay que contrastar con otras fuentes', 'Como un documento oficial que recoge los hechos con total exactitud', 'Como una fantasía inventada que no aporta nada sobre la guerra', 'Como un manual que explica las causas militares del conflicto'],
+        respuesta:0,
+        explicacion:'Una obra autobiográfica transmite cómo se vivió un hecho, pero selecciona, ordena e inventa. El propio Tezuka advirtió de que contenía bastante ficción. Por eso conviene compararla con testimonios, fotografías, prensa y estudios históricos sobre los bombardeos de Osaka.' }
     ]}
   },
 
@@ -15636,12 +15656,12 @@ bachillerato: [
   'Antología de Tezuka': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Por qué Osamu Tezuka es llamado "el dios del manga"?',
-        opciones:['Porque fue el primero en publicar un manga','Porque fue quien estableció la mayor parte de las convenciones visuales y narrativas del manga moderno: personajes de ojos grandes, líneas de velocidad, encuadres cinematográficos, y géneros diversos','Porque era el mangaka más vendido de Japón en los años 50','Porque ganó todos los premios internacionales de cómic de su época'],
+        opciones:['Por haber publicado la primera historieta de la historia de Japón', 'Por su papel en la renovación del lenguaje y los temas del manga', 'Por haber dirigido las principales editoriales de manga del país', 'Por haber ganado todos los premios internacionales de cómic'],
         respuesta:1,
         explicacion:'Tezuka (1928-1989) inventó o sistematizó casi todo lo que reconocemos como "manga": la serialización en revistas, los personajes de ojos grandes (inspirados en Disney y Fleischer), la cinematografía visual, y cubrió todos los géneros posibles (infantil, adulto, ciencia ficción, histórico, filosófico, erótico).' },
       { tipo:'curriculo', p:'Una antología de Tezuka permite trabajar la evolución de su estilo a lo largo de décadas. ¿Qué dice esa evolución sobre el manga como medio?',
-        opciones:['Que el manga no evoluciona porque tiene convenciones fijas','Que el manga puede crecer con su autor y con su sociedad: la obra de Tezuka refleja 40 años de historia de Japón y de evolución del lenguaje visual','Que el estilo de Tezuka permaneció igual toda su vida','Que la evolución artística solo ocurre en la pintura o la literatura'],
-        respuesta:1,
+        opciones:['Que el medio mantiene siempre las mismas convenciones', 'Que el estilo de un autor queda fijado en su juventud', 'Que el medio cambia con sus autores y con la sociedad', 'Que la evolución artística solo se da en la pintura'],
+        respuesta:2,
         explicacion:'Comparar el primer Tezuka (Astroboy, 1952) con el último (Neo Fausto, 1989, inacabado) es ver cómo evolucionan simultáneamente el autor, el medio y la sociedad. El manga de Tezuka es un archivo de la historia cultural japonesa del siglo XX.' }
     ]}
   },
@@ -15662,25 +15682,25 @@ bachillerato: [
   'El Viaje De Shuna': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué formato tiene El viaje de Shuna y qué lo hace único entre las obras de Miyazaki?',
-        opciones:['Es el primer manga de Miyazaki, publicado en Weekly Shōnen Jump','Es un libro de imágenes (絵物語, emakimono) ilustrado en acuarela con texto mínimo, publicado en 1983 antes de Nausicaä y que prefigura muchos de sus temas','Es el guion original de la película Nausicaä antes de ser adaptado al anime','Es una novela gráfica en blanco y negro sobre un príncipe pescador'],
-        respuesta:1,
-        explicacion:'Shuna no Tabi es un libro de imágenes en acuarela, entre el álbum ilustrado y el manga. Miyazaki lo publicó en 1983, un año antes de la película Nausicaä. Sus temas (la búsqueda de semillas que alimenten al pueblo, la esclavitud, el sacrificio) anticipan Nausicaä y Mononoke.' },
+        opciones:['Es una serie larga en blanco y negro, publicada por entregas en una revista', 'Es el guion original con el que se preparó la película de Nausicaä', 'Es una novela sin ilustraciones que después se adaptó a la animación', 'Es un relato ilustrado en acuarela, con poco texto y sin globos de diálogo'],
+        respuesta:3,
+        explicacion:'Shuna no Tabi (1983) es un emonogatari (絵物語), un relato ilustrado, entre el álbum y el manga. Miyazaki lo publicó cuando ya había empezado el manga de Nausicaä (1982) y un año antes de estrenar la película. Comparte con sus obras posteriores temas como la relación con la naturaleza, la esclavitud y el sacrificio.' },
       { tipo:'curriculo', p:'El viaje de Shuna conecta con la tradición del Viaje del Héroe de Joseph Campbell. ¿Qué etapas reconoces?',
-        opciones:['No tiene la estructura del Viaje del Héroe porque es un libro de imágenes','La llamada a la aventura (el rey anciano encomienda a Shuna buscar el grano dorado), el viaje a lo desconocido, las pruebas, y la transformación que permite volver con el don que su pueblo necesita','Es demasiado corto para tener esas etapas narrativas','Miyazaki rechazaba las estructuras narrativas convencionales'],
-        respuesta:1,
-        explicacion:'Campbell describió el monomito: el héroe es llamado, se enfrenta a pruebas en el umbral de lo desconocido, muere simbólicamente y renace transformado, y regresa con el don que necesita su comunidad. Shuna sigue ese patrón con precisión.' }
+        opciones:['La llamada, el viaje a lo desconocido, las pruebas y el regreso', 'La boda, la herencia del trono, la guerra civil y el destierro', 'El crimen, la investigación, el juicio y la condena final', 'El naufragio, la isla desierta, el rescate y el olvido'],
+        respuesta:0,
+        explicacion:'Campbell describió el «viaje del héroe»: alguien recibe una llamada, sale de su mundo, supera pruebas y vuelve transformado con algo valioso para los suyos. Shuna, príncipe de un valle pobre, conoce por un viajero la existencia de un grano dorado y parte a buscarlo para alimentar a su pueblo.' }
     ]}
   },
 
   'IM. El sumo sacerdote Imhotep': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quién es Imhotep históricamente y qué hecho singular lo vincula con la arquitectura?',
-        opciones:['El faraón que ordenó construir las pirámides de Giza','El arquitecto y médico del faraón Dyeser (Keser, c. 2650 a.C.), diseñador de la primera pirámide escalonada de Saqqara y primer genio polímata documentado de la historia','El sumo sacerdote de Amón que tomó el poder durante el período de Amarna','El constructor de los templos de Karnak durante el Imperio Nuevo'],
+        opciones:['El faraón que mandó construir la gran pirámide de Guiza para su enterramiento', 'Un alto cargo del faraón Dyeser, vinculado a la pirámide escalonada de Saqqara', 'Un sacerdote de Amón que gobernó Egipto durante el período de Amarna', 'El constructor de los grandes templos de Karnak durante el Imperio Nuevo'],
         respuesta:1,
         explicacion:'Imhotep (c. 2650 a.C.) es el primer genio polímata documentado de la historia: arquitecto de la pirámide escalonada de Saqqara, médico, escriba y astrónomo. Fue divinizado tras su muerte, lo que es excepcional para un no-faraón. El manga usa ese personaje histórico real.' },
       { tipo:'curriculo', p:'¿Por qué el Antiguo Egipto es un escenario tan frecuente en el manga japonés y en la cultura popular global?',
-        opciones:['Porque Egipto y Japón tienen una relación histórica especial','Porque el Antiguo Egipto combina monumentalidad visual extraordinaria, ritos misteriosos, jeroglíficos como sistema de escritura visual, y una historia épica: todos elementos ideales para la narración visual','Porque el gobierno egipcio financia producciones culturales sobre Egipto en Asia','Porque es el único período histórico sin controversias'],
-        respuesta:1,
+        opciones:['Porque Egipto y Japón mantuvieron una alianza desde la Antigüedad', 'Porque el gobierno egipcio financia los mangas sobre su historia', 'Porque sus monumentos, ritos y escritura tienen mucha fuerza visual', 'Porque es la única civilización antigua que dejó textos escritos'],
+        respuesta:2,
         explicacion:'El Antiguo Egipto es un escenario ideal para la narración visual: sus monumentos son inmediatamente reconocibles, sus rituales y dioses tienen una iconografía rica y extraña, y su historia combina poder, traición, religión y muerte de forma dramáticamente efectiva.' }
     ]}
   },
@@ -15688,12 +15708,12 @@ bachillerato: [
   'Dentro de los yokais': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué son los yōkai en la cultura japonesa?',
-        opciones:['Guerreros fantasmas del período Edo','Seres sobrenaturales del folklore japonés de naturaleza diversa: pueden ser benévolos, malignos o simplemente traviesos; cada uno tiene origen, poderes y debilidades específicas','Espíritus de los antepasados equivalentes a los santos católicos','Demonios extraídos del budismo tibetano'],
-        respuesta:1,
+        opciones:['Guerreros muertos en combate que regresan para vengar a su clan', 'Espíritus de los antepasados que protegen a cada familia', 'Dioses principales de los templos budistas y sintoístas', 'Seres sobrenaturales muy diversos: benévolos, malignos o traviesos'],
+        respuesta:3,
         explicacion:'Los yōkai son el elemento más característico del folklore sobrenatural japonés. Su panteón incluye centenares de tipos: kappa (criaturas de los ríos), tengu (espíritus de las montañas), tanuki (mapaches mágicos), oni (demonios), y muchos más. Mizuki los documentó exhaustivamente en sus obras.' },
       { tipo:'curriculo', p:'¿En qué se diferencia el tratamiento de los yōkai en el folklore japonés del tratamiento de los monstruos en el folklore europeo?',
-        opciones:['No hay ninguna diferencia: todos los folklores tratan igual a sus criaturas','En el folklore europeo los monstruos son casi siempre malignos y deben ser destruidos; en el japonés los yōkai tienen una naturaleza más ambivalente: pueden ser peligrosos pero también sabios, cómicos o patéticos','Los yōkai japoneses son siempre benévolos','El folklore europeo no tiene criaturas sobrenaturales equivalentes'],
-        respuesta:1,
+        opciones:['Los yōkai suelen ser más ambivalentes que los monstruos europeos', 'Los yōkai son siempre bondadosos y los monstruos europeos, malvados', 'Los yōkai proceden de la ciencia ficción y los europeos, de la religión', 'Los yōkai existen solo en el manga y los europeos, en la tradición oral'],
+        respuesta:0,
         explicacion:'La diferencia refleja visiones del mundo distintas: el folklore europeo-cristiano tiende a dividir el mundo sobrenatural en angelical (bueno) y demoníaco (malo). El folklore japonés, influenciado por el animismo shinto y el budismo, tiene criaturas con naturalezas más complejas y una actitud más ambivalente hacia lo sobrenatural.' }
     ]}
   },
@@ -15714,12 +15734,12 @@ bachillerato: [
   'Son Goku, el héroe de la ruta de la seda': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿En qué obra literaria china clásica se basa esta historia?',
-        opciones:['El sueño del pabellón rojo','El viaje al Oeste (Xiyouji, s. XVI): la novela que narra la peregrinación del monje Xuanzang a la India escoltado por el rey mono Sun Wukong (Son Goku en japonés)','El romance de los tres reinos','Los registros del gran historiador de Sima Qian'],
+        opciones:['En el Romance de los Tres Reinos, sobre una guerra civil', 'En el Viaje al Oeste, sobre un monje y el rey mono', 'En el Sueño en el pabellón rojo, sobre una familia noble', 'En A la orilla del agua, sobre unos bandidos justicieros'],
         respuesta:1,
         explicacion:'Xiyouji (Viaje al Oeste, c. 1592) es uno de los cuatro grandes clásicos de la literatura china. Narra la peregrinación histórica del monje budista Xuanzang (602-664 d.C.) a la India para obtener las escrituras sagradas, acompañado por el mágico rey mono. Dragon Ball de Toriyama es también una adaptación libre de esa tradición.' },
       { tipo:'curriculo', p:'¿Por qué la Ruta de la Seda es culturalmente relevante más allá del comercio?',
-        opciones:['Solo fue una ruta comercial sin impacto cultural','Fue el canal de transmisión del budismo de India a China y Japón, del islamismo al Sureste Asiático, y de innumerables técnicas (papel, pólvora, seda) desde Asia a Europa','Solo conectó China con el Imperio Romano','Su importancia fue exclusivamente militar'],
-        respuesta:1,
+        opciones:['Porque sirvió únicamente para mover ejércitos de un país a otro', 'Porque unió China con América antes de los viajes de Colón', 'Porque por ella viajaron también religiones, técnicas e ideas', 'Porque impidió el contacto entre las culturas de Asia y Europa'],
+        respuesta:2,
         explicacion:'La Ruta de la Seda (siglos II a.C. - XV d.C.) fue el mayor sistema de intercambio cultural de la historia: transmitió el budismo de India a China (el viaje de Xuanzang es parte de esa historia), el islamismo al Sureste Asiático, la imprenta china a Europa, y ideas filosóficas en todas direcciones.' }
     ]}
   },
@@ -15727,12 +15747,12 @@ bachillerato: [
   'El ojo azul de Horus': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Cuál es el elemento histórico real que usa El ojo azul de Horus como motor narrativo?',
-        opciones:['La conquista de Egipto por Alejandro Magno','Una faraona que gobernó disfrazada de hombre, inspirada en la figura real de Hatshepsut (1507-1458 a.C.), la gran faraona de la XVIII Dinastía','La construcción de las pirámides de Giza en el período del Imperio Antiguo','La invasión de los pueblos del mar en el Nuevo Imperio'],
-        respuesta:1,
+        opciones:['Un general griego que conquistó Egipto, como Alejandro Magno', 'Un arquitecto que levantó una pirámide, como hizo Imhotep', 'Un rey niño que murió muy joven, como le ocurrió a Tutankamón', 'Una mujer que gobernó como faraón, como hizo Hatshepsut'],
+        respuesta:3,
         explicacion:'Hatshepsut (reinó 1479-1458 a.C.) fue una de las faraónas más poderosas de la historia de Egipto: hija de Tutmosis I, esposa de Tutmosis II, luego regente de Tutmosis III al que desplazó para reinar ella sola durante 20 años. Se representaba con la barba postiza y el nemes de los faraones masculinos.' },
       { tipo:'curriculo', p:'¿Qué dice el caso de Hatshepsut sobre el género en el poder en el Antiguo Egipto?',
-        opciones:['Que el Antiguo Egipto tenía plena igualdad de género','Que excepcionalmente podía haber mujeres en el poder supremo, pero necesitaban adoptar la iconografía masculina del faraón, lo que revela que el poder estaba culturalmente codificado como masculino','Que las mujeres nunca gobernaron en Egipto','Que Hatshepsut fue la única excepción en 3.000 años de historia faraónica'],
-        respuesta:1,
+        opciones:['Que una mujer podía reinar, pero adoptando símbolos masculinos', 'Que mujeres y hombres accedían al trono en igualdad de condiciones', 'Que las mujeres tenían prohibido participar en ceremonias religiosas', 'Que el trono de Egipto se heredaba siempre de madres a hijas'],
+        respuesta:0,
         explicacion:'Que Hatshepsut necesitara representarse con atuendo masculino para ser aceptada como faraona dice algo sobre la construcción cultural del poder: incluso cuando una mujer lo ejerce, necesita adoptar los símbolos diseñados para los hombres. Es una discusión sobre género y poder de enorme actualidad.' }
     ]}
   },
@@ -15740,12 +15760,12 @@ bachillerato: [
   'Guardianes de la noche': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿En qué período histórico y con qué temática sobrenatural se ambienta Guardianes de la noche?',
-        opciones:['En el Japón contemporáneo con demonios urbanos','En el Japón de la Era Taishō (1912-1926) con cazadores de demonios que protegen a los humanos de los Oni (demonios comedores de humanos)','En el Japón Edo con ninjas contra vampiros','En el Japón medieval con samuráis contra dragones'],
+        opciones:['En el Japón actual, con policías que persiguen fantasmas', 'En la era Taishō, con cazadores que combaten a demonios', 'En el período Edo, con ninjas que luchan contra vampiros', 'En la Edad Media, con samuráis que se enfrentan a dragones'],
         respuesta:1,
         explicacion:'Kimetsu no Yaiba (Demon Slayer) está ambientado en el Japón Taishō: un período de cambio entre la tradición Meiji y la modernidad creciente. Los demonios Oni del folklore japonés son la amenaza central, combatida por los Guardianes de la Noche con técnicas de respiración y katanas.' },
       { tipo:'curriculo', p:'¿Por qué la Era Taishō es un escenario frecuente en el manga de acción sobrenatural japonés?',
-        opciones:['Porque fue el período más pacífico de la historia japonesa','Porque la Era Taishō combina tecnología emergente (ferrocarriles, teléfono, automóviles) con tradición cultural superviviente, creando el contraste ideal entre lo moderno y lo ancestral que el género sobrenatural necesita','Porque la Era Taishō fue cuando se crearon los primeros yōkai del folklore japonés','Porque el gobierno Taishō financiaba historias de demonios para entretener a la población'],
-        respuesta:1,
+        opciones:['Porque fue la etapa más larga y pacífica de la historia de Japón', 'Porque en ella se inventaron todas las leyendas sobre los demonios', 'Porque en ella conviven la modernización y las tradiciones antiguas', 'Porque su gobierno encargaba historias de terror para la población'],
+        respuesta:2,
         explicacion:'El contraste entre lo moderno y lo ancestral es el motor dramático del manga sobrenatural ambientado en Taishō: los ferrocarriles y la modernización conviven con la pervivencia del folklore. Ese choque de tiempos crea tensión narrativa que el período contemporáneo no tiene.' }
     ]}
   },
@@ -15808,12 +15828,12 @@ bachillerato: [
   'Las flores del mar Egeo': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿En qué período y lugar histórico se ambienta Las flores del mar Egeo?',
-        opciones:['El Grecia contemporánea','Ferrara del siglo XV: el Renacimiento italiano con una protagonista femenina que sueña con recorrer el mundo','La Grecia clásica del período de Pericles','El Imperio Otomano del siglo XVI'],
-        respuesta:1,
+        opciones:['En la Atenas del siglo V a. C., en época de Pericles', 'En la Estambul del siglo XVI, bajo el Imperio otomano', 'En la Grecia del siglo XXI, durante unas vacaciones', 'En la Ferrara del siglo XV, durante el Renacimiento'],
+        respuesta:3,
         explicacion:'La obra está ambientada en el Ducado de Ferrara (Italia) en el siglo XV, uno de los centros del Renacimiento italiano bajo los Este. La protagonista Lisa vive en un mundo donde las mujeres de clase alta tienen acceso a la educación pero no a la libertad de movimiento.' },
       { tipo:'curriculo', p:'¿Qué dice la situación de la protagonista sobre la posición de las mujeres en el Renacimiento italiano?',
-        opciones:['Las mujeres del Renacimiento italiano tenían plena igualdad','El Renacimiento mejoró el acceso de las mujeres de clase alta a la educación pero sin cambiar su subordinación política y social: podían leer a Virgilio pero no participar en la vida pública','Las mujeres del Renacimiento tenían los mismos derechos que los hombres','El Renacimiento no tuvo ningún efecto en la situación de las mujeres'],
-        respuesta:1,
+        opciones:['Que algunas accedían a la cultura, pero no a los mismos derechos', 'Que todas podían ocupar cargos públicos igual que los hombres', 'Que tenían prohibido aprender a leer en cualquier clase social', 'Que su situación no se parecía en nada a la de la Edad Media'],
+        respuesta:0,
         explicacion:'La "paradoja del Renacimiento": las mujeres de las élites tuvieron más acceso que nunca a la educación humanista, pero la ideología del período las relegó simultáneamente al espacio doméstico. Joan Kelly-Gadol formuló esa paradoja en 1977 con su ensayo "Did Women Have a Renaissance?"' }
     ]}
   },
@@ -15847,13 +15867,13 @@ bachillerato: [
   '3, calle de los misterios': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué mezcla característica hace Mizuki en "3, calle de los misterios"?',
-        opciones:['La mezcla de manga de aventuras y elementos de ciencia ficción','Su infancia real en el Japón de posguerra mezclada con el folklore sobrenatural de los yōkai: la calle donde creció como espacio de encuentro entre el mundo humano y el sobrenatural','Un thriller policial mezclado con drama familiar en el Japón contemporáneo','La vida de un mangaka mezclada con personajes históricos del período Meiji'],
+        opciones:['La aventura espacial y la vida de los pilotos en una base lunar', 'La vida corriente de un barrio y lo sobrenatural, con humor negro', 'La investigación policial y los negocios de una gran empresa', 'La historia política y las biografías de los políticos de Meiji'],
         respuesta:1,
-        explicacion:'Mizuki usa su barrio natal en Sakaiminato (Tottori) como escenario: una calle ordinaria del Japón de posguerra que es también puerta al mundo sobrenatural. Esa fusión de lo autobiográfico con lo folklórico es característica de su obra.' },
-      { tipo:'curriculo', p:'¿Por qué el barrio natal se convierte en Mizuki en un espacio cargado de significado cultural?',
-        opciones:['Porque Mizuki no tenía imaginación para inventar escenarios nuevos','Porque el barrio es el espacio donde se transmite oralmente la tradición: los mayores cuentan las historias de yōkai y espíritus que convierten el espacio cotidiano en mitología local','Porque la editorial le exigió ambientar sus obras en lugares reales','Porque el barrio de Mizuki era el más interesante del Japón de la época'],
-        respuesta:1,
-        explicacion:'El barrio como espacio de transmisión de folklore es un concepto central en la folklorística: las historias de espíritus, los lugares "malditos", las prohibiciones locales son mecanismos de transmisión cultural oral. Mizuki visibiliza esa dimensión invisible del espacio cotidiano.' }
+        explicacion:'La editorial española sitúa esta obra en la vena más inquietante de Mizuki, que combina humor negro, drama y moraleja para hablar del alma humana. Lo extraño irrumpe en un entorno cotidiano, un recurso habitual en el autor de Kitaro y NonNonBa.' },
+      { tipo:'curriculo', p:'¿Por qué un barrio corriente es un buen escenario para historias inquietantes?',
+        opciones:['Porque así el autor no necesita inventar ningún personaje nuevo', 'Porque en los barrios reales no se cuentan historias de miedo', 'Porque lo extraño impresiona más cuando irrumpe en lo conocido', 'Porque el lector sabe de antemano cómo va a terminar cada relato'],
+        respuesta:2,
+        explicacion:'El contraste entre lo familiar y lo extraño es un recurso clásico del relato fantástico. Además, el barrio es un lugar de transmisión oral: allí circulan rumores, advertencias e historias sobre lugares y vecinos.' }
     ]}
   },
 
@@ -15873,12 +15893,12 @@ bachillerato: [
   'El País de Tanabata': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué es Tanabata y qué importancia tiene en el folklore japonés?',
-        opciones:['La ceremonia del té anual más importante de Japón','El festival de las estrellas (7 de julio o 7 de agosto según la región): celebra el encuentro anual de Orihime y Hikoboshi (las estrellas Vega y Altair) separados por la Vía Láctea','El festival del fuego de año nuevo en el Japón contemporáneo','La ceremonia de los samuráis en el período Edo'],
-        respuesta:1,
+        opciones:['La ceremonia en la que se prepara el té para recibir el otoño', 'La fiesta con la que se despide el año encendiendo hogueras', 'La ceremonia en la que los samuráis juraban lealtad a sus señores', 'La fiesta que celebra el encuentro anual de dos estrellas enamoradas'],
+        respuesta:3,
         explicacion:'Tanabata (七夕) es el festival de las estrellas del folklore japonés de origen chino (Qi Xi). La leyenda dice que Orihime (tejedora, estrella Vega) y Hikoboshi (boyero, estrella Altair) se aman pero están separados por la Vía Láctea y solo pueden encontrarse una noche al año si el cielo está despejado.' },
       { tipo:'curriculo', p:'¿Qué dimensión astronómica real corresponde a la leyenda de Tanabata?',
-        opciones:['No hay correspondencia astronómica: es pura ficción','Las estrellas Vega y Altair son estrellas reales de primera magnitud visibles en verano, separadas en el cielo por la Vía Láctea (la "Galaxia" vista de perfil desde la Tierra)','La leyenda describe un eclipse solar','Tanabata celebra el solsticio de verano'],
-        respuesta:1,
+        opciones:['Vega y Altair, dos estrellas reales separadas por la Vía Láctea', 'Venus y Marte, dos planetas que se cruzan en el cielo una vez al año', 'El Sol y la Luna, que coinciden durante un eclipse total', 'Dos cometas que vuelven juntos cada verano desde muy lejos'],
+        respuesta:0,
         explicacion:'Vega (Orihime) y Altair (Hikoboshi) son estrellas brillantes reales en las constelaciones Lyra y Aquila, visibles en el triángulo de verano. La Vía Láctea que las separa es la galaxia vista de perfil. La leyenda es una de las más hermosas personificaciones de fenómenos astronómicos reales.' }
     ]}
   },
@@ -15899,12 +15919,12 @@ bachillerato: [
   'Shinobino': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué aspecto del ninja japonés trabaja Shinobino con mayor profundidad?',
-        opciones:['Los combates de ninjas con poderes sobrenaturales','La cultura, el entrenamiento y la ética de los shinobi del período Edo: no como superhéroes sino como especialistas en información, sigilo y supervivencia','La historia de los clanes ninja del período Sengoku','Las técnicas mágicas de los ninjas del período Heian'],
+        opciones:['Los poderes mágicos que los ninjas heredan de sus antepasados', 'El trabajo de los shinobi como expertos en sigilo e información', 'Los torneos en los que los clanes compiten por un tesoro', 'La vida de un ninja que viaja en el tiempo hasta la actualidad'],
         respuesta:1,
         explicacion:'A diferencia del ninja sobrenatural del entretenimiento popular, Shinobino trabaja el shinobi histórico: un especialista en información, infiltración y sigilo, con un código ético propio y sin poderes mágicos. Es un acercamiento más cercano a lo que los ninjas realmente fueron.' },
       { tipo:'curriculo', p:'¿Qué sabemos históricamente de los ninjas (shinobi) japoneses reales?',
-        opciones:['Nada: los ninjas son una invención del entretenimiento moderno sin base histórica','Existieron como especialistas en espionaje, sabotaje y asesinato al servicio de señores feudales; sus técnicas se recogen en manuales (ninjutsu) como el Bansenshukai (1676); no tenían poderes sobrenaturales','Los ninjas eran samurái que usaban técnicas de combate más creativas','Los ninjas controlaban el shogunato desde las sombras'],
-        respuesta:1,
+        opciones:['Que son una invención del cine y no aparecen en ninguna fuente', 'Que gobernaron Japón en secreto durante todo el período Edo', 'Que existieron como espías y dejaron manuales, sin poderes mágicos', 'Que eran monjes que tenían prohibido usar cualquier tipo de arma'],
+        respuesta:2,
         explicacion:'Los shinobi (ninjas) existieron históricamente como agentes de inteligencia al servicio de los daimio. Las dos provincias más famosas por sus shinobis eran Iga y Kōga. El Bansenshukai (1676) es el texto más completo sobre ninjutsu. La imagen del ninja sobrenatural es una creación del entretenimiento del s. XX.' }
     ]}
   },
@@ -16031,12 +16051,12 @@ bachillerato: [
   'Saint Seiya : los caballeros del Zodíaco': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué mitología usa Saint Seiya como marco narrativo?',
-        opciones:['La mitología japonesa del período Edo','La mitología griega: Atenea, Poseidón, Hades y los dioses olímpicos como figuras centrales del conflicto, con los caballeros usando constelaciones griegas como fuente de poder','La mitología nórdica de los Aesir','La mitología azteca mezclada con elemenos griegos'],
-        respuesta:1,
+        opciones:['La nórdica, con Odín y los nueve mundos como referencia', 'La egipcia, con Osiris y el juicio final como referencia', 'La japonesa, con Amaterasu y los yōkai como referencia', 'La griega, con Atenea y las constelaciones como referencia'],
+        respuesta:3,
         explicacion:'Saint Seiya (1986) usa la mitología griega como estructura narrativa: Atenea reencarnada necesita la protección de sus caballeros contra Poseidón, Hades y otros dioses. Cada caballero de bronce, plata y oro representa una constelación griega.' },
       { tipo:'curriculo', p:'¿Qué valores trabaja Saint Seiya que lo convirtieron en fenómeno cultural global?',
-        opciones:['El individualismo y la competencia entre los propios compañeros','La amistad incondicional, el sacrificio por los demás, y la idea de que la amistad (kosmos) es la fuente del poder más alto; valores que trascienden culturas y explican su popularidad global','La obediencia ciega a la autoridad divina','La búsqueda del poder personal por encima de todo'],
-        respuesta:1,
+        opciones:['La amistad, el sacrificio y la perseverancia ante la dificultad', 'La competencia entre compañeros por alcanzar la gloria personal', 'La obediencia a los dioses sin cuestionar nunca sus órdenes', 'La búsqueda del conocimiento lejos de cualquier conflicto'],
+        respuesta:0,
         explicacion:'Saint Seiya conectó con audiencias globales por sus valores: los caballeros de bronce siempre superan sus límites por sus amigos, no por gloria personal. El "pequeño kosmos" (el poder interior que todos tienen) es una metáfora del potencial humano que resuena universalmente.' }
     ]}
   },
@@ -16044,12 +16064,12 @@ bachillerato: [
   'Tokyo revengers': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Cuál es el mecanismo narrativo central de Tokyo Revengers?',
-        opciones:['Un detective que resuelve crímenes en el Tokio contemporáneo','Un joven adulto viaja al pasado (a su adolescencia) para evitar que su exnovia muera, pero cada cambio que hace genera consecuencias imprevistas que complican el futuro','Un estudiante que descubre poderes especiales en su instituto','Una banda juvenil que lucha por controlar los barrios de Tokio'],
+        opciones:['Un detective resuelve crímenes gracias a sus sueños sobre el futuro', 'Un joven viaja a su adolescencia para evitar la muerte de su exnovia', 'Un estudiante descubre que puede leer la mente de sus compañeros', 'Una banda busca un tesoro escondido bajo las calles de Tokio'],
         respuesta:1,
         explicacion:'Tokyo Revengers usa el viaje temporal como motor narrativo de thriller: Takemichi puede viajar al pasado para cambiar eventos, pero los cambios tienen consecuencias en el futuro que no siempre son las deseadas. La estructura de causa-efecto genera una narrativa de decisiones y responsabilidad.' },
       { tipo:'curriculo', p:'¿Qué tema social serio trabaja Tokyo Revengers detrás de su estructura de acción?',
-        opciones:['Solo trabajar el tema de las pandillas juveniles sin profundidad social','Las consecuencias del bullying y la violencia juvenil en el desarrollo personal: los miembros de las bandas son jóvenes con heridas reales, y la obra muestra cómo la violencia perpetúa ciclos de trauma intergeneracional','El racismo en las escuelas japonesas contemporáneas','La presión académica en los institutos japoneses'],
-        respuesta:1,
+        opciones:['La presión de los exámenes y el miedo a no aprobarlos', 'La contaminación de las ciudades y sus efectos en la salud', 'La violencia juvenil y las heridas que hay detrás de ella', 'La soledad de las personas mayores en los barrios de Tokio'],
+        respuesta:2,
         explicacion:'Detrás de la acción, Tokyo Revengers trabaja la violencia juvenil como consecuencia de traumas previos: los líderes de las bandas son personas que han sufrido abandono, violencia familiar o bullying. La obra no glorifica las pandillas sino que las muestra como síntoma de algo más profundo.' }
     ]}
   },
@@ -16073,8 +16093,8 @@ bachillerato: [
   'Torpe de nacimiento': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué tipo de humor y qué experiencia retrata Torpe de nacimiento?',
-        opciones:['Humor de situación sin profundidad','Humor tierno sobre la torpeza social, el nerviosismo ante las expectativas ajenas y la dificultad de hacer bien las cosas más simples; la obra reivindica la imperfección como estado humano normal','Sátira política del gobierno japonés','Humor negro sobre la violencia cotidiana'],
-        respuesta:1,
+        opciones:['Un humor político sobre los errores de los gobernantes', 'Un humor negro sobre la violencia en las grandes ciudades', 'Un humor absurdo sobre animales que hablan con las personas', 'Un humor tierno sobre la torpeza y el miedo a no encajar'],
+        respuesta:3,
         explicacion:'Abe Yaro retrata con afecto y sin crueldad al "torpe social": la persona que siempre dice lo inadecuado, se cae en el momento equivocado, no puede hacer nada "normal" sin que salga mal. La obra es una reivindicación de la imperfección y una crítica suave a las expectativas de perfomance social.' },
       { tipo:'reflexion', p:'¿Por qué las historias sobre personas torpes y poco competentes generan tanta empatía?',
         opciones:['Porque nos sentimos superiores a ellas','Porque todos nos sentimos inseguros e incompetentes en algún aspecto de nuestra vida, y ver esa experiencia reflejada con humor y sin juicio genera alivio y pertenencia','Porque los personajes torpes son siempre los protagonistas más inteligentes en secreto','Porque la torpeza es una cualidad culturalmente valorada en Japón'],
@@ -16086,11 +16106,11 @@ bachillerato: [
   'La posada de los objetos perdidos': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quiénes se alojan en la posada?',
-        opciones:['Objetos con espíritu','Personas que buscan algo que perdieron','Turistas extranjeros','Animales abandonados'],
-        respuesta:1,
+        opciones:['Personas que buscan algo que perdieron', 'Objetos antiguos que tienen espíritu', 'Turistas que visitan el país por primera vez', 'Animales abandonados por sus antiguos dueños'],
+        respuesta:0,
         explicacion:'Los huéspedes son personas. Lo que buscan puede ser un objeto o algo menos tangible.' },
       { tipo:'comprension', p:'¿Qué une los distintos relatos?',
-        opciones:['Una competición','La posada y quienes trabajan en ella','Un viaje en barco','Un juicio'],
+        opciones:['Un viaje en barco por todo el país', 'La posada y quienes trabajan en ella', 'Una competición entre los huéspedes', 'Un mismo objeto que cambia de dueño'],
         respuesta:1,
         explicacion:'Cada huésped aporta su historia, y la posada les da unidad.' }
     ]}
@@ -16166,12 +16186,12 @@ bachillerato: [
   'Capitán Harlock': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Qué arquetipo representa el Capitán Harlock de Matsumoto y cuáles son sus valores centrales?',
-        opciones:['El conquistador espacial que busca el poder y la riqueza','El pirata espacial rebelde: el hombre libre que vive según su propio código, rechaza una humanidad que ha perdido la voluntad de luchar por sus ideales, y defiende la libertad aunque nadie le agradezca','El héroe patriota que defiende la Tierra de invasores','El científico explorador que busca conocimiento sin motivación ideológica'],
-        respuesta:1,
+        opciones:['El conquistador que busca riquezas y territorios', 'El soldado disciplinado que nunca discute una orden', 'El pirata rebelde que vive según su propio código', 'El científico que explora el espacio sin ideales'],
+        respuesta:2,
         explicacion:'Harlock es uno de los arquetipos más influyentes del anime y manga: el outsider noble que vive según su propio código ético, en conflicto con una sociedad que ha perdido su alma. Su Arcadia negra es la última nave de la dignidad humana. Sus valores: libertad, lealtad a los propios principios, rechazo de la comodidad sin honor.' },
       { tipo:'curriculo', p:'¿Con qué tradición literaria del héroe romántico conecta Harlock?',
-        opciones:['Con el héroe épico de Homero que actúa por gloria colectiva','Con el héroe romántico: el individuo excepcional que se enfrenta a la sociedad y sus convenciones por fidelidad a sus propios valores; una figura que conecta con Prometeo, Lucifer (Milton), los Byronic heroes del Romanticismo','Con el héroe utilitarista que actúa por el bien de la mayoría','Con el superhéroe americano que trabaja dentro del sistema para mejorarlo'],
-        respuesta:1,
+        opciones:['Con el guerrero épico que combate por la gloria de su comunidad', 'Con el pícaro que sobrevive entre los poderosos gracias a sus engaños', 'Con el sabio que se retira del mundo para dedicarse a escribir', 'Con el rebelde solitario que se enfrenta a las normas de su sociedad'],
+        respuesta:3,
         explicacion:'Harlock es un "héroe byrónico": el individuo que se enfrenta a su sociedad no por egoísmo sino por un código ético más exigente que el de los que le rodean. Ese arquetipo conecta con el Satán de Milton, con los héroes del Romanticismo inglés (Byron, Shelley) y con el antihéroe de la modernidad.' }
     ]}
   },
@@ -16300,11 +16320,11 @@ bachillerato: [
   'Ilíada y Odisea : el manga': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Cuál es la diferencia narrativa central entre la Ilíada y la Odisea?',
-        opciones:['No hay diferencia: son la misma historia contada dos veces','La Ilíada narra la cólera de Aquiles y el último tramo de la guerra de Troya (sin la caída de la ciudad); la Odisea narra el regreso de Ulises a Ítaca durante diez años después de la guerra','La Ilíada es de Homero y la Odisea de un autor desconocido','La Ilíada transcurre en el mar y la Odisea en tierra firme'],
-        respuesta:1,
+        opciones:['La Ilíada cuenta un episodio de la guerra de Troya; la Odisea, un regreso', 'La Ilíada cuenta la fundación de Roma; la Odisea, la caída de Atenas', 'La Ilíada cuenta el viaje de Ulises; la Odisea, la cólera de Aquiles', 'La Ilíada cuenta el origen de los dioses; la Odisea, el del ser humano'],
+        respuesta:0,
         explicacion:'La Ilíada (cólera de Aquiles, 51 días del décimo año de la guerra) y la Odisea (regreso de Ulises, diez años de aventuras en el Mediterráneo) son poemas épicos complementarios: la primera sobre la guerra y la ira, la segunda sobre el viaje y el hogar.' },
       { tipo:'curriculo', p:'¿Qué cultura y qué período histórico reflejan los poemas homéricos?',
-        opciones:['La Grecia clásica del s. V a.C. (Pericles, Sócrates)','La Grecia micénica (c. 1600-1100 a.C.) y la Edad Oscura griega (c. 1100-800 a.C.): los poemas reflejan un mundo anterior al de su composición (s. VIII a.C.), con una mezcla de épocas que los arqueólogos han ido identificando','La Grecia helenística de Alejandro Magno','El Imperio Romano que admiraba la cultura griega'],
+        opciones:['La Atenas democrática del siglo V a. C., en tiempos de Pericles', 'Un pasado heroico, con rasgos micénicos y de los siglos posteriores', 'El mundo helenístico que surgió tras las conquistas de Alejandro', 'La Grecia sometida a Roma, cuyos emperadores admiraban su cultura'],
         respuesta:1,
         explicacion:'Homero (si existió como persona única) compuso en el s. VIII a.C. poemas que narran eventos del s. XII a.C. (la guerra de Troya). Los textos mezclan la memoria de la cultura micénica (el mundo de Agamenón) con la Edad Oscura y la Grecia arcaica del propio Homero.' }
     ]}
@@ -16313,12 +16333,12 @@ bachillerato: [
   'Don Quijote de la Mancha : el manga': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Por qué Don Quijote es considerado la primera novela moderna?',
-        opciones:['Porque fue la primera obra impresa en España','Porque introdujo un protagonista con psicología interior compleja, la parodia del género literario convencional (los libros de caballerías) y la reflexión sobre la propia ficción como texto que habla de sí mismo','Porque fue la primera novela con capítulos numerados','Porque Cervantes fue el primer autor que cobró derechos de autor'],
-        respuesta:1,
+        opciones:['Porque fue el primer libro que se imprimió en la península ibérica', 'Porque fue la primera obra que se dividió en capítulos numerados', 'Porque sus personajes evolucionan y la novela reflexiona sobre sí misma', 'Porque cuenta hechos reales, comprobados en los archivos de la época'],
+        respuesta:2,
         explicacion:'El Quijote (1605/1615) es "moderna" por varias razones: su protagonista tiene una psicología interior que los personajes medievales no tienen; parodia y reflexiona sobre el género literario que imita; tiene metaficción (en la segunda parte, Don Quijote sabe que es famoso por la primera parte); y su estructura narrativa es radicalmente nueva.' },
       { tipo:'curriculo', p:'El manga de Don Quijote hace accesible el texto a lectores que no leerían el original. ¿Qué pierde y qué gana en esa adaptación?',
-        opciones:['No pierde ni gana nada: son exactamente equivalentes','Pierde la riqueza del lenguaje cervantino (el humor verbal, los juegos con la lengua, el estilo retórico); gana en accesibilidad narrativa y puede funcionar como umbral hacia el texto original','El manga siempre mejora el texto original adaptado','El manga no puede adaptar el Quijote porque no es literatura japonesa'],
-        respuesta:1,
+        opciones:['Pierde a los personajes principales y gana escenas de batallas reales', 'Pierde el humor y las aventuras, y gana exactitud sobre la época', 'Pierde la trama original y gana un final en el que vence don Quijote', 'Pierde riqueza en el lenguaje y gana facilidad para seguir la historia'],
+        respuesta:3,
         explicacion:'La adaptación es siempre una traducción entre medios: algo se pierde (el lenguaje es el mayor activo del Quijote) y algo se gana (la narración visual puede hacer más accesible la trama). La pregunta pedagógica correcta es "¿cómo puede este manga ser una puerta hacia el original?"' }
     ]}
   },
@@ -16326,11 +16346,11 @@ bachillerato: [
   'El conde de Montecristo': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Cuál es el motor narrativo central de El conde de Montecristo de Dumas?',
-        opciones:['Una historia de amor imposible entre clases sociales distintas','La venganza sistemática de Edmond Dantès, encarcelado injustamente durante 14 años, que regresa transformado en el misterioso conde de Montecristo para destruir a quienes le traicionaron','Un detective que investiga una conspiración política','Una historia de aventuras marineras sin dimensión de venganza'],
-        respuesta:1,
+        opciones:['La venganza de un hombre encarcelado injustamente', 'El amor imposible entre dos familias enfrentadas', 'La investigación de un robo en la corte francesa', 'El viaje de un marino que busca una isla perdida'],
+        respuesta:0,
         explicacion:'Montecristo (1844) es la gran novela de la venganza de la literatura occidental: Dantès pasa de joven ingenuo a genio frío de la manipulación. Dumas explora si la venganza produce justicia o solo perpetúa el ciclo de daño.' },
       { tipo:'curriculo', p:'¿Qué dice la obra sobre si la venganza puede equipararse a la justicia?',
-        opciones:['Sí: la venganza es simplemente justicia que uno mismo administra','La obra concluye que la venganza no da la paz prometida: Dantès, al final, duda de si ha sido Dios o el Diablo en su venganza. La justicia requiere instituciones imparciales; la venganza personal siempre corre el riesgo de convertir al vengador en lo que odiaba','Sí: el conde consigue exactamente lo que quería sin consecuencias morales','La obra no toma posición sobre la venganza y la justicia'],
+        opciones:['Que la venganza es justa siempre que el delito haya sido grave', 'Que la venganza no equivale a la justicia ni devuelve la paz', 'Que la venganza es la única forma posible de hacer justicia', 'Que la venganza no tiene consecuencias para quien la ejecuta'],
         respuesta:1,
         explicacion:'La reflexión final de Dantès ("¡Todo está dicho! Esperar y esperar") sugiere que la venganza completada no satisface como prometía. La obra anticipa el debate filosófico contemporáneo: la justicia retributiva (castigo equivalente) vs. la justicia restaurativa (reparación del daño).' }
     ]}
@@ -16365,12 +16385,12 @@ bachillerato: [
   'Las aventuras de Tom Sawyer': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿En qué contexto histórico y geográfico se ambientan las aventuras de Tom Sawyer?',
-        opciones:['El Londres victoriano del siglo XIX','El Mississippi americano de mediados del siglo XIX: el Sur anterior a la Guerra Civil, con la esclavitud como realidad de fondo, narrado desde la perspectiva inocente de un niño blanco de clase media','La ciudad de Nueva York durante la Gran Depresión','El Oeste americano durante la fiebre del oro'],
-        respuesta:1,
+        opciones:['En el Londres victoriano, durante la Revolución Industrial', 'En la ciudad de Nueva York, durante la Gran Depresión', 'En un pueblo junto al Misisipi, antes de la guerra de Secesión', 'En un campamento de California, durante la fiebre del oro de 1849'],
+        respuesta:2,
         explicacion:'Tom Sawyer (1876) está ambientado en Hannibal (Missouri), la ciudad natal de Twain, en los años previos a la Guerra Civil. La esclavitud es una realidad de fondo que en Tom Sawyer queda en el margen (en Huckleberry Finn se convierte en el tema central con Jim).' },
       { tipo:'curriculo', p:'¿Qué diferencia narrativa fundamental hay entre Tom Sawyer y su continuación, Huckleberry Finn?',
-        opciones:['No hay diferencias: son la misma historia','Tom Sawyer es esencialmente una novela de aventuras infantiles idealizada; Huck Finn es una novela adulta de crítica social sobre el racismo y la esclavitud, narrada por un niño cuya perspectiva nos obliga a ver la hipocresía de los adultos','Tom Sawyer es más literariamente sofisticado que Huck Finn','Huck Finn ocurre en una época diferente'],
-        respuesta:1,
+        opciones:['Huckleberry Finn cuenta la misma historia con otros personajes', 'Huckleberry Finn se desarrolla en una gran ciudad del norte del país', 'Huckleberry Finn está escrita para lectores más pequeños', 'Huckleberry Finn trata con más crudeza el racismo y la esclavitud'],
+        respuesta:3,
         explicacion:'Twain dijo que Tom Sawyer era para niños y Huck Finn para adultos. Huck Finn (1885) es una de las grandes novelas americanas: su narrador inocente permite a Twain criticar la esclavitud y la hipocresía moral del Sur con una efectividad que ningún narrador adulto podría lograr.' }
     ]}
   },
@@ -16404,11 +16424,11 @@ bachillerato: [
   'Helena y el Señor Lobo Malo': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quién es el señor Lobo Malo?',
-        opciones:['El lobo del cuento de Caperucita','El seudónimo de un autor de cuentos ilustrados','El hermano de Helena','Un monstruo del bosque'],
-        respuesta:1,
+        opciones:['El seudónimo de un autor de cuentos ilustrados', 'El lobo que aparece en el cuento de Caperucita', 'El hermano mayor de Helena, que se disfraza', 'El vecino que asusta a los niños del barrio'],
+        respuesta:0,
         explicacion:'Es el nombre con el que firma el autor favorito de Helena, que aparece con cabeza de lobo.' },
       { tipo:'comprension', p:'¿Qué une a Helena y al autor?',
-        opciones:['El parentesco','El amor por los cuentos ilustrados','Una aventura en el bosque','La escuela'],
+        opciones:['El parentesco entre sus dos familias', 'El gusto por los cuentos ilustrados', 'El trabajo en una misma biblioteca', 'El recuerdo de un viaje al bosque'],
         respuesta:1,
         explicacion:'Los dos comparten la pasión por leer y dibujar historias.' }
     ]}
@@ -16432,12 +16452,12 @@ bachillerato: [
   'Ranma 1': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Cuál es el concepto central de Ranma ½ y qué explora?',
-        opciones:['Un chico que aprende artes marciales en China','Ranma Saotome se transforma en chica al mojarse con agua fría (y vuelve a ser chico con agua caliente): la obra usa esa premisa fantástica para explorar con humor los estereotipos de género y las expectativas sociales sobre masculinidad y feminidad','Un ninja que tiene una doble identidad de día y de noche','Una historia de amor imposible entre dos chicos de distintas clases sociales'],
-        respuesta:1,
+        opciones:['Un joven cambia de edad con el agua, y la obra reflexiona sobre la vejez', 'Un joven viaja a otra época y compara las costumbres de antes y de ahora', 'Un joven cambia de sexo con el agua, y la obra juega con los estereotipos', 'Un joven oculta su origen noble para poder estudiar artes marciales'],
+        respuesta:2,
         explicacion:'Ranma ½ (1987-1996) usa la transformación de género como dispositivo cómico, pero también como exploración: Ranma, que en su forma masculina es "macho" estereotipado, en forma femenina descubre las expectativas que la sociedad tiene sobre las mujeres. Takahashi lo hace con humor pero la subversión de género está presente.' },
       { tipo:'curriculo', p:'¿Cómo puede Ranma ½, obra de 1987, trabajarse hoy en relación con los debates sobre identidad de género?',
-        opciones:['No puede: es demasiado antigua para ser relevante','Con contextualización histórica: en 1987 la obra usa el cambio de género como humor sin profundidad teórica; hoy puede leerse como texto que (sin pretenderlo) visibiliza que la masculinidad y feminidad son performances sociales más que esencias fijas (Butler, 1990)','Ranma ½ defiende explícitamente los derechos trans','La obra es ofensiva para los debates actuales y no debe trabajarse'],
-        respuesta:1,
+        opciones:['Presentándola como una obra que defendía los derechos de las personas trans', 'Evitándola en el aula, porque una obra antigua no permite ningún debate', 'Leyéndola solo como comedia, sin comentar cómo trata a sus personajes', 'Situándola en 1987 y analizando qué roles de género cuestiona o repite'],
+        respuesta:3,
         explicacion:'Judith Butler publicó El género en disputa en 1990, tres años después del inicio de Ranma ½. Butler argumenta que el género es una "performatividad": una repetición de actos sociales que crea la ilusión de una identidad esencial. Ranma, que "actúa" géneros distintos, puede leerse a través de esa lente con resultados pedagógicos interesantes.' }
     ]}
   },
@@ -16486,11 +16506,11 @@ bachillerato: [
   'After School Dice Club': {
     niveles: { primaria: [
       { tipo:'comprension', p:'¿Cómo usa "After School Dice Club" los juegos de mesa como motor narrativo?',
-        opciones:['Los juegos son solo el pretexto para una historia de romance','Miki, Aya y Midori, estudiantes de instituto en Kioto, se hacen amigas en torno a los juegos de mesa de una tienda especializada','Los juegos de mesa son una competición sin dimensión social','Los personajes usan los juegos de mesa para ganar dinero'],
-        respuesta:1,
+        opciones:['Los juegos unen a tres compañeras de instituto en Kioto', 'Los juegos enfrentan a dos institutos en un torneo nacional', 'Los juegos sirven para ganar dinero y salvar una tienda', 'Los juegos transportan a sus personajes a un mundo mágico'],
+        respuesta:0,
         explicacion:'La obra usa los juegos de mesa como espejo de las dinámicas sociales: aprender a jugar es también aprender a relacionarse. Aya acaba de llegar a la ciudad, Miki es muy tímida y Midori trabaja en la tienda. Los juegos les dan un espacio común con reglas claras.' },
       { tipo:'curriculo', p:'¿Qué competencias trabajan los juegos de mesa en el contexto educativo?',
-        opciones:['Solo la competencia matemática para calcular puntos','Resolución de problemas, pensamiento estratégico, cooperación, gestión de la frustración, comunicación y habilidades sociales; los juegos de mesa son reconocidos como herramienta pedagógica en el currículo contemporáneo','Solo la competencia lingüística para entender las reglas','Ninguna: los juegos son solo entretenimiento'],
+        opciones:['La memoria de las reglas, sin necesidad de tomar decisiones', 'La estrategia, la cooperación y el control de la frustración', 'La rapidez para calcular, sin relación con los demás', 'La suerte, que decide siempre el resultado de la partida'],
         respuesta:1,
         explicacion:'Los juegos de mesa trabajan CC (turno, reglas, fair play), CPSAA (gestión emocional ante la derrota), STEM (lógica, probabilidad, estrategia) y CCL (leer reglas, comunicar estrategias). El movimiento de "gamificación educativa" reconoce su potencial pedagógico.' }
     ]}
@@ -16499,12 +16519,12 @@ bachillerato: [
   'Canción de Navidad : el manga': {
     niveles: { primaria: [
       { tipo:'comprension', p:'¿Cuál es la transformación central de Ebenezer Scrooge en el Cuento de Navidad de Dickens?',
-        opciones:['Scrooge aprende a cocinar durante las fiestas navideñas','Scrooge pasa de ser un avaro que desprecia la Navidad y a sus empleados a redescubrir la generosidad tras el viaje guiado por tres espíritus que le muestran su pasado, presente y futuro posible','Scrooge descubre que tiene un hijo secreto y cambia su vida','Scrooge viaja al pasado para cambiar sus errores directamente'],
-        respuesta:1,
+        opciones:['Pasa de ser muy pobre a convertirse en un hombre rico', 'Pasa de vivir en familia a preferir la soledad', 'Pasa de ser un avaro a descubrir la generosidad', 'Pasa de creer en los fantasmas a dejar de temerlos'],
+        respuesta:2,
         explicacion:'El Cuento de Navidad (1843) es una parábola moral sobre la redención: Scrooge no es innato malvado sino alguien que ha construido capas de protección contra el dolor. Los tres espíritus le muestran que esas capas le han costado todo lo que importa.' },
       { tipo:'curriculo', p:'¿Qué crítica social hace Dickens en el Cuento de Navidad que sigue siendo relevante?',
-        opciones:['Que la Navidad debe celebrarse con regalos caros','La crítica al individualismo económico que desprecia a los pobres: Scrooge representa a los industriales victorianos que justificaban la miseria de los trabajadores con el argumento de que "ellos eligieron ser pobres"','Que los empleados deben trabajar también en Navidad','Que la Iglesia debe organizar la caridad navideña'],
-        respuesta:1,
+        opciones:['Que las familias gastan demasiado dinero en comida y en regalos', 'Que los niños prefieren jugar en la calle antes que ir al colegio', 'Que la gente del campo no quiere trabajar en las ciudades grandes', 'Que algunos ricos desprecian a los pobres y los culpan de su pobreza'],
+        respuesta:3,
         explicacion:'Dickens publicó el Cuento de Navidad en 1843, en plena Revolución Industrial. Scrooge encarna la ideología malthusiana que culpaba a los pobres de su situación. La obra es un alegato contra esa visión y una reivindicación de la responsabilidad colectiva hacia los vulnerables.' }
     ]}
   },
@@ -16834,12 +16854,12 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Por qué Romeo y Julieta termina en tragedia si ambos se aman?',
-        opciones:['Porque Shakespeare quería demostrar que el amor juvenil no dura','Por una cadena de malentendidos y circunstancias trágicas sobre un trasfondo de odio familiar que no puede vencer ni el amor más intenso','Porque Julieta elige morir para no casarse con Paris','Porque Romeo es expulsado para siempre y no puede volver a Verona'],
-        respuesta:1,
+        opciones:['Por el odio entre sus familias y una cadena de malentendidos', 'Por una guerra entre ciudades que obliga a Romeo a alistarse', 'Por la decisión de Julieta de casarse con otro por dinero', 'Por una enfermedad que ninguno de los dos quiso confesar'],
+        respuesta:0,
         explicacion:'La tragedia no es el amor sino el entorno: la enemistad entre Montescos y Capuletos impide que ese amor tenga espacio. Una serie de mensajes que no llegan, planes que fracasan por segundos y decisiones tomadas sin información completa llevan al desastre. Shakespeare muestra que el odio colectivo destroza las posibilidades individuales.' },
       { tipo:'curriculo',
         p:'¿Cuál es la función dramática del prólogo en Romeo y Julieta?',
-        opciones:['Presentar a todos los personajes del drama','Revelar que Romeo y Julieta morirán desde el principio, convirtiendo toda la obra en la exploración de cómo ocurre lo inevitable','Explicar las leyes de Verona sobre los duelos','Describir el escenario de la obra con detalle histórico'],
+        opciones:['Ocultar el conflicto familiar para sorprender al público en el desenlace', 'Anunciar el final trágico para que nos fijemos en cómo se llega a él', 'Explicar las leyes de Verona para entender los duelos entre familias', 'Presentar a los actores de la compañía antes de empezar la función'],
         respuesta:1,
         explicacion:'El prólogo anuncia que los "amantes marcados por las estrellas" morirán. Esa información cambia radicalmente la recepción: el espectador sabe desde el principio lo que les espera. La obra no es un suspenso sino una elegía: ¿cómo llegó a ocurrir lo inevitable?' }
     ]}
@@ -16849,13 +16869,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Qué rasgo central de la personalidad de Tom Sawyer lo convierte en un protagonista atractivo?',
-        opciones:['Su obediencia y buenos resultados académicos','Su ingenio para convertir el trabajo en juego y el castigo en aventura, convenciendo a otros de que hacer sus tareas es un privilegio','Su fuerza física que le permite ganar todas las peleas','Su talento para las matemáticas y las ciencias'],
-        respuesta:1,
+        opciones:['Su disciplina para cumplir todas las normas de su tía', 'Su fuerza para vencer en las peleas del colegio', 'Su ingenio para convertir un castigo en un privilegio', 'Su talento para las matemáticas y las ciencias'],
+        respuesta:2,
         explicacion:'La escena de la valla blanca es la más citada de Twain: Tom convierte la corvée (pintar la valla como castigo) en actividad deseable. Ese ingenio para dar la vuelta a las situaciones es el motor cómico y filosófico de la obra: muestra que la motivación transforma la naturaleza del trabajo.' },
       { tipo:'curriculo',
         p:'¿Qué critica Twain a través del personaje de Tom Sawyer y su entorno?',
-        opciones:['La pobreza rural de Mississippi como problema sin solución','La hipocresía de la sociedad pequeñoburguesa americana: sus convencionalismos religiosos, su afán de respetabilidad y su conflicto con la libertad natural de la infancia','El sistema educativo prusiano importado a América','La esclavitud en los estados del sur americano'],
-        respuesta:1,
+        opciones:['La contaminación del río por las fábricas de la región', 'La falta de imaginación de los niños que viven en el campo', 'La ausencia de escuelas y de iglesias en los pueblos del sur', 'La hipocresía y las convenciones de los adultos de su pueblo'],
+        respuesta:3,
         explicacion:'Twain es un satirista social. A través de los ojos de Tom, critica la religiosidad convencional (la aburrida misa), la escuela como institución represora, la hipocresía de los adultos que dicen una cosa y hacen otra. Tom no es solo un niño travieso: es el desafío de la libertad frente a la convención.' }
     ]}
   },
@@ -16863,15 +16883,15 @@ bachillerato: [
   'La metamorfosis : el manga': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'La metamorfosis de Kafka comienza con una frase ya célebre. ¿Cuál es y qué establece narrativamente?',
-        opciones:['"Una mañana, Gregor Samsa se despertó de un sueño intranquilo y se encontró sobre su cama convertido en un monstruoso insecto" — establece de golpe la transformación como hecho consumado, sin explicación ni introducción','La obra comienza con la descripción detallada de la habitación de Gregor antes de la transformación','Kafka comienza con la voz del narrador explicando que lo que sigue es un sueño','La transformación ocurre al final del primer capítulo, no al principio'],
+        p:'La metamorfosis presenta a Gregor convertido en insecto desde la primera frase. ¿Qué efecto produce ese comienzo?',
+        opciones:['Presenta lo imposible como un hecho, sin dar ninguna explicación', 'Hace creer al lector que todo forma parte de un sueño del narrador', 'Retrasa la transformación para mantener la intriga hasta el final', 'Explica las causas científicas del cambio antes de contar la historia'],
         respuesta:0,
         explicacion:'La apertura de Kafka es de manual: sin preparación, sin explicación, la transformación es un hecho. El narrador la trata como algo que simplemente ocurrió. Esa normalidad del tono ante lo anormal es la técnica central del realismo kafkiano: lo absurdo narrado como si fuera cotidiano.' },
       { tipo:'curriculo',
-        p:'¿Qué término literario describe la técnica de Kafka de narrar lo fantástico con tono completamente cotidiano?',
-        opciones:['El realismo mágico','El extrañamiento (Verfremdungseffekt) o defamiliarización: presentar lo familiar como extraño para provocar una nueva percepción de la realidad','El expressionismo: exagerar la realidad exterior para reflejar estados interiores','El simbolismo: usar imágenes para representar ideas abstractas'],
+        p:'Kafka narra un hecho fantástico con un tono completamente cotidiano. ¿Qué consigue con ese contraste?',
+        opciones:['Que la historia parezca un cuento infantil con final feliz', 'Que lo habitual resulte extraño y nos preguntemos qué es normal', 'Que el lector olvide que Gregor se ha convertido en insecto', 'Que los hechos se entiendan como una noticia de un periódico'],
         respuesta:1,
-        explicacion:'El término más preciso para Kafka es extrañamiento (de Shklovsky) o defamiliarización: lo habitual se vuelve extraño para que el lector lo vea de nuevo. Kafka narra lo absurdo como si fuera normal, lo que obliga al lector a preguntarse qué es exactamente lo "normal".' }
+        explicacion:'Este efecto se relaciona con el extrañamiento (ostranenie), término del formalista ruso Víktor Shklovski: el arte presenta lo conocido de forma extraña para que volvamos a mirarlo. No debe confundirse con el distanciamiento (Verfremdungseffekt) del teatro de Bertolt Brecht.' }
     ]}
   },
 
@@ -16879,13 +16899,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Qué papel narrativo cumple el fantasma del padre de Hamlet?',
-        opciones:['Ninguno: es solo un recurso de terror gótico sin función narrativa','Revela el crimen de Claudio, lanza a Hamlet a la búsqueda de venganza y plantea la cuestión epistemológica central: ¿puede fiarse Hamlet de lo que dice el fantasma?','Es el narrador omnisciente que comenta la acción','Aparece para consolar a Hamlet y decirle que no se vengue'],
-        respuesta:1,
+        opciones:['Perdona a Claudio y pide a Hamlet que olvide lo sucedido', 'Comenta la acción desde fuera, sin influir en los personajes', 'Revela un crimen y empuja a Hamlet a la venganza y a la duda', 'Consuela a Ofelia y le anuncia que Hamlet volverá pronto'],
+        respuesta:2,
         explicacion:'El fantasma es el detonador de toda la acción, pero también de la duda: ¿es real? ¿Es un demonio que quiere llevar a Hamlet a la condenación? Hamlet no puede actuar sin certeza, y la certeza es imposible. Ahí nace su parálisis.' },
       { tipo:'curriculo',
         p:'"Ser o no ser, esa es la cuestión" es el monólogo más citado de la literatura inglesa. ¿Cuál es la pregunta real que Hamlet formula?',
-        opciones:['¿Debo vengar la muerte de mi padre?','¿Vale la pena vivir y soportar el sufrimiento de la existencia, o es mejor morir, si no fuera porque tememos lo que hay después?','¿Existe Dios y nos juzga por nuestros actos?','¿Debo confiar en el fantasma de mi padre o es una ilusión?'],
-        respuesta:1,
+        opciones:['Si debe casarse con Ofelia antes de marcharse a Inglaterra', 'Si conviene declarar la guerra al príncipe de Noruega', 'Si es preferible ser rey de Dinamarca o seguir estudiando', 'Si merece la pena soportar los sufrimientos de la vida'],
+        respuesta:3,
         explicacion:'El monólogo no es sobre el suicidio simplemente: es sobre si la vida merece ser vivida dado su sufrimiento inevitable. Solo el miedo a lo desconocido después de la muerte nos hace soportar "los ultrajes de la fortuna". Es una meditación filosófica sobre el valor de la existencia.' }
     ]}
   },
@@ -16893,12 +16913,12 @@ bachillerato: [
   'La pequeña forastera : Siúil, a Rún': {
     niveles: { secundaria: [
       { tipo:'comprension', p:'¿Quién cuida de Shiva?',
-        opciones:['Su madre','Un ser del exterior al que llama Maestro','Un grupo de vecinos','Una maestra de escuela'],
+        opciones:['Una anciana del pueblo que la encontró', 'Un ser del exterior al que llama Maestro', 'Un soldado que ha huido del país interior', 'Una maestra que vive sola en el bosque'],
         respuesta:1,
         explicacion:'El Maestro es un ser maldito que evita tocarla para no contagiarle la maldición.' },
       { tipo:'comprension', p:'¿Qué ocurre al tocar a los seres del exterior?',
-        opciones:['Se obtiene un deseo','Se contrae una maldición','Se vuelve invisible','Nada'],
-        respuesta:1,
+        opciones:['Se concede un gran deseo', 'Se olvida el pasado', 'Se contrae una maldición', 'Se aprende su idioma'],
+        respuesta:2,
         explicacion:'Por ese miedo, los humanos viven separados en el país interior.' }
     ]}
   },
@@ -16907,13 +16927,13 @@ bachillerato: [
     niveles: { primaria: [
       { tipo:'comprension',
         p:'¿Qué son el zorro y el tanuki en el folklore japonés?',
-        opciones:['Animales domésticos comunes en Japón','Criaturas mágicas del folklore japonés con poderes de transformación: el zorro (kitsune) como ser astuto e inteligente y el tanuki como ser travieso y bonachón','Personajes de un videojuego japonés adaptados al manga','Animales extintos que solo existían en la antigüedad japonesa'],
-        respuesta:1,
+        opciones:['Animales que cuidan de las casas y nunca salen de ellas', 'Animales inventados hace poco para un videojuego japonés', 'Animales con poderes mágicos que pueden cambiar de forma', 'Animales muy antiguos que ya no existen en ningún lugar'],
+        respuesta:2,
         explicacion:'El kitsune (zorro) y el tanuki (perro mapache) son dos de las criaturas más importantes del folclore japonés. El kitsune es inteligente, astuto y a veces traicionero; el tanuki es más bonachón, con poderes de transformación y asociado a la buena suerte.' },
       { tipo:'curriculo',
         p:'¿Qué permite trabajar pedagógicamente una obra basada en el folklore japonés con alumnado de Primaria?',
-        opciones:['Solo sirve para aprender nombres de animales en japonés','La comparación intercultural: el folklore como forma de ver que todas las culturas tienen sus criaturas mágicas, con funciones similares (el astuto, el bonachón) aunque con formas distintas','Es contenido demasiado difícil para Primaria','Solo se puede usar si el alumnado ya conoce el japonés'],
-        respuesta:1,
+        opciones:['Memorizar los nombres de los animales en japonés', 'Estudiar la alimentación de los animales salvajes', 'Aprender las reglas de los juegos tradicionales', 'Comparar los seres mágicos de distintas culturas'],
+        respuesta:3,
         explicacion:'El folklore comparado es una herramienta excepcional para la interculturalidad en Primaria: el zorro astuto japonés conecta con el zorro de las fábulas de Esopo o La Fontaine; el tanuki bromista con el duende o el trickster de muchas culturas. La comparación hace visible lo universal.' }
     ]}
   },
@@ -16922,12 +16942,12 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Cuál es el elemento central de humor e irrupción en The one pound gospel de Takahashi?',
-        opciones:['Un detective que resuelve crímenes en el mundo del boxeo','Un boxeador novato incapaz de resistir la comida que se enamora de una monja y mezcla el mundo del deporte con la fe y la tentación','Un maestro de artes marciales que tiene que enseñar a un alumno sin talento','Un chef que compite en torneos de cocina usando técnicas de boxeo'],
-        respuesta:1,
+        opciones:['El amor de un boxeador glotón por una monja', 'La rivalidad entre dos cocineros de un torneo', 'El misterio de un robo en un gimnasio de boxeo', 'La amistad entre un maestro y su peor alumno'],
+        respuesta:0,
         explicacion:'Kōsaku Hatanaka es el boxeador que siempre pierde peso antes de los combates comiendo sin control. La hermana Ángela es la monja de la que se enamora. Takahashi mezcla la comedia física del deporte con la incomodidad del amor imposible y la religión.' },
       { tipo:'curriculo',
         p:'Rumiko Takahashi es una de las mangakas más importantes de la historia. ¿Qué caracteriza su estilo?',
-        opciones:['El horror psicológico y el suspense sin humor','La mezcla de comedia romántica, acción sobrenatural y personajes con defectos simpáticos en situaciones absurdas que se complican exponencialmente','El manga histórico sin humor ni elementos fantásticos','La ciencia ficción dura con personajes sin dimensión cómica'],
+        opciones:['El terror psicológico, con finales trágicos y muy pocos diálogos', 'La comedia romántica, con situaciones absurdas y personajes imperfectos', 'La crónica histórica, con datos reales y sin elementos fantásticos', 'La ciencia ficción técnica, con explicaciones sobre máquinas y naves'],
         respuesta:1,
         explicacion:'Takahashi (Ranma ½, Inuyasha, Urusei Yatsura, Maison Ikkoku) es la reina de la comedia romántica con elementos fantásticos. Sus personajes tienen siempre un defecto que complica todo: el orgullo, la gula, el miedo al frío. Ese defecto humaniza y genera la comedia.' }
     ]}
@@ -16952,13 +16972,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Quién es Enma-kun y cuál es su misión?',
-        opciones:['Un estudiante humano que descubre que puede ver demonios','El príncipe del infierno enviado al mundo humano para atrapar a los demonios que han escapado del averno, acompañado de su equipo','Un niño que busca recuperar sus órganos robados por demonios','Un chamán que exorciza espíritus en el Japón feudal'],
-        respuesta:1,
+        opciones:['Un estudiante humano que aprende a ver a los demonios', 'Un niño que busca los órganos que le robaron al nacer', 'Un príncipe del infierno que persigue a los demonios fugados', 'Un monje que construye templos para calmar a los espíritus'],
+        respuesta:2,
         explicacion:'Enma-kun (basado en el dios budista del infierno Emma-Ō) es un niño sobrenatural que lidera un equipo para capturar demonios fugados. Go Nagai (1973) mezcla el humor infantil con el horror slapstick: la misma mano que creó Devilman usa aquí el humor como arma principal.' },
       { tipo:'curriculo',
         p:'Dororon Enma-Kun conecta con una tradición narrativa muy antigua. ¿Cuál?',
-        opciones:['El manga deportivo japonés de los años 70','Los relatos de yokai (criaturas sobrenaturales) del folklore japonés, que tiene su expresión pictórica en los emaki medievales y en artistas como Toriyama Sekien (s.XVIII)','El cine de ciencia ficción americano de serie B','Los cuentos de hadas europeos con brujas y hadas madrinas'],
-        respuesta:1,
+        opciones:['Con las crónicas deportivas de los periódicos de los años setenta', 'Con las novelas europeas de caballerías de la Edad Media', 'Con los manuales religiosos escritos por misioneros', 'Con los relatos y las imágenes de yōkai del folklore japonés'],
+        respuesta:3,
         explicacion:'Los yokai tienen una tradición en Japón de más de mil años: emaki (rollos ilustrados medievales), ukiyo-e de Toriyama Sekien, relatos Edo. Nagai y, más sistemáticamente, Shigeru Mizuki (GeGeGe no Kitarō) llevaron esa tradición al manga. Enma-Kun la usa con humor para lectores jóvenes.' }
     ]}
   },
@@ -16967,12 +16987,12 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Qué situación central trabaja Bajo un cielo nuevo?',
-        opciones:['Una aventura de fantasía en un mundo imaginario','Una joven que llega a una ciudad nueva sin conocer a nadie y construye gradualmente su lugar, sus relaciones y su identidad en ese entorno desconocido','Un drama histórico sobre la migración japonesa al exterior','Una historia de ciencia ficción sobre una ciudad del futuro'],
-        respuesta:1,
+        opciones:['La de una joven que rehace su vida en una ciudad que no conoce', 'La de una joven que descubre una puerta hacia un mundo imaginario', 'La de una familia que emigra a otro país a comienzos del siglo XX', 'La de una científica que diseña una ciudad bajo el mar'],
+        respuesta:0,
         explicacion:'La llegada a un lugar nuevo como inicio de una historia de formación es un arquetipo narrativo universal. La obra trabaja la soledad no como problema a resolver sino como espacio de autoconocimiento y construcción gradual de vínculos auténticos.' },
       { tipo:'curriculo',
         p:'¿Con qué competencia LOMLOE y situación vital conecta esta obra especialmente?',
-        opciones:['STEM: aprender a orientarse geográficamente en una ciudad nueva','CPSAA: la construcción de la identidad en un contexto nuevo, la gestión de la soledad inicial y el desarrollo de relaciones auténticas','CD: el uso de aplicaciones para encontrar trabajo en una ciudad nueva','CCL: aprender el dialecto de la región donde se vive'],
+        opciones:['Con la matemática (STEM): calcular distancias y rutas en un plano', 'Con la personal y social (CPSAA): empezar de nuevo en otro lugar', 'Con la digital (CD): buscar empleo mediante una aplicación', 'Con la plurilingüe (CP): aprender el idioma de otro país'],
         respuesta:1,
         explicacion:'CPSAA (Personal, Social y Aprender a Aprender) se activa perfectamente con obras sobre transiciones vitales: mudanzas, cambios de instituto, llegada a un lugar nuevo. La protagonista tiene que construir su identidad sin los apoyos habituales.' }
     ]}
@@ -17149,13 +17169,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Qué son los yokai en la cultura japonesa?',
-        opciones:['Los dioses principales del panteón shintoísta','Seres sobrenaturales del folklore japonés (espíritus, monstruos, criaturas) con características específicas, muchos de ellos con nombre propio y función en el imaginario colectivo japonés','Los fantasmas de personas muertas que no han encontrado la paz','Criaturas de ciencia ficción del manga contemporáneo'],
-        respuesta:1,
+        opciones:['Dioses principales a los que se dedican los grandes templos', 'Fantasmas de personas que murieron en una batalla concreta', 'Seres sobrenaturales del folklore, muchos con nombre propio', 'Personajes creados por el manga a finales del siglo XX'],
+        respuesta:2,
         explicacion:'Los yokai son una categoría amplísima del folklore japonés: desde el kappa (criatura de agua) al tengu (ser alado de montaña), la kitsune (zorra mágica), el oni (demonio), el tanuki (perro mapache mágico). Cada yokai tiene características, poderes y comportamientos definidos por siglos de tradición.' },
       { tipo:'curriculo',
         p:'¿Cómo conecta el estudio de los yokai con el currículo de Cultura Clásica o Lengua y Literatura?',
-        opciones:['No conecta: los yokai son solo entretenimiento japonés sin conexión curricular','Permite la comparación con los seres mitológicos grecolatinos (sátiros, sirenas, ciclopes) como herramienta de mitología comparada: todas las culturas crean criaturas que explican el mundo y los miedos humanos','Solo es útil para el estudio de la religión shintoísta','Conecta únicamente con la asignatura de Japonés como lengua extranjera'],
-        respuesta:1,
+        opciones:['Permite sustituir el estudio de los mitos griegos y romanos', 'Permite aprender la gramática japonesa a partir de los nombres', 'Permite demostrar que todas las leyendas nacieron en Japón', 'Permite compararlos con seres como las sirenas o los cíclopes'],
+        respuesta:3,
         explicacion:'La mitología comparada (Campbell, Eliade) estudia cómo culturas sin contacto crean criaturas con funciones similares: el monstruo acuático (kappa/Escila), el ser que se transforma (kitsune/Circe), el demonio tentador (oni/diablo). Esa comparación activa el pensamiento transversal.' }
     ]}
   },
@@ -17182,12 +17202,12 @@ bachillerato: [
     niveles: { primaria: [
       { tipo:'comprension',
         p:'¿Cuál es la premisa de Dinosan y cómo aborda el cuidado de los dinosaurios?',
-        opciones:['Los dinosaurios son monstruos que hay que eliminar para proteger a los humanos','Un parque zoológico cuida dinosaurios, que en la ficción sobrevivieron en una isla hasta nuestros días, y muestra el trabajo diario con animales en cautividad','Los dinosaurios trabajan como animales de trabajo en una granja futurista','Es una historia de competición entre distintos parques de dinosaurios'],
-        respuesta:1,
+        opciones:['Un parque cuida dinosaurios y muestra el trabajo de sus cuidadores', 'Un grupo de cazadores persigue dinosaurios para proteger la ciudad', 'Un granjero usa dinosaurios para trabajar en los campos de cultivo', 'Un colegio organiza carreras de dinosaurios entre varios equipos'],
+        respuesta:0,
         explicacion:'Dinosan trabaja la ética del cuidado de animales desde la perspectiva de los trabajadores del santuario. Las necesidades de los dinosaurios, su bienestar, los dilemas de mantenerlos en cautividad — todo conecta con temas de ciencia, ética ambiental y trabajo científico.' },
       { tipo:'curriculo',
         p:'¿Qué parte de Dinosan es ficción y no ciencia?',
-        opciones:['Que los dinosaurios existieron','Que algunos dinosaurios no avianos sobrevivieron hasta hoy en una isla','Que los fósiles permiten estudiar su anatomía','Que hubo especies herbívoras y carnívoras'],
+        opciones:['Que algunos dinosaurios comían plantas y otros comían carne', 'Que algunos dinosaurios no avianos siguen vivos en una isla', 'Que los fósiles ayudan a conocer cómo eran los dinosaurios', 'Que los dinosaurios vivieron mucho antes que los humanos'],
         respuesta:1,
         explicacion:'La premisa es inventada: los dinosaurios no avianos se extinguieron hace unos 66 millones de años. La obra cuenta con un paleontólogo como asesor, así que conviene distinguir esa premisa de los datos sobre anatomía y conducta.' }
     ]}
@@ -17227,13 +17247,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Cuál es el conflicto central de 3x3 Eyes?',
-        opciones:['Una batalla entre dioses japoneses y chinos por el control del mundo','Pai, la última de una raza inmortal, quiere convertirse en humana; para lograrlo, une su alma a Yakumo, un joven que muere y resucita, en un viaje que mezcla mitología, acción y comedia','Tres personajes con poderes mágicos que deben derrotar a un villano','Una escuela donde los estudiantes aprenden a controlar poderes sobrenaturales'],
-        respuesta:1,
+        opciones:['Pai, una joven humana, quiere vengarse de quien mató a su maestro', 'Yakumo, un ladrón, roba un tesoro y huye de tres clanes rivales', 'Pai, un ser inmortal, busca convertirse en humana junto a Yakumo', 'Yakumo, un estudiante, ingresa en una escuela para magos y brujas'],
+        respuesta:2,
         explicacion:'La premisa es rica: una inmortal que quiere ser mortal, un humano que se vuelve inmortal involuntariamente, y la búsqueda de la humanidad como algo que puede ganarse. Ito Yuzo mezcla mitología tibetana, china y japonesa con comedia de situación y acción.' },
       { tipo:'curriculo',
         p:'¿Qué elemento del folklore y la mitología asiática usa 3x3 Eyes como base?',
-        opciones:['El mito de la creación del mundo según el Kojiki japonés','La figura del sanjiyanan (ser de tres ojos) del folklore hindú y tibetano, conectando con las tradiciones místicas del Tercer Ojo y la iluminación espiritual','Los nueve zorros kitsune del folklore chino y japonés','Los yokai del período Heian japonés'],
-        respuesta:1,
+        opciones:['La figura de un zorro de nueve colas, símbolo de astucia y engaño', 'La figura de un dragón de tres cabezas, símbolo del poder imperial', 'La figura de un gigante de un solo ojo, símbolo de la fuerza bruta', 'La figura de un ser con un tercer ojo, símbolo de visión espiritual'],
+        respuesta:3,
         explicacion:'El "tercer ojo" como símbolo de visión espiritual y poder sobrenatural aparece en el hinduismo (Shiva), el budismo tibetano y el folklore chino. 3x3 Eyes toma ese simbolismo y lo desarrolla en una narrativa de acción y comedia, siendo uno de los primeros mangas en incorporar mitología asiática no japonesa.' }
     ]}
   },
@@ -17242,12 +17262,12 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Cuál es la premisa y el contexto histórico de Big X de Tezuka?',
-        opciones:['Un robot gigante creado por Japón para defender el país de invasiones alienígenas','Un suero creado por científicos nazis en la WWII para crear supersoldados gigantes que un niño japonés hereda en la posguerra, con las consecuencias morales que eso implica','Una historia de boxeo entre un gigante y un campeón mundial','Un samurái del futuro que lucha con una espada de energía'],
-        respuesta:1,
+        opciones:['Un suero ideado para los nazis llega a manos de un niño japonés', 'Un robot gigante defiende Japón de una invasión extraterrestre', 'Un boxeador gigante lucha por el título mundial en los años veinte', 'Un samurái del futuro viaja al pasado para impedir una guerra'],
+        respuesta:0,
         explicacion:'Tezuka (1963) conecta la ciencia alemana nazi con el Japón de posguerra a través del suero X. El niño Akira hereda el secreto de un científico que trabajó para los nazis: ese origen moralmente contaminado es el corazón de la obra, que usa la acción para trabajar la responsabilidad histórica.' },
       { tipo:'curriculo',
         p:'¿Por qué es relevante que Tezuka ambientara Big X en el contexto de la WWII y los experimentos nazis?',
-        opciones:['Para hacer la historia más emocionante con un contexto histórico real','Porque en 1963, solo 18 años después de la guerra, el público japonés tenía una memoria vívida del conflicto y Tezuka usaba el entretenimiento infantil para trabajar la responsabilidad histórica y el peligro de la ciencia sin ética','Porque los nazis vendían mejor como villanos que los villanos ficticios','Para evitar los censores del gobierno japonés usando la WWII como coartada narrativa'],
+        opciones:['Porque el gobierno japonés pedía a los autores que elogiaran la guerra', 'Porque la guerra era reciente y permitía plantear los límites de la ciencia', 'Porque el público infantil desconocía por completo que hubiera existido la guerra', 'Porque los hechos narrados ocurrieron tal como aparecen en la obra'],
         respuesta:1,
         explicacion:'Tezuka publicó Big X para niños en 1963, cuando la memoria de la WWII era muy reciente en Japón. Al usar el legado nazi, introduce preguntas sobre ciencia, poder y responsabilidad en un género de entretenimiento. Es la misma estrategia que usaría décadas después con Fénix y Adolf.' }
     ]}
@@ -17287,13 +17307,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Quién es Emeraldas y qué la convierte en un personaje pionero?',
-        opciones:['La capitana de la nave espacial Galaxy Express 999','Una pirata espacial solitaria e independiente: uno de los primeros personajes femeninos del manga de ciencia ficción que no es coadyuvante ni objeto de rescate, sino protagonista plena de su propia historia','La reina de un planeta que busca la paz galáctica','La ingeniera de la nave Arcadia que diseña los sistemas de armas'],
-        respuesta:1,
+        opciones:['Una princesa cautiva que espera el rescate del capitán Harlock', 'Una ingeniera espacial que diseña en secreto las armas de una nave rival', 'Una pirata espacial independiente que protagoniza su propia historia', 'Una reina que renuncia al trono para firmar la paz galáctica'],
+        respuesta:2,
         explicacion:'Emeraldas (1978) de Leiji Matsumoto fue pionera: una mujer que pilota su nave sola, toma decisiones propias, no necesita ser rescatada y tiene un pasado trágico y complejo. En el universo Matsumoto, junto a Maetel (Galaxy Express), representa una visión de la feminidad independiente rara en el manga de los 70.' },
       { tipo:'curriculo',
         p:'¿Con qué debate sobre representación de género en los medios conecta la figura de Emeraldas?',
-        opciones:['Con el debate sobre si las mujeres deben conducir naves espaciales en la realidad','Con el debate sobre la representación activa vs. pasiva de los personajes femeninos en la ficción de género (ciencia ficción, fantasía): ¿son protagonistas con agencia o solo objetos de la mirada masculina?','Con el debate sobre el feminismo radical de los años 70','Con el debate sobre si la mujer puede ser villain en la ficción'],
-        respuesta:1,
+        opciones:['Con el número de mujeres que han viajado al espacio', 'Con la ausencia de lectoras en la historia del manga', 'Con la prohibición de dibujar mujeres en el cómic', 'Con el papel activo o pasivo de los personajes femeninos'],
+        respuesta:3,
         explicacion:'La "prueba de Bechdel" (¿hay dos personajes femeninos que hablen entre sí de algo que no sea un hombre?) y el análisis de agencia femenina en la ficción son herramientas críticas actuales. Emeraldas pasa esas pruebas en el contexto del manga de ciencia ficción de los 70, lo que la hace relevante históricamente.' }
     ]}
   },
@@ -17395,13 +17415,13 @@ bachillerato: [
   'Usagi Yojimbo: saga': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'¿Qué añade Usagi Yojimbo: saga respecto a la serie original?',
-        opciones:['Personajes completamente nuevos sin relación con la serie anterior','Continúa las aventuras del ronin Usagi Miyamoto con historias más largas y arcos narrativos más complejos, manteniendo el mismo rigor histórico y el mismo código ético del protagonista','Es una parodia cómica de la serie original','Es una precuela que muestra la vida de Usagi antes de perder a su señor'],
-        respuesta:1,
-        explicacion:'La saga de Usagi Yojimbo no es una secuela sino una continuación natural: el universo se expande, los personajes secundarios cobran mayor profundidad y los arcos históricos se hacen más ambiciosos. Stan Sakai lleva más de 30 años construyendo este universo coherente.' },
+        p:'¿Qué es Usagi Yojimbo: saga?',
+        opciones:['Una recopilación en tomos amplios de la serie de Stan Sakai', 'Una parodia de la serie, dibujada por otro autor japonés', 'Una novela sin dibujos sobre la infancia del protagonista', 'Una versión para niños pequeños con historias diferentes'],
+        respuesta:0,
+        explicacion:'Usagi Yojimbo: saga no es una serie nueva: reúne en tomos de gran extensión los cómics publicados por Dark Horse y continúa, por orden cronológico, los dos volúmenes de la etapa de Fantagraphics. Facilita seguir arcos largos y observar la evolución de los personajes.' },
       { tipo:'curriculo',
         p:'¿Qué habilidades narrativas trabaja la lectura de una saga larga como Usagi Yojimbo?',
-        opciones:['Solo la memorización de nombres y fechas históricas del período Edo','El seguimiento de arcos narrativos largos, la memoria de personajes y sus relaciones, la detección de temas recurrentes y la comparación entre historias anteriores y posteriores: habilidades de lectura compleja','Solo la comprensión de la ética samurái como contenido específico','Exclusivamente la comparación entre el cómic americano y el manga japonés'],
+        opciones:['Memorizar las fechas de las batallas del período Edo', 'Seguir varias tramas y relacionar episodios lejanos', 'Leer cada episodio sin tener en cuenta los anteriores', 'Traducir al español los nombres de los personajes'],
         respuesta:1,
         explicacion:'Leer una saga larga desarrolla habilidades de comprensión lectora avanzada: seguir múltiples arcos, recordar información de episodios anteriores, detectar la evolución de personajes y temas. Estas son competencias CCL (comunicación lingüística) de nivel avanzado.' }
     ]}
@@ -17426,13 +17446,13 @@ bachillerato: [
     niveles: { secundaria: [
       { tipo:'comprension',
         p:'¿Qué función tienen los bordados y tejidos en Bride Stories?',
-        opciones:['Son el trabajo que hacen las mujeres para ganar dinero y sobrevivir en un entorno hostil','Son el lenguaje visual y simbólico central de la obra: los patrones documentan la identidad cultural, marcan las transiciones vitales y son el legado que las mujeres transmiten de generación en generación','Son simplemente detalles estéticos que hacen el manga visualmente interesante','Son señales secretas entre mujeres para comunicarse sin que los hombres lo sepan'],
-        respuesta:1,
+        opciones:['Indican el precio de cada prenda en los mercados de la Ruta de la Seda', 'Esconden mensajes en clave para avisar a los ejércitos enemigos', 'Expresan la identidad de cada familia y se transmiten entre generaciones', 'Decoran las páginas sin tener relación con la vida de los personajes'],
+        respuesta:2,
         explicacion:'Mori pasó años estudiando los bordados de Asia Central para representarlos con precisión. En la obra, cada patrón tiene significado: la familia de origen de la novia, su lugar en la comunidad, los deseos para su nuevo hogar. Los textiles son archivo cultural, no decoración.' },
       { tipo:'curriculo',
         p:'¿Con qué enfoque de la Historia Social y Cultural conecta el interés de Bride Stories por la vida cotidiana?',
-        opciones:['Con la historia política y militar, que estudia los grandes eventos y los líderes','Con la historia desde abajo (history from below): la vida cotidiana, los artesanos, las mujeres, los objetos domésticos como fuentes históricas tan válidas como los documentos oficiales','Con la historia económica que analiza solo las cifras del comercio y el PIB','Con la arqueología de monumentos y edificios públicos'],
-        respuesta:1,
+        opciones:['Con la historia política, que estudia a los reyes y las batallas', 'Con la historia diplomática, que estudia los tratados entre países', 'Con la arqueología submarina, que estudia los restos de naufragios', 'Con la historia desde abajo, que estudia a la gente corriente'],
+        respuesta:3,
         explicacion:'La "historia desde abajo" (E.P. Thompson, Marc Bloch) recupera la historia de quienes no escribieron documentos oficiales: campesinos, artesanos, mujeres. Los objetos cotidianos (un bordado, una receta, una canción de cuna) son fuentes históricas. Bride Stories practica esa metodología con el Asia Central del XIX.' }
     ]}
   },
@@ -17456,17 +17476,17 @@ bachillerato: [
   // ── Emocional: 10 títulos ────────────────────────────────────────
 
   'Historias color tierra': {
-    niveles: { secundaria: [
+    niveles: { bachillerato: [
       { tipo:'comprension',
-        p:'¿Qué territorio y período histórico documenta Historias color tierra de Kim Dong-hwa?',
-        opciones:['El Japón rural de posguerra','La Corea rural de la primera mitad del siglo XX, con su paisaje de arrozales, estaciones y tradiciones, narrada por una abuela a su nieta','La China campesina durante la Revolución Cultural','La Corea del Norte contemporánea'],
-        respuesta:1,
-        explicacion:'Kim Dong-hwa (2003) narra la vida de tres generaciones de mujeres en la Corea rural. La abuela cuenta las historias de su tierra a su nieta: una obra de memoria y transmisión cultural que usa el paisaje agrario como trasfondo poético.' },
+        p:'¿Qué cuenta Historias color tierra?',
+        opciones:['El paso a la edad adulta de una muchacha en la Corea rural', 'La huida de una familia campesina durante la guerra de Corea', 'El viaje de una abuela y su nieta por las ciudades de Corea', 'La vida de unas obreras en una fábrica de la Corea actual'],
+        respuesta:0,
+        explicacion:'La trilogía de Kim Dong-hwa sigue a Ihwa (Ehwa en otras traducciones) desde la infancia hasta la edad adulta en una aldea coreana, junto a su madre viuda, que regenta una taberna. Narra con lirismo el despertar del amor y la sexualidad. El autor se inspiró en parte en la juventud de su propia madre.' },
       { tipo:'curriculo',
-        p:'¿Con qué tradición literaria coreana y con qué ODS conecta Historias color tierra?',
-        opciones:['Con el realismo social urbano y ODS 11 (ciudades)','Con el género del cuento oral coreano (seolhwa) y ODS 11 (comunidades sostenibles) y ODS 4 (educación): la transmisión intergeneracional del conocimiento y la identidad cultural','Con la novela histórica y ODS 16 (paz y justicia)','Con la ciencia ficción ecológica y ODS 13 (clima)'],
+        p:'¿Qué relación es el eje de Historias color tierra?',
+        opciones:['La de dos hermanas rivales que se disputan una herencia', 'La de una madre viuda y su hija, unidas por la complicidad', 'La de una maestra y sus alumnas en una escuela de Seúl', 'La de un campesino y el dueño de las tierras que cultiva'],
         respuesta:1,
-        explicacion:'La transmisión oral intergeneracional (abuela-nieta) es un mecanismo central de preservación cultural. ODS 4 (educación inclusiva) incluye la preservación de culturas y conocimientos tradicionales. ODS 11 incluye la sostenibilidad de comunidades rurales frente a la urbanización.' }
+        explicacion:'Madre e hija comparten confidencias sobre el amor y el paso del tiempo mientras la hija crece. La relación permite analizar la posición de las mujeres en una sociedad tradicional, el juicio de los vecinos y la educación afectiva.' }
     ]}
   },
 
@@ -17488,15 +17508,15 @@ bachillerato: [
   'Rainbow Parakeet': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'¿Cuál es el universo narrativo de Rainbow Parakeet de Osamu Tezuka?',
-        opciones:['Un circo espacial del futuro','El mundo del espectáculo teatral japonés de los años 50-70: el teatro de variedades, la canción popular y los artistas que viven entre bambalinas','El mundo de los animales con poderes mágicos en el Japón contemporáneo','Un mundo de fantasía medieval con dragones'],
-        respuesta:1,
-        explicacion:'Rainbow Parakeet sumerge al lector en el mundo del entretenimiento japonés de posguerra: los teatros de variedades (yose), los cantantes ambulantes, los actores de segunda fila. Un documento cultural sobre un Japón que está desapareciendo.' },
+        p:'¿Quién es Rainbow Parakeet, el protagonista de la obra de Tezuka?',
+        opciones:['Un detective que se infiltra en un circo para detener a un ladrón', 'Un director de teatro que busca financiación para su última obra', 'Un actor genial que sustituye a otros y roba a los ricos', 'Un cantante ambulante que recorre Japón después de la guerra'],
+        respuesta:2,
+        explicacion:'Rainbow Parakeet (Nanairo Inko) es un actor extraordinario, especializado en suplencias, que aprovecha las funciones para robar a espectadores adinerados. La policía Mariko Senri lo persigue. Tezuka lo publicó por entregas a partir de 1981.' },
       { tipo:'curriculo',
-        p:'¿Qué permite estudiar el mundo del espectáculo como escenario de una obra de ficción?',
-        opciones:['Solo permite estudiar las artes escénicas como disciplina técnica','Permite explorar la identidad (el artista que actúa), la clase social (el espectáculo como ascensor social), la autenticidad frente a la performance y la historia cultural de una época a través de su entretenimiento','Solo es útil para asignaturas de música y teatro','No tiene conexión con el currículo escolar'],
-        respuesta:1,
-        explicacion:'El mundo del espectáculo como escenario permite trabajar la identidad (¿quién es el actor fuera del escenario?), la clase social (la cultura popular como lugar de encuentro y de conflicto) y la historia cultural de una época a través de sus formas de entretenimiento.' }
+        p:'Rainbow Parakeet toma como referencia obras de teatro célebres. ¿Qué permite trabajar en clase?',
+        opciones:['El funcionamiento económico de las compañías de circo', 'La historia de los instrumentos musicales de Japón', 'La diferencia entre los animales reales y los fantásticos', 'La relación entre una obra dramática y su versión en manga'],
+        respuesta:3,
+        explicacion:'Tezuka construyó la serie con fragmentos y argumentos de piezas conocidas, desde Shakespeare hasta el kabuki. Comparar un episodio con la obra de la que parte ayuda a estudiar la adaptación y la intertextualidad, y también la identidad del actor que siempre interpreta a otros.' }
     ]}
   },
 
@@ -17564,12 +17584,12 @@ bachillerato: [
     niveles: { primaria: [
       { tipo:'comprension',
         p:'¿Qué trabaja Mascotas de Jiro Taniguchi sobre la relación entre humanos y animales?',
-        opciones:['Los animales como propiedad que los humanos deben controlar','El vínculo emocional profundo entre personas y sus animales de compañía, con el cuidado, la responsabilidad y el duelo como temas centrales','Los animales domésticos como seres peligrosos que hay que manejar','La fauna salvaje japonesa y los problemas de conservación'],
-        respuesta:1,
+        opciones:['El cariño, el cuidado y la pena cuando un animal muere', 'El entrenamiento de perros para ganar competiciones', 'El peligro de los animales salvajes en las montañas', 'El trabajo de los veterinarios en un gran zoológico'],
+        respuesta:0,
         explicacion:'Taniguchi retrata el vínculo humano-animal con la misma delicadeza con que retrata los paisajes y los silencios. La mascota no es un objeto sino un ser con su propio tiempo y sus propias necesidades, y los humanos que la cuidan aprenden algo sobre el cuidado y la pérdida.' },
       { tipo:'curriculo',
         p:'¿Qué competencias trabaja pedagógicamente una obra como Mascotas con alumnado de Primaria?',
-        opciones:['STEM: el estudio científico de la biología animal','CPSAA: la empatía, el cuidado del otro (humano o animal), la responsabilidad hacia los seres vivos que dependen de nosotros y la gestión del duelo cuando esos seres mueren','CD: las aplicaciones para el cuidado de mascotas virtuales','CCL: la descripción de animales con vocabulario técnico'],
+        opciones:['El cálculo del dinero que cuesta tener un animal', 'La empatía y la responsabilidad con los seres vivos', 'El uso de aplicaciones para cuidar mascotas virtuales', 'El aprendizaje de los nombres científicos de los animales'],
         respuesta:1,
         explicacion:'CPSAA (empatía, responsabilidad, gestión emocional) y CC (ética del cuidado, bienestar animal) son las competencias centrales. Mascotas trabaja además la muerte de manera accesible para la infancia: la pérdida de un animal es frecuentemente la primera experiencia de duelo de un niño.' }
     ]}
@@ -17608,17 +17628,17 @@ bachillerato: [
   },
 
   'Kasajirô, el clava-tatamis': {
-    niveles: { secundaria: [
+    niveles: { bachillerato: [
       { tipo:'comprension',
-        p:'¿Qué oficio documenta Kasajirô, el clava-tatamis de Kazuo Koike?',
-        opciones:['Los fabricantes de espadas japonesas (katanas)','Los artesanos del tatami: los trabajadores que colocan, mantienen y reparan los tatamis en el Japón Edo, con todo el conocimiento técnico, social y ritual que ese oficio implica','Los constructores de templos budistas en el período Kamakura','Los comerciantes de sedas en la ruta comercial del Japón Edo'],
-        respuesta:1,
-        explicacion:'El tatami es mucho más que un suelo: es un código cultural (cómo sentarse, cómo caminar, cómo relacionarse), un elemento de arquitectura y una tradición artesanal compleja. Koike usa al artesano para documentar toda esa cultura material del Japón Edo.' },
+        p:'¿Quién es Kasajirō, el protagonista de la obra?',
+        opciones:['Un artesano que fabrica tatamis para los templos', 'Un comerciante de seda que recorre las provincias', 'Un policía del Edo que captura a delincuentes', 'Un monje que enseña a leer a los campesinos'],
+        respuesta:2,
+        explicacion:'Kasajirō Sakane es un agente de la ley en el Edo de los Tokugawa. El sobrenombre alude a su forma de capturar a los delincuentes, no a un oficio artesanal. La obra enlaza con Kubikiri Asa, de Kazuo Koike y Goseki Kojima, y comparte con ella al verdugo Yamada Asaemon.' },
       { tipo:'curriculo',
-        p:'¿Con qué enfoque de la Historia Cultural conecta el estudio de un oficio como el del clava-tatamis?',
-        opciones:['Con la historia económica de los precios y los mercados','Con la historia de la cultura material y los oficios: los objetos cotidianos y los artesanos que los hacen como documentos históricos tan valiosos como los tratados políticos o militares','Con la historia política de los shogunatos japoneses','Con la arqueología industrial del período Meiji'],
-        respuesta:1,
-        explicacion:'La historia de la cultura material estudia los objetos cotidianos como fuentes históricas. Un tatami dice cosas sobre la sociedad japonesa (espacio, jerarquía, ritual) que un tratado político no puede decir. Koike practica esa historia sin saberlo.' }
+        p:'¿Qué aspecto de la sociedad del período Edo permite estudiar Kasajirō?',
+        opciones:['La fabricación artesanal de tatamis y otros enseres del hogar', 'La enseñanza de la lectura en las aldeas más apartadas', 'El comercio marítimo de Japón con los países de Europa', 'La persecución del delito y la aplicación de los castigos'],
+        respuesta:3,
+        explicacion:'A través de las investigaciones de un policía y de la figura de un verdugo, la obra muestra cómo se perseguía y castigaba el delito en el Edo. Conviene contrastar esa representación, que es ficción, con estudios históricos sobre la justicia de la época.' }
     ]}
   },
 
@@ -17778,12 +17798,12 @@ bachillerato: [
     niveles: { primaria: [
       { tipo:'comprension',
         p:'¿Cuál es el descubrimiento central que hace Coco al principio de El atelier de sombreros de mago?',
-        opciones:['Que los magos no existen y todo es tecnología disfrazada','Que la magia no es un don innato sino una habilidad que se aprende mediante el dibujo: cualquiera que aprenda a dibujar los símbolos correctos puede hacer magia','Que su familia es una familia de magos que le ocultó la verdad','Que existe un mundo paralelo donde la magia funciona diferente al mundo real'],
-        respuesta:1,
+        opciones:['Que la magia se hace dibujando y se puede aprender', 'Que la magia es un truco hecho con máquinas ocultas', 'Que la magia solo funciona durante la noche de su cumpleaños', 'Que la magia ha desaparecido y ya nadie la recuerda'],
+        respuesta:0,
         explicacion:'La gran revelación de Atelier: la magia no es para elegidos, es una disciplina que se aprende como el dibujo o la música. Eso democratiza el acceso a la magia y convierte el aprendizaje técnico (practicar, equivocarse, mejorar) en el núcleo del relato.' },
       { tipo:'curriculo',
         p:'¿Qué mensaje pedagógico fundamental transmite la magia-como-dibujo de Atelier of Witch Hat?',
-        opciones:['Que el talento innato es lo único que importa para tener éxito','Que las habilidades se desarrollan con práctica y aprendizaje: el talento no es una condición de nacimiento sino el resultado del esfuerzo, la corrección de errores y la guía de buenos maestros','Que el dibujo es más importante que cualquier otra disciplina escolar','Que la magia y el arte son actividades solo para personas especiales'],
+        opciones:['Que las habilidades dependen solo del talento con el que se nace', 'Que las habilidades crecen con práctica, errores y buenos maestros', 'Que es mejor aprender en secreto y no pedir nunca ayuda a nadie', 'Que dibujar bien es más importante que cualquier otra asignatura'],
         respuesta:1,
         explicacion:'Atelier trabaja explícitamente el concepto de "growth mindset" (mentalidad de crecimiento) de Carol Dweck: la inteligencia y las habilidades no son fijas sino desarrollables con esfuerzo. Ese mensaje es especialmente valioso en Primaria, cuando se forman las actitudes hacia el aprendizaje.' }
     ]}
