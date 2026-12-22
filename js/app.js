@@ -3892,9 +3892,9 @@ function generateQuestions(tip, uso, title) {
       '¿Qué recursos del lenguaje visual —encuadre, repetición, escala— contribuyen al efecto de angustia progresiva?'
     ],
     'Dust 8': [
-      '¿Qué características del experimento narrativo y visual de Tezuka en esta obra no existían en el cómic occidental de la época?',
-      '¿Qué significa "experimental" en el contexto del manga? ¿Qué normas del medio rompe esta obra?',
-      '¿Por qué un autor comercialmente exitoso como Tezuka dedicó obras a la experimentación pura? ¿Qué nos dice eso sobre su concepto del arte?'
+      '¿Qué harías con una segunda oportunidad de vivir? ¿Qué hacen con ella los ocho supervivientes?',
+      '¿Es justo que alguien tenga que devolver el tiempo de vida que ha recibido? Argumenta tu respuesta.',
+      '¿Cómo combina Tezuka lo fantástico con los problemas cotidianos de cada personaje?'
     ],
     'Jiletta o el caos frenético': [
       '¿Qué límites del lenguaje visual convencional del manga rompe esta obra de Tezuka?',
@@ -5803,7 +5803,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Les envahisseurs':                  [9,16],  // ciencia ficción, paz
     'Big X':                             [16,9],  // guerra, experimentos
     'Dark Angel':                        [9,16],  // ciencia ficción, futuro
-    'Leviatán':                          [13,16], // ecología y conflicto
+    'Leviatán':                          [16,3],  // violencia y supervivencia
     'Mundo salvaje':                     [15,13], // naturaleza, ecosistemas
     'Mundo perdido':                     [15,13], // naturaleza, biodiversidad
     'El País de Tanabata':               [15,11], // naturaleza, comunidad
@@ -10743,12 +10743,12 @@ const LECTURA_TITULOS = {
 
   'Joe del mañana': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
-    nota_docente: 'Joe del mañana (Ashita no Joe) es una de las obras más influyentes de la historia del manga. El boxeo como escape de la pobreza es un tema universal. La muerte de Rikishi (antagonista) provocó funerales reales en Japón en 1970 — dato que ilustra perfectamente el impacto cultural del manga. Usar ese dato como activación.',
+    nota_docente: 'Joe del mañana (Ashita no Joe) es una de las obras más influyentes de la historia del manga. El boxeo como escape de la pobreza es un tema universal. La muerte de Tōru Rikiishi (antagonista) dio lugar a un funeral público en Tokio en 1970 — dato que ilustra perfectamente el impacto cultural del manga. Usar ese dato como activación.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          'Cuando se publicó el capítulo donde moría Rikishi (1970), fanáticos japoneses organizaron un funeral real. ¿Qué dice eso sobre el poder del manga como medio?',
+          'Cuando se publicó el capítulo donde moría Rikiishi (1970), fanáticos japoneses organizaron un funeral real. ¿Qué dice eso sobre el poder del manga como medio?',
           '¿Has seguido alguna vez una serie tan intensamente que sentiste las emociones de los personajes como propias?',
         ],
         durante: [
@@ -11256,7 +11256,7 @@ const LECTURA_TITULOS = {
 
   'Usagi Yojimbo': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Stan Sakai es hawaiano de origen japonés. Usagi Yojimbo es una de las obras más respetadas sobre el período Edo, por su rigor histórico y cultural. Útil para trabajar el manga fuera de Japón y para abordar la cultura ainu y japonesa desde una perspectiva intercultural.',
+    nota_docente: 'Stan Sakai nació en Kioto y creció en Hawái. Usagi Yojimbo es una de las obras más respetadas sobre el período Edo, por su rigor histórico y cultural. Útil para trabajar el manga fuera de Japón y para abordar la cultura japonesa desde una perspectiva intercultural.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -11820,7 +11820,17 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo cambia el dibujo entre las escenas cómicas y las que muestran la destrucción?',
     }}
   },
-  'Trágica derrota': {lomloe:['CC','CCL'],nota_docente:'Manga bélico sobre la experiencia japonesa de la WWII desde abajo. Sin glorificación del heroísmo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa "perder una guerra" para los soldados que combatieron?','¿Cómo recuerda Japón la WWII comparado con Alemania?'],durante:['¿Hay heroísmo en la obra o solo supervivencia?','¿Los soldados saben que están perdiendo? ¿Cómo lo gestionan?','¿Qué dice sobre órdenes militares irracionales?'],despues:['¿Cuándo y cómo terminó la guerra en el Pacífico?','¿Qué responsabilidad tienen los soldados rasos por las acciones del ejército?'],visual:'¿Cómo representa el manga la derrota: gradual, súbita, dramática?'}}},
+  'Trágica derrota': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cuándo termina una guerra para quienes la han vivido?', '¿Qué fue Manchukuo?'],
+      durante: ['¿Quién recuerda en cada relato y qué prefiere callar?', '¿Qué consecuencias de la guerra siguen presentes años después?', '¿Aparecen los personajes como víctimas, como responsables o como ambas cosas?'],
+      despues: ['Compara un relato con un testimonio histórico sobre la posguerra japonesa.', 'Debate: ¿qué responsabilidad tiene quien obedece órdenes?'],
+      visual: '¿Cómo distingue el dibujo el presente de los recuerdos?',
+    }}
+  },
   'Antología de Tezuka': {lomloe:['CCEC','CCL'],nota_docente:'Visión panorámica de la evolución de Tezuka. Seleccionar relatos según el tema de clase.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Osamu Tezuka?','¿Puedes ver una evolución en un artista comparando obras de distintas épocas?'],durante:['Elige dos relatos de épocas diferentes. ¿Qué diferencias de estilo identificas?','¿Qué temas se repiten? ¿Qué obsesiones?','¿Hay relatos que te sorprendan viniendo de Tezuka?'],despues:['¿Qué convenciones del manga contemporáneo inventó Tezuka?','Crea tu propia "antología imaginaria" de cinco relatos sobre un tema específico.'],visual:'Compara el trazo de un relato de los 50 con uno de los 80.'}}},
   'Shingen Takeda : el tigre de Kai': {lomloe:['CC','CCL'],nota_docente:'Manga histórico sobre el período Sengoku. Útil para Historia de Japón medieval y feudalismo comparado.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes del período Sengoku (1467-1615)? ¿Con qué período europeo es contemporáneo?','¿Qué es un daimio?'],durante:['¿Cómo toma decisiones Takeda Shingen?','¿El código de honor entra en conflicto con la efectividad militar?','¿Cómo retrata la relación señor-vasallos?'],despues:['¿En qué se parece y diferencia el feudalismo japonés del europeo?','Busca las batallas de Kawanakajima.'],visual:'¿Son históricamente precisas las armaduras del período Sengoku?'}}},
   'El Viaje De Shuna': {lomloe:['CCEC','CCL','CC'],nota_docente:'Relato ilustrado en acuarela (emonogatari) de 1983, anterior a la película de Nausicaä, aunque posterior al inicio de su manga. Trata la esclavitud y el hambre: conviene prever una mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la estructura del Viaje del Héroe de Campbell?','¿Qué es una obra en acuarela?'],durante:['¿Qué busca Shuna? ¿Lo consigue exactamente como esperaba?','¿Qué precio paga?','¿Reconoces etapas del Viaje del Héroe?'],despues:['Compara con Nausicaä: ¿qué temas comparte este libro?','¿Qué hace universal una historia de búsqueda?'],visual:'¿Cómo usa el color para diferenciar estados emocionales?'}}},
@@ -11908,7 +11918,17 @@ const LECTURA_TITULOS = {
 
   'El club del divorcio': {lomloe:['CC','CCL','CPSAA'],nota_docente:'El divorcio en el Japón contemporáneo. Asimetrías de género en el proceso. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuándo se legalizó el divorcio en Japón? ¿Y en España?','¿Qué consecuencias económicas tiene el divorcio para hombres y mujeres diferentemente?'],durante:['¿Qué razones llevan a los personajes a divorciarse?','¿Hay asimetría en las consecuencias económicas y sociales para ellos?','¿Qué actitud tiene la sociedad representada ante el divorcio?'],despues:['¿Qué ha cambiado en el sistema legal japonés sobre el divorcio desde los años 70?','Conecta con el debate sobre el trabajo doméstico no remunerado como activo económico.'],visual:'¿Cómo representa el manga el malestar de los personajes sin escenas de conflicto directo?'}}},
   'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'El cambio de género como humor y como exploración de estereotipos. Contextualizar históricamente: 1987.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del género contrario?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Lee la idea de Butler sobre el género como performatividad. ¿Cómo aplica a Ranma?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas en 2025?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
-  'La verdad sobre las brujas': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Las cazas de brujas: violencia sistemática contra las mujeres. Útil para Historia de Género.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuántas personas murieron en las cazas de brujas europeas? ¿Quiénes eran mayoritariamente?','¿Qué era el Malleus Maleficarum?'],durante:['¿Qué criterios se usaban para acusar a alguien de brujería?','¿Las protagonistas se pueden defender? ¿Cómo?','¿Qué papel tienen los vecinos y familiares en las acusaciones?'],despues:['Conecta con Silvia Federici (Calibán y la bruja): ¿cómo se relaciona la caza de brujas con el capitalismo emergente?','¿Hay fenómenos actuales que tienen estructura similar?'],visual:'¿Cómo representa el manga los tribunales medievales y sus procedimientos?'}}},
+  'La verdad sobre las brujas': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de la caza de brujas en Europa? ¿En qué época fue más intensa?', '¿Cómo se explicaba entonces la enfermedad mental?'],
+      durante: ['¿Qué explicaciones busca Johann ante los supuestos casos de brujería?', '¿Por qué se acusa sobre todo a mujeres?', '¿Qué riesgos corre quien contradice la opinión dominante?'],
+      despues: ['Busca información sobre Johann Weyer y separa lo histórico de lo inventado en la obra.', '¿Qué fenómenos actuales funcionan como una caza de brujas? Razona las semejanzas y las diferencias.'],
+      visual: '¿Cómo utiliza la autora la luz y la sombra para representar el miedo y la razón?',
+    }}
+  },
   'Ruri la tatuadora : y otras historias de chicas malas': {lomloe:['CC','CCL','CCEC'],nota_docente:'Mujeres que actúan fuera de los roles convencionales. El lenguaje de género en los medios.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa "chica mala" en el lenguaje coloquial?','¿Qué conductas femeninas son etiquetadas como "malas" que en hombres serían normales?'],durante:['¿Qué tienen en común los personajes de las distintas historias?','¿Las llama "malas" la obra o es un título irónico?','¿Hay consecuencias negativas para las protagonistas por ser "malas"?'],despues:['Conecta con el "double standard" de género: ¿en qué ámbitos es más visible hoy?','¿Qué dice el título sobre las expectativas de conducta femenina?'],visual:'¿Cómo representa visualmente a las protagonistas? ¿Hay diferencias con la representación convencional femenina?'}}},
   'Una mujer de espaldas': {lomloe:['CC','CCL','CCEC'],nota_docente:'La mirada sobre la mujer cuestionada. Laura Mulvey y el male gaze. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el "male gaze" de Laura Mulvey (1975)?','¿Cómo afecta la mirada del cine o del manga a la representación de las mujeres?'],durante:['¿Por qué la protagonista nunca muestra su rostro?','¿Qué cambia en tu experiencia de lectura no poder ver su cara?','¿Hay momentos en que la ausencia del rostro resulta incómoda?'],despues:['Busca el ensayo de Mulvey "Placer visual y cine narrativo". ¿Cómo aplica al manga?','Diseña una escena de manga usando el "female gaze": ¿qué cambiaría?'],visual:'¿Qué dice esta decisión de composición sobre el poder de la mirada en el manga?'}}},
 
@@ -12261,13 +12281,13 @@ const LECTURA_TITULOS = {
 
   'Bajo un cielo nuevo': {
     lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'Historia de formación sobre la llegada a un lugar nuevo. Muy útil para trabajar con alumnado que ha cambiado de centro o de ciudad, o con alumnado inmigrante que ha llegado a un nuevo entorno. Tono cálido y esperanzador.',
+    nota_docente: 'Cuatro relatos realistas de Kei Fujii (guion) y Cocoro Hirai (dibujo) sobre la pérdida, la enfermedad, la familia y la escuela. El que da título al libro sigue a unos ancianos que se trasladan a Tokio para criar a sus nietos huérfanos. Trata la muerte: lectura previa y mediación, sobre todo si hay alumnado en duelo.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Has llegado alguna vez a un lugar donde no conocías a nadie? ¿Cómo fue el primer día?', '¿Qué es lo más difícil de empezar de cero en un lugar nuevo?'],
-      durante: ['¿Cómo construye la protagonista su lugar en la nueva ciudad? ¿Qué pasos da?', '¿Hay alguien que le facilite o le dificulte ese proceso? ¿Qué hace cada uno?', '¿Cómo cambia su forma de ver el nuevo lugar a medida que avanza la historia?'],
-      despues: ['Conecta con tu experiencia o la de alguien que conozcas: ¿qué facilita o dificulta la integración en un nuevo entorno?', 'Reflexión: ¿qué harías tú para que alguien nuevo en tu clase o barrio se sintiera menos solo?', 'Escribe una carta de bienvenida a alguien que va a llegar a tu centro: ¿qué le contarías?'],
-      visual: '¿Cómo representa el manga el contraste entre el primer día (desconocimiento, soledad) y el final (pertenencia)? ¿Qué recursos visuales usa para ese arco?',
+      antes: ['¿Qué aprendemos de las personas mayores de nuestra familia?', '¿Cómo cambia una vida cuando hay que empezar de nuevo?'],
+      durante: ['¿A qué renuncian los abuelos para hacerse cargo de sus nietos?', '¿Qué quiere enseñar el profesor en su última clase?', '¿Qué tienen en común los cuatro relatos?'],
+      despues: ['Escribe una carta a una persona mayor a la que quieras agradecer algo.', 'Elige uno de los relatos y explica cómo cambia su protagonista de principio a fin.'],
+      visual: '¿Cómo expresan los rostros y los silencios lo que los personajes no dicen?',
     }}
   },
 
@@ -12584,7 +12604,7 @@ const LECTURA_TITULOS = {
 
   'Bride stories.': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Variante con punto de la misma obra. Ficha idéntica a Bride Stories (sin punto). Usar indistintamente.',
+    nota_docente: 'Kaoru Mori recrea la vida cotidiana en el Asia Central del siglo XIX, con gran detalle en bordados, gastronomía, arquitectura y vestimenta. Útil en Historia para trabajar culturas no europeas. Incluye un matrimonio concertado con diferencia de edad: conviene contextualizarlo.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué sabes del Asia Central del siglo XIX? ¿Qué pueblos vivían allí?', '¿Qué es el matrimonio concertado? ¿Existe hoy?'],
@@ -15028,7 +15048,7 @@ const QUIZ_BANCO = {
           p:'¿Qué hace especial a Usagi Yojimbo dentro del manga de ambientación histórica japonesa?',
           opciones:['Su protagonista vivió realmente y dejó escritas sus memorias', 'Se publicó por primera vez en Japón durante el período Edo', 'Su autor es estadounidense y se documentó sobre el Japón feudal', 'Sus guiones adaptan los diarios del samurái Miyamoto Musashi'],
           respuesta:2,
-          explicacion:'Stan Sakai es hawaiano de origen japonés. Usagi Yojimbo es un ejemplo notable de cómo un autor occidental puede aproximarse a la cultura japonesa con respeto y rigor. La obra es apreciada en Japón precisamente por su precisión histórica y cultural.' },
+          explicacion:'Stan Sakai nació en Kioto y creció en Hawái. Usagi Yojimbo es un ejemplo notable de cómo un autor occidental puede aproximarse a la cultura japonesa con respeto y rigor. La obra es apreciada en Japón precisamente por su precisión histórica y cultural.' },
         { tipo:'curriculo',
           p:'Usagi Yojimbo mezcla animales con ambientación histórica japonesa rigurosa. ¿Qué función cumple el uso de animales como protagonistas?',
           opciones:['Evitar que la obra tenga que documentar la época que representa', 'Convertir todas las escenas de combate en situaciones cómicas', 'Explicar el comportamiento real de los animales en su medio', 'Acercar temas como el honor o la justicia al modo de una fábula'],
@@ -15642,10 +15662,9 @@ bachillerato: [
 
   'Trágica derrota': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Desde qué perspectiva narra Trágica derrota la experiencia de la WWII?',
-        opciones:['Desde la perspectiva de los comandantes de la flota japonesa','Desde la perspectiva de soldados japoneses ordinarios que viven la derrota progresiva sin entender las causas estratégicas','Desde la perspectiva del gobierno japonés que decidió la rendición','Desde la perspectiva de los pilotos kamikaze'],
-        respuesta:1,
-        explicacion:'La obra retrata la experiencia de la derrota desde abajo: soldados que no entienden por qué pierden, que reciben órdenes contradictorias, que ven cómo sus compañeros mueren en operaciones sin sentido. Es una desmitificación del relato heroico de la guerra.' },
+      { tipo:'comprension', p:'¿Desde qué perspectiva aborda Trágica derrota la guerra?',
+        opciones:['Desde la de los gobernantes que negociaron la rendición', 'Desde la de los pilotos que participaron en ataques suicidas', 'Desde la de quienes la vivieron y cargan con sus consecuencias', 'Desde la de los periodistas extranjeros que informaron de ella'],
+        respuesta:2, explicacion:'La obra reúne historias de testigos, partícipes y víctimas, y muestra cómo la guerra sigue pesando sobre ellos después de la rendición. Se publicó en Japón en 2015, setenta años después del final del conflicto.' },
       { tipo:'curriculo', p:'¿Por qué el manga bélico japonés tiene una tradición pacifista que lo distingue de géneros equivalentes en otros países?',
         opciones:['Porque el ejército japonés prohíbe el manga que glorifica la guerra','Porque los autores de manga que vivieron la WWII (Tezuka, Mizuki, Nakazawa) la retrataron desde el horror y el absurdo, creando una tradición antimilitarista que influyó a generaciones posteriores','Porque el manga japonés está regulado por la Constitución pacifista de 1947','Porque los lectores japoneses no quieren ver violencia en el manga'],
         respuesta:1,
@@ -16464,10 +16483,9 @@ bachillerato: [
 
   'La verdad sobre las brujas': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué hecho histórico trabaja La verdad sobre las brujas?',
-        opciones:['La persecución de las mujeres en el Japón feudal','Las cazas de brujas de la Europa moderna (siglos XV-XVIII): los procesos de Loudun, Salem, o los tribunales de la Inquisición que ejecutaron a miles de personas (mayoritariamente mujeres) acusadas de brujería','La represión de las mujeres durante la Revolución Francesa','Las mujeres que practicaban medicina popular en la Edad Media'],
-        respuesta:1,
-        explicacion:'La caza de brujas (c. 1450-1750) fue uno de los episodios de violencia sistemática contra las mujeres más importantes de la historia europea: se estima que entre 40.000 y 60.000 personas fueron ejecutadas por brujería, la mayoría mujeres. Las razones son debatidas: misoginia, control social, conflictos comunitarios.' },
+      { tipo:'comprension', p:'¿En qué personaje histórico se inspira La verdad sobre las brujas?',
+        opciones:['En Johann Weyer, un médico que cuestionó la caza de brujas', 'En Heinrich Kramer, un inquisidor que persiguió a las brujas', 'En Paracelso, un médico que ejerció también la alquimia', 'En Erasmo, un humanista que tradujo textos religiosos'],
+        respuesta:0, explicacion:'Johann Weyer (siglo XVI) defendió que muchas mujeres acusadas de brujería padecían enfermedades y no debían ser ejecutadas. Se le considera un precursor de la psiquiatría. Entre los siglos XV y XVIII se ejecutó en Europa a decenas de miles de personas por brujería, en su mayoría mujeres.' },
       { tipo:'curriculo', p:'¿Qué explica históricamente el fenómeno de la caza de brujas?',
         opciones:['El fanatismo religioso puro y simple de la Iglesia Católica','Una combinación de factores: misoginia estructural, conflictos sociales en comunidades bajo presión, el uso de los tribunales para resolver disputas vecinales, el Malleus Maleficarum como marco ideológico, y el rol de las mujeres curanderas en sociedades que controlaba la Iglesia','La superstición generalizada de las masas analfabetas','Solo la histeria colectiva sin raíces estructurales'],
         respuesta:1,
@@ -16986,15 +17004,13 @@ bachillerato: [
   'Bajo un cielo nuevo': {
     niveles: { secundaria: [
       { tipo:'comprension',
-        p:'¿Qué situación central trabaja Bajo un cielo nuevo?',
-        opciones:['La de una joven que rehace su vida en una ciudad que no conoce', 'La de una joven que descubre una puerta hacia un mundo imaginario', 'La de una familia que emigra a otro país a comienzos del siglo XX', 'La de una científica que diseña una ciudad bajo el mar'],
-        respuesta:0,
-        explicacion:'La llegada a un lugar nuevo como inicio de una historia de formación es un arquetipo narrativo universal. La obra trabaja la soledad no como problema a resolver sino como espacio de autoconocimiento y construcción gradual de vínculos auténticos.' },
+        p:'¿Qué ocurre en el relato que da título a Bajo un cielo nuevo?',
+        opciones:['Unos jóvenes abandonan el pueblo para abrir un restaurante en Tokio', 'Unos ancianos dejan su pueblo para criar a sus nietos en Tokio', 'Unos hermanos buscan a sus abuelos en un pueblo del norte', 'Unos vecinos se unen para evitar el cierre de su escuela'],
+        respuesta:1, explicacion:'Tras perder a su hijo y a su nuera en un accidente, un matrimonio anciano se traslada a Tokio para cuidar de sus nietos y hacerse cargo de la cafetería familiar. El libro reúne otros tres relatos, entre ellos el de un profesor enfermo que da su última clase.' },
       { tipo:'curriculo',
-        p:'¿Con qué competencia LOMLOE y situación vital conecta esta obra especialmente?',
-        opciones:['Con la matemática (STEM): calcular distancias y rutas en un plano', 'Con la personal y social (CPSAA): empezar de nuevo en otro lugar', 'Con la digital (CD): buscar empleo mediante una aplicación', 'Con la plurilingüe (CP): aprender el idioma de otro país'],
-        respuesta:1,
-        explicacion:'CPSAA (Personal, Social y Aprender a Aprender) se activa perfectamente con obras sobre transiciones vitales: mudanzas, cambios de instituto, llegada a un lugar nuevo. La protagonista tiene que construir su identidad sin los apoyos habituales.' }
+        p:'¿Qué idea comparten los relatos de Bajo un cielo nuevo?',
+        opciones:['Que las pérdidas pueden unir a las personas y dejar una enseñanza', 'Que los problemas se resuelven solos si se espera bastante tiempo', 'Que las personas mayores no pueden adaptarse a la vida en la ciudad', 'Que es preferible ocultar las malas noticias a quienes nos rodean'],
+        respuesta:0, explicacion:'Los personajes afrontan la muerte, la enfermedad o el engaño, y encuentran apoyo y sentido en la relación con los demás. Es una interpretación: conviene pedir al alumnado que la defienda con escenas concretas.' }
     ]}
   },
 
