@@ -20,18 +20,20 @@ async function waitForCatalog(page) {
   await page.waitForFunction(() => {
     const cards = document.querySelectorAll('.cat-card');
     if (cards.length < 100) return false;
-    return Array.from(cards).every(c => c.querySelector('.cat-pdf-btn'));
+    // Los títulos pendientes de localizar no tienen acciones
+    return Array.from(cards).every(c => !c.querySelector('.cat-card-actions') || c.querySelector('.cat-pdf-btn'));
   }, { timeout: 10_000 });
 }
 
 test.describe('Ficha PDF · inyección de botón', () => {
-  test('cada tarjeta del catálogo tiene su botón ↓ Ficha PDF', async ({ page }) => {
+  test('cada título disponible tiene su botón ↓ Ficha PDF', async ({ page }) => {
     await page.goto(RECURSO);
     await waitForCatalog(page);
     const cards = await page.locator('.cat-card').count();
     const buttons = await page.locator('.cat-card .cat-pdf-btn').count();
     expect(cards).toBe(287);
-    expect(buttons).toBe(287);
+    const pendientes = await page.evaluate(() => CATALOGO.filter(t => t.estado_catalogo).length);
+    expect(buttons).toBe(287 - pendientes);
   });
 
   test('el template #fichaPDFTemplate existe pero está oculto', async ({ page }) => {
@@ -129,8 +131,10 @@ test.describe('Ficha PDF · API pública y populate', () => {
     await page.goto(RECURSO);
     await waitForCatalog(page);
 
-    // Click el botón PDF de la primera tarjeta visible
-    const firstCard = page.locator('.cat-card').first();
+    // El catálogo aparece plegado: se busca un título, como haría un docente
+    await page.locator('#catalogSearch').fill('Pluto');
+    const firstCard = page.locator('.cat-card:visible:has(.cat-pdf-btn)').first();
+    await expect(firstCard).toBeVisible();
     const titulo = await firstCard.locator('.cat-title').textContent();
     expect(titulo?.length).toBeGreaterThan(0);
 

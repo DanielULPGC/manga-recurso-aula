@@ -3,7 +3,7 @@
 <head>
 <!-- Content Security Policy v5.34 · ver docs/csp-notes.md para el porqué
      de cada origen. Compactada para producción; sin 'unsafe-eval'. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://books.google.com https://books.googleusercontent.com https://*.googleapis.com; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com https://www.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://books.google.com https://books.googleusercontent.com https://*.googleapis.com; connect-src 'self' https://www.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta charset="UTF-8">
   <meta name="theme-color" content="#0e0a04">
   <meta name="mobile-web-app-capable" content="yes">
@@ -135,9 +135,9 @@
 }
 </script>
 <link rel="stylesheet" href="css/fuentes.css">
-<link rel="stylesheet" href="css/estilos.css?v=5.80.0">
-<link rel="stylesheet" href="css/editorial.css?v=5.80.0">
-<link rel="stylesheet" href="css/editorial-extras.css?v=5.80.0">
+<link rel="stylesheet" href="css/estilos.css?v=5.81.0">
+<link rel="stylesheet" href="css/editorial.css?v=5.81.0">
+<link rel="stylesheet" href="css/editorial-extras.css?v=5.81.0">
 <link rel="stylesheet" href="css/marco-bloques.css"><!-- Parte I editorial -->
 <link rel="stylesheet" href="css/marco-bloques-2.css"><!-- Parte I nuevosbis -->
 <link rel="stylesheet" href="css/estructura.css"><!-- Navegacion Parte I -->
@@ -145,8 +145,8 @@
 <link rel="stylesheet" href="css/a11y-contrast.css"><!-- G1: corrección de contraste WCAG 1.4.3 -->
 <link rel="stylesheet" href="css/preferencias.css"><!-- G2: panel de accesibilidad (DUA) -->
 <link rel="stylesheet" href="css/andamiaje-lectura.css"><!-- D1: andamiaje de lectura -->
-<link rel="stylesheet" href="css/v551-visual.css?v=5.80.0"><!-- v5.51: refinado visual de bloques nuevos -->
-<link rel="stylesheet" href="css/orden-lectura.css?v=5.80.0"><!-- v5.53: ejercicio de orden de lectura -->
+<link rel="stylesheet" href="css/v551-visual.css?v=5.81.0"><!-- v5.51: refinado visual de bloques nuevos -->
+<link rel="stylesheet" href="css/orden-lectura.css?v=5.81.0"><!-- v5.53: ejercicio de orden de lectura -->
 </head>
 <body>
 
@@ -4476,7 +4476,7 @@
   </span>
   <br>
   <span style="font-size:.75rem; color:var(--grey); font-style:italic;">
-    Última actualización: <span id="pieFecha">22 de diciembre de 2026</span> · <span id="pieVersion">v5.80.0</span> &nbsp;·&nbsp;
+    Última actualización: <span id="pieFecha">22 de diciembre de 2026</span> · <span id="pieVersion">v5.81.0</span> &nbsp;·&nbsp;
     Fondo: 287 títulos &nbsp;·&nbsp;
     Licencia de los contenidos propios: CC BY-NC 4.0 &nbsp;·&nbsp;
     Los derechos de los títulos reseñados pertenecen a sus respectivos autores y editoriales.
@@ -4692,23 +4692,8 @@
         </div>
       </div>
       <button type="button" class="rubrica-gen-btn" id="rubricaGenBtn" data-action="generarRubrica">
-        Generar rúbrica ✦
+        Generar rúbrica
       </button>
-      <div class="gen-key-wrap" data-key-panel>
-        <div class="gen-key-head">
-          <button type="button" class="gen-key-toggle" data-action="toggleGeneratorKeyPanel" aria-expanded="false">⚙ Gemini/API</button>
-          <span class="gen-key-indicator" data-key-status-text>Modo local</span>
-        </div>
-        <div class="gen-key-panel" hidden>
-          <p class="gen-key-help">Clave opcional de Google AI Studio. Si no la añades, la rúbrica se genera con plantilla local.</p>
-          <div class="gen-key-row">
-            <input type="password" class="gen-key-input" placeholder="AIza…" autocomplete="off" aria-label="Clave API Gemini">
-            <button type="button" class="gen-key-save" data-action="saveGeneratorKey">Activar Gemini</button>
-            <button type="button" class="gen-key-clear" data-action="clearGeneratorKey">Quitar</button>
-          </div>
-          <div class="gen-key-status" role="status">Sin clave: se usará el modo local.</div>
-        </div>
-      </div>
     </div>
     <div class="rubrica-body" id="rubricaBody">
       <p class="rubrica-placeholder">Elige un título, una etapa y una o varias competencias. La rúbrica es un punto de partida: adáptala a tu programación.</p>
@@ -4767,27 +4752,12 @@
         </div>
       </div>
       <button type="button" class="sec-gen-btn" id="secGenBtn" data-action="generarSecuencia">
-        Generar secuencia ✦
+        Generar secuencia
       </button>
-      <div class="gen-key-wrap" data-key-panel>
-        <div class="gen-key-head">
-          <button type="button" class="gen-key-toggle" data-action="toggleGeneratorKeyPanel" aria-expanded="false">⚙ Gemini/API</button>
-          <span class="gen-key-indicator" data-key-status-text>Modo local</span>
-        </div>
-        <div class="gen-key-panel" hidden>
-          <p class="gen-key-help">Clave opcional de Google AI Studio. Si no la añades, la secuencia se genera con plantilla local.</p>
-          <div class="gen-key-row">
-            <input type="password" class="gen-key-input" placeholder="AIza…" autocomplete="off" aria-label="Clave API Gemini">
-            <button type="button" class="gen-key-save" data-action="saveGeneratorKey">Activar Gemini</button>
-            <button type="button" class="gen-key-clear" data-action="clearGeneratorKey">Quitar</button>
-          </div>
-          <div class="gen-key-status" role="status">Sin clave: se usará el modo local.</div>
-        </div>
-      </div>
     </div>
     <div class="sec-body" id="secBody">
       <p class="sec-placeholder">Elige un título, la etapa, el número de sesiones y la competencia principal.
-      El asistente IA generará una secuencia didáctica completa lista para llevar al aula.</p>
+      La secuencia es un punto de partida: adáptala a tu programación.</p>
     </div>
     <div class="sec-actions">
       <button type="button" class="sec-print-btn" data-action="printModal" data-arg="printing-sec">
@@ -4873,9 +4843,6 @@
       <button type="button" class="fab-action" data-action="openMapa" aria-label="Mapa de conexiones entre títulos" title="Mapa de títulos">⊞</button>
     </div>
     <div class="fab-item">
-      <button type="button" class="fab-action" id="asist-fab" aria-label="Asistente pedagógico IA" title="Asistente IA">✧</button>
-    </div>
-    <div class="fab-item">
       <button type="button" class="fab-action proyeccion-btn" data-action="toggleProyeccion" aria-label="Activar modo proyección" title="Modo proyección">⛶</button>
     </div>
     <div class="fab-item">
@@ -4952,12 +4919,12 @@
        modulos js/*.js   -> consumen la API de app via DOM/eventos
        timeline-jump.js -> navegacion temporal (consume app)
      ============================================================ -->
-<script defer src="assets/libs/d3.min.js?v=5.80.0"></script>
-<script defer src="js/datos.min.js?v=5.80.0"></script>
-<script defer src="js/core/config.js?v=5.80.0"></script>
-<script defer src="js/core/utils.js?v=5.80.0"></script>
-<script defer src="js/core/curriculo.js?v=5.80.0"></script>
-<script defer src="js/app.min.js?v=5.80.0"></script>
+<script defer src="assets/libs/d3.min.js?v=5.81.0"></script>
+<script defer src="js/datos.min.js?v=5.81.0"></script>
+<script defer src="js/core/config.js?v=5.81.0"></script>
+<script defer src="js/core/utils.js?v=5.81.0"></script>
+<script defer src="js/core/curriculo.js?v=5.81.0"></script>
+<script defer src="js/app.min.js?v=5.81.0"></script>
 <script defer src="js/vinetas-generator.js"></script>
 <script defer src="js/catalog-collapse.js"></script>
 <script defer src="js/etapa-selector.js"></script>
@@ -4976,9 +4943,9 @@
 <script defer src="js/planificador.js"></script>
 <script defer src="js/preferencias.js"></script><!-- G2 -->
 <script defer src="js/andamiaje-lectura.js"></script><!-- D1 -->
-<script defer src="js/v551-reveal.js?v=5.80.0"></script><!-- v5.51: revelado sobrio -->
-<script defer src="js/orden-lectura.js?v=5.80.0"></script><!-- v5.53: orden de lectura -->
-<script defer src="js/guia-fix.js?v=5.80.0"></script><!-- Correccion robusta guia didactica -->
+<script defer src="js/v551-reveal.js?v=5.81.0"></script><!-- v5.51: revelado sobrio -->
+<script defer src="js/orden-lectura.js?v=5.81.0"></script><!-- v5.53: orden de lectura -->
+<script defer src="js/guia-fix.js?v=5.81.0"></script><!-- Correccion robusta guia didactica -->
 
 <div id="lecturaOverlay" role="dialog" aria-modal="true" aria-labelledby="lecturaTitleEl" data-close-action="closeLectura">
   <div id="lecturaModal">
@@ -5024,75 +4991,6 @@
   </div>
 </div>
 
-<!-- ══ ASISTENTE IA RENOVADO — Mejora 4 ═══════════════════════ -->
-<button type="button" id="aiFloatingBtn"
-        aria-label="Abrir asistente pedagógico IA"
-        aria-controls="asistPanel"
-        aria-expanded="false"
-        title="Asistente IA · Gemini"
-        data-action="toggleAsistPanel">
-  ✧<span class="ai-pulse"></span>
-</button>
-
-<div id="asistPanel" role="dialog" aria-modal="true" aria-label="Asistente pedagógico IA" data-close-action="toggleAsistPanel">
-  <div class="asist-hd">
-    <span class="asist-hd-icon">✦</span>
-    <span class="asist-hd-title">Asistente Pedagógico</span>
-    <span class="asist-hd-model">Gemini 2.5 Flash</span>
-    <button type="button" class="asist-hd-close" data-action="toggleAsistPanel" aria-label="Cerrar asistente pedagógico IA">✕</button>
-  </div>
-  <!-- Badge de modo sin conexión: oculto por defecto, visible en offline -->
-  <div id="asist-offline-badge" role="status" aria-live="polite"
-       style="display:none;align-items:center;gap:.4rem;padding:.35rem .8rem;
-              background:#1a3a5a;color:#a8d4ff;font-size:.75rem;
-              font-family:'Cinzel',serif;letter-spacing:.04em;">
-    <span aria-hidden="true">📡</span>
-    Modo sin conexión — consultando catálogo local
-  </div>
-  <div class="asist-euai-strip" role="note" aria-label="Aviso de transparencia IA">
-    ✦ Contenido generado por IA · <span id="asistProviderBadge" class="ia-badge">Claude IA</span>
-    &nbsp;· Revisa antes de usar en el aula (EU AI Act Art. 13 &amp; 50)
-    &nbsp;·&nbsp;<button type="button"
-      id="asistGeminiToggle"
-      class="asist-gemini-toggle"
-      data-action="toggleAsistKeyWrap"
-      title="Configurar Gemini como proveedor alternativo (opcional)"
-      aria-label="Configurar Gemini (opcional)">⚙ Gemini</button>
-  </div>
-  <div id="asistContextPill" class="asist-context-pill" style="display:none">
-    <span>Contexto:</span>
-    <strong id="asistContextTitle"></strong>
-    <button type="button" class="asist-context-clear" data-action="clearAsistContext" aria-label="Borrar contexto">✕</button>
-  </div>
-  <div class="asist-messages" id="asistMessages" role="log" aria-live="polite" aria-label="Conversación"></div>
-  <div class="asist-key-wrap" id="asistKeyWrap" style="display:none">
-    <!-- Este panel es opcional: Claude funciona sin clave.
-         Se muestra solo si el docente quiere usar Gemini como alternativa. -->
-    <p class="asist-key-intro">
-      <strong>⚙ Opcional — Activar Gemini</strong><br>
-      <small>Para activar los generadores, introduce tu clave de
-      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio →</a>
-      (gratuita). Sin clave, el catálogo y las Situaciones de Aprendizaje están disponibles sin IA.</small>
-    </p>
-    <div class="asist-key-row">
-      <input type="password" class="asist-key-input" id="asistKeyInput"
-             placeholder="AIza… (opcional)" autocomplete="off"
-             aria-label="Clave API Gemini (opcional)">
-      <button type="button" class="asist-key-save" data-action="saveAsistKey">Activar Gemini</button>
-    </div>
-    <div class="asist-key-status" id="asistKeyStatus"></div>
-  </div>
-  <div class="asist-input-row">
-    <textarea class="asist-textarea" id="asistInput" rows="1"
-              placeholder="Pregunta sobre el fondo manga…"
-              aria-label="Mensaje al asistente"
-              
-              ></textarea>
-    <button type="button" class="asist-send-btn" id="asistSendBtn"
-            data-action="sendAsistMsg" disabled>Enviar</button>
-  </div>
-</div>
-
 <!-- ══ GENERADOR DE GUÍA DIDÁCTICA — Mejora 5 ════════════════ -->
 <div id="guiaOverlay" role="dialog" aria-modal="true"
      aria-labelledby="guiaTitle"
@@ -5133,8 +5031,6 @@
             Incluir descripción pedagógica</label>
           <label><input type="checkbox" id="guiaIncOds" checked>
             Incluir ODS relacionados</label>
-          <label><input type="checkbox" id="guiaIncBadge" checked>
-            Badge de transparencia IA (EU AI Act)</label>
         </div>
         <button type="button" class="guia-generate-btn" id="guiaGenBtn"
                 data-action="generarGuia" disabled>
@@ -5191,8 +5087,8 @@
     </div>
   </div>
 </div>
-  <script defer src="js/timeline-jump.js?v=5.80.0"></script>
+  <script defer src="js/timeline-jump.js?v=5.81.0"></script>
   <script defer src="js/modo-lectura.js"></script>
-  <script defer src="sw-register.js?v=5.80.0"></script>
+  <script defer src="sw-register.js?v=5.81.0"></script>
 </body>
 </html>

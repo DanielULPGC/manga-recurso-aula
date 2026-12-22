@@ -3,7 +3,6 @@
 
   const config = Object.freeze({
     storageKeys: Object.freeze({
-      asistenteApi: 'manga_asist_apikey',
     }),
     busquedaGlobal: Object.freeze({
       minCaracteres: 2,

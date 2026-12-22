@@ -22,7 +22,7 @@ test.describe('URL state · lectura inicial', () => {
     await page.goto(RECURSO + '?uso=historia');
     await waitForApp(page);
     // Botón uso=historia debe quedar activo
-    const isActive = await page.locator('[data-uso="historia"]').first().evaluate(
+    const isActive = await page.locator('.fb[data-uso="historia"]').first().evaluate(
       (el) => el.classList.contains('active')
     );
     expect(isActive).toBe(true);
@@ -31,7 +31,7 @@ test.describe('URL state · lectura inicial', () => {
   test('aplica ?nivel=primaria al cargar', async ({ page }) => {
     await page.goto(RECURSO + '?nivel=primaria');
     await waitForApp(page);
-    const isActive = await page.locator('[data-nivel="primaria"]').first().evaluate(
+    const isActive = await page.locator('.fb[data-nivel="primaria"]').first().evaluate(
       (el) => el.classList.contains('active')
     );
     expect(isActive).toBe(true);
@@ -40,7 +40,7 @@ test.describe('URL state · lectura inicial', () => {
   test('aplica ?ods=4 al cargar', async ({ page }) => {
     await page.goto(RECURSO + '?ods=4');
     await waitForApp(page);
-    const isActive = await page.locator('[data-ods="4"]').first().evaluate(
+    const isActive = await page.locator('.fb[data-ods="4"]').first().evaluate(
       (el) => el.classList.contains('active')
     );
     expect(isActive).toBe(true);
@@ -56,9 +56,9 @@ test.describe('URL state · lectura inicial', () => {
   test('combina varios filtros: uso + nivel + ods + q', async ({ page }) => {
     await page.goto(RECURSO + '?uso=historia&nivel=primaria&ods=4&q=tezuka');
     await waitForApp(page);
-    await expect(page.locator('[data-uso="historia"]').first()).toHaveClass(/active/);
-    await expect(page.locator('[data-nivel="primaria"]').first()).toHaveClass(/active/);
-    await expect(page.locator('[data-ods="4"]').first()).toHaveClass(/active/);
+    await expect(page.locator('.fb[data-uso="historia"]').first()).toHaveClass(/active/);
+    await expect(page.locator('.fb[data-nivel="primaria"]').first()).toHaveClass(/active/);
+    await expect(page.locator('.fb[data-ods="4"]').first()).toHaveClass(/active/);
     await expect(page.locator('#catalogSearch')).toHaveValue('tezuka');
   });
 });
@@ -119,12 +119,12 @@ test.describe('URL state · navegación del navegador', () => {
       window.__urlState.apply();
     });
     await page.waitForTimeout(100);
-    await expect(page.locator('[data-uso="filosofia"]').first()).toHaveClass(/active/);
+    await expect(page.locator('.fb[data-uso="filosofia"]').first()).toHaveClass(/active/);
 
     // Back
     await page.goBack();
     await page.waitForTimeout(150);
-    await expect(page.locator('[data-uso="historia"]').first()).toHaveClass(/active/);
+    await expect(page.locator('.fb[data-uso="historia"]').first()).toHaveClass(/active/);
   });
 });
 

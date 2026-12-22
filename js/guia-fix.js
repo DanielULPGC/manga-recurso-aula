@@ -97,7 +97,6 @@
     const incLomloe = $('guiaIncLomloe')?.checked;
     const incTip = $('guiaIncTip')?.checked;
     const incOds = $('guiaIncOds')?.checked;
-    const incBadge = $('guiaIncBadge')?.checked;
     const now = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 
     const cards = selectedItems.map(item => `<article class="card" style="border-left-color:${esc(item.color || '#b8860b')}">
@@ -109,8 +108,6 @@
       ${incOds && item.ods?.length ? `<p><strong>ODS:</strong> ${item.ods.map(n => 'ODS ' + esc(n)).join(' · ')}</p>` : ''}
       ${item.opac ? `<p><a href="${esc(item.opac)}">Ver en catalogo ULPGC</a></p>` : ''}
     </article>`).join('');
-
-    const badge = incBadge ? '<p class="badge">Contenido generado con asistencia digital. Revisar y validar antes de usar en aula.</p>' : '';
     return `<!doctype html>
 <html lang="es">
 <head>
@@ -131,7 +128,7 @@ a{color:#145c8a}
 <body>
 <h1>${esc(title)}</h1>
 <p class="meta">Biblioteca del Campus del Obelisco · ULPGC · ${esc(now)} · ${selectedItems.length} titulo(s)</p>
-${badge}
+
 ${cards}
 </body>
 </html>`;

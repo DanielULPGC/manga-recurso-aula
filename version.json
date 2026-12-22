@@ -1,7 +1,12 @@
 {
-  "version": "5.80.0",
+  "version": "5.81.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.81.0",
+      "fecha": "2026-12-22",
+      "cambio": "Se retira por completo el asistente de IA y sus permisos. La guia imprimible ya no se declara generada con IA. Las pruebas automaticas funcionan y se ejecutan en cada propuesta."
+    },
     {
       "version": "5.80.0",
       "fecha": "2026-12-22",

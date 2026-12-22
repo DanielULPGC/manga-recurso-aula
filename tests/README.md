@@ -27,12 +27,21 @@ Suite Playwright para el recurso *Manga como recurso para el aula* · ULPGC.
 - Click en el botón de una tarjeta puebla con los datos correctos
 - 3 sugerencias de aula adaptadas al uso pedagógico
 
+**`specs/contenido.spec.js`** — Contenido y accesibilidad:
+- Ninguna obra 16+ o 18+ antes de Bachillerato; todas las fichas con fuente
+- Cuestionarios completos (respuesta `null` = pregunta abierta de reflexión)
+- Rúbrica y apoyos en cada situación de aprendizaje
+- Sin servicios de IA ni solicitudes de claves
+- axe (WCAG 2.1 AA) en cinco páginas y contraste de ventanas en modo oscuro
+
+Todo se ejecuta en cada propuesta de cambio: `.github/workflows/pruebas.yml`.
+
 ## Instalación (una sola vez)
 
 ```sh
 cd tests
 npm install
-npm run install:browsers      # baja Chromium (~120 MB)
+npm run install:browsers      # baja Chromium (~120 MB); o usa PW_CHANNEL=chrome
 ```
 
 ## Correr los tests
@@ -48,7 +57,8 @@ npm run test:ui                # modo interactivo Playwright UI
 **Contra deploy real:**
 
 ```sh
-BASE_URL=https://biblioteca.ulpgc.es/manga npm test
+npm run serve   # servidor local
+# BASE_URL solo sirve para un sitio publicado en la raíz de su dominio
 ```
 
 Saltea el `webServer` y apunta directamente a la URL que pases.
@@ -66,7 +76,7 @@ En caso de fallo se generan screenshots automáticamente en `tests/test-results/
 ## Servidor estático
 
 `serve.mjs` arranca un HTTP mínimo (Node nativo, sin dependencias) en
-`http://127.0.0.1:4173` sirviendo la carpeta `../site`. Lo usa la
+`http://127.0.0.1:4173` sirviendo la raíz del repositorio. Lo usa la
 configuración de Playwright a través de `webServer`. Para arrancarlo a mano:
 
 ```sh

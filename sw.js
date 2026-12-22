@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.80.0  (minificacion real, script de release, version unica)
+ * Versión: 5.81.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -14,7 +14,7 @@
  *
  * Estrategia de caché:
  *   · Cache First  → assets estáticos propios (HTML, CSS, JS, datos).
- *   · Network Only → APIs de IA (Claude, Gemini) — nunca se cachean.
+ *   · Network Only → Google Books — nunca se cachean.
  *   · Las tipografías son locales (assets/fonts): las básicas se
  *     precachean y el resto se guarda la primera vez que se usa.
  */
@@ -22,7 +22,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.80.0';
+const CACHE_NAME = 'manga-ulpgc-v5.81.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -116,13 +116,9 @@ const PRECACHE_ASSETS = [
 ];
 
 /* ── Dominios que van SIEMPRE a red (nunca se cachean) ────────────
-   · api.anthropic.com              → Claude API
-   · googleapis.com                 → Google Books + Gemini
-   · generativelanguage.googleapis.com → Gemini API (explícito) */
+   · googleapis.com                 → Google Books (portadas) */
 const NETWORK_ONLY_PATTERNS = [
-  'api.anthropic.com',
   'googleapis.com',
-  'generativelanguage.googleapis.com',
 ];
 
 /* ── INSTALACIÓN: precachear assets estáticos ─────────────────── */

@@ -27,7 +27,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Ocultar los originales de IA y "volver arriba" para no duplicar
+    // Ocultar el original de "volver arriba" para no duplicar
     function hideOrig(selector) {
       const el = typeof selector === 'string'
         ? document.querySelector(selector)
@@ -37,8 +37,6 @@
       if (slot) slot.style.display = 'none';
       else el.style.display = 'none';
     }
-    hideOrig('#asist-fab');
-    hideOrig('#aiFloatingBtn');
     hideOrig('#tools-fab [data-action="scrollToSc"]');
     // Fix I-05 — Consolidar FABs: ocultar duplicados
     hideOrig('#gtt-btn');     // redundante con #ldTop del leftDock
@@ -84,12 +82,6 @@
         }
       }, { passive: true });
     }
-
-    // Eliminar también el panel IA si está en DOM
-    const asistPanel = document.getElementById('asistPanel');
-    if (asistPanel) asistPanel.style.display = 'none';
-    const asistOverlay = document.getElementById('asist-overlay');
-    if (asistOverlay) asistOverlay.style.display = 'none';
   }
 
   if (document.readyState === 'loading') {
