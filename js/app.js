@@ -9339,7 +9339,7 @@ const LECTURA_TITULOS = {
       label: 'Bachillerato',
       antes: ['¿Qué ocurrió en Hiroshima el 6 de agosto de 1945?', '¿Cómo se vive una guerra lejos del frente?'],
       durante: ['¿Qué tareas ocupan el día de Suzu?', '¿Cuándo entra la guerra en la casa?', '¿Qué significa para ella dibujar?'],
-      despues: ['Haz un calendario con los hechos de la obra y los de la guerra.', 'Compárala con otra obra del fondo sobre Hiroshima.', 'Debate: ¿puede una víctima formar parte de un país agresor?'],
+      despues: ['Haz un calendario con los hechos de la obra y los de la guerra.', 'Compárala con Una mujer y la guerra: ¿cómo vive cada protagonista los bombardeos?', 'Debate: ¿puede una víctima formar parte de un país agresor?'],
       visual: '¿Cómo cambia el dibujo tras la herida de Suzu?',
     }}
   },
