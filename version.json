@@ -1,7 +1,12 @@
 {
-  "version": "5.66.0",
+  "version": "5.67.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.67.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de dieciseis fichas de Secundaria. Antologia de Tezuka reune cuatro obras largas, no relatos cortos. Dororon Enma-Kun y Tokyo revengers pasan a Bachillerato. Advertencia nueva en Guardianes de la noche, Ranma y Dororon Enma-Kun. Guardianes de la noche se retira de la propuesta de Infantil. Correcciones en las guias de La metamorfosis, Capitan Harlock, Patlabor, Yona, The one pound gospel e Iliada y Odisea."
+    },
     {
       "version": "5.66.0",
       "fecha": "2026-12-22",
