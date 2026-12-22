@@ -1,7 +1,12 @@
 {
-  "version": "5.71.0",
+  "version": "5.72.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.72.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de otras veinte fichas de Bachillerato. Corregidos argumento, guia y cuestionario, entre otras, de Black box, Tokio dia a dia, Los artistas no pisan las flores, Una mujer de espaldas, Regreso al mar y Ruri la tatuadora. Siete obras reciben advertencia. Competencias clave de la ficha con la denominacion de la LOMLOE."
+    },
     {
       "version": "5.71.0",
       "fecha": "2026-12-22",
