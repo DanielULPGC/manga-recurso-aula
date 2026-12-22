@@ -47,3 +47,5 @@ La tabla de `recurso.html` proponía para la ESO obras que el propio catálogo m
 - Decidir si *Kiss Of Fire* debe seguir figurando en Bachillerato.
 - La tabla curricular cita obras sin aviso que el catálogo sitúa solo en Bachillerato (*Emma*, *Orgullo y prejuicio*, *Miss Hokusai*, *Solanin*, *Barrio lejano*, *Frieren*, *Planetes* y otras) y títulos que no se han localizado con ese nombre en el catálogo (*20th Century Boys*, *La Rosa de Versalles*, *March Comes in Like a Lion*, *Charles Darwin*, *Einstein y la relatividad*).
 - Quedan 137 fichas sin fuente.
+
+También se corrige la categoría de *Les envahisseurs*, que seguía en «Ciencia y tecnología» y pasa a «Lengua extranjera».

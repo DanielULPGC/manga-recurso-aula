@@ -451,7 +451,7 @@ const CATALOGO = [
     color:     '#1A5A8B',
     tip:       'Cómic humorístico de Costa de Marfil, en francés: los parientes del pueblo se instalan en casa de una familia de Abiyán y la ponen patas arriba. No es un manga. Para clase de Francés y para conocer el cómic africano.',
     periodo:   'Siglo XXI',
-    badges:    ["Ciencia y tecnología"],
+    badges:    ["Lengua extranjera"],
     niveles:   ["Bachillerato"],
     ods:       [4, 10],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DLes+envahisseurs',
