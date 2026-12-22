@@ -1,7 +1,12 @@
 {
-  "version": "5.76.0",
+  "version": "5.77.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.77.0",
+      "fecha": "2026-12-22",
+      "cambio": "Todas las fichas del catalogo tienen ya una fuente externa. Se contrastan las veintiuna ultimas, se retira una baraja de adivinacion que no era manga, cinco obras se amplian a la ESO y una a Primaria. El fondo pasa a 287 titulos."
+    },
     {
       "version": "5.76.0",
       "fecha": "2026-12-22",
