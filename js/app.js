@@ -4275,7 +4275,6 @@ function resolveCatalogTitleQuery(title) {
     'astroboy pluto': 'Pluto',
     'astro boy': 'Astroboy',
     'planetes': 'Planetes :integral',
-    'frieren': 'Frieren: más allá del fin del viaje',
     'uzumaki': 'Uzumaki : espiral',
     'death note': 'Death Note Edición integral',
     'atelier of witch hat': 'Atelier of witch hat = El atelier de sombreros de mago',
@@ -9340,6 +9339,39 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'Adiós, mi Odín': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Inglaterra, comienzos del siglo XI. Luke, criado por lobos y acogido por el sacerdote Crowley, busca venganza tras un ataque vikingo. Combates sangrientos: se recomienda desde los 14 años. Tres tomos. Ficción de fondo histórico, útil para comparar con Vinland Saga.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de los ataques daneses a Inglaterra hacia el año 1000?', '¿Quién era Odín en la mitología nórdica?'],
+      durante: ['¿Qué aprende Luke del sacerdote Crowley?', '¿Por qué recibe Luke el nombre de Odín?', '¿Qué ocurre con Einar, el hombre al que persigue?'],
+      despues: ['Busca qué se sabe del rey Svend y de la conquista danesa de Inglaterra.', 'Compara la venganza de Luke con la de Thorfinn en Vinland Saga.', 'Debate: ¿puede terminar bien una historia de venganza?'],
+      visual: '¿Cómo se dibuja a Luke cuando actúa como un lobo y cuando actúa como un niño?',
+    }}
+  },
+  'Una mujer y la guerra': {
+    lomloe: ['CC', 'CCL', 'CPSAA'],
+    nota_docente: 'Yoko Kondo une en un solo relato dos cuentos de Ango Sakaguchi escritos en la inmediata posguerra. Una mujer que había sido prostituta convive con un escritor en un Tokio bombardeado y siente atracción por la destrucción. Trata la sexualidad de forma directa: lectura previa. No es un testimonio, sino una adaptación literaria.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué fueron los bombardeos de Tokio de 1945?', '¿Quién era Ango Sakaguchi y por qué se le considera un autor provocador?'],
+      durante: ['¿Qué une a la mujer y al escritor?', '¿Qué siente ella ante los bombardeos? ¿Por qué incomoda?', '¿Qué cambia al terminar la guerra?'],
+      despues: ['Compara la obra con un testimonio real sobre los bombardeos de Tokio.', 'Busca en qué se diferencian la voz masculina y la femenina de los dos cuentos.', 'Debate: ¿puede la ficción contar aspectos de la guerra que los documentos callan?'],
+      visual: '¿Cómo usa Kondo el blanco y el negro en las escenas de incendios?',
+    }}
+  },
+  'El pueblo de arena y escamas azules': {
+    lomloe: ['CPSAA', 'CCL', 'CCEC'],
+    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público.',
+    niveles: { primaria: {
+      label: 'Primaria',
+      antes: ['¿Qué cambia cuando una persona se muda a otro lugar?', '¿Qué leyendas del mar conoces?'],
+      durante: ['¿Cómo se siente Tokiko al llegar al pueblo?', '¿Qué recuerdo del mar vuelve a su memoria?', '¿Qué cuentan los vecinos sobre el mar?'],
+      despues: ['Escribe la carta que Tokiko enviaría a una amiga de su antigua ciudad.', 'Busca una leyenda marinera de Canarias y compárala con la de la obra.', 'Habla en grupo: ¿qué ayuda a sentirse acogido en un sitio nuevo?'],
+      visual: '¿Cómo dibuja la autora el mar cuando está en calma y cuando da miedo?',
+    }}
+  },
 
   // ── Educación Infantil / 1.er ciclo Primaria ──────────────────
 
@@ -9634,8 +9666,9 @@ const LECTURA_TITULOS = {
 
   'Nausicaä': {
     lomloe: ['STEM', 'CC', 'CCL', 'CCEC'],
-    nota_docente: 'Obra de ciencia ficción ecológica publicada entre 1982 y 1994, más urgente que en su momento de publicación. Conectar con los datos actuales de cambio climático y crisis de biodiversidad. El término "Mar de la Podredumbre" funciona como hipérbole pedagógica poderosa.',
+    nota_docente: 'Miyazaki la publicó, con interrupciones, entre 1982 y 1994. La edición inglesa la recomienda desde los 13 años: hay guerra y muertes. En la traducción de Planeta el bosque tóxico aparece también como Mar Tóxico o Mar de la Putrefacción. El manga llega mucho más lejos que la película de 1984. Conectar con datos actuales de biodiversidad y clima.',
     niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué es un ecosistema? Pon un ejemplo cercano.', '¿Por qué puede haber guerra por el agua o por la tierra fértil?'], durante: ['¿Qué temen los reinos del bosque tóxico?', '¿Cómo trata Nausicaä a los insectos gigantes?', '¿Qué busca cada bando en la guerra?'], despues: ['Dibuja un esquema del bosque: seres vivos, aire, agua y suelo.', 'Busca una planta o un microorganismo que ayude a limpiar suelos contaminados.'], visual: '¿Cómo se dibuja la diferencia de tamaño entre las personas y los insectos?' },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -9644,7 +9677,7 @@ const LECTURA_TITULOS = {
           '¿Qué diferencia hay entre "gestión medioambiental" y "rendición al colapso ecológico"? ¿Cuál es la posición de Nausicaä?',
         ],
         durante: [
-          'El Mar de la Podredumbre es presentado primero como amenaza y luego como algo distinto. ¿Cuándo cambia tu percepción como lector? ¿Qué datos new aporta Miyazaki?',
+          'El Mar de la Podredumbre es presentado primero como amenaza y luego como algo distinto. ¿Cuándo cambia tu percepción como lector? ¿Qué datos nuevos aporta Miyazaki?',
           '¿Cómo se relaciona Nausicaä con los insectos (Ohmu)? ¿Qué dice eso sobre su filosofía?',
           'Identifica tres facciones o posiciones ante el medio ambiente en la obra. ¿Con cuál conectas más con datos medioambientales reales?',
         ],
@@ -9653,7 +9686,7 @@ const LECTURA_TITULOS = {
           'Compara la posición ética de Nausicaä con el utilitarismo ambiental y el ecologismo profundo (Naess). ¿Cuál le queda más cerca?',
           'Redacta un breve manifiesto medioambiental desde el punto de vista de Nausicaä aplicado a un problema local canario.',
         ],
-        visual: 'Analiza el uso del color (en las ediciones en color) o del tono (en blanco y negro) para diferenciar el mundo contaminado del interior del Mar de la Podredumbre. ¿Qué efecto produce ese contraste?',
+        visual: 'Analiza el uso de la trama y del trazo para diferenciar el mundo contaminado del interior del Mar de la Podredumbre. ¿Qué efecto produce ese contraste?',
       },
       universidad: {
         label: 'Universidad',
@@ -9675,27 +9708,8 @@ const LECTURA_TITULOS = {
 
   'Adolf': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Los hechos históricos de la WWII que aparecen en la obra son verificables y, en su mayoría, precisos. Antes de usarla como fuente, contrastar con Yad Vashem (yadvashem.org/education) y el USHMM. La estructura de tres protagonistas llamados Adolf es el mayor recurso pedagógico: permite ver el fascismo desde dentro.',
+    nota_docente: 'Reservada a Bachillerato (16+): incluye torturas, asesinatos y una violación. El escenario es histórico, pero la intriga es inventada: gira en torno a unos documentos sobre un supuesto origen judío de Hitler, hipótesis que la historiografía no da por probada. Contrastar siempre con Yad Vashem y el USHMM.',
     niveles: {
-      secundaria: {
-        label: '3.º–4.º ESO',
-        antes: [
-          '¿Qué sabes sobre la Segunda Guerra Mundial? ¿Desde qué perspectiva sueles estudiarla (europea, americana, japonesa)?',
-          '¿Por qué crees que Tezuka eligió tres personajes con el mismo nombre para contar esta historia?',
-          '¿Puede alguien "convertirse" en fascista? ¿Cómo ocurre ese proceso?',
-        ],
-        durante: [
-          'Identifica qué hechos históricos reales aparecen en los primeros tres volúmenes. ¿Cuáles puedes verificar?',
-          '¿Cuál de los tres Adolf te parece más trágico? ¿Por qué? ¿Qué decisiones tomó que explican su destino?',
-          'Tezuka publicó esta obra en Japón en 1983, 38 años después del fin de la guerra. ¿Por qué crees que esperó tanto? ¿Qué dice eso sobre la memoria histórica en Japón?',
-        ],
-        despues: [
-          'Contrasta un hecho histórico de la obra con una fuente académica. ¿Qué añade Tezuka? ¿Qué simplifica?',
-          '¿Puede un cómic ser una fuente histórica? ¿Qué ventajas y qué riesgos tiene usarlo así?',
-          'Debate: ¿tiene el arte una responsabilidad especial cuando trabaja con hechos históricos reales?',
-        ],
-        visual: 'Elige una viñeta donde el lenguaje visual exprese claramente una ideología (propaganda, jerarquía, violencia simbólica). Analiza los recursos visuales usados: encuadre, iluminación, composición.',
-      },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -9708,7 +9722,7 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'Compara Adolf con Maus (Spiegelman): dos obras sobre el Holocausto en formato cómic. ¿Qué decisiones narrativas y visuales elige cada autor? ¿Con qué efecto?',
-          'Redacta un ensayo (500 palabras): ¿puede un cómic japones de 1983 contribuir a la memoria democrática en España en 2025?',
+          'Redacta un ensayo (500 palabras): ¿puede un cómic japonés de los años ochenta contribuir a la memoria democrática en España?',
         ],
         visual: 'Analiza el uso del símbolo de la esvástica a lo largo de la obra: ¿cómo cambia su tratamiento visual según el contexto? ¿Qué decisiones toma Tezuka para evitar la estetización del símbolo fascista?',
       },
@@ -9717,26 +9731,27 @@ const LECTURA_TITULOS = {
 
   'Frieren': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'La diferencia en la percepción del tiempo de Frieren puede leerse como metáfora de la neurodiversidad y como ejercicio de empatía intergeneracional. Especialmente útil en tutoría de orientación vital y en Bachillerato como texto filosófico accesible sobre el duelo.',
+    nota_docente: 'Guion de Kanehito Yamada y dibujo de Tsukasa Abe. La historia comienza cuando acaba la aventura: tras diez años de viaje, Frieren, elfa muy longeva, descubre que apenas conocía a sus compañeros. Serie dirigida al público juvenil, válida desde la ESO. Útil para tratar el duelo y el paso del tiempo en tutoría y Filosofía.',
     niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué ocurre después del final de un cuento de aventuras?', '¿A quién te gustaría conocer mejor antes de que sea tarde?'], durante: ['¿Por qué llora Frieren en el funeral de Himmel?', '¿Qué enseña Frieren a Fern? ¿Y Fern a Frieren?', '¿Qué recuerdos vuelven durante el viaje?'], despues: ['Entrevista a una persona mayor sobre un amigo de su juventud.', 'Escribe un recuerdo que te gustaría conservar cien años.'], visual: '¿Cómo se distinguen en las viñetas el presente y los recuerdos?' },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
           '¿Qué es el duelo? ¿Puede uno echar de menos a alguien que aún está vivo?',
-          'Frieren vivió cientos de años con sus amigos pero apenas los conocía. ¿Cómo es posible? ¿Te ha pasado algo similar?',
+          'Frieren viajó diez años con sus amigos y apenas los conocía. ¿Cómo es posible?',
           'Los humanos viven unos 80 años; los elfos, siglos. ¿Cambia eso la forma de valorar el tiempo?',
         ],
         durante: [
           '¿Qué aprende Frieren sobre los humanos después de su muerte? ¿Por qué no lo entendió antes?',
           'Identifica tres momentos donde el tiempo se representa visualmente de forma distinta al ritmo "normal" de la narración.',
-          '¿Cómo construye el autor la emoción sin recurrir a escenas dramáticas explícitas?',
+          '¿Cómo construyen los autores la emoción sin recurrir a escenas dramáticas explícitas?',
         ],
         despues: [
           'Conecta con Filosofía: ¿qué diría Epicuro sobre el miedo a la muerte? ¿Y Heidegger sobre el "ser-para-la-muerte"? ¿Con cuál conecta más Frieren?',
           'Escribe una reflexión personal (200 palabras): ¿qué aprendes sobre el tiempo propio leyendo esta historia?',
           '¿Puede el manga ser texto filosófico legítimo? Argumenta con tres ejemplos de la obra.',
         ],
-        visual: 'Analiza las páginas en que Frieren recuerda a Himmel: ¿cómo diferencia el autor visualmente el pasado del presente? ¿Qué recursos usa (trazo, color, tamaño de viñeta)?',
+        visual: 'Analiza las páginas en que Frieren recuerda a Himmel: ¿cómo diferencian los autores visualmente el pasado del presente? ¿Qué recursos usa (trazo, color, tamaño de viñeta)?',
       },
       universidad: {
         label: 'Universidad',
@@ -9745,7 +9760,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           '¿Cómo funciona la memoria en la obra como mecanismo narrativo? ¿Qué tradición literaria de la memoria activa?',
-          'Analiza la representación de la neurodiversidad implícita en Frieren: ¿qué lecturas permite su diferencia en el procesamiento temporal y emocional?',
+          'Frieren percibe el tiempo y las emociones de otro modo. ¿Qué interpretaciones admite el texto y cuáles son añadidas por quien lee?',
         ],
         despues: [
           'Redacta un análisis comparativo entre Frieren y alguna otra obra literaria sobre el duelo y la memoria (Woolf, Roth, Sebald).',
@@ -10367,8 +10382,9 @@ const LECTURA_TITULOS = {
 
   'La cumbre de los dioses': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'La única obra de Taniguchi sobre alpinismo extremo. La obsesión de Habu Jōji es una meditación sobre los límites humanos, la soledad y el precio de la excelencia. Muy útil para trabajar motivación, resiliencia y el debate entre vocación y razón. Conectar con el dato real de la cámara de Mallory.',
+    nota_docente: 'Jiro Taniguchi adapta la novela de Baku Yumemakura en cinco tomos. El fotógrafo Fukamachi encuentra en Katmandú una cámara que pudo ser la de George Mallory y sigue la pista del alpinista Habu. La edición inglesa la recomienda desde los 13 años. Hay accidentes mortales. Mallory es real; Habu y la cámara de la obra son ficción.',
     niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué riesgos tiene escalar una montaña de más de ocho mil metros?', '¿Quién fue George Mallory?'], durante: ['¿Qué busca Fukamachi y qué busca Habu?', '¿Qué ha perdido Habu por dedicarse solo a la montaña?', '¿Qué momentos de peligro aparecen y cómo se resuelven?'], despues: ['Sitúa en un mapa Katmandú y el Everest y señala una ruta de ascenso.', 'Debate: ¿dónde está el límite entre el esfuerzo y la obsesión?'], visual: '¿Cómo hace Taniguchi que la montaña parezca inmensa?' },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -10376,12 +10392,12 @@ const LECTURA_TITULOS = {
           '¿Por qué crees que alguien arriesga su vida por llegar a la cima de una montaña que ya han escalado otros?',
         ],
         durante: [
-          'Habu entrena con una dedicación que excluye prácticamente todo lo demás. ¿Es eso admirable o patológico?',
+          'Habu entrena con una dedicación que excluye prácticamente todo lo demás. ¿Te parece admirable, peligroso o ambas cosas?',
           '¿Qué diferencia hay entre la motivación del periodista Fukamachi (la historia periodística) y la de Habu (el alpinismo per se)?',
           'Identifica el momento en que entiendes que Habu no sube por fama sino por algo más íntimo. ¿Cuál es ese momento?',
         ],
         despues: [
-          'Mallory respondió al periodista que por qué quería escalar el Everest: "Because it is there." ¿Qué filosofía encierra esa respuesta de dos palabras?',
+          'A Mallory se le atribuye esta respuesta cuando le preguntaron por qué quería escalar el Everest: "Because it is there." ¿Qué quiere decir esa respuesta?',
           'Conecta con Psicología: Mihaly Csikszentmihalyi describió el "flow" como el estado de absorción total en una tarea. ¿Reconoces ese estado en Habu?',
           'Reflexión: ¿Qué actividad te produce algo parecido al "flow"? ¿Qué lo tiene en común con el alpinismo de Habu?',
         ],
@@ -10392,13 +10408,14 @@ const LECTURA_TITULOS = {
 
   'Orgullo y Prejuicio': {
     lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'La adaptación manga de Austen funciona como texto de entrada para alumnado reticente a los clásicos del siglo XIX. Usar el manga primero, luego fragmentos del texto original. La ironía de Austen es difícil de trasladar al manga — señalar esa pérdida como ejercicio metacrítico.',
+    nota_docente: 'Adaptación de Stacy King con dibujo de Po Tse (Norma, 2016). Desde 3.º de ESO. Leer primero el manga y después fragmentos de la novela. La ironía de Austen depende de la prosa y cambia al pasar a la imagen: buscar esos cambios es un buen ejercicio.',
     niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Has cambiado alguna vez de opinión sobre alguien? ¿Por qué?', '¿Para qué servía el matrimonio en la Inglaterra de 1813?'], durante: ['¿Qué primera impresión tiene Elizabeth de Darcy? ¿Qué la confirma?', '¿Por qué rechaza Elizabeth al señor Collins?', '¿Qué hace cambiar a cada uno?'], despues: ['Compara la primera frase de la novela con el comienzo del manga.', 'Reescribe una escena desde el punto de vista de Darcy.'], visual: '¿Cómo se dibujan el orgullo y la vergüenza en las caras y las posturas?' },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
           '¿Qué es un prejuicio? ¿Alguna vez cambiaste de opinión sobre alguien después de conocerle mejor?',
-          'Las mujeres en la Inglaterra del siglo XIX no podían heredar, votar ni trabajar. ¿Cómo afecta eso a la lectura de la novela?',
+          'En la Inglaterra de 1813 muchas herencias pasaban al varón más próximo y las mujeres no podían votar. ¿Cómo afecta eso a las hermanas Bennet?',
         ],
         durante: [
           '¿En qué momento exacto cambia la opinión de Elizabeth sobre Darcy? ¿Qué provoca ese cambio?',
@@ -10459,27 +10476,14 @@ const LECTURA_TITULOS = {
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
-    nota_docente: 'Obra de 1996 sobre una familia con miembros trans y no binarios. Usar con cuidado: el humor de los años 90 puede incluir representaciones que hoy se leen de forma diferente. Contextualizarla históricamente es parte del ejercicio crítico. Muy útil para trabajar evolución del debate social y normalización de la diversidad.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué sabes sobre identidad de género y diversidad sexual? ¿Qué términos conoces y cuáles no?',
-          'La obra es de 1996. ¿Cómo era el debate sobre identidad de género en los 90 comparado con hoy?',
-        ],
-        durante: [
-          '¿Cómo reacciona Masahiko ante su nueva familia? ¿Cómo evoluciona esa reacción?',
-          '¿El humor de la obra sobre la identidad de género te parece aceptable o problemático? ¿Desde qué perspectiva lo juzgas?',
-          '¿Qué dice la obra sobre la familia como construcción social más allá de los modelos convencionales?',
-        ],
-        despues: [
-          'Conecta con legislación: ¿qué dice la Ley 4/2023 para la igualdad real y efectiva de las personas trans en España?',
-          'Compara cómo se representa la identidad trans en Family Compo (1996) con cómo se representa en un manga más reciente.',
-          'Reflexión: ¿puede una obra ser imperfecta en su representación y aun así ser valiosa pedagógicamente? ¿Por qué?',
-        ],
-        visual: 'Hojo usa el diseño de personajes para que algunos personajes trans sean indistinguibles de los cisgénero. ¿Qué dice esa decisión artística sobre la obra?',
-      },
-    },
+    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué entiendes por identidad de género? ¿Y por expresión de género?', 'La obra comenzó en 1996. ¿Cómo se trataba este tema en la televisión de entonces?'],
+      durante: ['¿Cómo reacciona Masahiko al conocer a su familia? ¿Cómo cambia?', '¿Por qué no se aclara cuál es el sexo de Shion?', '¿Qué bromas te parecen respetuosas y cuáles no?'],
+      despues: ['Lee los primeros artículos de la Ley 4/2023 y resume qué derechos reconoce.', 'Compara la obra con El marido de mi hermano, de Gengoroh Tagame.', 'Debate: ¿puede ser valiosa una obra cuya representación ha envejecido?'],
+      visual: '¿Qué efecto tiene que Hojo dibuje a los tíos sin ninguna pista visual?',
+    }}
   },
 
   'Tierra, sangre, conocimiento': {
@@ -10512,27 +10516,14 @@ const LECTURA_TITULOS = {
 
   'Miss Hokusai': {
     lomloe: ['CCEC', 'CC', 'CCL'],
-    nota_docente: 'O-Ei (1800-1857, aprox.) fue hija y colaboradora de Hokusai. Muchas de las obras atribuidas al padre podrían ser parcial o totalmente de ella. Usar en Historia del Arte para trabajar la invisibilización de las artistas mujeres. Conectar con el cuadro "La gran ola" y con el período Edo.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Conoces alguna artista mujer famosa del período anterior al siglo XX? ¿Por qué hay tan pocas en los libros de texto?',
-          '¿Qué sabes de Katsushika Hokusai? ¿Conoces "La gran ola"? ¿Sabías que tenía una hija que también pintaba?',
-        ],
-        durante: [
-          'O-Ei trabaja en la sombra de su padre. ¿En qué momentos se insinúa que algunas obras "de Hokusai" podrían ser de ella?',
-          '¿Cómo retrata Sugiura la relación entre O-Ei y su padre? ¿Es de admiración, resentimiento, o algo más complejo?',
-          'O-Ei nunca firma sus obras con su propio nombre. ¿Qué dice eso sobre el sistema artístico del período Edo?',
-        ],
-        despues: [
-          'Investiga: ¿qué dice la historiografía reciente sobre la autoría de O-Ei? ¿Hay obras hoy atribuidas a ella?',
-          'Conecta con el currículo: el fenómeno de la autoría femenina invisibilizada aparece en muchos campos. ¿Conoces casos similares en ciencia, música o literatura?',
-          'Compara con otra obra sobre mujeres artistas invisibilizadas (Artemisia Gentileschi, Camille Claudel). ¿Qué tienen en común sus situaciones?',
-        ],
-        visual: 'Sugiura recrea el estilo visual del ukiyo-e dentro del manga. Elige una página y analiza: ¿qué elementos del grabado japonés tradicional incorpora al lenguaje del cómic contemporáneo?',
-      },
-    },
+    nota_docente: 'Unas treinta historias breves sobre O-Ei, hija de Hokusai, en el Edo de 1814. Es ficción histórica: se sabe poco de su vida y sus fechas se discuten. Algunos episodios tratan encargos de estampas eróticas (shunga). Útil en Historia del Arte para estudiar los talleres y la autoría.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de Katsushika Hokusai y de La gran ola?', '¿Cómo trabajaba un taller de pintura? ¿Quién firmaba las obras?'],
+      durante: ['¿Cómo es la relación entre O-Ei y su padre?', '¿Qué trabajos hace O-Ei en el taller?', '¿Qué oficios, fiestas y creencias de Edo aparecen?'],
+      despues: ['Busca qué obras se atribuyen hoy a Katsushika Ōi y en qué se basa la atribución.', 'Compara su caso con el de Artemisia Gentileschi o Camille Claudel.', 'Distingue en un episodio lo documentado y lo imaginado por Sugiura.'],
+      visual: 'Elige una página y busca en ella rasgos de las estampas ukiyo-e.',
+    }}
   },
 
   'Golden Kamuy': {
@@ -10599,27 +10590,14 @@ const LECTURA_TITULOS = {
 
   'Solanin': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Obra de culto sobre la generación japonesa post-burbuja de los años 2000. Conecta perfectamente con la ansiedad vocacional de bachillerato y los primeros años universitarios. La banda sonora (Solanin, la canción de Rockin\' Chair) puede escucharse en clase como activación.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Tienes claro qué quieres hacer después de bachillerato? ¿Qué pasa si no lo tienes claro?',
-          '¿Qué es más importante: tener seguridad económica o hacer lo que te apasiona? ¿Pueden ser la misma cosa?',
-        ],
-        durante: [
-          'Meiko trabaja en algo que odia y decide dejarlo sin saber exactamente qué viene después. ¿Fue una decisión valiente o irresponsable?',
-          'Taneda sueña con ser músico. ¿Qué le impide dar el paso? ¿Es talento, miedo, o algo más?',
-          '¿Cómo representa Asano el Tokio de los 20-25 años? ¿Se parece a cómo imaginas tu vida a esa edad?',
-        ],
-        despues: [
-          'La obra termina con pérdida y continuidad a la vez. ¿Cómo puede un final así ser esperanzador?',
-          'Conecta con Psicología: la teoría de la autodeterminación (Deci y Ryan) distingue motivación intrínseca de extrínseca. ¿Cuál tiene Meiko? ¿Y Taneda?',
-          'Reflexión escrita: ¿hay algo en tu vida que estás haciendo "por seguridad" en vez de por convicción? ¿Qué coste tiene eso?',
-        ],
-        visual: 'Asano tiene un trazo semi-realista muy personal. Elige la página que más te haya afectado emocionalmente y analiza qué recursos visuales usa para producir ese efecto.',
-      },
-    },
+    nota_docente: 'Meiko y Taneda terminaron la universidad hace dos años y no saben qué hacer con su vida. A mitad de la obra muere un personaje principal: avisar al grupo si hay duelos recientes. La edición integral (Norma, 2019) añade un capítulo final y un relato derivado. Por la edad y los problemas de los personajes se mantiene en Bachillerato.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué esperas de los años posteriores a tus estudios?', '¿Qué pesa más al elegir un trabajo: la seguridad o la vocación?'],
+      durante: ['¿Por qué deja Meiko su empleo? ¿Qué teme y qué gana?', '¿Qué le impide a Taneda dedicarse a la música?', '¿Cómo cambia el grupo de amigos después de la pérdida?'],
+      despues: ['Lee el capítulo final añadido: ¿mejora la obra o sobra?', 'Conecta con la teoría de la autodeterminación de Deci y Ryan: ¿qué mueve a cada personaje?', 'Escribe una carta a tu yo de dentro de diez años.'],
+      visual: '¿Cómo muestra Asano el paso del tiempo y los silencios?',
+    }}
   },
 
   'Kanikosen': {
@@ -10742,7 +10720,7 @@ const LECTURA_TITULOS = {
 
   'Planetes': {
     lomloe: ['STEM', 'CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Manga de ciencia ficción dura y científicamente rigurosa sobre la basura espacial. El problema de los debris orbitales es real y urgente: la Agencia Espacial Europea ha lanzado misiones para abordarlo. Usar en Física y Ciencias de la Tierra para conectar la ciencia ficción con la realidad científica actual.',
+    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -10751,12 +10729,12 @@ const LECTURA_TITULOS = {
           'La exploración espacial tiene un coste medioambiental: contamina la órbita terrestre. ¿Debería seguir habiendo lanzamientos?',
         ],
         durante: [
-          '¿Qué motiva a cada miembro del equipo de Technora a hacer un trabajo tan peligroso y mal pagado?',
-          'Hachi empieza la obra queriendo abandonar. ¿Qué le hace cambiar de opinión?',
+          '¿Qué motivos tienen Hachimaki, Yuri y Fee para hacer un trabajo tan peligroso?',
+          'Hachimaki sueña con tener su propia nave. ¿Cómo cambia ese deseo a lo largo de la obra?',
           '¿Qué dilemas éticos plantea la obra sobre quién es responsable de la limpieza del espacio?',
         ],
         despues: [
-          'Investiga la misión ClearSpace-1 de la ESA (2025-2026). ¿Cómo se relaciona con lo que plantea Planetes?',
+          'Investiga en qué situación está la misión ClearSpace-1 de la ESA. ¿Qué tiene en común con el trabajo de Planetes?',
           'Conecta con Física: ¿qué es el síndrome de Kessler? ¿Cómo lo refleja la obra?',
           'Reflexión: Planetes sugiere que el trabajo "sucio" es tan necesario como el glorioso. ¿Qué trabajos invisibles sostienen la sociedad en la que vives?',
         ],
@@ -10953,21 +10931,21 @@ const LECTURA_TITULOS = {
 
   'Autobiografía': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Shigeru Mizuki (1922-2015) es el autor de GeGeGe no Kitarō y el más importante memorialista de la WWII japonesa. Su Autobiografía es un contrapunto esencial a la narrativa oficial japonesa sobre la guerra. Combinar con datos del Tribunal de Tokio y con la Autobiografía de Viktor Frankl (El hombre en busca de sentido) para trabajar el testimonio como género.',
+    nota_docente: 'Memorias de Shigeru Mizuki (1922-2015) en seis tomos: infancia, guerra en Nueva Bretaña, donde perdió el brazo izquierdo, y vida como autor de manga. Muestra los malos tratos de los mandos a los soldados. Comprobar qué tomos hay en la biblioteca. Para el contexto, véase el estudio de Matthew Penney sobre los mangas de guerra de Mizuki en The Asia-Pacific Journal: Japan Focus.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
         antes: [
           '¿Qué es un testimonio histórico? ¿En qué se diferencia de un manual de historia?',
-          'Mizuki perdió el brazo izquierdo en la guerra y era dibujante. ¿Qué significa dibujar con la mano no dominante durante el resto de tu vida?',
+          'Mizuki perdió el brazo izquierdo en la guerra y siguió dibujando. ¿Qué puede significar eso para un artista?',
         ],
         durante: [
           '¿Qué imagen tiene Mizuki de sus mandos militares? ¿Y de los soldados rasos como él?',
-          '¿Cómo representa el absurdo de recibir órdenes que significan una muerte segura?',
+          '¿Cómo trata los castigos y las órdenes que ponen en peligro a los soldados?',
           '¿Qué relación desarrolla Mizuki con los nativos de la isla donde está destinado? ¿Qué dice eso sobre la guerra?',
         ],
         despues: [
-          'Conecta con Historia: ¿qué fue la Batalla de Nueva Bretaña? ¿Cuántas bajas tuvo Japón en el Pacífico Sur?',
+          'Conecta con Historia: ¿qué ocurrió en la isla de Nueva Bretaña entre 1942 y 1945?',
           'Compara el testimonio de Mizuki con el de un soldado europeo de la misma guerra. ¿Qué tienen en común? ¿Qué los diferencia?',
           'Redacta: ¿puede un manga ser un documento histórico válido? ¿Qué garantías necesitaría cumplir?',
         ],
@@ -10990,8 +10968,9 @@ const LECTURA_TITULOS = {
 
   'Emma': {
     lomloe: ['CCL', 'CCEC', 'CC'],
-    nota_docente: 'Emma de Austen en manga mantiene la ironía del original, aunque con diferente eficacia. Usar primero el manga para la comprensión de la trama; luego fragmentos del original para trabajar el estilo austeano. Conectar con Historia: la Regencia inglesa, el sistema de herencias y la posición de la mujer sin patrimonio.',
+    nota_docente: 'Adaptación de Crystal S. Chan con dibujo de Po Tse (Norma, 2019). Desde 3.º de ESO. Usar el manga para seguir la trama y fragmentos de la novela para trabajar la ironía y el estilo. Conectar con Historia: la Regencia inglesa, las herencias y la posición de las mujeres sin patrimonio.',
     niveles: {
+      secundaria: { label: 'Secundaria', antes: ['¿Qué esperaba la sociedad de una joven de familia acomodada en la Inglaterra de 1815?', '¿Has dado alguna vez un consejo que salió mal?'], durante: ['¿Por qué cree Emma que sabe emparejar a los demás?', '¿Qué consecuencias tienen sus consejos para Harriet?', '¿Qué papel tiene Mr. Knightley cuando Emma se equivoca?'], despues: ['Lee el primer capítulo de la novela y compáralo con el comienzo del manga.', 'Escribe el consejo que darías a Emma a mitad de la historia.'], visual: '¿Qué gestos y vestidos indican la posición social de cada personaje?' },
       bachillerato: {
         label: 'Bachillerato',
         antes: [
@@ -11101,7 +11080,7 @@ const LECTURA_TITULOS = {
 
   'Okinawa': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'La Batalla de Okinawa (1945) es una de las menos conocidas en el currículo español pese a su escala y tragedia. Higa documenta el sufrimiento de la población civil okinawense con un trazo que alterna el realismo documental con momentos poéticos. Usar con material complementario (testimonios supervivientes del Museo de la Paz de Okinawa).',
+    nota_docente: 'La batalla de Okinawa (abril-junio de 1945) causó una enorme mortandad civil. La obra muestra también crímenes del ejército japonés contra los isleños, incluidos los suicidios forzados: lectura previa. Higa documenta el sufrimiento de la población civil okinawense con un trazo que alterna el realismo documental con momentos poéticos. Usar con material complementario (testimonios supervivientes del Museo de la Paz de Okinawa).',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -11116,7 +11095,7 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'Investiga: ¿qué es el Museo de la Paz de la Prefectura de Okinawa? ¿Qué testimonios recoge?',
-          'Conecta con la Convención de Ginebra: ¿qué protección tiene la población civil en conflictos armados? ¿Se respetó en Okinawa?',
+          'El IV Convenio de Ginebra, sobre la población civil, es de 1949. ¿Qué lecciones de la guerra recoge? ¿Se habrían cumplido en Okinawa?',
           'Reflexión: Okinawa tiene aún hoy bases militares americanas que generan tensión social. ¿Qué deuda histórica hay en esa situación?',
         ],
         visual: 'Higa alterna viñetas de trazo casi documental con páginas de gran expresividad visual (pájaros, mar, cielo). ¿Qué función narrativa cumplen esas páginas "poéticas" en medio del horror?',
@@ -11153,27 +11132,14 @@ const LECTURA_TITULOS = {
 
   'La época de Botchan': {
     lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'Taniguchi adapta una novela de Natsume Soseki situada en la Era Meiji, el período de modernización más dramático de la historia japonesa. Útil para Historia Universal (Japón s. XIX) y Literatura Comparada (Soseki como equivalente japonés de Dickens en la descripción de la modernización).',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué fue la Era Meiji (1868-1912)? ¿Qué transformaciones produjo en Japón en menos de 50 años?',
-          '¿Por qué Natsume Soseki es considerado el más importante novelista japonés de la modernidad?',
-        ],
-        durante: [
-          '¿Cómo representa Taniguchi el choque entre la tradición japonesa y la modernidad occidental en el Japón de 1905?',
-          '¿Qué personaje representa mejor ese choque? ¿Con cuál simpatizas más?',
-          'El Japón Meiji adoptó tecnología occidental pero mantuvo valores tradicionales. ¿Cómo muestra la obra esa tensión?',
-        ],
-        despues: [
-          'Conecta con Historia: ¿qué guerras ganó Japón en el período Meiji? ¿Qué decía eso a la opinión mundial sobre los países "no occidentales"?',
-          'Soseki vivió varios años en Londres. ¿Cómo afectó eso a su visión del conflicto entre tradición y modernidad?',
-          'Compara la modernización de Japón (Meiji) con la de cualquier país europeo en el mismo período. ¿Qué tienen en común?',
-        ],
-        visual: 'Taniguchi reconstruye el Tokio de 1905 con detalle arqueológico: tranvías, ropa, arquitectura. ¿Qué función narrativa tiene ese realismo visual? ¿Podría contarse la misma historia en un escenario genérico?',
-      },
-    },
+    nota_docente: 'Guion de Natsuo Sekikawa y dibujo de Jiro Taniguchi. No adapta la novela Botchan: cuenta cómo Natsume Sōseki empezó a escribirla y retrata a los intelectuales de finales de la era Meiji. Mezcla datos y ficción y aparecen muchos personajes históricos. Obra densa, para Bachillerato.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué fue la era Meiji (1868-1912)? ¿Qué cambió en Japón?', '¿Qué sabes de Natsume Sōseki y de su novela Botchan?'],
+      durante: ['¿Qué preocupa a Sōseki mientras imagina su novela?', '¿Qué personajes históricos aparecen y qué representa cada uno?', '¿Qué ventajas y qué pérdidas trae la modernización?'],
+      despues: ['Lee un capítulo de la novela Botchan y busca su huella en el manga.', 'Investiga a uno de los personajes históricos y separa lo real de lo inventado.', 'Compara la modernización Meiji con la España de 1900.'],
+      visual: '¿Qué detalles de calles, ropa y transporte muestran una ciudad en cambio?',
+    }}
   },
 
   'Usagi Yojimbo': {
@@ -11228,27 +11194,14 @@ const LECTURA_TITULOS = {
 
   'Team Medical Dragon': {
     lomloe: ['STEM', 'CC', 'CPSAA'],
-    nota_docente: 'El drama médico más riguroso del catálogo. Combina técnica quirúrgica real (verificable con fuentes médicas) con crítica institucional al sistema hospitalario universitario japonés. Muy útil para orientación profesional y para bioética. Usar fragmentos: los primeros 3 capítulos plantean el dilema central completo.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la "cirugía de Batista" (reducción ventricular)? Investiga antes de leer: es la técnica central de la obra.',
-          '¿Qué diferencia hay entre un hospital universitario y uno general? ¿Qué ventajas y qué conflictos tiene esa doble función?',
-        ],
-        durante: [
-          '¿Qué obstáculos institucionales enfrenta el Dr. Asada para operar con la mejor técnica disponible?',
-          '¿Por qué la directora Katou apoya a Asada a pesar de los riesgos para su carrera?',
-          '¿Qué dice la obra sobre la diferencia entre "ser médico" y "hacer carrera en medicina"?',
-        ],
-        despues: [
-          'Conecta con Bioética: el principio de beneficencia (actuar en beneficio del paciente) vs. el principio de autonomía institucional. ¿Cuál prevalece en la obra?',
-          'Investiga: ¿qué protección tienen los pacientes en España frente a errores médicos? ¿Y frente a decisiones institucionales que priorizan otros intereses?',
-          'Redacta: ¿debe un médico obedecer las normas del hospital aunque crea que perjudican al paciente? ¿En qué casos puede/debe desobedecer?',
-        ],
-        visual: 'Las secuencias quirúrgicas de la obra están dibujadas con gran detalle anatómico. ¿Cómo equilibra el manga la información técnica con la tensión dramática? ¿Qué encuadres usa en los momentos críticos de la operación?',
-      },
-    },
+    nota_docente: 'Creada por el médico Akira Nagai y dibujada por Taro Nogizaka, que siguió solo tras la muerte de Nagai en 2004. La doctora Kato busca al cirujano Asada para operar con la técnica de Batista. Operaciones dibujadas con mucho realismo. Es ficción: cualquier dato clínico debe comprobarse.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es un hospital universitario?', '¿Qué cualidades necesita un equipo quirúrgico, además de la técnica?'],
+      durante: ['¿Qué busca la doctora Kato al contratar a Asada?', '¿Qué obstáculos pone la jerarquía del hospital?', '¿Qué aporta cada miembro del equipo?'],
+      despues: ['Averigua para qué se ideó la operación de Batista y si hoy se sigue usando.', 'Busca los cuatro principios de la bioética y aplícalos a un caso de la obra.', 'Debate: ¿puede un médico desobedecer una norma por el bien del paciente?'],
+      visual: '¿Qué encuadres usa Nogizaka para explicar una operación y crear tensión?',
+    }}
   },
 
   'Lobo solitario y su cachorro': {
@@ -11281,13 +11234,13 @@ const LECTURA_TITULOS = {
 
   'El gourmet solitario': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Cada capítulo es autocontenido y puede leerse en 15 minutos. El gourmet solitario es un ejercicio de atención plena narrado: Gorō observa, huele, saborea y reflexiona. Usar como práctica de escritura descriptiva y como entrada al concepto japonés de "comida como ritual cotidiano". Sin conflicto dramático, sin resolución: solo presencia.',
+    nota_docente: 'Guion de Masayuki Kusumi y dibujo de Jiro Taniguchi. Diecinueve capítulos independientes: Goro Inokashira visita a sus clientes y come solo en locales sencillos. Se lee en sesiones breves. Buen modelo de descripción sensorial. Evitar actividades que lleven a comentar cuánto o qué come cada estudiante.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
         antes: [
-          '¿Cuándo fue la última vez que comiste con atención plena, sin móvil, sin conversación, solo con la comida?',
-          '¿Qué diferencia hay entre comer y alimentarse? ¿Y entre comer solo y comer en soledad?',
+          '¿Qué lugares de tu barrio recuerdas por un olor o un sabor?',
+          '¿Qué diferencia hay entre estar solo y sentirse solo?',
         ],
         durante: [
           'Gorō describe el sabor con extraordinaria precisión. Elige una descripción y analiza qué recursos usa para transmitir la experiencia sensorial.',
@@ -11295,9 +11248,9 @@ const LECTURA_TITULOS = {
           '¿Hay algo en la forma en que Gorō come que podría llamarse filosófico o meditativo?',
         ],
         despues: [
-          'Escribe tu propio "gourmet solitario": describe una comida reciente con el mismo nivel de atención que Gorō. 200 palabras.',
+          'Escribe tu propio "gourmet solitario": describe un mercado, un bar o una cocina que conozcas con el mismo detalle. 200 palabras.',
           'Conecta con el concepto japonés de shokunin (maestría artesanal): ¿hay en la obra algún personaje que encarne eso en su oficio culinario?',
-          'Reflexión: ¿qué dice de una sociedad que necesita reivindicar el acto de comer tranquilo como algo especial?',
+          'Compara dos capítulos: ¿qué estructura se repite y qué cambia?',
         ],
         visual: 'El manga dibuja la comida con un nivel de detalle casi fotográfico. ¿Por qué esa elección? ¿Qué logra visualmente que una fotografía no podría lograr?',
       },
@@ -11791,7 +11744,7 @@ const LECTURA_TITULOS = {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Relato de inspiración autobiográfica: un estudiante movilizado en un arsenal de Osaka dibuja a escondidas durante los bombardeos de 1944-1945. Tezuka advirtió de que contiene bastante ficción. Útil para la memoria de la guerra y para trabajar el testimonio como fuente. Incluye imágenes duras de los bombardeos.',
     niveles: { secundaria: {
-      label: 'Secundaria',
+      label: '3.º–4.º ESO',
       antes: ['¿Qué sabes de los bombardeos sobre las ciudades japonesas en 1944 y 1945?', '¿Qué diferencia hay entre una autobiografía y un relato inspirado en la propia vida?'],
       durante: ['¿Por qué sigue dibujando el protagonista, aunque se lo prohíban?', '¿Cómo se combinan el humor y las escenas de guerra?', '¿Qué trabajo realizan los estudiantes movilizados?'],
       despues: ['Contrasta un episodio de la obra con una fuente histórica sobre los bombardeos de Osaka. ¿Qué coincide y qué no?', 'Debate: ¿qué aporta un testimonio personal que no aporta un manual?'],
@@ -11881,17 +11834,15 @@ const LECTURA_TITULOS = {
 
   // ── Emocional batch ────────────────────────────────────────────
 
-  'Paseos de un gourmet solitario': {lomloe:['CPSAA','CCEC','CCL'],nota_docente:'Continuación del Gourmet Solitario. El mismo ritual de atención plena, nuevos restaurantes y reflexiones.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es la atención plena (mindfulness)? ¿Se puede practicar comiendo?','¿Qué diferencia hay entre comer y alimentarse?'],durante:['¿En qué se diferencia este libro del primero?','¿Qué dice Gorō sobre los restaurantes que elige?','¿Hay reflexión sobre Japón y su gastronomía?'],despues:['Escribe tu propio "paseo de gourmet solitario": describe una comida con atención plena.','¿Qué dice de una sociedad que necesita reivindicar el comer tranquilo como algo especial?'],visual:'¿Cómo dibuja la comida para hacerla apetecible?'}}},
-  'El olmo del Cáucaso y otras historias': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Historias cortas de Taniguchi sobre la soledad y la naturaleza. Cada relato es autónomo.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué temas reconoces como habituales en Taniguchi a partir de lo que has leído?','¿Puede la soledad ser positiva?'],durante:['Elige un relato. ¿Qué tipo de soledad retrata?','¿Cómo usa el entorno natural para expresar el estado emocional del personaje?','¿Hay resolución emocional o los relatos quedan abiertos?'],despues:['Compara el estilo de Taniguchi en relatos cortos con su trabajo en obras largas.','Escribe un párrafo sobre un momento de soledad que no fue solitario.'],visual:'¿Qué diferencia hay en el uso del blanco en las páginas al aire libre y las interiores?'}}},
   'La canción de Apolo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Tezuka sobre la incapacidad de amar. Introspectivo e inusual. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Se puede aprender a amar? ¿Es el amor una habilidad o un sentimiento innato?','¿Qué relación tiene Apolo con el amor en la mitología griega?'],durante:['¿Por qué Shogo es incapaz de amar? ¿Qué se lo impide?','¿Qué aprende en cada vida que atraviesa?','¿Hay un momento en que algo cambia?'],despues:['¿Qué dice la obra sobre el amor como algo aprendido en la relación con los demás?','Conecta con Psicología del Apego: ¿cómo influye la infancia en la capacidad de amar?'],visual:'¿Cómo representa Tezuka el "before" y "after" emocional en Shogo visualmente?'}}},
   'La montaña mágica': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Por su tono podría usarse en etapas anteriores.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
+    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo.',
+    niveles: { primaria: {
+      label: 'Primaria',
       antes: ['¿Qué cuentos conoces en los que un animal ayuda a cambio de un favor?', '¿Qué lugar de tu entorno te parecía mágico en la infancia?'],
       durante: ['¿Qué preocupa a Kenichi y a Sakiko mientras viven con sus abuelos?', '¿Qué pide la salamandra y qué ofrece a cambio?', '¿Qué papel tiene la montaña en la vida del pueblo?'],
-      despues: ['Compara la obra con Mi vecino Totoro: infancia, enfermedad de la madre y naturaleza.', 'Investiga una leyenda canaria ligada a una montaña o a un barranco.', 'Escribe un recuerdo de infancia en el que entre un elemento fantástico.'],
+      despues: ['Dibuja un animal guardián de un lugar que conozcas y explica qué protege.', 'Investiga una leyenda canaria ligada a una montaña o a un barranco.', 'Escribe un recuerdo de infancia en el que entre un elemento fantástico.'],
       visual: '¿Cómo cambia el color entre las escenas cotidianas y las fantásticas?',
     }}
   },
@@ -11915,9 +11866,8 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
     }}
   },
-  'Solanin : Integral': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Los materiales adicionales de la edición integral muestran el proceso creativo. Desmitificación del proceso artístico.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué significa la incertidumbre vocacional a los 22-25 años?','¿Qué crees que muestran los materiales de proceso en una edición integral?'],durante:['¿Qué decisiones previas de Asano se ven en los bocetos?','¿Cambió mucho la obra desde los primeros bocetos?','¿Qué dice sobre el arte que ninguna obra sale perfecta al primer intento?'],despues:['¿Cómo te cambia conocer el proceso saber que Asano dudó mucho antes de decidir?','Reflexión: ¿en qué aspecto de tu vida estás eligiendo seguridad sobre convicción?'],visual:'Compara un boceto con la página final. ¿Qué cambió?'}}},
   'Hokusai (biografía)': {lomloe:['CCEC','CCL','CC'],nota_docente:'La vida extraordinaria de Hokusai narrada por Ishinomori. Desde la pobreza a la influencia global.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué sabes de Hokusai? ¿Conoces La gran ola?','¿Por qué Hokusai firmó con más de 30 nombres diferentes a lo largo de su vida?'],durante:['¿Cómo eran las condiciones de vida de Hokusai?','¿Qué relación tenía con sus discípulos y su hija O-Ei?','¿La pobreza impidió su trabajo o no?'],despues:['Conecta con Miss Hokusai: ¿qué añade la perspectiva de O-Ei a la imagen de Hokusai?','¿Cómo llegaron sus obras a influir en los impresionistas europeos?'],visual:'¿Cómo representa Ishinomori el proceso creativo de Hokusai?'}}},
-  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Accesible desde Primaria.',niveles:{primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Conoces alguien que solo piense en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
+  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO.',niveles:{primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Conoces alguien que solo piense en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
 
   // ── Ciencia batch ─────────────────────────────────────────────
 
@@ -11974,7 +11924,6 @@ const LECTURA_TITULOS = {
   'Don Quijote de la Mancha : el manga': {lomloe:['CCL','CCEC'],nota_docente:'Adaptación muy condensada del estudio japonés Variety Art Works. La investigación ha analizado cómo acerca la novela a las convenciones del manga (Monzó, Dialnet). Usar el manga primero, luego fragmentos del original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Don Quijote? ¿Por qué es tan famoso?','¿Qué es una novela de caballerías? ¿Por qué Cervantes las parodia?'],durante:['¿En qué situaciones Don Quijote confunde la realidad con la ficción?','¿Sancho Panza es solo un personaje cómico?','¿Hay momentos en que Don Quijote tiene razón y los demás están equivocados?'],despues:['Lee el primer capítulo del texto original. ¿Qué pierde el manga del lenguaje de Cervantes?','¿Por qué el Quijote es "la primera novela moderna"?'],visual:'¿Cómo representa el manga la diferencia entre lo que ve Don Quijote y la realidad?'}}},
   'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre justicia retributiva vs. restaurativa.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
   'Historias de Edgar Allan Poe': {lomloe:['CCL','CCEC'],nota_docente:'Poe como inventor del cuento de terror moderno. Útil para Literatura Comparada y narratología.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Cuáles son los recursos del cuento de terror clásico?','¿Qué dice Poe sobre el cuento como género en su teoría del "único efecto"?'],durante:['Elige un relato. ¿Cuál es el "único efecto" al que apunta todo?','¿El narrador es fiable? ¿Cómo lo determinas?','¿Qué recurso genera más miedo: el monstruo visible o la insinuación?'],despues:['Conecta con el cuento de Borges o Cortázar: ¿qué heredan de Poe?','Escribe el primer párrafo de un cuento de terror usando el mismo tipo de narrador que Poe.'],visual:'¿Cómo adapta el manga la atmósfera opresiva de Poe a imágenes?'}}},
-  'Orgullo y prejuicio': {lomloe:['CCL','CC','CCEC'],nota_docente:'Austen y la ironía como herramienta crítica. Útil para Literatura Universal y estudios de género.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué opciones tenía una mujer inglesa de clase media en 1813?','¿Qué es la ironía literaria? ¿Cómo la distingues del sarcasmo?'],durante:['¿Cuándo exactamente cambia la opinión de Elizabeth sobre Darcy?','¿La madre de Elizabeth es ridícula o actúa racionalmente dado su sistema?','¿Cómo usa Austen a los personajes secundarios para contrastar?'],despues:['¿Puede el manga reproducir la ironía de Austen? ¿Cómo?','Compara con Emma: ¿evoluciona la visión del matrimonio de Austen entre las dos obras?'],visual:'¿Cómo muestra el manga la jerarquía social en los salones sin que se diga explícitamente?'}}},
   'Grandes esperanzas': {lomloe:['CCL','CC'],nota_docente:'Dickens y el snobismo de clase. La movilidad social como ilusión que corrompe. Para bachillerato.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es el snobismo? ¿Conoces algún caso real o ficticio?','¿Es posible la movilidad social sin cambiar de valores?'],durante:['¿Cuándo empieza Pip a avergonzarse de Joe? ¿Qué lo provoca?','¿Miss Havisham y Estella son víctimas o agentes del daño que causan?','¿Cuál es la "gran expectativa" de Pip y qué resulta ser realmente?'],despues:['Conecta con Historia: ¿cómo era la movilidad social en la Inglaterra victoriana?','¿Qué crítica hace Dickens al "gentleman ideal"?'],visual:'¿Cómo representa el manga el contraste entre la pobreza rural de Pip y la riqueza urbana de Londres?'}}},
   'Las aventuras de Tom Sawyer': {lomloe:['CCL','CC'],nota_docente:'Twain y la América pre-Civil War desde la perspectiva infantil. Puerta de entrada a Huckleberry Finn.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabe Tom sobre la esclavitud que le rodea? ¿Cómo reacciona ante ella?','¿Cuándo se situaría históricamente la novela?'],durante:['¿Qué aventuras de Tom tienen consecuencias reales?','¿Huck Finn es más libre que Tom? ¿Por qué?','¿Hay adultos en la obra que sirvan de modelo positivo?'],despues:['¿En qué se diferencia Tom Sawyer de Huckleberry Finn?','Conecta con la América del s.XIX: ¿qué era la vida en el Mississippi?'],visual:'¿Cómo representa el manga el río Mississippi como espacio narrativo?'}}},
   'Romeo y Julieta.': {lomloe:['CCL','CCEC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Julien Choy. Usar antes del texto original. Trata el suicidio de los protagonistas: requiere mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Romeo y Julieta? ¿Es solo una historia de amor?','¿Por qué los Montesco y los Capuleto se odian?'],durante:['¿Qué impide a los protagonistas pedir ayuda a sus familias?','¿La tragedia era evitable? ¿Qué hubiera cambiado el final?','¿Hay personajes que intentan detener el conflicto?'],despues:['Lee el balcón (Acto II, Escena 2) en el texto original. ¿Qué pierde el manga del verso shakespeariano?','¿Por qué esta historia sigue siendo universal 400 años después?'],visual:'¿Cómo adapta el manga el formato teatral original?'}}},
@@ -12596,8 +12545,8 @@ const LECTURA_TITULOS = {
   'Kiss Of Fire': {
     lomloe: ['CC', 'CPSAA'],
     nota_docente: 'Es un libro de ilustraciones, no una historia: reúne imágenes de Youka Nitta sobre su serie Embracing Love. La editorial lo recomienda a partir de 17 años y tiene contenido erótico. Reservar al profesorado, como documento para estudiar el género boys\' love; no entregar a menores.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
+    niveles: { universidad: {
+      label: 'Universidad',
       antes: ['¿Qué es el boys\' love y quiénes son sus autoras y lectoras habituales?', '¿Qué diferencia hay entre representar a un colectivo y convertirlo en fantasía?'],
       durante: ['¿Cómo se representan los cuerpos y los gestos de los personajes?', '¿Qué recursos comparten estas imágenes con la publicidad o la moda?', '¿Qué información falta al ver ilustraciones sin su relato?'],
       despues: ['Busca un estudio académico sobre el boys\' love y resume su argumento.', 'Compara esta representación con la de El marido de mi hermano, de Gengoroh Tagame.', 'Debate: ¿importa quién crea la representación de un grupo?'],
@@ -13780,6 +13729,42 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'Adiós, mi Odín': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué mueve a Luke en la obra?',
+        opciones:['El deseo de vengarse de un ataque vikingo', 'La búsqueda de una reliquia en Noruega', 'El sueño de ser rey de toda Inglaterra', 'La promesa de cruzar el océano Atlántico'],
+        respuesta:0,
+        explicacion:'Pierde la vida tranquila que tenía junto a Crowley y persigue al responsable. Los vikingos acaban temiéndolo como un lobo de guerra.' },
+      { tipo:'curriculo', p:'¿Qué hecho histórico sirve de fondo?',
+        opciones:['La conquista romana de Britania', 'La guerra de los Cien Años con Francia', 'Los ataques daneses a Inglaterra', 'La unión de Escocia e Inglaterra en un reino'],
+        respuesta:2,
+        explicacion:'A comienzos del siglo XI los ejércitos daneses atacaron y llegaron a dominar Inglaterra. Los personajes principales son inventados.' }
+    ]}
+  },
+  'Una mujer y la guerra': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué se basa el manga de Yoko Kondo?',
+        opciones:['En el diario de una enfermera militar', 'En dos cuentos de Ango Sakaguchi', 'En unas entrevistas a supervivientes', 'En una película de los años cincuenta'],
+        respuesta:1,
+        explicacion:'Sakaguchi escribió los dos relatos tras la derrota de 1945, uno con voz masculina y otro con voz femenina. Kondo los entrelaza en una sola historia.' },
+      { tipo:'curriculo', p:'¿Cómo puede usarse esta obra en Historia?',
+        opciones:['Como recreación literaria de la vida bajo las bombas', 'Como prueba directa de lo ocurrido en los bombardeos', 'Como estadística fiable de las víctimas de la guerra', 'Como crónica oficial del final del conflicto de 1945'],
+        respuesta:0,
+        explicacion:'Ayuda a imaginar la experiencia de la población civil, pero es una adaptación de ficción. Para establecer hechos hacen falta documentos, testimonios y estudios.' }
+    ]}
+  },
+  'El pueblo de arena y escamas azules': {
+    niveles: { primaria: [
+      { tipo:'comprension', p:'¿Por qué se muda Tokiko al pueblo?',
+        opciones:['Porque sus padres se han separado', 'Porque ha ganado una beca de natación', 'Porque su escuela ha cerrado en verano', 'Porque quiere aprender a pescar allí'],
+        respuesta:0,
+        explicacion:'Llega con su padre a un pueblo de la costa. El cambio de casa, de escuela y de amistades es el punto de partida de la historia.' },
+      { tipo:'curriculo', p:'¿Qué une la vida real y la fantasía en la obra?',
+        opciones:['Un mapa que señala un tesoro hundido', 'Un recuerdo de infancia ligado al mar', 'Un barco fantasma que llega cada noche', 'Un pez que habla con los pescadores'],
+        respuesta:1,
+        explicacion:'Tokiko recuerda que un ser mítico la salvó en el mar cuando era pequeña. Ese recuerdo mezcla memoria, leyenda y emoción.' }
+    ]}
+  },
 
   'A Silent Voice': {
     niveles: {
@@ -13881,75 +13866,7 @@ const QUIZ_BANCO = {
     },
   },
 
-  'Nausicaä': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿Qué descubre Nausicaä sobre el Mar de la Podredumbre que cambia la comprensión del lector?',
-          opciones: ['Que es un arma biológica creada por una civilización anterior', 'Que está purificando lentamente el mundo contaminado bajo su capa tóxica', 'Que está habitado por humanos que evolucionaron para respirar sus gases', 'Que desaparecerá si la humanidad deja de guerrear'],
-          respuesta: 1,
-          explicacion: 'El giro central de la obra: el Mar de la Podredumbre no es la amenaza sino la solución. Miyazaki invierte la percepción inicial del lector y plantea que lo que parece destrucción puede ser regeneración.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'La obra fue publicada entre 1982 y 1994. ¿Por qué su mensaje ecológico resulta más urgente hoy que entonces?',
-          opciones: ['Porque la tecnología de los 80 era más peligrosa que la actual', 'Porque los datos de colapso ecológico (clima, biodiversidad) se han acelerado desde entonces', 'Porque Miyazaki actualizó el manga en ediciones posteriores', 'Porque el público actual es más sensible a los temas ambientales'],
-          respuesta: 1,
-          explicacion: 'Los informes del IPCC (2021, 2023) y los índices de pérdida de biodiversidad (IPBES) sitúan el colapso ecológico como amenaza más real que en 1982. La ficción anticipó lo que la ciencia ha confirmado.'
-        },
-        {
-          tipo: 'curriculo',
-          p: '¿Con qué competencia clave LOMLOE conecta más directamente la temática ecológica de Nausicaä?',
-          opciones: ['Competencia matemática (STEM) exclusivamente', 'Competencia ciudadana (CC) y Competencia en ciencia y tecnología (STEM) conjuntamente', 'Competencia digital (CD)', 'Competencia plurilingüe (CP)'],
-          respuesta: 1,
-          explicacion: 'La obra activa CC (responsabilidad global, ciudadanía activa) y STEM (comprensión de ecosistemas, biotoxinas, procesos naturales). Su interdisciplinariedad es uno de sus mayores valores pedagógicos.'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'Nausicaä decide proteger el Mar de la Podredumbre incluso cuando su propio pueblo lo rechaza. ¿Cuándo está justificado actuar contra el consenso de tu comunidad?',
-          opciones: ['Nunca: la comunidad tiene más información colectiva que el individuo', 'Siempre que uno esté convencido de tener razón', 'Cuando el consenso ignora evidencia disponible que afecta a generaciones futuras', 'Solo cuando existe un mandato legal o institucional que lo respalde'],
-          respuesta: null,
-          explicacion: 'Conecta con la desobediencia civil (Thoreau, Rawls) y con la ética del cuidado (Gilligan). Pregunta abierta especialmente relevante en el contexto del activismo climático actual.'
-        },
-      ],
-    },
-  },
 
-  'Frieren': {
-    niveles: {
-      bachillerato: [
-        {
-          tipo: 'comprension',
-          p: '¿Por qué Frieren lamenta no haber conocido mejor a Himmel después de su muerte?',
-          opciones: ['Porque Himmel le dejó una deuda sin saldar', 'Porque vivió décadas con él pero prestó poca atención al vínculo', 'Porque Himmel sabía secretos mágicos que no le reveló', 'Porque descubre que Himmel la amaba en secreto'],
-          respuesta: 1,
-          explicacion: 'Frieren vivió cientos de años; 10 años con Himmel le parecieron breves. Tras su muerte comprende que esa brevedad para él lo era todo. La obra explora cómo la diferencia en la percepción del tiempo afecta a los vínculos.'
-        },
-        {
-          tipo: 'inferencia',
-          p: '¿Qué simboliza el viaje de Frieren tras la muerte de Himmel?',
-          opciones: ['Una misión de venganza contra los enemigos del héroe', 'Un proceso de duelo que consiste en conocer tarde lo que no se valoró a tiempo', 'Una búsqueda de inmortalidad para resucitar a sus amigos', 'Un encargo del reino para documentar magia perdida'],
-          respuesta: 1,
-          explicacion: 'El viaje de Frieren es metáfora del duelo: solo cuando alguien ya no está empezamos a buscar todo lo que nos dejó sin decirles. La obra pregunta qué hacemos con ese tiempo que nos queda.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'La filosofía de Epicuro afirma que "la muerte no es nada para nosotros" porque cuando ella llega, nosotros ya no estamos. ¿Qué personaje de Frieren encarna mejor esa postura?',
-          opciones: ['Frieren, porque su longevidad la hace indiferente a la muerte', 'Himmel, que vive plenamente sabiendo que su tiempo es breve', 'Fern, que evita pensar en la muerte como mecanismo de defensa', 'El antagonista, que busca la inmortalidad a cualquier precio'],
-          respuesta: 1,
-          explicacion: 'Himmel vive con plena conciencia de su mortalidad y no la teme. Su actitud encarna la serenidad epicúrea ante la muerte. Frieren, en cambio, sobrevive a todos pero no sabe vivir el presente.'
-        },
-        {
-          tipo: 'reflexion',
-          p: 'Frieren tiene siglos por delante. Tú tienes décadas. ¿Cambia eso la manera en que debería valorar el tiempo quien vive menos?',
-          opciones: ['Sí: quien vive menos debería valorar más cada momento', 'No: la cantidad de tiempo no determina la calidad de la experiencia', 'Depende: lo que da valor al tiempo es la consciencia de que acaba, no su duración', 'La pregunta no tiene sentido porque no podemos comparar experiencias subjetivas de tiempo'],
-          respuesta: null,
-          explicacion: 'Pregunta filosófica abierta que conecta con Heidegger (ser-para-la-muerte como fuente de autenticidad) y con la psicología positiva de Csikszentmihalyi sobre el flujo y el presente.'
-        },
-      ],
-    },
-  },
 
   'Akira': {
     niveles: {
@@ -14093,7 +14010,7 @@ const QUIZ_BANCO = {
 
   'Adolf': {
     niveles: {
-      secundaria: [
+      bachillerato: [
         {
           tipo: 'comprension',
           p: '¿Por qué Tezuka titula la obra "Adolf" y no con el nombre del protagonista principal?',
@@ -14110,10 +14027,10 @@ const QUIZ_BANCO = {
         },
         {
           tipo: 'curriculo',
-          p: '¿Cuál de estas fuentes académicas es más fiable para contrastar los hechos históricos que aparecen en Adolf?',
+          p: '¿Cuál de estas fuentes es más fiable para contrastar los hechos históricos que aparecen en Adolf?',
           opciones: ['Un vídeo divulgativo sin referencias en YouTube', 'El propio manga de Tezuka, como obra documentada', 'Un foro de aficionados a la historia militar', 'El archivo y los recursos históricos de Yad Vashem'],
           respuesta: 3,
-          explicacion: 'Yad Vashem es el repositorio de documentación histórica más riguroso sobre el Holocausto y la Segunda Guerra Mundial. Para verificar hechos históricos en Adolf, es la fuente primaria de referencia (junto con el USHMM: ushmm.org).'
+          explicacion: 'Yad Vashem conserva documentos y testimonios del Holocausto y publica materiales elaborados por especialistas. El museo USHMM ofrece recursos similares. El manga es una obra de ficción y no puede comprobarse a sí mismo.'
         },
         {
           tipo: 'reflexion',
@@ -14196,21 +14113,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Vinland Saga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿En qué período histórico y lugar geográfico se ambienta Vinland Saga?',
-          opciones:['Japón feudal, siglo XII','Europa vikinga, siglos X-XI','Oriente Medio medieval, siglo IX','Escandinavia renacentista, siglo XV'],
-          respuesta:1, explicacion:'La obra transcurre en la Europa del norte (Inglaterra, Dinamarca, Groenlandia) durante los siglos X y XI, en el período de las grandes expediciones vikingas. El nombre Vinland hace referencia a las costas americanas alcanzadas por Leif Erikson.' },
-        { tipo:'inferencia', p:'El protagonista Thorfinn empieza la historia buscando venganza. A medida que avanza la obra, ese objetivo cambia. ¿Qué dice eso sobre el manga?',
-          opciones:['Que la trama pierde coherencia','Que es un relato de crecimiento moral, no solo de acción','Que el autor no sabía cómo terminar la historia','Que la venganza siempre falla como motivación'],
-          respuesta:1, explicacion:'Vinland Saga es fundamentalmente un Bildungsroman: la historia del desarrollo moral de Thorfinn. La venganza es el punto de partida, pero la obra cuestiona si la violencia puede ser la respuesta a la violencia.' },
-        { tipo:'curriculo', p:'Vinland Saga se ambienta en un período que en Europa se llama "Alta Edad Media". ¿Qué estaba ocurriendo en Canarias en esa misma época?',
-          opciones:['La conquista castellana','El período prehispánico tardío (cultura guanche)','La colonización portuguesa','La independencia de las islas'],
-          respuesta:1, explicacion:'Durante los siglos X-XI, Canarias era habitada por los guanches y otras poblaciones amaziges, sin contacto documentado con los vikingos. La conquista castellana no comenzaría hasta 1402.' }
-      ]
-    }
-  },
 
   'Monster': {
     niveles: {
@@ -14252,16 +14154,16 @@ const QUIZ_BANCO = {
   },
 
   'Nausicaä': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension', p:'¿Qué representa el Mar de la Podredumbre en la historia?',
-          opciones:['Un océano contaminado que ya no puede albergar vida', 'El territorio donde se ocultan los enemigos de Nausicaä', 'Una zona sagrada a la que está prohibido entrar', 'Un ecosistema que parece dañino, pero purifica el mundo'],
-          respuesta:3, explicacion:'El Mar de la Podredumbre parece mortalmente tóxico, pero Nausicaä descubre que en realidad está descontaminando el mundo. Es una metáfora poderosa sobre cómo percibimos lo que no entendemos como amenaza.' },
-        { tipo:'curriculo', p:'¿Con qué tema de Biología y Ciencias de la Tierra conecta directamente Nausicaä?',
-          opciones:['Los ecosistemas y su recuperación', 'La herencia genética y las mutaciones', 'La estructura y las partes de la célula', 'La evolución de los primates'],
-          respuesta:0, explicacion:'Nausicaä trata sobre ecosistemas degradados que se recuperan, ciclos biogeoquímicos y la relación entre especies y ambiente. Conecta directamente con el currículo de Biología y Ciencias de la Tierra.' }
-      ]
-    }
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué descubre Nausicaä sobre el bosque tóxico?',
+        opciones:['Que lo plantaron los insectos para vengarse', 'Que esconde la entrada a otro reino perdido', 'Que desaparecerá cuando termine la guerra', 'Que filtra la contaminación de la tierra'],
+        respuesta:3,
+        explicacion:'Parece solo una amenaza, pero sus plantas retienen los venenos y dejan debajo aire y agua limpios. Más adelante la obra complica esta idea.' },
+      { tipo:'curriculo', p:'¿Con qué contenido de Biología y Geología conecta mejor?',
+        opciones:['Los ecosistemas y su recuperación', 'La herencia genética y sus leyes', 'La estructura interna de la célula', 'La evolución de los homínidos'],
+        respuesta:0,
+        explicacion:'Permite tratar las relaciones entre los seres vivos y su medio, la contaminación y la biorremediación. El bosque es inventado y debe compararse con casos reales.' }
+    ]}
   },
 
   'Golden Kamuy': {
@@ -14278,29 +14180,29 @@ const QUIZ_BANCO = {
   },
 
   'Planetes': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Cuál es el trabajo de los protagonistas de Planetes?',
-          opciones:['Pilotan naves de combate espacial','Recogen basura espacial en órbita terrestre','Terraforman Marte','Construyen la primera estación espacial'],
-          respuesta:1, explicacion:'Los protagonistas son "debris collectors" o barrenderos del espacio: recogen chatarra orbital (partes de cohetes, satélites rotos) que supone un peligro real para la navegación espacial. Este problema — la basura espacial — es hoy una preocupación científica de primer orden.' },
-        { tipo:'curriculo', p:'El problema de la basura espacial que Planetes refleja es hoy real. ¿Con qué ODS conecta más directamente?',
-          opciones:['ODS 3 (Salud)','ODS 9 (Industria e innovación) y ODS 12 (Producción responsable)','ODS 5 (Igualdad de género)','ODS 16 (Paz y justicia)'],
-          respuesta:1, explicacion:'La gestión de residuos espaciales conecta con ODS 9 (infraestructura tecnológica sostenible) y ODS 12 (consumo y producción responsables), así como con ODS 13 (acción climática) por su impacto en la órbita terrestre.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué trabajan Hachimaki, Yuri y Fee?',
+        opciones:['Pilotan naves militares entre la Luna y Marte', 'Recogen basura espacial en la órbita terrestre', 'Construyen la primera ciudad humana en Marte', 'Buscan señales de vida en las lunas de Júpiter'],
+        respuesta:1,
+        explicacion:'Retiran restos de satélites y cohetes que pueden dañar otras naves. Yuri perdió a su mujer en un accidente causado por uno de esos restos.' },
+      { tipo:'curriculo', p:'¿Por qué es peligroso un fragmento muy pequeño en órbita?',
+        opciones:['Porque arde al chocar con el oxígeno espacial', 'Porque atrae a los satélites con su gravedad', 'Porque se mueve a varios kilómetros por segundo', 'Porque emite radiación que borra los datos'],
+        respuesta:2,
+        explicacion:'La energía de un choque crece con el cuadrado de la velocidad. En órbita baja los objetos superan los siete kilómetros por segundo, así que un tornillo puede perforar una nave.' }
+    ]}
   },
 
   'Miss Hokusai': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Quién es O-Ei, la protagonista de Miss Hokusai?',
-          opciones:['Una estudiante de arte en la era Meiji','La hija de Katsushika Hokusai, artista por derecho propio','Una geisha que pintaba en secreto','La esposa del impresor de Hokusai'],
-          respuesta:1, explicacion:'O-Ei (1800-1857, aprox.) fue hija de Hokusai y colaboradora activa de su obra. Muchas de las pinturas atribuidas a Hokusai podrían ser parcial o totalmente de ella. Sugiura la rescata del olvido histórico al que fue condenada por ser mujer.' },
-        { tipo:'curriculo', p:'¿Qué problema historiográfico ilustra perfectamente Miss Hokusai?',
-          opciones:['La falsificación de documentos históricos','La invisibilización de las mujeres artistas en la historia del arte','La falta de fuentes sobre el arte japonés','La dificultad de datar las obras del período Edo'],
-          respuesta:1, explicacion:'El problema de la "autoría invisible" femenina en el arte es central en los estudios de género en Historia del Arte. O-Ei es solo uno de los muchos casos en que la obra de una mujer fue atribuida a un hombre o borrada de los registros.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién es O-Ei?',
+        opciones:['Una hija de Hokusai que también pinta', 'Una actriz que posa para los grabadores', 'Una editora que vende libros ilustrados', 'Una sirvienta que aprende a leer y pintar'],
+        respuesta:0,
+        explicacion:'O-Ei, o Katsushika Ōi, fue pintora y colaboró con su padre. Hinako Sugiura la convierte en protagonista de unos relatos ambientados en 1814.' },
+      { tipo:'curriculo', p:'¿Qué dificultad plantea estudiar su obra?',
+        opciones:['Todas sus pinturas se quemaron en 1923', 'Cuesta distinguir su obra de la paterna', 'Pintó siempre fuera de Japón y sin firmar', 'Sus cuadros se conservan en manos privadas'],
+        respuesta:1,
+        explicacion:'Se le atribuyen pocas obras y buena parte de su labor se hizo dentro del taller. La investigación actual intenta precisar qué pintó ella.' }
+    ]}
   },
 
   'Bride Stories': {
@@ -14355,30 +14257,18 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Kanikosen': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Qué actividad laboral central describe Kanikosen?',
-          opciones:['La minería de carbón en Hokkaido','Las condiciones de trabajo en un barco cangrejo industrial en el Mar de Okhotsk','La agricultura en el Japón de los años 20','La construcción del ferrocarril transiberiano'],
-          respuesta:1, explicacion:'La novela de Kobayashi (1929), adaptada al manga, describe las condiciones de trabajo brutales a bordo de un buque procesador de cangrejos: jornadas extenuantes, represión sindical y explotación sistemática.' },
-        { tipo:'curriculo', p:'¿Con qué corriente política e histórica conecta Kanikosen?',
-          opciones:['El liberalismo económico del laissez-faire','La literatura proletaria japonesa y el movimiento obrero de los años 20','El nacionalismo japonés de posguerra','El impresionismo literario francés'],
-          respuesta:1, explicacion:'Kanikosen es el texto fundacional de la literatura proletaria japonesa. Su publicación en 1929 coincide con la Gran Depresión y el auge del movimiento obrero. Kobayashi fue arrestado y asesinado por la policía secreta japonesa.' }
-      ]
-    }
-  },
 
   'Solanin': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Qué crisis vital central viven los protagonistas de Solanin?',
-          opciones:['La guerra y la supervivencia','La transición entre la universidad y la vida adulta real, sin saber qué quieren','Un conflicto de herencia familiar','Una enfermedad grave'],
-          respuesta:1, explicacion:'Solanin retrata la generación japonesa post-burbuja atrapada entre los sueños adolescentes y las exigencias del mundo adulto. Meiko trabaja en algo que odia mientras su pareja Taneda sueña con ser músico. La obra conecta profundamente con la ansiedad vital de los 20-25 años.' },
-        { tipo:'reflexion', p:'Meiko renuncia a su trabajo estable para perseguir un sueño sin garantías. ¿Cuándo vale la pena renunciar a la seguridad?',
-          opciones:['Cuando el sueño es económicamente viable','Nunca: la seguridad siempre va primero','Cuando la infelicidad del presente supera el miedo al futuro incierto','Depende de si tienes apoyo familiar o no'],
-          respuesta:null, explicacion:'Reflexión personal sobre riesgo, vocación y seguridad. No hay respuesta correcta: la obra no da respuestas, solo muestra una experiencia.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué momento de su vida están Meiko y Taneda?',
+        opciones:['Empiezan la universidad en otra ciudad', 'Llevan dos años fuera de la universidad', 'Se preparan para jubilarse en el campo', 'Terminan el bachillerato en un internado'],
+        respuesta:1,
+        explicacion:'Ya han terminado sus estudios y no encuentran su sitio. Meiko decide dejar un empleo que no le gusta y Taneda duda si dedicarse a la música.' },
+      { tipo:'reflexion', p:'Meiko deja un empleo estable sin tener un plan. ¿Cuándo compensa asumir ese riesgo?',
+        opciones:['Cuando se cuenta con algún ahorro o apoyo', 'Cuando el trabajo perjudica la propia salud', 'Cuando existe un proyecto que ilusiona', 'Cuando no hay personas a cargo de una'],
+        respuesta:null,
+        explicacion:'No hay una respuesta única. Argumenta la tuya con una escena de la obra y con las circunstancias de cada persona.' }
+    ]}
   },
 
   'Joe del mañana': {
@@ -14407,18 +14297,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Ayako': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension', p:'¿Por qué Ayako es encerrada en un sótano al principio de la obra?',
-          opciones:['Porque está enferma y necesita aislamiento médico','Porque su familia la esconde para proteger un secreto sobre su origen','Porque ella lo pide voluntariamente','Porque ha cometido un crimen'],
-          respuesta:1, explicacion:'Ayako es encerrada para ocultar un secreto comprometedor de su familia que involucra la ocupación americana y la colaboración con las tropas. La niña inocente se convierte en víctima de los secretos de los adultos.' },
-        { tipo:'curriculo', p:'La obra transcurre en el Japón de la ocupación americana (1945-1952). ¿Qué implicaciones históricas tuvo esa ocupación para Japón?',
-          opciones:['Japón fue anexionado a los Estados Unidos','Se introdujeron reformas democráticas, una nueva constitución y el inicio de la Guerra Fría en Asia','Japón continuó como monarquía absolutista sin cambios','Se dividió Japón en norte y sur como Corea'],
-          respuesta:1, explicacion:'La ocupación americana (1945-1952) transformó radicalmente Japón: nueva Constitución pacifista, reforma agraria, democratización, y creación de un Estado aliado de EEUU en plena Guerra Fría.' }
-      ]
-    }
-  },
 
   'Astroboy': {
     niveles: {
@@ -14486,16 +14364,16 @@ const QUIZ_BANCO = {
   },
 
   'Frieren': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension', p:'Frieren pasó décadas con sus amigos aventureros pero apenas los conocía. ¿Por qué ocurrió eso?',
-          opciones:['Porque era muy tímida y evitaba hablar con sus compañeros', 'Porque, para una elfa, unas décadas son apenas un instante', 'Porque vivían en países distintos y rara vez se encontraban', 'Porque un hechizo le había borrado los recuerdos del viaje'],
-          respuesta:1, explicacion:'Para Frieren, que vivirá siglos, una vida humana es brevísima. No prestó suficiente atención a sus amigos porque el tiempo que pasaron juntos le parecía insignificante. Tras su muerte, comprende que ese tiempo era todo lo que tenían.' },
-        { tipo:'reflexion', p:'Frieren dedica años de su vida inmortal a aprender pequeños hechizos que le gustaban a Himmel. ¿Por qué crees que lo hace?',
-          opciones:['Para mantener vivo el recuerdo de alguien que ya no está','Porque esos hechizos son útiles en combate','Porque su maestro se lo ordenó','Para demostrar que los elfos pueden aprender magia humana'],
-          respuesta:null, explicacion:'Reflexión sobre el duelo, la memoria y las formas de honrar a quienes amamos. Conecta con trabajo emocional y con la pregunta filosófica de qué queda de una persona después de su muerte.' }
-      ]
-    }
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'Frieren viajó diez años con sus compañeros y apenas los conocía. ¿Por qué?',
+        opciones:['Porque era muy tímida y evitaba hablar con ellos', 'Porque para una elfa diez años son un instante', 'Porque vivían en países distintos y no se veían', 'Porque un hechizo le borró los recuerdos del viaje'],
+        respuesta:1,
+        explicacion:'Vivirá muchos siglos y no dio importancia a ese tiempo. Cuando Himmel muere, comprende lo que para él había significado y sale a conocer mejor a los humanos.' },
+      { tipo:'reflexion', p:'Frieren sigue coleccionando pequeños hechizos poco útiles. ¿Qué sentido puede tener?',
+        opciones:['Conservar el recuerdo de sus compañeros', 'Disfrutar de la magia sin buscar provecho', 'Entender lo que alegra a los humanos', 'Tener un motivo para seguir viajando'],
+        respuesta:null,
+        explicacion:'Las cuatro lecturas pueden defenderse. Elige una y apóyala en un episodio.' }
+    ]}
   },
 
 
@@ -14584,20 +14462,16 @@ const QUIZ_BANCO = {
   },
 
   'Orgullo y Prejuicio': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el "prejuicio" del título de la obra de Austen?',
-          opciones:['El de la sociedad hacia las personas pobres','El de Elizabeth hacia Darcy, formado antes de conocerle bien','El de Darcy hacia las personas de clase baja','El de los padres de Elizabeth hacia el matrimonio'],
-          respuesta:1,
-          explicacion:'Elizabeth Bennet forma una opinión negativa de Darcy demasiado pronto, basándose en su arrogancia inicial. El "orgullo" es el de Darcy al considerar a Elizabeth inferior socialmente. La novela trabaja cómo los prejuicios deforman nuestra percepción de la realidad.' },
-        { tipo:'curriculo',
-          p:'Austen critica la sociedad de su época a través de la comedia y la ironía. ¿Qué institución social critica principalmente?',
-          opciones:['La Iglesia anglicana','El sistema político parlamentario','El matrimonio como mecanismo económico que condena a las mujeres sin patrimonio propio','El sistema educativo de la época'],
-          respuesta:2,
-          explicacion:'Austen muestra cómo el matrimonio era la única forma de seguridad económica para una mujer de clase media en la Inglaterra del XVIII-XIX. La Mrs. Bennet, aparentemente ridícula, actúa racionalmente dado el sistema en que vive.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hace cambiar la opinión de Elizabeth sobre Darcy?',
+        opciones:['La fortuna que Darcy recibe de un pariente', 'Las explicaciones que él le da en una carta', 'El consejo que le da su madre tras un baile', 'La boda del señor Collins con su hermana'],
+        respuesta:1,
+        explicacion:'La carta de Darcy obliga a Elizabeth a revisar lo que creía de él y de Wickham. Descubre que también ella había juzgado con prejuicio.' },
+      { tipo:'curriculo', p:'¿Qué costumbre social critica sobre todo Austen?',
+        opciones:['El servicio militar de los hijos menores', 'El viaje de estudios por el continente', 'El matrimonio por motivos económicos', 'El trabajo de los niños en las fábricas'],
+        respuesta:2,
+        explicacion:'Para una mujer sin patrimonio, casarse era la forma más segura de tener ingresos y casa. Por eso preocupa tanto a la señora Bennet.' }
+    ]}
   },
 
   'Lobo solitario y su cachorro': {
@@ -14618,20 +14492,16 @@ const QUIZ_BANCO = {
   },
 
   'La cumbre de los dioses': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué secreto persigue el periodista Fukamachi al inicio de La cumbre de los dioses?',
-          opciones:['Que un famoso guía alpino trafica con drogas en las montañas','Que Mallory (1924) podría haber llegado a la cima del Everest antes que Hillary','Que el K2 tiene una ruta secreta sin oxígeno','Que la Federación de Alpinismo japonesa falsifica récords'],
-          respuesta:1,
-          explicacion:'George Mallory desapareció cerca de la cima del Everest en 1924. Si llegó antes que Hillary (1953), sería el primer ascenso documentado. Esa cámara fotográfica —si existiera y si las fotos revelaran la cima— cambiaría la historia del alpinismo.' },
-        { tipo:'reflexion',
-          p:'El alpinista Habu arriesga su vida por alcanzar algo que nadie le pide y que no le dará fama. ¿Por qué crees que lo hace?',
-          opciones:['Por dinero','Por ego y necesidad de reconocimiento','Porque necesita probar su propio límite frente a sí mismo, no frente a los demás','Por tradición familiar samurái'],
-          respuesta:null,
-          explicacion:'Reflexión sobre motivación intrínseca, límite humano y el sentido de la superación personal. Conecta con psicología del deporte y filosofía existencial.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Por qué importa la cámara que encuentra Fukamachi?',
+        opciones:['Porque guarda fotos de una expedición militar', 'Porque es el primer modelo hecho en Japón', 'Porque pudo pertenecer a George Mallory', 'Porque prueba que Habu mintió en una carrera'],
+        respuesta:2,
+        explicacion:'Mallory desapareció en el Everest en 1924. Si la película de su cámara mostrara la cima, cambiaría la historia del alpinismo, pues la primera ascensión confirmada es de 1953.' },
+      { tipo:'reflexion', p:'¿Qué puede llevar a Habu a arriesgar la vida en la montaña?',
+        opciones:['La necesidad de probar sus límites', 'La culpa por un compañero perdido', 'El deseo de ser el primero en algo', 'La sensación de no saber vivir abajo'],
+        respuesta:null,
+        explicacion:'La obra deja espacio para varias respuestas. Defiende una con dos escenas y comenta qué precio paga Habu.' }
+    ]}
   },
 
   'Fausto': {
@@ -14652,37 +14522,29 @@ const QUIZ_BANCO = {
   },
 
   'Emma': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el error fundamental de Emma Woodhouse como "casamentera"?',
-          opciones:['Que no conoce a las personas que intenta casar','Que proyecta sus propios deseos sobre los demás, creyendo saber mejor que ellos lo que les conviene','Que cobra por sus servicios de manera deshonesta','Que solo intenta casar a personas ricas con pobres'],
-          respuesta:1,
-          explicacion:'Emma actúa desde la presunción de que sabe mejor que los demás lo que les hace bien. Esa arrogancia afectuosa le hace cometer error tras error. La novela es una crítica a la presunción y a la falta de autoconocimiento.' },
-        { tipo:'curriculo',
-          p:'Austen escribe con "free indirect discourse" (discurso indirecto libre). ¿Qué es y cómo lo usa en Emma?',
-          opciones:['Una técnica que narra desde la perspectiva de varios personajes simultáneamente','Una técnica que mezcla la voz del narrador con los pensamientos del personaje, sin marcas tipográficas claras','Un estilo que omite toda puntuación para crear fluidez','Un narrador que habla directamente al lector'],
-          respuesta:1,
-          explicacion:'El discurso indirecto libre permite a Austen mostrar los pensamientos de Emma sin que el narrador los "cite" explícitamente. Esto crea ironía: el lector ve el error de Emma antes que ella misma.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué se equivoca Emma Woodhouse al hacer de casamentera?',
+        opciones:['En aceptar dinero a cambio de sus consejos', 'En creer que conoce los sentimientos ajenos', 'En emparejar solo a personas que se odian', 'En ocultar que ella ya está comprometida'],
+        respuesta:1,
+        explicacion:'Emma interpreta a los demás según sus propios deseos y no ve lo que ocurre. Sus errores con Harriet son la prueba más clara.' },
+      { tipo:'curriculo', p:'¿Qué es el estilo indirecto libre que usa Austen?',
+        opciones:['Un diálogo escrito sin guiones ni comillas', 'Un relato contado por varios personajes a la vez', 'Una voz narradora que recoge lo que piensa el personaje', 'Una carta en la que la protagonista cuenta su historia de amor'],
+        respuesta:2,
+        explicacion:'El narrador adopta el modo de pensar del personaje sin avisar con un «pensó que». Así se advierte el error de Emma antes que ella misma.' }
+    ]}
   },
 
   'Family Compo': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué situación de diversidad familiar descubre el protagonista al conocer a su nueva familia adoptiva?',
-          opciones:['Que todos sus familiares son adoptados de distintos países','Que su tío y su tía son personas trans, y su prima podría serlo también','Que su familia es poliamorosa','Que sus familiares son robots con apariencia humana'],
-          respuesta:1,
-          explicacion:'Masahiko Yanagi descubre que sus nuevos familiares incluyen personas trans y una prima cuya identidad de género está en proceso. Hojo aborda el tema con humor y normalización, sin sensacionalismo.' },
-        { tipo:'reflexion',
-          p:'La obra fue publicada en 1996. ¿Qué dice sobre su contexto que se publicara entonces? ¿Qué ha cambiado desde entonces en el debate sobre identidad de género?',
-          opciones:['Nada ha cambiado','El debate era inexistente en 1996; Hojo fue un pionero aislado','El debate era muy diferente en 1996; hoy hay más visibilidad, legislación y también más controversia','La identidad de género no es un tema que haya evolucionado'],
-          respuesta:null,
-          explicacion:'Reflexión sobre evolución social y cultural. En 1996, Family Compo era una obra muy avanzada para su tiempo. Conecta con Historia Contemporánea y Educación en Valores Cívicos y Éticos.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué descubre Masahiko sobre sus tíos?',
+        opciones:['Que son actores famosos retirados', 'Que no son parientes suyos en realidad', 'Que cada uno vive con el género opuesto', 'Que planean mudarse fuera de Japón'],
+        respuesta:2,
+        explicacion:'Yukari, su tía, es el hermano de su madre, y Sora, su tío, nació mujer. Forman una familia unida y tienen una criatura, Shion, cuyo sexo queda en duda.' },
+      { tipo:'reflexion', p:'La serie comenzó en 1996. ¿Qué conviene tener en cuenta al leerla hoy?',
+        opciones:['El vocabulario sobre identidad ha cambiado', 'Es una comedia y exagera las situaciones', 'Las leyes son distintas en cada país', 'La opinión del grupo puede ser diversa'],
+        respuesta:null,
+        explicacion:'Todas las consideraciones son útiles. Elige la que más influya en tu lectura y explica por qué con un ejemplo.' }
+    ]}
   },
 
   'Crimen y castigo': {
@@ -14720,37 +14582,29 @@ const QUIZ_BANCO = {
   },
 
   'La época de Botchan': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué período histórico japonés retrata La época de Botchan?',
-          opciones:['El Japón feudal Edo','La Era Meiji (1868-1912): modernización acelerada y choque entre tradición y occidente','El Japón de posguerra (1945-1960)','El Japón contemporáneo del siglo XXI'],
-          respuesta:1,
-          explicacion:'La Era Meiji fue el período de transformación más drástica de la historia japonesa: en pocas décadas Japón pasó de ser un país feudal a una potencia industrial y militar. Taniguchi explora ese choque cultural con ironía y ternura.' },
-        { tipo:'curriculo',
-          p:'El personaje histórico Natsume Soseki aparece en la obra. ¿Por qué es relevante para la literatura?',
-          opciones:['Porque fue el primer novelista japonés que publicó en occidente','Porque fue el novelista más importante de la Era Meiji, que retrató el conflicto entre modernización y valores tradicionales','Porque ganó el Nobel de Literatura japonés','Porque escribió el primer manga de la historia'],
-          respuesta:1,
-          explicacion:'Natsume Soseki (1867-1916) es considerado el padre de la novela moderna japonesa. Sus obras — Botchan, Kokoro, Yo el gato — exploran con agudeza el choque entre la modernización occidental y la identidad cultural japonesa.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué relación tiene la obra con la novela Botchan?',
+        opciones:['Es una adaptación completa de la novela', 'Cuenta la época en que Sōseki la escribió', 'Es una continuación escrita por sus nietos', 'Traslada su argumento a la Tokio actual'],
+        respuesta:1,
+        explicacion:'El protagonista es el escritor, no el joven profesor de la novela. Sekikawa y Taniguchi lo rodean de otros personajes de su tiempo.' },
+      { tipo:'curriculo', p:'¿Qué proceso histórico sirve de fondo?',
+        opciones:['La modernización de Japón en la era Meiji', 'La unificación del país por los Tokugawa', 'La reconstrucción posterior a 1945', 'La burbuja inmobiliaria de los años ochenta'],
+        respuesta:0,
+        explicacion:'Japón incorporó en pocas décadas instituciones, técnicas y costumbres occidentales. La obra muestra el malestar de quienes vivieron ese cambio.' }
+    ]}
   },
 
   'Okinawa': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué hecho histórico específico documenta el manga Okinawa de Susumu Higa?',
-          opciones:['La industrialización de Okinawa en los años 70','La Batalla de Okinawa (1945): la última gran batalla terrestre de la WWII en suelo japonés','La devolución de Okinawa a Japón por Estados Unidos en 1972','La crisis nuclear de Okinawa en los años 50'],
-          respuesta:1,
-          explicacion:'La Batalla de Okinawa (abril-junio 1945) fue una de las más sangrientas de la Segunda Guerra Mundial: murieron entre 110.000 y 150.000 civiles okinawenses, además de militares de ambos bandos. Muchos civiles fueron empujados al suicidio colectivo por el ejército japonés.' },
-        { tipo:'curriculo',
-          p:'¿Por qué la experiencia de Okinawa en la WWII es diferente a la del resto de Japón?',
-          opciones:['Porque Okinawa no participó en la guerra','Porque fue el único territorio japonés con combates terrestres en suelo propio, con masivas víctimas civiles','Porque Okinawa fue aliada de EEUU durante la guerra','Porque Okinawa fue independiente de Japón durante la guerra'],
-          respuesta:1,
-          explicacion:'Mientras el resto de Japón sufrió bombardeos aéreos y la bomba atómica en Hiroshima y Nagasaki, Okinawa fue el único lugar con combates terrestres prolongados. La población civil okinawense quedó atrapada entre dos ejércitos.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hecho cuenta Okinawa, el viento habla?',
+        opciones:['La devolución de la isla a Japón en 1972', 'La batalla de 1945 vista por los civiles', 'La llegada de los primeros misioneros', 'La construcción del aeropuerto de la isla'],
+        respuesta:1,
+        explicacion:'Susumu Higa entrelaza varias historias inspiradas en hechos reales. Se calcula que murió cerca de un tercio de la población de la isla, aunque las cifras varían según la fuente.' },
+      { tipo:'curriculo', p:'¿Por qué se considera singular lo ocurrido en Okinawa?',
+        opciones:['Porque la isla era aliada de Estados Unidos', 'Porque fue el único lugar que no se bombardeó', 'Porque miles de civiles quedaron entre dos ejércitos', 'Porque los combates siguieron después de la rendición'],
+        respuesta:2,
+        explicacion:'Hubo combates terrestres en una isla muy poblada. Los habitantes sufrieron la ofensiva estadounidense y también los abusos del ejército japonés, que llegó a empujarlos al suicidio.' }
+    ]}
   },
 
   'Devorar la tierra': {
@@ -14767,38 +14621,18 @@ const QUIZ_BANCO = {
   },
 
   'Team Medical Dragon': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué tipo de conflicto central enfrenta el cirujano protagonista de Team Medical Dragon?',
-          opciones:['Un conflicto bélico que impide operar en zona de guerra','La tensión entre la excelencia técnica y la jerarquía hospitalaria corrupta','Una crisis económica que cierra el hospital','Un conflicto con sus pacientes por no cobrarles'],
-          respuesta:1,
-          explicacion:'El Dr. Asada tiene una técnica quirúrgica excepcional pero trabaja en un sistema hospitalario universitario donde la jerarquía, los intereses económicos y la política interna obstaculizan la atención óptima al paciente.' },
-        { tipo:'curriculo',
-          p:'¿Con qué debate de bioética y organización sanitaria conecta directamente Team Medical Dragon?',
-          opciones:['El debate sobre el trasplante de órganos','El debate sobre la calidad asistencial vs. la eficiencia económica en los sistemas sanitarios','El debate sobre la medicina preventiva','El debate sobre las vacunas obligatorias'],
-          respuesta:1,
-          explicacion:'La obra plantea la tensión real entre la excelencia médica (centrada en el paciente) y la gestión hospitalaria (centrada en la eficiencia económica y el estatus). Conecta con bioética, gestión sanitaria y el debate sobre la medicina como vocación o profesión.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Para qué busca la doctora Kato al cirujano Asada?',
+        opciones:['Para abrir una clínica privada en el extranjero', 'Para formar un equipo que haga una operación difícil', 'Para denunciar los errores médicos de su hospital', 'Para enseñar anatomía a los alumnos de primer curso'],
+        respuesta:1,
+        explicacion:'Kato prepara una tesis sobre la operación de Batista, con la que aspira a una cátedra. Necesita a un cirujano excepcional y a un buen equipo.' },
+      { tipo:'curriculo', p:'¿Qué problema de los hospitales critica la obra?',
+        opciones:['La falta de medicinas en las zonas rurales', 'El precio de los aparatos de diagnóstico', 'El peso de la jerarquía sobre los pacientes', 'La escasez de donantes para los trasplantes'],
+        respuesta:2,
+        explicacion:'Las carreras y las rivalidades internas influyen en decisiones que deberían tomarse pensando en el paciente. Es una crítica de ficción, no una descripción de todos los hospitales.' }
+    ]}
   },
 
-  'Tierra, sangre, conocimiento': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué tema central aborda Tierra, sangre, conocimiento de Uoto?',
-          opciones:['La conquista espacial desde una perspectiva indígena','La memoria colonial y la resistencia de los pueblos originarios frente a la pérdida de su cultura y territorio','La historia de la medicina tradicional japonesa','La relación entre las comunidades rurales y el Estado moderno'],
-          respuesta:1,
-          explicacion:'La obra documenta la experiencia de una comunidad indígena enfrentada al despojo territorial, la pérdida de lengua y la ruptura del lazo con la tierra. Es un documento de memoria histórica sobre el colonialismo como proceso vigente.' },
-        { tipo:'curriculo',
-          p:'¿Con qué ODS (Objetivos de Desarrollo Sostenible) conecta más directamente esta obra?',
-          opciones:['ODS 4 (Educación) y ODS 16 (Paz y justicia)','ODS 3 (Salud) y ODS 9 (Industria)','ODS 2 (Hambre) y ODS 7 (Energía)','ODS 8 (Trabajo) y ODS 10 (Desigualdades)'],
-          respuesta:0,
-          explicacion:'ODS 4 (Educación inclusiva, preservación de lenguas y culturas), ODS 16 (Justicia, instituciones sólidas y derecho a la identidad cultural) y también ODS 10 (Reducción de desigualdades) son los marcos más directos.' }
-      ]
-    }
-  },
 
 
   // ── Quiz para títulos que solo tenían ficha de lectura ──────────
@@ -14850,22 +14684,6 @@ const QUIZ_BANCO = {
     }
   },
 
-  'Ichi Efu': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Por qué el autor Kazuto Tatsuta decidió trabajar como operario en Fukushima y luego hacer un manga?',
-          opciones:['Para demostrar que la zona de exclusión era segura','Para documentar desde dentro la experiencia real de los trabajadores que otros medios no mostraban','Para criticar al gobierno japonés ante los tribunales','Para encontrar una historia de amor en el interior de la central'],
-          respuesta:1,
-          explicacion:'Tatsuta quería mostrar la realidad cotidiana de los trabajadores de Fukushima, que los medios de comunicación mostraban solo como estadísticas o como víctimas, no como personas con trabajo real, rutinas y motivaciones.' },
-        { tipo:'curriculo',
-          p:'¿Con qué debate científico y político conecta directamente Ichi Efu?',
-          opciones:['El debate sobre el calentamiento global','El debate sobre la seguridad de la energía nuclear y la gestión de emergencias radiológicas','El debate sobre la fusión nuclear como energía del futuro','El debate sobre los residuos plásticos en el océano'],
-          respuesta:1,
-          explicacion:'Ichi Efu conecta con el debate global sobre la energía nuclear: sus riesgos reales, la gestión de accidentes, la comunicación de riesgos a la población y la toma de decisiones políticas sobre el cierre o mantenimiento de centrales.' }
-      ]
-    }
-  },
 
   'Nana': {
     niveles: {
@@ -14964,7 +14782,7 @@ const QUIZ_BANCO = {
       bachillerato: [
         { tipo:'comprension',
           p:'¿Por qué Hilnama usa el humor en una obra sobre su propio diagnóstico terminal?',
-          opciones:['Para no asustar a los lectores jóvenes','Porque el humor es una estrategia de afrontamiento real y eficaz ante el sufrimiento, y porque quiere compartir su experiencia sin convertirla en tragedia','Porque el tono era una exigencia editorial','Porque niega la gravedad de su situación'],
+          opciones:['Para que la obra resulte apta para la infancia','Para afrontar el dolor y contarlo a su manera','Para cumplir con el encargo de su editorial','Para ocultar a su familia lo que le ocurre'],
           respuesta:1,
           explicacion:'El humor como mecanismo de afrontamiento (coping) ante el dolor y la muerte es ampliamente documentado en psicología. Hilnama usa el humor no para minimizar su situación, sino para mantener el control de su propia narrativa y conectar con el lector de forma auténtica.' },
         { tipo:'reflexion',
@@ -14980,20 +14798,16 @@ const QUIZ_BANCO = {
   // ── Quiz historia: 15 títulos del bloque historia sin cobertura ──
 
   'Autobiografía': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Qué hecho histórico central narra Shigeru Mizuki en su Autobiografía?',
-          opciones:['La reconstrucción de Tokio tras el terremoto de 1923','Su experiencia como soldado japonés en la Segunda Guerra Mundial en el Pacífico Sur','La ocupación americana de Japón y sus consecuencias culturales','La llegada del manga a los mercados occidentales en los años 80'],
-          respuesta:1,
-          explicacion:'Mizuki sobrevivió como soldado en Nueva Bretaña (Papúa Nueva Guinea), perdió el brazo izquierdo en un bombardeo y presenció la muerte de casi todos sus compañeros. Su testimonio es uno de los más honestos sobre la experiencia del soldado raso japonés en la WWII.' },
-        { tipo:'curriculo',
-          p:'¿Qué hace especialmente valiosa la Autobiografía de Mizuki como fuente histórica?',
-          opciones:['Que Mizuki era un general con acceso a información estratégica','Que ofrece la perspectiva del soldado raso ordinario, contrapuesta a la historia oficial japonesa','Que incluye documentos secretos del gobierno japonés','Que se publicó inmediatamente después de la guerra, en 1946'],
-          respuesta:1,
-          explicacion:'La historia oficial japonesa de la WWII tardó décadas en reconocer los crímenes cometidos. Mizuki, como simple soldado, ofrece una perspectiva radicalmente distinta: el absurdo de las órdenes, la incompetencia de los mandos, y la muerte sin sentido.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué parte de su vida ocupa los tomos centrales de la obra?',
+        opciones:['Su etapa de soldado en la guerra', 'Sus estudios de medicina en Osaka', 'Su trabajo como actor de doblaje', 'Su viaje por Europa como pintor'],
+        respuesta:0,
+        explicacion:'Mizuki fue enviado a Nueva Bretaña, en la actual Papúa Nueva Guinea. Allí enfermó de malaria, perdió un brazo y trató con la población local.' },
+      { tipo:'curriculo', p:'¿Qué aporta esta obra como fuente histórica?',
+        opciones:['Los planes secretos del alto mando japonés', 'La visión de un soldado raso sobre la guerra', 'El recuento oficial de las bajas en combate', 'La opinión de los generales estadounidenses'],
+        respuesta:1,
+        explicacion:'Es un testimonio personal, dibujado muchos años después. Muestra lo que las fuentes oficiales suelen omitir, pero debe contrastarse porque la memoria selecciona y reordena.' }
+    ]}
   },
 
   'Plinivs': {
@@ -15205,20 +15019,16 @@ const QUIZ_BANCO = {
   // ── Bloque emocional: 7 títulos nuevos ──────────────────────────
 
   'El gourmet solitario': {
-    niveles: {
-bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es la característica narrativa más llamativa de El gourmet solitario?',
-          opciones:['El protagonista cocina platos de alta gastronomía','El protagonista come solo en restaurantes cotidianos de Tokio y el texto narra sus pensamientos internos sobre la comida','El protagonista es un crítico gastronómico profesional que escribe reseñas','El protagonista sufre un trastorno alimentario'],
-          respuesta:1,
-          explicacion:'Inogashira Gorō come solo en restaurantes populares de barrio. La narración en primera persona de sus pensamientos — apreciación de los sabores, recuerdos asociados, observación del entorno — es el elemento central de la obra. La comida como meditación y como anclaje en el presente.' },
-        { tipo:'reflexion',
-          p:'Gorō come solo y lo describe como algo positivo y necesario. ¿Qué dice eso sobre la soledad y la sociedad japonesa contemporánea?',
-          opciones:['Que los japoneses son más introvertidos que otros pueblos','Que comer solo puede ser un acto de autocuidado y presencia, no necesariamente de aislamiento','Que la comida en solitario es una tendencia negativa de la modernidad','Que el manga idealiza el aislamiento social'],
-          respuesta:null,
-          explicacion:'Reflexión sobre la soledad elegida vs. la impuesta, y sobre cómo la cultura japonesa distingue entre hitorimeshi (comer solo por necesidad) y la soledad activa. El manga reivindica la segunda como práctica de atención plena.' }
-      ]
-    }
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué ocurre en cada capítulo de El gourmet solitario?',
+        opciones:['Un cocinero compite por ganar un premio', 'Un comerciante descubre un sitio donde comer', 'Un crítico escribe una reseña para su revista', 'Un estudiante aprende una receta de su abuela'],
+        respuesta:1,
+        explicacion:'Goro Inokashira viaja para ver a sus clientes y entra a comer donde le apetece. El relato recoge lo que observa, recuerda y piensa.' },
+      { tipo:'curriculo', p:'¿Qué recurso narrativo permite estudiar la obra?',
+        opciones:['El monólogo interior del protagonista', 'El narrador que engaña a los lectores', 'La estructura de una novela policíaca', 'El diálogo teatral en verso y en prosa'],
+        respuesta:0,
+        explicacion:'Apenas hay acción ni conversación: los pensamientos de Goro sostienen cada capítulo. Los diálogos son pocos y el dibujo describe los lugares.' }
+    ]}
   },
 
   'Cielos radiantes': {
@@ -15990,21 +15800,9 @@ bachillerato: [
 
   // ── EMOCIONAL batch 1 ─────────────────────────────────────────
 
-  'La cantina de medianoche : Tokyo stories': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es la fórmula narrativa central de La cantina de medianoche?',
-        opciones:['Un detective investiga crímenes que ocurren en un restaurante de Tokio','Un restaurante que abre de medianoche al amanecer; cada cliente trae una historia íntima vinculada a un plato que pide; la comida como desencadenante de memoria y confidencia','Un chef que compite en torneos gastronómicos nocturnos','Una serie de historias de fantasmas en un restaurante antiguo de Tokio'],
-        respuesta:1,
-        explicacion:'Cada capítulo es autónomo: un cliente entra a medianoche con su historia — una pérdida, un reencuentro, una decisión difícil — y pide un plato sencillo. La comida actúa como detonador de memoria y como ritual de acompañamiento en la soledad. Es el manga de Tanizaki Jirō más querido en Japón.' },
-      { tipo:'curriculo', p:'¿Qué convierte a La cantina de medianoche en un documento sobre la soledad urbana?',
-        opciones:['Los personajes son siempre parejas o familias, no personas solas','Los clientes de medianoche son precisamente quienes no tienen otro lugar donde estar a esa hora: trabajadores nocturnos, personas que han sufrido una ruptura, solitarios crónicos; la cantina es el único espacio de comunidad que tienen','El manga trata solo a personas exitosas y felices que comen tarde','La obra tiene un tono festivo sin ninguna dimensión de soledad'],
-        respuesta:1,
-        explicacion:'La cantina de medianoche es un retrato de la soledad urbana de Tokio: la ciudad que nunca duerme pero donde mucha gente no tiene a nadie con quien hablar. El maestro de la cantina escucha sin juzgar, y ese rol de oyente sin juicio es el servicio más importante que ofrece.' }
-    ]}
-  },
 
   'La montaña mágica': {
-    niveles: { bachillerato: [
+    niveles: { primaria: [
       { tipo:'comprension', p:'¿Qué encargo recibe Kenichi en la obra?',
         opciones:['Escalar una cima antes que su rival', 'Ayudar a una salamandra que le habla', 'Encontrar a un alpinista desaparecido', 'Guiar a unos turistas por el bosque'],
         respuesta:1,
@@ -16042,18 +15840,6 @@ bachillerato: [
     ]}
   },
 
-  'Solanin : Integral': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'La edición integral de Solanin incluye materiales adicionales sobre el proceso creativo. ¿Qué añade eso a la lectura de la obra principal?',
-        opciones:['Nada, el proceso creativo no es relevante para entender la obra','Permite ver las decisiones del autor: qué páginas redibujó, qué secuencias eliminó, cómo pensó la estructura; lo que convierte al lector en un observador del proceso artístico además de su resultado','Solo interesa a los coleccionistas de manga','El proceso creativo es confidencial y no debería publicarse'],
-        respuesta:1,
-        explicacion:'Las ediciones integrales con materiales de proceso (bocetos, páginas eliminadas, notas del autor) son un recurso pedagógico para trabajar la idea de que las obras artísticas no surgen terminadas: son el resultado de decisiones, dudas y revisiones. Eso desmitifica el proceso creativo y lo hace más accesible.' },
-      { tipo:'reflexion', p:'Solanin trata sobre jóvenes que no saben qué quieren de la vida. ¿Es esa incertidumbre un problema o parte normal del proceso de crecimiento?',
-        opciones:['Es un grave problema que debe resolverse cuanto antes','La incertidumbre sobre el futuro a los 22-25 años es una experiencia normativa; la literatura y el arte que la retratan honestamente son más útiles que los que ofrecen respuestas fáciles','Todos los jóvenes deberían tener un plan de vida claro antes de los 20','La incertidumbre solo afecta a los jóvenes irresponsables'],
-        respuesta:null,
-        explicacion:'Reflexión sobre el desarrollo vital. La psicología del desarrollo identifica los 20-25 años como un período de "adultez emergente" (Jeffrey Arnett) con alta incertidumbre normativa. Solanin la retrata sin juzgarla, y eso la hace pedagógicamente valiosa para ese rango de edad.' }
-    ]}
-  },
 
   'Hokusai (biografía)': {
     niveles: { bachillerato: [
@@ -17366,7 +17152,7 @@ bachillerato: [
   // ── Genero: 5 títulos ────────────────────────────────────────────
 
   'Kiss Of Fire': {
-    niveles: { bachillerato: [
+    niveles: { universidad: [
       { tipo:'comprension', p:'¿Qué tipo de libro es Kiss of Fire?',
         opciones:['Una colección de ilustraciones', 'Una novela gráfica policíaca', 'Un manual para aprender dibujo', 'Una serie de aventuras en tomos'],
         respuesta:0,
@@ -17440,20 +17226,6 @@ bachillerato: [
 
   // ── Lenguas: 5 títulos (variantes) ──────────────────────────────
 
-  'Orgullo y prejuicio': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Por qué la ironía es el recurso central de la escritura de Austen en Orgullo y prejuicio?',
-        opciones:['Porque Austen no sabía escribir con seriedad','Porque la ironía permite criticar las convenciones sociales (el matrimonio por dinero, la hipocresía de la clase media) sin una declaración directa que habría sido socialmente inaceptable para una mujer escritora del XIX','Porque su editor le exigió un tono cómico','Porque la ironía es el único modo en que el narrador puede ser femenino en una época patriarcal'],
-        respuesta:1,
-        explicacion:'Austen era una mujer que vivía de los ingresos de su escritura en una época donde las mujeres no tenían acceso a la vida pública. La ironía es su forma de crítica social indirecta: reírse de las convenciones desde dentro de ellas, sin declararse abiertamente subversiva.' },
-      { tipo:'curriculo',
-        p:'¿Qué diferencia al personaje de Elizabeth Bennet de la heroína femenina convencional de la novela del siglo XIX?',
-        opciones:['Que Elizabeth rechaza el amor completamente por razones feministas','Que Elizabeth tiene una voz propia, opina, debate, rechaza propuestas ventajosas por orgullo y cambia de opinión por razones intelectuales, no solo emocionales, en un momento en que las heroínas femeninas eran generalmente pasivas y decorativas','Que Elizabeth trabaja fuera del hogar, lo que era muy inusual en la época','Que Elizabeth tiene una educación formal universitaria que le permite debatir con los hombres'],
-        respuesta:1,
-        explicacion:'Elizabeth habla, discute, se equivoca y aprende. Rechaza al señor Collins (ventajoso económicamente) y casi pierde a Darcy por su propio orgullo. Esa agencia — actuar desde sus propias razones, equivocarse y corregirse — la diferencia de las heroínas pasivas del romance sentimental.' }
-    ]}
-  },
 
   'Usagi Yojimbo: saga': {
     niveles: { secundaria: [
@@ -19266,8 +19038,8 @@ const ADAPTACIONES_BD = [
     anio_orig:  1939,
     tipo:       'historica',
     relacion:   'Ficción sobre hechos reales',
-    nota:       'Tezuka entreteje ficción y hechos históricos con rigor notable. Los datos sobre el Holocausto y la experiencia japonesa de la guerra son verificables y mayormente precisos.',
-    curriculo:  'CC · Historia Universal (3.º-4.º ESO, Bachillerato) · Educación en Valores Cívicos y Éticos',
+    nota:       'El marco es histórico, pero la intriga de los documentos sobre el origen de Hitler es ficción. Hay que contrastar cada dato. Incluye violencia sexual: Bachillerato.',
+    curriculo:  'CC · Historia del Mundo Contemporáneo (Bachillerato) · Filosofía',
   },
   {
     manga:     'Vagabond',
@@ -19337,9 +19109,9 @@ const ADAPTACIONES_BD = [
   },
   {
     manga:     'Frieren',
-    mangaka:   'YAMADA, Kanehito',
+    mangaka:   'YAMADA, Kanehito · ABE, Tsukasa',
     original:  'Obra original sin fuente directa',
-    autor_orig: 'YAMADA, Kanehito',
+    autor_orig: 'YAMADA, Kanehito · ABE, Tsukasa',
     anio_orig:  2020,
     tipo:       'propia',
     relacion:   'Obra original',
