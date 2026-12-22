@@ -1,7 +1,12 @@
 {
-  "version": "5.83.0",
+  "version": "5.84.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.84.0",
+      "fecha": "2026-12-22",
+      "cambio": "Las situaciones de aprendizaje de la ESO y el Bachillerato remiten a los criterios de evaluacion del Decreto 30/2023 de Canarias."
+    },
     {
       "version": "5.83.0",
       "fecha": "2026-12-22",

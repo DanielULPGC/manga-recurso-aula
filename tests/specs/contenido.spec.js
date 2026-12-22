@@ -61,7 +61,7 @@ test('cada situación de aprendizaje incluye rúbrica y apoyos', async ({ page }
   }
 });
 
-test('Infantil y Primaria remiten a criterios canarios que existen', async ({ page }) => {
+test('los criterios citados existen en los currículos de Canarias', async ({ page }) => {
   await page.goto(RECURSO);
   const texto = id => page.locator(`#sa-${id} .sa-two-col li strong`).evaluateAll(
     els => els.map(e => e.textContent).filter(x => /\d\.\d/.test(x)).join(' | '));
@@ -76,6 +76,25 @@ test('Infantil y Primaria remiten a criterios canarios que existen', async ({ pa
   const lengua = ['1.1', '2.1', '3.1', '3.2', '4.1', '4.2', '5.1', '6.1', '7.1', '7.2', '8.1', '8.2', '9.1', '9.2', '10.1'];
   expect(nums(p).length).toBeGreaterThanOrEqual(7);
   for (const n of nums(p)) expect(lengua, n).toContain(n);
+  // Decreto 30/2023: criterios comunes a los dos cursos de cada situación
+  const rango = (o) => Object.entries(o).flatMap(([c, k]) => Array.from({ length: k }, (_, i) => `${c}.${i + 1}`));
+  const LENGUA = rango({ 1: 2, 2: 2, 3: 2, 4: 2, 5: 1, 6: 1, 7: 1, 8: 3, 9: 3, 10: 2 });
+  const EXISTE = {
+    'Lengua': LENGUA,
+    'Plástica': rango({ 1: 1, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 1, 8: 2 }),
+    'Historia': rango({ 1: 3, 2: 2, 3: 3, 5: 2, 6: 2, 7: 2, 9: 1 }),
+    'Filosofía': rango({ 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 1, 8: 1, 9: 1 }),
+    'Tecnología e Ingeniería II': rango({ 1: 2, 2: 2, 3: 1, 4: 5, 5: 2, 6: 1 }),
+    'Historia de la Filosofía': rango({ 1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1 }),
+  };
+  for (const id of ['sa3', 'sa4', 'sa5']) {
+    const citas = (await texto(id)).split(/ \| |; /);
+    expect(citas.length, id).toBeGreaterThanOrEqual(6);
+    for (const c of citas) {
+      const materia = c.match(/^[^\d]+/)[0].trim();
+      for (const n of nums(c)) expect(EXISTE[materia] ?? [], `${id}: ${c}`).toContain(n);
+    }
+  }
 });
 
 test('el generador de rúbricas usa la escala de cada etapa y no inserta HTML', async ({ page }) => {
