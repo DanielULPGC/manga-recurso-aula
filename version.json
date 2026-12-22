@@ -1,7 +1,12 @@
 {
-  "version": "5.67.0",
+  "version": "5.68.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.68.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste con fuentes externas de las veintitres ultimas fichas de Primaria y Secundaria. La leyenda de Kujaku es fantasia historica; X-venture es un comic malasio de divulgacion; identificadas las ediciones de Norma de Las aventuras de Tom Sawyer, El conde de Montecristo y Romeo y Julieta. A silent voice advierte del suicidio. Joe del manana pasa a Bachillerato. Correcciones en las guias o cuestionarios de Hamlet, El conde de Montecristo, Tom Sawyer, Kitaro, Usagi Yojimbo, Arslan y Gon."
+    },
     {
       "version": "5.67.0",
       "fecha": "2026-12-22",
