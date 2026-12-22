@@ -1,7 +1,12 @@
 {
-  "version": "5.74.0",
+  "version": "5.75.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.75.0",
+      "fecha": "2026-12-22",
+      "cambio": "Contraste de veintiun clasicos de filosofia, economia y pensamiento adaptados al manga. Las fichas y guias distinguen la trama de la adaptacion y las ideas del original, identifican al estudio adaptador y corrigen citas y datos erroneos."
+    },
     {
       "version": "5.74.0",
       "fecha": "2026-12-22",

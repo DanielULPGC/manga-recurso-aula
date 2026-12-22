@@ -3816,9 +3816,9 @@ function generateQuestions(tip, uso, title) {
       '¿Cómo puede un producto de entretenimiento masivo vehicular valores de género sin que sus consumidores lo perciban conscientemente?'
     ],
     'Introducción al psicoanálisis : el manga': [
-      '¿Qué ventajas y riesgos tiene adaptar una obra científica o filosófica al formato manga?',
-      '¿Qué conceptos freudianos reconoces en otras obras del catálogo (sueños, inconsciente, represión)?',
-      '¿Crees que la adaptación visual facilita o simplifica en exceso el pensamiento de Freud?'
+      '¿Qué ideas de Freud siguen presentes en el lenguaje cotidiano?',
+      '¿Qué diferencia hay entre una teoría influyente y una teoría comprobada?',
+      '¿Cómo se trataba a las pacientes en la época de Freud?'
     ],
     'Dentro de los yokais.': [
       '¿Qué función social cumplían los yokai en el Japón preindustrial? ¿A qué figuras del folklore canario o español se parecen?',
@@ -3933,9 +3933,9 @@ function generateQuestions(tip, uso, title) {
 
     // ── TRATADOS CLÁSICOS ADAPTADOS ─────────────────────────────
     'El arte de la guerra : el manga': [
-      '¿Qué pierde y qué gana el tratado de Sun Tzu al adaptarse al manga? ¿Es posible comprimir 2500 años de pensamiento estratégico en viñetas?',
-      '¿En qué contextos actuales —empresariales, políticos, deportivos— se aplica El arte de la guerra? ¿Te parece pertinente?',
-      '¿Qué diferencia hay entre leer un clásico en adaptación manga y leerlo en texto original? ¿Cuál recomiendas primero y por qué?'
+      '¿Qué diferencia hay entre el estratega histórico y el personaje del manga?',
+      '¿Por qué se lee hoy un tratado militar fuera del ejército?',
+      '¿Qué límites éticos pondrías a sus consejos?'
     ],
 
     // ── ENTRETENIMIENTO / ESPECTÁCULO ────────────────────────────
@@ -9339,6 +9339,237 @@ function _normalizeTituloLectura(t) {
  *       visual  {string}   Tarea de alfabetización visual
  */
 const LECTURA_TITULOS = {
+  'De la guerra : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Clausewitz aparece como personaje y reflexiona sobre la guerra. El tratado nace de la experiencia de las campañas napoleónicas, quedó inacabado y lo publicó su viuda, Marie von Brühl, desde 1832. Explicar la guerra no es justificarla: añadir el derecho internacional humanitario y la experiencia de la población civil. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cambió en la guerra con Napoleón?', '¿Qué normas limitan hoy la guerra?'],
+      durante: ['¿Qué relación hay entre guerra y política?', '¿Qué dificultades impiden que los planes se cumplan?', '¿Quién sufre las consecuencias?'],
+      despues: ['Explica el concepto de fricción con un ejemplo histórico.', 'Lee un artículo de los Convenios de Ginebra y relaciónalo con una escena.', 'Debate: ¿existe la guerra justa?'],
+      visual: '¿Cómo se representan el caos y la incertidumbre?',
+    }}
+  },
+  'Kamasutra : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Arie protagoniza la trama que introduce el tratado de Vatsyayana, compuesto en sánscrito hacia los siglos III-V. Las posturas sexuales ocupan solo una parte. El texto refleja la jerarquía social y de género de la India antigua. Contenido sexual: reservado al profesorado o a una lectura académica con mayores de edad. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué objetivos de la vida distingue la tradición hindú?', '¿Cómo llegó el Kamasutra a Europa?'],
+      durante: ['¿Qué aspectos de la vida social trata además del sexo?', '¿Qué se espera de hombres y mujeres?', '¿Qué añade la adaptación al texto antiguo?'],
+      despues: ['Investiga la traducción inglesa de 1883 y sus cambios.', 'Compara el papel de la mujer en el texto con el de otra obra de su época.', 'Debate: ¿cómo leer hoy un clásico que acepta la desigualdad?'],
+      visual: '¿Cómo se combinan la India antigua y la historia actual?',
+    }}
+  },
+  'El libro del tao : el manga': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'Introducción al Tao Te Ching, 81 capítulos breves atribuidos a Laozi. Se discute si el autor existió y cuándo se compuso el texto, entre los siglos VI y III a. C. Una adaptación narrativa tiene que inventar escenas para mostrar ideas poéticas. Evitar la imagen de una «sabiduría oriental» sin historia. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabes de la China de Confucio?', '¿Se puede enseñar algo que no cabe en palabras?'],
+      durante: ['¿Qué imágenes naturales explican el tao?', '¿Qué significa actuar sin forzar?', '¿Qué crítica se hace al poder?'],
+      despues: ['Compara dos traducciones españolas del capítulo 1.', 'Contrasta una idea taoísta con otra de Confucio.', 'Debate: ¿es lo mismo no forzar que no hacer nada?'],
+      visual: '¿Qué papel tiene el agua en el dibujo?',
+    }}
+  },
+  'El anticristo : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Ataque de Nietzsche a los valores del cristianismo, escrito en 1888 y publicado en 1895; su hermana manipuló sus textos. Es un panfleto apasionado, no una historia de las religiones, y contiene juicios que hoy resultan ofensivos. Presentarlo junto con respuestas creyentes y no creyentes, respetando las convicciones del grupo. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Se puede criticar una religión sin atacar a las personas?', '¿Qué es la compasión y por qué se valora?'],
+      durante: ['¿Qué valores critica Nietzsche y cuáles defiende?', '¿Cómo distingue a Jesús de la Iglesia?', '¿Qué argumentos son débiles o injustos?'],
+      despues: ['Busca una respuesta filosófica o teológica a Nietzsche y resúmela.', 'Investiga qué hizo Elisabeth Förster-Nietzsche con los escritos de su hermano.', 'Debate: ¿es la compasión una fuerza o una debilidad?'],
+      visual: '¿Qué tono da el dibujo a las ideas?',
+    }}
+  },
+  'La muerte de Sócrates : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Obra de Jun Matsuura (2017), basada en tres diálogos de Platón: Apología, Critón y Fedón. Incluye el texto de la Apología, lo que permite comparar imagen y fuente. No conservamos escritos de Sócrates. El Fedón narra su muerte por condena: tratarlo con serenidad.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué sabemos de Sócrates y por quién lo sabemos?', '¿Cómo funcionaba un juicio en Atenas?'],
+      durante: ['¿De qué se le acusa y cómo se defiende?', '¿Por qué rechaza la huida que le propone Critón?', '¿Qué opina sobre el alma?'],
+      despues: ['Compara una escena con el texto de la Apología incluido en el libro.', 'Contrasta el retrato de Platón con el de Aristófanes en Las nubes.', 'Debate: ¿hay que obedecer una sentencia injusta?'],
+      visual: '¿Cómo se dibuja a Sócrates frente a sus jueces?',
+    }}
+  },
+  'La enfermedad mortal : el manga': {
+    lomloe: ['CCL', 'CPSAA'],
+    nota_docente: 'Introducción a Søren Kierkegaard y a su análisis de la desesperación (1849), firmado con el seudónimo Anti-Climacus. Es un libro de orientación cristiana, no un tratado de salud mental: su «desesperación» no equivale a la depresión. Avisar antes, evitar preguntas personales y coordinar con orientación si es necesario. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Por qué firmaría alguien un libro con otro nombre?', '¿Qué diferencia hay entre estar triste y no aceptarse?'],
+      durante: ['¿Qué formas de desesperación aparecen?', '¿Qué relación tiene la fe con la respuesta de Kierkegaard?', '¿Con qué ejemplos las explica el manga?'],
+      despues: ['Compara la idea de existencia en Kierkegaard y en Unamuno.', 'Explica por qué un concepto filosófico no sirve como diagnóstico.', 'Debate: ¿es posible elegir quién ser?'],
+      visual: '¿Con qué imágenes se representa la desesperación?',
+    }}
+  },
+  'Sobre la libertad : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Dos historias inventadas ilustran el ensayo de John Stuart Mill (1859); en una, el abogado Kevin defiende a un ateo. Mill atribuyó a Harriet Taylor un papel decisivo en su pensamiento. Excluyó de su principio a pueblos que consideraba «atrasados», prejuicio colonial que debe comentarse. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cuándo puede el Estado prohibir algo?', '¿Hay que dejar hablar a quien se equivoca?'],
+      durante: ['¿De qué se acusa al cliente de Kevin?', '¿Qué presión ejerce la opinión de la mayoría?', '¿Qué daño real causa cada conducta?'],
+      despues: ['Enuncia el principio del daño y aplícalo a un caso actual.', 'Compara la libertad de expresión en Mill y en el artículo 20 de la Constitución española.', 'Debate: ¿debe limitarse el discurso de odio?'],
+      visual: '¿Cómo se representa la presión del grupo?',
+    }}
+  },
+  'La riqueza de las naciones : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Introduce las ideas de Adam Smith: división del trabajo, intercambio y crítica del mercantilismo. La «mano invisible» se cita una sola vez en la obra (1776); presentarla como su centro es una simplificación. Smith defendió también funciones del Estado y alertó de los acuerdos entre comerciantes. Contrastar con El capital. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Por qué se reparten las tareas en una fábrica?', '¿Qué hace rico a un país?'],
+      durante: ['¿Qué ventajas tiene la división del trabajo?', '¿Qué critica Smith del comercio de su época?', '¿Qué tareas deja al Estado?'],
+      despues: ['Lee el ejemplo de la fábrica de alfileres y resúmelo.', 'Busca un caso en el que el interés particular perjudique a todos.', 'Debate: ¿qué bienes no deberían depender del mercado?'],
+      visual: '¿Cómo se explica visualmente el intercambio?',
+    }}
+  },
+  'Carl G. Jung y la psicología analítica : el manga': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Presenta a Carl Gustav Jung, su relación con Freud y su ruptura, y la psicología analítica. Los arquetipos y el inconsciente colectivo han influido en el arte y en la crítica literaria, pero carecen de base empírica sólida. No es una herramienta de diagnóstico. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es un símbolo?', '¿Conoces mitos parecidos de pueblos lejanos?'],
+      durante: ['¿Qué une y qué separa a Jung y a Freud?', '¿Qué entiende Jung por inconsciente colectivo?', '¿Qué relación establece entre psicología y religión?'],
+      despues: ['Busca otra explicación del parecido entre mitos, como el contacto entre pueblos.', 'Analiza la «sombra» en un personaje de manga.', 'Debate: ¿puede una idea ser útil para el arte y no serlo para la ciencia?'],
+      visual: '¿Cómo se representan los sueños de Jung?',
+    }}
+  },
+  'Introducción al psicoanálisis : el manga': {
+    lomloe: ['CCL', 'CPSAA', 'STEM'],
+    nota_docente: 'Cuenta la vida y las ideas de Sigmund Freud, con personajes como Alfred Adler y Martha Bernays. Tiene interés histórico y cultural: buena parte de la teoría freudiana no ha recibido respaldo empírico y Popper cuestionó que pudiera contrastarse. No usarla para interpretar al alumnado ni pedir confidencias. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se sabía de las enfermedades mentales hacia 1900?', '¿Qué hace que una teoría sea científica?'],
+      durante: ['¿Qué método usa Freud con sus pacientes?', '¿Qué papel da a los sueños?', '¿Por qué se alejan de él algunos discípulos?'],
+      despues: ['Compara una idea de Freud con lo que dice un manual actual de psicología.', 'Explica la crítica de Karl Popper con tus palabras.', 'Busca una obra de arte o una película influida por el psicoanálisis.'],
+      visual: '¿Cómo se dibuja lo inconsciente?',
+    }}
+  },
+  'El manifiesto comunista : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Trama inventada con personajes como Bruno y Norman. El Manifiesto se publicó en febrero de 1848, por encargo de la Liga de los Comunistas. Situarlo en su momento y distinguirlo de los regímenes del siglo XX, cuyas víctimas y resultados también deben estudiarse. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo eran las fábricas hacia 1848?', '¿Para qué sirve un manifiesto?'],
+      durante: ['¿Qué problemas viven los trabajadores?', '¿Qué propuestas hay y en qué discrepan?', '¿Qué ideas del texto de Marx y Engels reconoces?'],
+      despues: ['Lee el primer capítulo del Manifiesto y resume su tesis.', 'Compara sus medidas con derechos laborales actuales.', 'Debate: ¿reforma o revolución? Usa ejemplos históricos.'],
+      visual: '¿Cómo se diferencia a obreros y patronos?',
+    }}
+  },
+  'El paraíso perdido : el manga': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Epopeya de John Milton (1667) sobre la rebelión de Satanás y la expulsión de Adán y Eva. Los románticos vieron a Satanás como héroe; otros lectores entienden que Milton muestra su engaño. Útil para comparar interpretaciones. Tratar la fe con respeto a la diversidad del grupo. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué cuenta el Génesis sobre Adán y Eva?', '¿Qué rasgos tiene una epopeya?'],
+      durante: ['¿Con qué argumentos convence Satanás a los suyos?', '¿Por qué come Eva del fruto? ¿Y Adán?', '¿Quién es responsable de la caída?'],
+      despues: ['Lee el comienzo del poema y señala rasgos de la épica clásica.', 'Resume la lectura que hizo William Blake y busca una respuesta contraria.', 'Debate: ¿puede haber libertad sin posibilidad de equivocarse?'],
+      visual: '¿Cómo se dibuja a Satanás antes y después de la caída?',
+    }}
+  },
+  'Crítica de la razón pura : el manga': {
+    lomloe: ['CCL', 'CPSAA'],
+    nota_docente: 'Un grupo de alumnos se acerca a Kant. A pesar del título, el libro presenta también su vida, la Crítica de la razón práctica y la Crítica del juicio. Es una entrada, no un resumen riguroso: contrastar cada concepto con un manual. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Vemos las cosas como son o como podemos verlas?', '¿Qué separaba a racionalistas y empiristas?'],
+      durante: ['¿Qué parte del conocimiento pone el sujeto?', '¿Qué diferencia hay entre fenómeno y cosa en sí?', '¿Qué pregunta responde cada una de las tres críticas?'],
+      despues: ['Busca en un manual la definición de juicio sintético a priori y pon un ejemplo.', 'Compara la respuesta de Kant con la de Hume sobre la causalidad.', 'Debate: ¿hay preguntas que la ciencia no podrá responder?'],
+      visual: '¿Con qué imágenes se explican las ideas abstractas?',
+    }}
+  },
+  'Emilio : el manga': {
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'Rousseau educa al ficticio Emilio lejos de la ciudad. Aparecen el vicario saboyano y Sofía. El tratado (1762) reserva a la mujer una educación subordinada a la del hombre, idea que Mary Wollstonecraft criticó en 1792: hay que comentarla. Rousseau entregó a sus hijos a un hospicio. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se aprende fuera de la escuela?', '¿Son buenas las personas por naturaleza?'],
+      durante: ['¿Qué evita enseñar Rousseau a Emilio y por qué?', '¿Qué aprende por experiencia propia?', '¿Qué educación recibe Sofía?'],
+      despues: ['Lee un fragmento de Vindicación de los derechos de la mujer que responda a Rousseau.', 'Compara una idea del Emilio con tu experiencia escolar.', 'Debate: ¿es posible educar a alguien al margen de la sociedad?'],
+      visual: '¿Cómo se oponen el campo y la ciudad?',
+    }}
+  },
+  'El capital : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Trama inventada: Robin, hijo de un quesero artesano, acepta el dinero de un inversor para montar una fábrica y enriquecerse. La segunda parte explica conceptos con más detalle. El capital es un análisis del siglo XIX que se debate con argumentos económicos e históricos: exponer también sus críticas. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre un taller y una fábrica?', '¿De dónde sale el beneficio de una empresa?'],
+      durante: ['¿Por qué acepta Robin la propuesta?', '¿Cómo cambia su trato con los trabajadores?', '¿Qué es la plusvalía en el ejemplo de la fábrica?'],
+      despues: ['Explica la plusvalía con un ejemplo numérico propio.', 'Resume una crítica económica a la teoría del valor trabajo.', 'Debate: ¿qué obligaciones tiene un empresario con su plantilla?'],
+      visual: '¿Cómo cambia el aspecto de Robin al enriquecerse?',
+    }}
+  },
+  'Kanikosen': {
+    lomloe: ['CC', 'CCL', 'CCEC'],
+    nota_docente: 'Go Fujio adapta la novela de Takiji Kobayashi (1929), en edición de Gallo Nero. En un barco que pesca y enlata cangrejo frente a Kamchatka, los trabajadores sufren abusos y se rebelan mientras la Armada protege a la empresa. Kobayashi fue torturado hasta la muerte por la policía en 1933. Violencia y malos tratos.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué derechos tenía un trabajador en 1929?', '¿Qué es la literatura proletaria?'],
+      durante: ['¿Cómo mantiene el patrón el control del barco?', '¿Qué empuja a los trabajadores a unirse?', '¿De qué lado está la Armada y por qué?'],
+      despues: ['Compara la situación con un informe reciente de la OIT sobre trabajo forzoso en la pesca.', 'Investiga qué era la Ley de Preservación de la Paz de 1925.', 'Debate: ¿cuándo está justificada una huelga?'],
+      visual: '¿Cómo se transmite la falta de espacio en el barco?',
+    }}
+  },
+  'La divina comedia : el manga': {
+    lomloe: ['CCL', 'CCEC'],
+    nota_docente: 'Sigue el viaje de Dante con Virgilio y Beatriz. La obra reúne cien cantos en tres partes; el manga selecciona episodios. Útil para la alegoría y la literatura medieval antes de leer cantos completos. Las escenas del Infierno muestran castigos crueles. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una alegoría?', '¿Quién fue Virgilio y por qué lo admiraba Dante?'],
+      durante: ['¿Qué relación hay entre cada falta y su castigo?', '¿Qué personajes históricos o míticos aparecen?', '¿Cómo cambia Dante a lo largo del viaje?'],
+      despues: ['Lee el canto V del Infierno y compáralo con el manga.', 'Explica por qué escribir en toscano fue una decisión importante.', 'Debate: ¿tiene derecho un poeta a condenar a sus enemigos reales?'],
+      visual: '¿Cómo se distinguen visualmente los tres reinos?',
+    }}
+  },
+  'El príncipe : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Presenta a Maquiavelo y las ideas de El príncipe, escrito hacia 1513 tras perder su cargo con el regreso de los Médici y publicado en 1532. Situar siempre en la Italia dividida del momento. Describir el poder no equivale a aprobarlo todo; la crítica sigue discutiendo la intención del autor. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Cómo estaba organizada Italia hacia 1500?', '¿Qué entendemos hoy por «maquiavélico»?'],
+      durante: ['¿Qué cualidades necesita quien gobierna, según Maquiavelo?', '¿Qué papel tiene la fortuna?', '¿Qué sucesos de su vida explican el libro?'],
+      despues: ['Lee el capítulo XVII y comprueba qué dice sobre ser amado o temido.', 'Compara el príncipe de Maquiavelo con el gobernante de Platón.', 'Debate: ¿debe un político decir siempre la verdad?'],
+      visual: '¿Cómo se retrata a los gobernantes?',
+    }}
+  },
+  'El arte de la guerra : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Relato inventado: Sun Tzu y el general Liang Qiu sirven al reino de Qin. La tradición, en cambio, sitúa a Sun Tzu al servicio del reino de Wu, y su existencia histórica está discutida. El tratado original tiene trece capítulos y no cuenta una historia. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era China antes de la unificación del año 221 a. C.?', '¿Se puede ganar un conflicto sin luchar?'],
+      durante: ['¿Qué diferencia hay entre Sun Tzu y Liang Qiu?', '¿Qué información se busca antes de actuar?', '¿Qué consecuencias tiene la guerra para la población?'],
+      despues: ['Lee el capítulo 3 del tratado y busca su huella en el manga.', 'Contrasta los reinos del manga con un mapa histórico.', 'Debate: ¿es legítimo el engaño para evitar una guerra?'],
+      visual: '¿Cómo se representan los planes y los mapas?',
+    }}
+  },
+  'El contrato social : el manga': {
+    lomloe: ['CC', 'CCL'],
+    nota_docente: 'Rousseau guía al lector y William, un joven trabajador descontento con su país, protagoniza una trama inventada. Nayelli Castro (2015) estudió cómo esta adaptación reinterpreta el clásico. Permite distinguir teoría y ejemplo narrativo. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Por qué obedecemos las leyes?', '¿Qué significa que la soberanía reside en el pueblo?'],
+      durante: ['¿De qué se queja William?', '¿Qué contradicciones de la sociedad señala Rousseau?', '¿Qué cambia con el contrato?'],
+      despues: ['Lee el capítulo VI del libro I y compáralo con la escena correspondiente.', 'Busca el artículo 1.2 de la Constitución española y relaciónalo con Rousseau.', 'Debate: ¿puede equivocarse una mayoría?'],
+      visual: '¿Qué función tiene Rousseau como personaje?',
+    }}
+  },
+  'Así habló Zaratustra : el manga': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'El manga no resume el libro: inventa una historia sobre el hijo de un hombre religioso que pierde la fe y se enfrenta a su padre. Hay que separar esa trama de las ideas de Nietzsche. El «superhombre» no es una raza ni un tipo biológico; el nazismo manipuló esa lectura. Adapta Variety Artworks (La otra h, Herder): es una introducción, no sustituye al texto.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué puede llevar a una persona a cuestionar los valores con los que creció?', '¿Qué significa la frase «Dios ha muerto»?'],
+      durante: ['¿Qué rechaza el protagonista de su padre?', '¿Qué propone en lugar de lo que rechaza?', '¿Qué escenas ilustran una idea de Nietzsche y cuáles son invención?'],
+      despues: ['Lee el prólogo de Así habló Zaratustra y compáralo con el manga.', 'Explica con un ejemplo la idea del eterno retorno.', 'Debate: ¿se pueden crear valores propios sin caer en el «todo vale»?'],
+      visual: '¿Cómo se dibuja el conflicto interior del protagonista?',
+    }}
+  },
   'La barca de los cinco colores': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Yoko Kondo adapta un relato de Yasumi Tsuhara. Durante la Segunda Guerra Mundial, cinco personas que se ganan la vida exhibiendo sus cuerpos en ferias viven como una familia en una barca y buscan al kudan, criatura que anuncia desgracias. Gran premio del Japan Media Arts Festival en 2014. Obliga a cuidar el lenguaje sobre la discapacidad y a pensar en quién mira.',
@@ -10890,30 +11121,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Kanikosen': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Texto fundacional de la literatura proletaria japonesa (1929). Kobayashi fue asesinado por la policía secreta japonesa en 1933. La obra es simultáneamente un documento histórico y un análisis de la explotación laboral con sorprendente vigencia. Contrastar con datos actuales sobre condiciones laborales en la industria pesquera global.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el sindicalismo? ¿Para qué sirven los sindicatos? ¿Existían en Japón en 1929?',
-          '¿Qué ocurrió en 1929 en el mundo? (Gran Depresión). ¿Cómo afectó eso a los trabajadores?',
-        ],
-        durante: [
-          'Los trabajadores del barco son colectivos, no individuales: no hay un protagonista claro. ¿Por qué esa decisión narrativa?',
-          '¿Qué mecanismos usa el capataz para mantener a los trabajadores sometidos? ¿Son solo físicos?',
-          '¿En qué momento los trabajadores empiezan a organizarse? ¿Qué los lleva a ese punto?',
-        ],
-        despues: [
-          'Connecta con Historia: ¿qué fue el movimiento obrero japonés de los años 20-30? ¿Por qué fue reprimido tan violentamente?',
-          'Kobayashi murió a los 29 años. ¿Cómo afecta saber eso a tu lectura de la obra?',
-          'Actualidad: busca noticias sobre condiciones laborales en la industria pesquera contemporánea. ¿Qué denuncias aparecen?',
-        ],
-        visual: 'La adaptación manga de Kanikosen usa un trazo expresionista y brutal. ¿Cómo representa visualmente la deshumanización del trabajador? ¿Cuándo deja de ser individuo para ser masa?',
-      },
-    },
-  },
 
   'Thermae Romae': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -11475,55 +11682,7 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Así habló Zaratustra : el manga': {
-    lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'El manga de Zaratustra es la puerta de entrada más accesible al pensamiento de Nietzsche para el alumnado de bachillerato. Advertir sobre las malinterpretaciones históricas del superhombre (nazismo). Usar siempre con el contexto histórico de la recepción de Nietzsche. Conectar con la pregunta de cómo los textos filosóficos son usados y manipulados.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Has oído hablar de Nietzsche? ¿Qué sabes de él? ¿Qué asociaciones tienes con su nombre?',
-          '¿Qué significa que "Dios ha muerto"? ¿Es un enunciado religioso, filosófico, o cultural?',
-        ],
-        durante: [
-          'El superhombre (Übermensch) no es un ser físicamente superior. ¿Cómo lo define Nietzsche? ¿Qué supera exactamente?',
-          '¿Qué critica Nietzsche en la "moral de rebaño"? ¿Con qué moral la contrasta?',
-          '¿Qué es el "eterno retorno"? ¿Cómo lo plantea Zaratustra? ¿Qué implicaciones tiene para la vida cotidiana?',
-        ],
-        despues: [
-          'Los nazis usaron a Nietzsche para justificar su ideología. ¿Cómo pudo ocurrir eso? ¿Qué dice sobre la responsabilidad del filósofo y de la interpretación?',
-          'Conecta con la historia: ¿qué hizo la hermana de Nietzsche (Elisabeth Förster-Nietzsche) con los archivos de su hermano?',
-          'Redacta: ¿el superhombre de Nietzsche tiene algo en común con los ideales de superhéroe de la cultura popular? ¿Qué comparten y qué los diferencia?',
-        ],
-        visual: 'Zaratustra baja de la montaña para enseñar a los hombres. ¿Cómo representa el manga ese descenso? ¿Qué simbolismo visual usa?',
-      },
-    },
-  },
 
-  'El contrato social : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'El contrato social de Rousseau es uno de los tres textos fundacionales de la democracia moderna (junto con Locke y Montesquieu). Usar el manga para introducir los conceptos; luego pasar a fragmentos del texto. Conectar con la Declaración de Derechos del Hombre (1789) y la Constitución Española (1978).',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la soberanía? ¿Dónde reside en una democracia? ¿Y en una monarquía absoluta?',
-          '"El hombre nace libre, y en todas partes está encadenado." ¿Qué quería decir Rousseau con esa frase?',
-        ],
-        durante: [
-          '¿Qué cede el individuo al entrar en el contrato social según Rousseau? ¿Qué recibe a cambio?',
-          '¿Qué diferencia hay entre la "voluntad de todos" y la "voluntad general"? ¿Por qué importa esa distinción?',
-          '¿Puede la voluntad general equivocarse? ¿Qué mecanismos propone Rousseau para evitarlo?',
-        ],
-        despues: [
-          'Conecta con Historia: ¿cómo influyó Rousseau en la Revolución Francesa? ¿Robespierre era rousseauniano?',
-          'La Constitución Española de 1978 dice que "la soberanía reside en el pueblo español". ¿Es eso rousseauniano? ¿Cómo se ejerce esa soberanía?',
-          'Debate: ¿el contrato social es un acuerdo real que firmamos, o solo una metáfora filosófica? ¿Importa esa diferencia?',
-        ],
-        visual: 'El manga de filosofía tiene el reto de visualizar conceptos abstractos. ¿Cómo resuelve el manga la representación de la "voluntad general"? ¿Qué recursos visuales usa para algo que no tiene forma?',
-      },
-    },
-  },
 
   'Fénix': {
     lomloe: ['CCL', 'CPSAA', 'CC', 'CCEC'],
@@ -11587,55 +11746,7 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'El príncipe : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'El príncipe de Maquiavelo en manga es el acceso más directo al pensamiento político del Renacimiento. Fundamental para conectar con la asignatura de Filosofía Política de Bachillerato. Usar siempre con el contexto histórico: Italia fraccionada, amenazada por Francia y España, en busca de un príncipe unificador.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es la política? ¿Es diferente de la ética? ¿Pueden contradecirse?',
-          'Maquiavelo escribió en 1513, en el Renacimiento italiano. ¿Qué ocurría en Italia entonces? (Guerras de Italia, invasiones francesas y españolas).',
-        ],
-        durante: [
-          'Maquiavelo dice que es mejor ser temido que amado si no se puede ser ambas cosas. ¿Estás de acuerdo? ¿Desde qué perspectiva habla?',
-          '¿Qué distingue al "príncipe virtuoso" de Maquiavelo del tirano simple?',
-          'Maquiavelo describe el poder tal como funciona, no como debería funcionar. ¿Es eso un defecto moral o una virtud intelectual?',
-        ],
-        despues: [
-          'Conecta con la Historia: ¿a quién tuvo en mente Maquiavelo como modelo de príncipe? (César Borgia, Lorenzo de Médici). ¿Lo eran realmente?',
-          'Compara a Maquiavelo con Platón (el filósofo-rey): ¿qué visión del gobernante ideal tiene cada uno? ¿Desde qué premisas parten?',
-          'Debate: ¿sigue siendo válido el análisis de Maquiavelo para entender la política del siglo XXI? Argumenta con un ejemplo concreto.',
-        ],
-        visual: 'El príncipe es un texto sin imágenes originales. ¿Cómo decide el mangaka representar el "poder" visualmente? ¿Qué símbolos usa? ¿Son efectivos?',
-      },
-    },
-  },
 
-  'El capital : el manga': {
-    lomloe: ['CC', 'CCL', 'STEM'],
-    nota_docente: 'El capital en manga hace accesible uno de los textos más densos de la historia del pensamiento. Usar para introducir los conceptos de plusvalía, alienación y fetichismo de la mercancía. No es necesario adoptar una postura ideológica marxista para estudiar el texto: es un análisis económico que puede evaluarse con criterios académicos.',
-    niveles: {
-      bachillerato: {
-        label: 'Bachillerato',
-        antes: [
-          '¿Qué es el capitalismo? ¿Cómo funciona? ¿Qué problemas genera según sus críticos?',
-          'Marx publicó El capital en 1867, en plena Revolución Industrial. ¿Qué condiciones laborales existían entonces?',
-        ],
-        durante: [
-          '¿Qué es la plusvalía según Marx? ¿Puedes explicarla con un ejemplo concreto?',
-          '¿Qué es la alienación del trabajador según Marx? ¿Cómo se manifiesta en el trabajo industrial?',
-          '¿Qué es el fetichismo de la mercancía? ¿Puedes identificarlo en algún producto actual?',
-        ],
-        despues: [
-          'Conecta con datos actuales: busca el informe anual de Oxfam sobre desigualdad. ¿Qué dice sobre la concentración de riqueza? ¿Es compatible con el análisis de Marx?',
-          'Marx predijo el colapso del capitalismo. ¿Por qué no ha ocurrido? ¿Qué explicaciones dan los economistas?',
-          'Reflexión: ¿puedes identificar algún aspecto de tu propia vida cotidiana que Marx describiría como "alienación"?',
-        ],
-        visual: 'El manga intenta visualizar conceptos económicos abstractos (valor, trabajo, capital). ¿Qué recursos usa? ¿Son eficaces? ¿Se puede visualizar el "trabajo abstracto"?',
-      },
-    },
-  },
 
   'Anna Karenina: el manga': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -11783,7 +11894,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo muestra Kawaguchi la tensión de un debate o de un discurso?',
     }}
   },
-  'El arte de la guerra : el manga': {lomloe:['CC','CCL'],nota_docente:'Conectar con pensamiento estratégico contemporáneo (negociación, gestión). El texto original tiene solo 6.000 caracteres chinos.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué diferencia hay entre estrategia y táctica?','Sun Tzu dice que vencer sin combatir es la victoria más alta. ¿Conoces ejemplos?'],durante:['¿Cuáles son los cinco factores de evaluación de Sun Tzu?','¿Cómo aplica el principio "conoce al enemigo y conócete a ti mismo"?','¿Hay principios aplicables a contextos no militares?'],despues:['¿En qué batallas históricas reconoces principios de Sun Tzu?','¿Es ético aplicar principios bélicos a los negocios?'],visual:'¿Cómo ilustra el manga conceptos abstractos como "engaño" o "vacío"?'}}},
   'Tomoji': {lomloe:['CC','CCEC','CCL'],nota_docente:'Relato inspirado en la vida de Tomoji Uchida: su infancia y adolescencia en el Japón rural de la era Taishō, hasta su matrimonio con Fumiaki Itō. No trata sobre la posguerra ni sobre una empresaria. Útil para la vida campesina y la situación de las mujeres.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué fue la era Taishō?','¿Cómo era la vida de una niña en el campo a comienzos del siglo XX?'],durante:['¿Qué pérdidas marcan la infancia de Tomoji?','¿Qué papel tienen el trabajo y la escuela en su vida?','¿Cómo se representan las costumbres del pueblo?'],despues:['Compara la infancia de Tomoji con la de una persona mayor de tu entorno.','¿Qué diferencia una biografía de una ficción inspirada en una vida real?'],visual:'¿Cómo muestra Taniguchi el paso de las estaciones?'}}},
   'Venecia': {
     lomloe: ['CCEC', 'CCL'],
@@ -12116,7 +12226,6 @@ const LECTURA_TITULOS = {
 
   // ── Lenguas batch ─────────────────────────────────────────────
 
-  'La divina comedia : el manga': {lomloe:['CCL','CCEC','CC'],nota_docente:'La estructura del viaje alegórico de Dante. Útil para Literatura Medieval y para trabajar la alegoría.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué es una alegoría? ¿Puedes dar un ejemplo?','¿Qué dice la estructura Infierno-Purgatorio-Paraíso sobre la visión medieval del cosmos?'],durante:['¿Qué pecados castiga el Infierno? ¿Qué sistema de clasificación usa Dante?','¿Por qué Virgilio puede guiar a Dante hasta el Purgatorio pero no al Paraíso?','¿Qué personajes históricos o mitológicos reconoces?'],despues:['Conecta con Historia de la Lengua Italiana: ¿por qué Dante escribió en toscano y no en latín?','¿Conoces el Círculo 8 (los hipócritas, los falsificadores) del Infierno? ¿Con qué se representa?'],visual:'¿Cómo adapta el manga la escala y la arquitectura del universo dantesco?'}}},
   'Ilíada y Odisea : el manga': {lomloe:['CCL','CC','CCEC'],nota_docente:'Versión muy condensada de las dos epopeyas, del estudio Variety Art Works. Según reseñas de lectores, omite episodios de la Odisea como los de Circe y las sirenas: cotejar qué falta es una buena actividad. Útil para Cultura Clásica y Literatura Universal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué diferencia hay entre la Ilíada y la Odisea?','¿Qué personajes conoces de la guerra de Troya?'],durante:['¿Cómo trata el manga la violencia de la Ilíada?','¿Qué aventuras de la Odisea aparecen y cuáles faltan?','¿Cómo representa a los dioses interviniendo en los asuntos humanos?'],despues:['¿Existió realmente Troya? ¿Qué dice la arqueología?','Conecta con Historia: ¿qué período histórico reflejan los poemas homéricos?'],visual:'¿Cómo diseña el manga la estética griega antigua (vestuario, arquitectura, armas)?'}}},
   'Don Quijote de la Mancha : el manga': {lomloe:['CCL','CCEC'],nota_docente:'Adaptación muy condensada del estudio japonés Variety Art Works. La investigación ha analizado cómo acerca la novela a las convenciones del manga (Monzó, Dialnet). Usar el manga primero, luego fragmentos del original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Don Quijote? ¿Por qué es tan famoso?','¿Qué es una novela de caballerías? ¿Por qué Cervantes las parodia?'],durante:['¿En qué situaciones Don Quijote confunde la realidad con la ficción?','¿Sancho Panza es solo un personaje cómico?','¿Hay momentos en que Don Quijote tiene razón y los demás están equivocados?'],despues:['Lee el primer capítulo del texto original. ¿Qué pierde el manga del lenguaje de Cervantes?','¿Por qué el Quijote es "la primera novela moderna"?'],visual:'¿Cómo representa el manga la diferencia entre lo que ve Don Quijote y la realidad?'}}},
   'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre justicia retributiva vs. restaurativa.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
@@ -12171,65 +12280,10 @@ const LECTURA_TITULOS = {
 
   // ── Fichas filosofia manga series (16) ───────────────────────────
 
-  'Crítica de la razón pura : el manga': {
-    lomloe: ['CCL', 'CC'],
-    nota_docente: 'Kant es el autor más difícil del currículo de bachillerato. El manga permite una primera aproximación a las ideas centrales sin la densidad del texto original. Usar el manga para la comprensión conceptual básica; reservar fragmentos del texto para análisis de estilo filosófico.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué diferencia hay entre conocer algo por la razón y conocerlo por la experiencia? ¿Puede haber conocimiento sin experiencia?', '¿Has tenido alguna vez la certeza absoluta de algo? ¿En qué se basaba esa certeza?'],
-      durante: ['¿Qué significa que el espacio y el tiempo son "formas a priori de la intuición"? ¿No existen fuera de nuestra mente?', '¿Qué es la "cosa en sí" (Ding an sich) y por qué Kant dice que no podemos conocerla?', '¿Qué es una categoría del entendimiento? Pon un ejemplo.'],
-      despues: ['Conecta con la historia de la filosofía: ¿cómo resuelve Kant el debate entre racionalismo (Descartes) y empirismo (Hume)?', 'Kant dijo que Hume le "despertó del sueño dogmático". ¿Qué quería decir?', 'Redacta: ¿tiene razón Kant al decir que no podemos conocer la realidad tal como es, sino solo como la percibimos?'],
-      visual: 'El manga representa conceptos abstractos como el espacio y el tiempo con imágenes. ¿Funciona esa representación? ¿Puedes hacer mejor representación de esos conceptos con un dibujo propio?',
-    }}
-  },
 
-  'El manifiesto comunista : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'El Manifiesto es un texto de 1848, no un manual del siglo XX. Contextualizarlo históricamente es fundamental: fue escrito antes del socialismo real, antes de Lenin, antes de la URSS. Analizar como texto filosófico-político, no como ideología vigente.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué era Europa en 1848? (revoluciones del 48, industrialización, miseria obrera). Sin ese contexto no se entiende el Manifiesto.', '¿Qué es una clase social? ¿Cuántas reconoces en la sociedad actual?'],
-      durante: ['¿Cuál es el argumento histórico central del Manifiesto? ¿Cómo explica Marx el cambio histórico?', '¿Qué critica Marx de la burguesía? ¿Reconoces algo de esa crítica en el capitalismo actual?', '¿Qué propone el Manifiesto como alternativa? ¿Es lo mismo que el comunismo del siglo XX?'],
-      despues: ['¿Por qué el Manifiesto fue escrito para activar políticamente, no para explicar académicamente? ¿Cómo afecta ese propósito a su estilo?', 'Conecta con datos actuales: ¿qué derechos laborales que ahora damos por supuestos fueron conquistados por el movimiento obrero?', 'Debate: ¿tiene vigencia el análisis de clases de Marx en el siglo XXI?'],
-      visual: '¿Cómo representa el manga la "lucha de clases"? ¿Qué imágenes usa para lo abstracto del conflicto histórico?',
-    }}
-  },
 
-  'Introducción al psicoanálisis : el manga': {
-    lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'El psicoanálisis freudiano es ciencia (en parte) y humanidades (en parte). Es importante distinguir qué aspectos son verificables empíricamente (algunos mecanismos de defensa) y cuáles son más especulativos. Usar con rigor epistemológico.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Crees que hacemos cosas de las que no somos conscientes? Da un ejemplo de tu propia experiencia.', '¿Qué es un "acto fallido" (lapsus)? ¿Has tenido alguno que te haya sorprendido?'],
-      durante: ['¿Qué es el inconsciente según Freud? ¿Cómo se diferencia del subconsciente?', '¿Qué son los mecanismos de defensa? Identifica tres que reconozcas en ti mismo o en personas cercanas.', '¿Qué papel tienen los sueños en el psicoanálisis? ¿Crees que los sueños "dicen algo"?'],
-      despues: ['Conecta con la Psicología actual: ¿qué aspectos del psicoanálisis han sido verificados empíricamente? ¿Cuáles han sido refutados?', 'Karl Popper criticó al psicoanálisis por no ser falsificable. ¿Qué significa eso? ¿Tiene razón?', 'Reflexión: ¿hay algo en tu comportamiento que te cuesta explicar racionalmente?'],
-      visual: '¿Cómo visualiza el manga el inconsciente? ¿Qué metáforas visuales usa para algo que por definición no se puede ver?',
-    }}
-  },
 
-  'Carl G. Jung y la psicología analítica : el manga': {
-    lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Jung conecta con el análisis simbólico del arte y la literatura: sus arquetipos aparecen en el cine, la literatura y el manga. Usar en relación con el análisis de personajes y narrativas: el héroe, la sombra, el ánima.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has notado que ciertos personajes de historias muy diferentes (el héroe, el anciano sabio, la madre terrible) se parecen? ¿A qué crees que se debe?', '¿Qué diferencia crees que hay entre los sueños personales y los mitos culturales?'],
-      durante: ['¿Qué es el inconsciente colectivo para Jung? ¿Cómo lo diferencia del inconsciente personal de Freud?', '¿Qué es la sombra (Shadow)? ¿Puedes identificarla en un personaje literario o de manga?', '¿Qué es la individuación y por qué Jung la considera el objetivo del desarrollo psicológico?'],
-      despues: ['Conecta con el análisis literario: identifica el arquetipo del héroe, la sombra y el mentor en tres obras que conozcas.', 'Jung influyó en Joseph Campbell (El héroe de las mil caras) y en George Lucas (Star Wars). ¿Cómo?', 'Reflexión: ¿hay algún mito o cuento de tu cultura que te haya marcado? ¿Por qué crees que te llegó?'],
-      visual: '¿Cómo visualiza el manga los arquetipos junguianos? Busca un personaje de manga que encarne claramente el arquetipo del héroe o la sombra y analiza su diseño visual.',
-    }}
-  },
 
-  'La riqueza de las naciones : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Smith en manga es la entrada más accesible al pensamiento económico liberal. Usar para contrastar con El Capital de Marx: dos análisis del mismo sistema (el capitalismo industrial emergente) desde premisas opuestas.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Cómo se fija el precio de algo en el mercado? ¿Por qué cuesta más un Rolex que un reloj de plástico?', '¿Qué es la competencia económica? ¿Crees que siempre produce buenos resultados?'],
-      durante: ['¿Qué es la "mano invisible" del mercado para Smith? ¿Funciona siempre o hay casos en que falla?', '¿Qué es la especialización del trabajo? ¿Qué ventajas produce según Smith? ¿Qué problemas no menciona?', '¿Smith era capitalista sin restricciones o tenía reservas sobre el sistema que describía?'],
-      despues: ['Compara Smith con Marx: ambos analizan el capitalismo en el siglo XVIII-XIX. ¿Qué ven diferente? ¿En qué tienen razón cada uno?', 'Conecta con economía actual: ¿en qué aspectos funciona la "mano invisible"? ¿En cuáles falla?', 'Debate: ¿necesita el mercado regulación o se autorregula mejor sin intervención?'],
-      visual: '¿Cómo visualiza el manga conceptos abstractos como "el mercado" o "la competencia"? ¿Son esas representaciones adecuadas?',
-    }}
-  },
 
   'Los hermanos Karamázov : el manga': {
     lomloe: ['CCL', 'CC', 'CPSAA'],
@@ -12243,53 +12297,9 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'La enfermedad mortal : el manga': {
-    lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'Kierkegaard es el padre del existencialismo. Su concepto de desesperación como "enfermedad mortal" conecta con los debates sobre salud mental y autenticidad. Usar con cuidado en grupos donde pueda haber alumnado en proceso de crisis existencial.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Has sentido alguna vez que no sabes quién eres o qué quieres ser? ¿Qué sensación produce eso?', '¿Qué diferencia hay entre "estar triste" y "estar desesperado"?'],
-      durante: ['¿Por qué Kierkegaard llama "enfermedad mortal" a la desesperación? ¿En qué sentido es mortal?', '¿Cuál es la forma más grave de desesperación según Kierkegaard? ¿Por qué es la que quiere ser uno mismo conscientemente?', '¿Qué solución propone Kierkegaard a la desesperación?'],
-      despues: ['Conecta con Psicología: ¿qué tienen en común la "desesperación" de Kierkegaard y el concepto de "alienación"?', 'Kierkegaard escribió bajo seudónimos múltiples. ¿Por qué? ¿Qué dice eso sobre la pregunta de la identidad en su propia obra?', 'Reflexión: ¿hay algo en tu vida en lo que no te estés siendo fiel a ti mismo?'],
-      visual: '¿Cómo representa el manga el estado interior de desesperación? ¿Qué recursos visuales usa para algo que no tiene forma física?',
-    }}
-  },
 
-  'La muerte de Sócrates : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'El juicio y muerte de Sócrates son el punto de partida de la filosofía occidental. Usar junto con los Diálogos de Platón (Apología, Critón) en fragmentos. El método socrático puede practicarse en clase con preguntas.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Deberíamos siempre obedecer las leyes, incluso cuando creemos que son injustas? ¿Hay límites?', 'Sócrates dijo que "solo sé que no sé nada". ¿Qué tipo de saber defiende esa frase?'],
-      durante: ['¿Por qué Sócrates acepta su condena en lugar de escapar aunque puede?', '¿Qué es el método socrático (mayéutica)? ¿En qué se diferencia de un debate normal?', 'Sócrates dice que prefiere morir a dejar de filosofar. ¿Es eso coherente? ¿Fanático? ¿Heroico?'],
-      despues: ['Conecta con derechos humanos: ¿debería proteger el Estado de Derecho el derecho a disentir y a cuestionar?', 'La muerte de Sócrates llevó a Platón a desconfiar de la democracia. ¿Tiene algún fundamento esa desconfianza?', 'Practica el método socrático: elige una creencia que tengas y pregúntate qué la fundamenta, si es coherente con otras creencias, si la has verificado.'],
-      visual: 'El manga representa la escena de la cicuta. ¿Cómo muestra la muerte de Sócrates? ¿Qué dice la expresión facial y la postura del personaje en ese momento?',
-    }}
-  },
 
-  'El anticristo : el manga': {
-    lomloe: ['CCL', 'CC'],
-    nota_docente: 'El Anticristo es el texto más provocador de Nietzsche. Advertir que fue malinterpretado por el nazismo (con la complicidad de su hermana). Contextualizar siempre históricamente. No es necesario ni recomendable adoptar la postura de Nietzsche para estudiarla.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Es lo mismo criticar el cristianismo que criticar a los creyentes? ¿Cómo se puede hacer lo primero sin lo segundo?', 'Nietzsche escribió esto en 1895 como un ataque. ¿Puede un texto agresivo ser filosóficamente riguroso?'],
-      durante: ['¿Qué distingue la "moral de señores" de la "moral de esclavos" según Nietzsche?', '¿Qué critica Nietzsche específicamente en los valores del cristianismo? ¿Tiene algún argumento válido aunque no estemos de acuerdo?', '¿Por qué Nietzsche valora al Jesús histórico pero rechaza el cristianismo como institución?'],
-      despues: ['Conecta con la Historia: ¿cómo usó el nazismo a Nietzsche? ¿Fue una interpretación legítima?', 'Compara la crítica de Nietzsche al cristianismo con la de Marx: ¿en qué coinciden? ¿En qué difieren?', 'Debate: ¿puede un filósofo responsabilizarse de los usos que otros hacen de su obra?'],
-      visual: '¿Qué imágenes usa el manga para el Anticristo de Nietzsche? ¿Son apropiadas para representar un texto que critica los símbolos religiosos?',
-    }}
-  },
 
-  'El libro del tao : el manga': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'El Tao Te Ching tiene solo 81 aforismos brevísimos. Su aparente sencillez esconde profundidad filosófica. Usar el manga para aproximarse; luego leer algunos aforismos en texto. Conectar con el zen y con la meditación como práctica.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué es "ir con la corriente"? ¿Es lo mismo que rendirse o hay una diferencia filosófica?', '¿Puede el "no hacer nada" (wu wei) ser una acción? ¿Qué ejemplos de la naturaleza ilustran eso?'],
-      durante: ['¿Qué significa que "el Tao que puede nombrarse no es el Tao eterno"? ¿Por qué lo inefable es central en el Taoísmo?', '¿Qué es el wu wei? ¿Puedes encontrar ejemplos en la obra?', '¿Qué virtudes promueve el Taoísmo? ¿Se parecen a las virtudes que valoras tú?'],
-      despues: ['Compara el Taoísmo con el estoicismo: ambos valoran la aceptación de lo que no podemos cambiar. ¿Qué los diferencia?', 'Conecta con la psicología: ¿tiene algo en común el wu wei con el concepto de "flow" de Csikszentmihalyi?', 'Reflexión: ¿hay alguna situación en tu vida donde intentar forzar las cosas las empeora?'],
-      visual: 'El agua es la metáfora central del Tao: suave pero que erosiona la roca. ¿Cómo visualiza el manga esa idea? ¿Es efectivo usar agua para representar el Tao?',
-    }}
-  },
 
   'En busca del tiempo perdido: el manga': {
     lomloe: ['CCL', 'CPSAA', 'CCEC'],
@@ -12303,41 +12313,8 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Sobre la libertad : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Sobre la libertad (1859) es el texto más influyente del liberalismo político. Conectar con los debates sobre libertad de expresión, límites del Estado y derechos individuales, especialmente relevantes para ciudadanía y educación democrática.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Debe el Estado poder prohibir algo que solo daña a quien lo hace (drogas, deportes extremos)? ¿O solo lo que daña a otros?', '¿Qué es la tiranía de la mayoría? ¿Puede una democracia ser tiránica?'],
-      durante: ['¿Cuál es el "principio del daño" de Mill? ¿Tiene excepciones?', '¿Por qué Mill defiende la libertad de expresión incluso para las ideas que consideramos falsas?', '¿Cómo distingue Mill entre la esfera pública (donde el Estado puede intervenir) y la esfera privada (donde no puede)?'],
-      despues: ['Conecta con la Constitución Española: ¿qué artículos reflejan el pensamiento de Mill sobre los límites del Estado?', 'Debate: ¿debería el Estado poder prohibir el discurso de odio? ¿Es eso compatible con el principio del daño de Mill?', 'Reflexión: ¿hay alguna libertad que ejerces que beneficiaría a otros si se generalizara?'],
-      visual: '¿Qué imágenes usa el manga para representar la libertad y sus límites? ¿Son apropiadas para conceptos tan abstractos?',
-    }}
-  },
 
-  'Emilio : el manga': {
-    lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Emilio es el texto pedagógico más influyente de la historia occidental junto con la Didáctica Magna de Comenio. Conectar directamente con la LOMLOE y con las corrientes pedagógicas actuales (Montessori, Dewey, constructivismo). Muy útil en el Grado de Educación.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Para qué sirve la escuela? ¿Es para transmitir conocimientos, para formar personas, para ambas cosas?', '¿Crees que los niños aprenden mejor con libertad o con estructura?'],
-      durante: ['¿Qué es la "educación negativa" de Rousseau? ¿En qué se diferencia de la educación convencional?', '¿Por qué Rousseau no quiere que Emilio aprenda a leer antes de los 12 años?', '¿Qué papel tiene la naturaleza en la educación de Emilio?'],
-      despues: ['Conecta con la LOMLOE: ¿qué principios pedagógicos de Rousseau están presentes en la ley educativa actual?', 'Compara Rousseau con Montessori: ¿qué tienen en común? ¿En qué se diferencian?', 'Reflexión: ¿qué tipo de educación recibiste tú? ¿Más rousseauniana o más tradicional? ¿Cuál preferirías para tus propios hijos?'],
-      visual: '¿Cómo muestra el manga el proceso de aprendizaje de Emilio? ¿Qué dice esa representación sobre la pedagogía activa?',
-    }}
-  },
 
-  'El paraíso perdido : el manga': {
-    lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'El Paraíso Perdido de Milton es la gran epopeya cristiana en inglés. Conectar con la épica griega (Ilíada, Odisea) como punto de comparación. El personaje de Satán como "héroe trágico" es el elemento más productivo pedagógicamente.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Puede un personaje malvado ser el protagonista más interesante de una obra? ¿Por qué?', '¿Qué es una epopeya? ¿En qué se diferencia de una novela?'],
-      durante: ['¿Por qué muchos lectores y críticos (Blake, Shelley) sienten que Satán es el héroe real del poema?', '¿Qué argumenta Satán para justificar su rebelión? ¿Tiene algún punto filosófico válido?', '¿Cómo representa Milton a Dios? ¿Es el personaje más poderoso o el más interesante?'],
-      despues: ['Conecta con el mito de Prometeo: ¿qué tienen en común Satán (que se rebela contra Dios) y Prometeo (que roba el fuego a los dioses)?', 'William Blake dijo que Milton era "del partido del Diablo sin saberlo". ¿Qué quería decir? ¿Estás de acuerdo?', 'Redacta: ¿puede una obra ser moralmente conservadora en su intención y filosóficamente subversiva en su resultado?'],
-      visual: '¿Cómo representa el manga la caída de Satán del cielo? ¿Qué elementos visuales usa para mostrar su grandeza trágica?',
-    }}
-  },
 
   'Fausto : el manga': {
     lomloe: ['CCL', 'CC', 'CCEC'],
@@ -12535,17 +12512,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'De la guerra : el manga': {
-    lomloe: ['CC', 'CCL'],
-    nota_docente: 'Clausewitz en manga: útil para Historia Contemporánea y para Ciencias Políticas. La frase "la guerra es la continuación de la política" es uno de los conceptos más influyentes en las relaciones internacionales del siglo XX.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Es la guerra siempre un fracaso de la política? ¿O puede ser su instrumento?', '¿Qué guerras del siglo XX conoces que hayan sido "la continuación de la política por otros medios"?'],
-      durante: ['¿Qué diferencia Clausewitz entre la guerra "real" y la guerra "absoluta"?', '¿Por qué dice Clausewitz que la guerra siempre tiene un objetivo político que la limita?', '¿Qué es la "fricción" en la guerra según Clausewitz?'],
-      despues: ['Aplica la teoría de Clausewitz a un conflicto actual o reciente: ¿cuál era el objetivo político? ¿Se consiguió?', 'Conecta con el derecho internacional: ¿qué regulaciones existen sobre cuándo es lícito usar la guerra como instrumento?', 'Debate: ¿puede una guerra ser justa? ¿Qué criterios usarías para decidirlo?'],
-      visual: '¿Cómo representa el manga la guerra como concepto abstracto? ¿Qué imágenes usa para ideas como "fricción" o "niebla de guerra"?',
-    }}
-  },
 
   'Norte Sur': {
     lomloe: ['CCEC', 'CC', 'CCL'],
@@ -12671,17 +12637,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Kamasutra : el manga': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'El Kamasutra como texto clásico filosófico, no como manual sexual. Usar el manga como introducción a la cultura india clásica y al concepto de kama (el placer como uno de los cuatro objetivos de la vida). Orientación previa al grupo recomendable.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué sabes del Kamasutra más allá de su reputación? ¿Qué temas crees que trata?', '¿Cómo se entiende la sexualidad en el hinduismo? ¿Es diferente a la tradición judeocristiana?'],
-      durante: ['¿Qué cuatro objetivos de la vida propone el hinduismo según el manga? ¿Dónde encaja el kama?', '¿El Kamasutra habla solo de sexualidad o hay otros temas?', '¿Qué dice el texto sobre las relaciones entre hombres y mujeres en la India clásica?'],
-      despues: ['Conecta con Filosofía: compara la actitud del hinduismo ante el placer (kama) con la del estoicismo y con el catolicismo. ¿Qué diferencias fundamentales hay?', 'Investiga: ¿cómo llegó el Kamasutra a Occidente? ¿Qué se tradujo y qué se omitió?', 'Reflexión: ¿qué dice de una cultura cómo trata el placer y el cuerpo?'],
-      visual: '¿Cómo adapta el manga japonés un texto de la India del siglo III-IV d.C.? ¿Hay algo del diseño visual que refleje la cultura india?',
-    }}
-  },
 
   'Los artistas no pisan las flores': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
@@ -13758,6 +13713,258 @@ const QUIZ_STORAGE_KEY = 'manga_quiz_scores_v1';
 // respuesta: índice (0-based) de la opción correcta. null = reflexión (todas válidas).
 
 const QUIZ_BANCO = {
+  'De la guerra : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué relación establece Clausewitz entre guerra y política?',
+        opciones:['La guerra sirve a un fin político', 'La guerra no tiene ninguna causa', 'La política termina con la guerra', 'La política depende del clima'],
+        respuesta:0,
+        explicacion:'La define como continuación de la política con otros medios. Por eso el fin político debería marcar sus límites.' },
+      { tipo:'curriculo', p:'¿Quién publicó la obra tras la muerte del autor?',
+        opciones:['Su viuda, Marie von Brühl', 'Su rival, Napoleón Bonaparte', 'Su maestro, Immanuel Kant', 'Su editora, Mary Shelley'],
+        respuesta:0,
+        explicacion:'Clausewitz murió en 1831 sin terminar la revisión. Esa circunstancia explica algunas contradicciones del texto.' }
+    ]}
+  },
+  'Kamasutra : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué tipo de texto es el Kamasutra de Vatsyayana?',
+        opciones:['Un tratado sobre el placer y la vida en sociedad', 'Un poema épico sobre una guerra entre dioses', 'Un código de leyes redactado por un emperador', 'Un manual de medicina para tratar enfermedades'],
+        respuesta:0,
+        explicacion:'Solo una parte se ocupa de la unión sexual. El resto trata del cortejo, el matrimonio y la vida del ciudadano acomodado.' },
+      { tipo:'curriculo', p:'¿Qué es kama en la tradición hindú?',
+        opciones:['El deseo y el placer, un fin de la vida', 'El castigo que reciben los malos gobernantes', 'El río en el que se bañan los peregrinos', 'El nombre de una casta de comerciantes'],
+        respuesta:0,
+        explicacion:'Se considera junto con el deber (dharma), la prosperidad (artha) y la liberación (moksha).' }
+    ]}
+  },
+  'El libro del tao : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué significa wu wei?',
+        opciones:['Actuar sin forzar las cosas', 'Vencer siempre al adversario', 'Cumplir los ritos de la corte', 'Memorizar los libros antiguos'],
+        respuesta:0,
+        explicacion:'No equivale a la pereza: se trata de adaptarse, como el agua que rodea la roca.' },
+      { tipo:'curriculo', p:'¿Qué se sabe con seguridad del autor?',
+        opciones:['Muy poco: su existencia se discute', 'Todo: escribió sus propias memorias', 'Que fue emperador durante diez años', 'Que viajó a Grecia y conoció a Platón'],
+        respuesta:0,
+        explicacion:'Laozi significa «viejo maestro». Muchos especialistas creen que el texto reúne aportaciones de varias manos.' }
+    ]}
+  },
+  'El anticristo : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué critica sobre todo Nietzsche en este libro?',
+        opciones:['Los valores morales del cristianismo', 'Las matemáticas de la escuela griega', 'Las leyes laborales de la industria', 'Las costumbres de los pueblos nómadas'],
+        respuesta:0,
+        explicacion:'Considera que la compasión y la humildad debilitan la vida. Es una posición muy discutida, que debe leerse junto con sus críticas.' },
+      { tipo:'curriculo', p:'¿Qué precaución exige leer los textos póstumos de Nietzsche?',
+        opciones:['Usar una edición crítica fiable', 'Leerlos en orden alfabético de capítulos', 'Suponer que los escribió su editor', 'Ignorar la fecha en que se publicaron'],
+        respuesta:0,
+        explicacion:'Su hermana los alteró. Las ediciones críticas del siglo XX corrigieron cortes y cambios. Es un buen ejemplo de la importancia de la filología.' }
+    ]}
+  },
+  'La muerte de Sócrates : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué obras se basa el manga?',
+        opciones:['En tres diálogos de Platón', 'En las memorias de Sócrates', 'En una comedia de Aristófanes', 'En un poema de Homero'],
+        respuesta:0,
+        explicacion:'La Apología trata del juicio; el Critón, de las leyes, y el Fedón, del último día y del alma.' },
+      { tipo:'curriculo', p:'¿Por qué no se puede leer un libro escrito por Sócrates?',
+        opciones:['Porque enseñó hablando y no dejó escritos', 'Porque sus libros ardieron en Alejandría', 'Porque nadie ha descifrado su escritura', 'Porque Atenas prohibió conservarlos'],
+        respuesta:0,
+        explicacion:'Lo conocemos por Platón, Jenofonte y Aristófanes, que ofrecen retratos distintos. A eso se le llama «el problema de Sócrates».' }
+    ]}
+  },
+  'La enfermedad mortal : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A qué llama Kierkegaard «enfermedad mortal»?',
+        opciones:['A la desesperación del yo', 'A una epidemia de su época', 'A la vejez de los filósofos', 'A la pérdida de la memoria'],
+        respuesta:0,
+        explicacion:'Se desespera quien no quiere ser quien es, quien pretende serlo sin ayuda o quien ni siquiera lo advierte. Es un concepto religioso y filosófico.' },
+      { tipo:'curriculo', p:'¿Con qué nombre firmó Kierkegaard este libro?',
+        opciones:['Con el seudónimo Anti-Climacus', 'Con su nombre y el de su hermano', 'Con el nombre de una editorial', 'Con el seudónimo de Voltaire'],
+        respuesta:0,
+        explicacion:'Usó varios seudónimos para mostrar puntos de vista distintos. Atribuirle sin más todo lo que dicen puede llevar a error.' }
+    ]}
+  },
+  'Sobre la libertad : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Cuándo es legítimo limitar la libertad, según Mill?',
+        opciones:['Cuando evita un daño a otros', 'Cuando una conducta resulta desagradable', 'Cuando la mayoría lo prefiere por costumbre', 'Cuando se quiere mejorar a una persona'],
+        respuesta:0,
+        explicacion:'Es el llamado principio del daño. El bien de la propia persona no basta para obligarla, aunque sí para aconsejarla.' },
+      { tipo:'curriculo', p:'¿Por qué defiende Mill que se expresen ideas falsas?',
+        opciones:['Porque discutirlas obliga a razonar mejor', 'Porque toda idea es igual de verdadera', 'Porque las leyes no pueden cambiarse', 'Porque la verdad carece de importancia'],
+        respuesta:0,
+        explicacion:'Una opinión que nadie discute se convierte en dogma. Además, la idea rechazada puede contener una parte de verdad.' }
+    ]}
+  },
+  'La riqueza de las naciones : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué aumenta la producción, según el célebre ejemplo de Smith?',
+        opciones:['La división del trabajo', 'La acumulación de oro', 'La subida de impuestos', 'La jornada nocturna'],
+        respuesta:0,
+        explicacion:'En la fábrica de alfileres, cada persona hace una parte del proceso. Juntas producen mucho más que por separado.' },
+      { tipo:'curriculo', p:'¿Es la «mano invisible» el tema principal del libro?',
+        opciones:['No: solo aparece una vez', 'Sí: da título a todos los capítulos', 'No: la frase la inventó Karl Marx', 'Sí: Smith la define en cada página'],
+        respuesta:0,
+        explicacion:'La fama de la metáfora es posterior. El libro trata muchos otros asuntos, entre ellos los deberes del Estado.' }
+    ]}
+  },
+  'Carl G. Jung y la psicología analítica : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué añadió Jung a la idea de inconsciente?',
+        opciones:['Una parte común a toda la humanidad', 'Una parte que solo tienen los artistas', 'Una parte que se hereda de los reyes', 'Una parte que desaparece al crecer'],
+        respuesta:0,
+        explicacion:'La llamó inconsciente colectivo y la relacionó con los arquetipos: imágenes que reaparecen en mitos y sueños.' },
+      { tipo:'curriculo', p:'¿Cómo hay que valorar hoy los arquetipos?',
+        opciones:['Como una idea influyente en el arte y poco probada', 'Como una ley demostrada por la neurología actual', 'Como un método oficial para elegir una profesión', 'Como una prueba médica que se usa en hospitales'],
+        respuesta:0,
+        explicacion:'Son productivos para leer relatos e imágenes. La psicología científica actual no los ha confirmado.' }
+    ]}
+  },
+  'Introducción al psicoanálisis : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué instancia media entre los deseos y la realidad, según Freud?',
+        opciones:['El yo', 'El ello', 'El superyó', 'El tabú'],
+        respuesta:0,
+        explicacion:'En su modelo de 1923, el ello reúne los impulsos y el superyó, las normas interiorizadas. El yo intenta conciliarlos con la realidad.' },
+      { tipo:'curriculo', p:'¿Qué objetó Karl Popper al psicoanálisis?',
+        opciones:['Que no podía ponerse a prueba', 'Que era demasiado barato', 'Que solo se aplicaba en Viena', 'Que negaba la medicina'],
+        respuesta:0,
+        explicacion:'Si una teoría puede explicar cualquier conducta, ningún dato la contradice. Para Popper, eso la aleja de la ciencia.' }
+    ]}
+  },
+  'El manifiesto comunista : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Con qué imagen empieza el Manifiesto de Marx y Engels?',
+        opciones:['Un fantasma que recorre Europa', 'Un barco que naufraga en la noche', 'Un campesino que siembra el trigo', 'Un rey que huye de su palacio'],
+        respuesta:0,
+        explicacion:'Es el célebre comienzo del preámbulo. La frase sobre la lucha de clases abre el primer capítulo.' },
+      { tipo:'curriculo', p:'¿Qué diferencia hay entre el Manifiesto y El capital?',
+        opciones:['El primero llama a la acción; el segundo analiza', 'El primero es una novela; el segundo, un poema', 'El primero es de Smith; el segundo, de Marx', 'El primero trata de arte; el segundo, de guerra'],
+        respuesta:0,
+        explicacion:'El Manifiesto es un texto político breve, firmado con Engels. El capital es una obra extensa de crítica económica.' }
+    ]}
+  },
+  'El paraíso perdido : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué relata El paraíso perdido?',
+        opciones:['La rebelión de Satanás y la caída humana', 'El viaje de Ulises de regreso a Ítaca', 'La construcción de la torre de Babel', 'La vida de los primeros reyes ingleses'],
+        respuesta:0,
+        explicacion:'Milton amplía un relato breve del Génesis hasta convertirlo en un poema de doce libros.' },
+      { tipo:'curriculo', p:'¿Por qué se discute quién es el héroe del poema?',
+        opciones:['Porque Satanás resulta atractivo', 'Porque Milton no terminó el libro', 'Porque faltan los nombres de Adán y Eva', 'Porque lo escribieron varios autores'],
+        respuesta:0,
+        explicacion:'Blake y Shelley admiraron a Satanás. Otros críticos responden que el poema invita a dejarse seducir para reconocer después el error.' }
+    ]}
+  },
+  'Crítica de la razón pura : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué pregunta guía la Crítica de la razón pura?',
+        opciones:['¿Qué puedo conocer?', '¿Quién debe gobernar?', '¿Qué es la riqueza?', '¿Cómo surgió la vida?'],
+        respuesta:0,
+        explicacion:'Kant examina el alcance y los límites de la razón. Las preguntas sobre el deber y la esperanza se tratan en otras obras.' },
+      { tipo:'curriculo', p:'¿Qué es un fenómeno para Kant?',
+        opciones:['Lo que aparece a nuestra manera de conocer', 'Lo que existe sin relación con nadie', 'Un suceso extraordinario de la naturaleza', 'Una idea falsa causada por los sentidos'],
+        respuesta:0,
+        explicacion:'Conocemos las cosas según el espacio, el tiempo y las categorías. De la cosa en sí, según Kant, no tenemos conocimiento.' }
+    ]}
+  },
+  'Emilio : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué idea sobre la educación defiende Rousseau en el Emilio?',
+        opciones:['Que hay que respetar el desarrollo del niño', 'Que hay que memorizar cuanto antes los clásicos', 'Que hay que tratar al niño como a un adulto', 'Que hay que decidir su oficio desde la cuna'],
+        respuesta:0,
+        explicacion:'Rousseau propone aprender de la experiencia y a su tiempo. Emilio es un alumno imaginario, no un caso real.' },
+      { tipo:'curriculo', p:'¿Qué criticó Mary Wollstonecraft del Emilio?',
+        opciones:['Que educara a Sofía para agradar al hombre', 'Que Emilio viajara demasiado por Europa', 'Que Rousseau no citara a ningún filósofo', 'Que el libro estuviera escrito en verso'],
+        respuesta:0,
+        explicacion:'En 1792 defendió que las mujeres debían recibir una educación racional. Su respuesta muestra los límites de la igualdad ilustrada.' }
+    ]}
+  },
+  'El capital : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué ejemplo usa el manga para explicar a Marx?',
+        opciones:['Una fábrica de quesos y su dueño', 'Una compañía de barcos de vapor', 'Una mina de oro de California', 'Una red de tiendas por internet'],
+        respuesta:0,
+        explicacion:'Robin pasa de artesano a empresario. La historia no está en el libro de Marx: la inventa la adaptación.' },
+      { tipo:'curriculo', p:'¿Qué es la plusvalía para Marx?',
+        opciones:['El valor creado por encima del salario', 'El impuesto que el Estado cobra a las fábricas', 'El precio de una máquina cuando está nueva', 'El dinero que un banco presta con intereses'],
+        respuesta:0,
+        explicacion:'Marx la considera el origen del beneficio. Gran parte de la economía posterior explica el valor de otra manera.' }
+    ]}
+  },
+  'Kanikosen': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Dónde sucede la historia?',
+        opciones:['En un barco cangrejero cerca de Kamchatka', 'En una mina de carbón del sur de Japón', 'En una fábrica textil del centro de Osaka', 'En un campo de arroz de la isla de Kyushu'],
+        respuesta:0,
+        explicacion:'El barco es también una fábrica: el cangrejo se captura y se enlata a bordo, lejos de cualquier inspección.' },
+      { tipo:'curriculo', p:'¿Qué le ocurrió al autor de la novela?',
+        opciones:['Murió torturado por la policía en 1933', 'Fue ministro de Trabajo tras la guerra', 'Emigró a Brasil y abandonó la escritura', 'Dirigió una compañía de pesca del norte'],
+        respuesta:0,
+        explicacion:'Takiji Kobayashi tenía 29 años. Su muerte muestra hasta dónde llegaba la represión de las ideas de izquierda en el Japón de entonces.' }
+    ]}
+  },
+  'La divina comedia : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién guía a Dante por el Infierno?',
+        opciones:['El poeta Virgilio', 'El apóstol Pedro', 'El rey Arturo', 'El filósofo Séneca'],
+        respuesta:0,
+        explicacion:'Virgilio lo acompaña por el Infierno y casi todo el Purgatorio. Después toma el relevo Beatriz.' },
+      { tipo:'curriculo', p:'¿En qué lengua escribió Dante la Comedia?',
+        opciones:['En toscano, una lengua romance', 'En latín, como los tratados cultos', 'En griego, como la Odisea', 'En francés, lengua de la corte'],
+        respuesta:0,
+        explicacion:'Con esa elección llegó a más lectores y dio prestigio al toscano, base del italiano literario.' }
+    ]}
+  },
+  'El príncipe : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿En qué situación escribió Maquiavelo El príncipe?',
+        opciones:['Apartado de su cargo en Florencia', 'Recién coronado como rey de Italia', 'Durante un viaje por las Indias', 'Mientras era maestro en París'],
+        respuesta:0,
+        explicacion:'El regreso de los Médici en 1512 le costó el puesto. Dedicó el libro a Lorenzo de Médici, duque de Urbino, con la esperanza de volver a servir.' },
+      { tipo:'curriculo', p:'¿Dijo Maquiavelo «el fin justifica los medios»?',
+        opciones:['No: es una fórmula posterior', 'Sí, es la primera frase de El príncipe', 'Sí, pero solo en una carta a su madre', 'No, porque nunca escribió sobre política'],
+        respuesta:0,
+        explicacion:'La frase resume de manera discutible algunas de sus ideas. Comprobar una cita antes de repetirla es una buena costumbre.' }
+    ]}
+  },
+  'El arte de la guerra : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué defiende Sun Tzu como mejor victoria?',
+        opciones:['La que se consigue sin combatir', 'La que destruye al enemigo por completo', 'La que necesita el ejército más numeroso', 'La que se logra en una sola noche'],
+        respuesta:0,
+        explicacion:'El tratado concede más valor a la información, la preparación y el coste de la guerra que a la fuerza.' },
+      { tipo:'curriculo', p:'¿Qué dato del manga no coincide con la tradición?',
+        opciones:['Que Sun Tzu sirva al reino de Qin', 'Que Sun Tzu fuera un estratega chino', 'Que hubiera varios reinos enfrentados', 'Que la guerra tuviera un gran coste'],
+        respuesta:0,
+        explicacion:'Los relatos tradicionales lo vinculan al reino de Wu. El cambio obedece a la ficción y muestra por qué hay que contrastar.' }
+    ]}
+  },
+  'El contrato social : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quién es William en el manga?',
+        opciones:['Un trabajador descontento con su patria', 'Un rey que renuncia a gobernar su país', 'Un hijo de Rousseau criado en Ginebra', 'Un juez que redacta la Constitución'],
+        respuesta:0,
+        explicacion:'Es un personaje inventado que permite ver en la práctica los problemas que plantea Rousseau, presente también como guía.' },
+      { tipo:'curriculo', p:'¿Qué distingue la voluntad general de la voluntad de todos?',
+        opciones:['Que la primera busca el bien común', 'Que la primera la decide un monarca', 'Que la segunda exige leer y escribir', 'Que la segunda solo existe en la guerra'],
+        respuesta:0,
+        explicacion:'La voluntad de todos suma intereses particulares. La voluntad general mira al interés común; quién y cómo lo determina es uno de los puntos más discutidos de la teoría.' }
+    ]}
+  },
+  'Así habló Zaratustra : el manga': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué hace el manga con el libro de Nietzsche?',
+        opciones:['Inventa una trama inspirada en sus ideas', 'Copia el texto completo sin cambiar nada', 'Cuenta la vida del profeta persa histórico', 'Resume la biografía familiar del filósofo'],
+        respuesta:0,
+        explicacion:'El protagonista es hijo de un hombre religioso y entra en conflicto con él. El libro original no tiene ese argumento.' },
+      { tipo:'curriculo', p:'¿Qué es el superhombre para Nietzsche?',
+        opciones:['Una raza destinada a dominar a las demás', 'Alguien con una fuerza física extraordinaria', 'Quien crea valores y afirma la vida', 'Un gobernante elegido por los dioses'],
+        respuesta:2,
+        explicacion:'Es una meta del ser humano tras la crisis de los valores heredados. La lectura racial es una deformación posterior.' }
+    ]}
+  },
   'La barca de los cinco colores': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué une a los cinco protagonistas?',
@@ -15256,22 +15463,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Kanikosen': {
-    niveles: {
-      secundaria: [
-        { tipo:'comprension',
-          p:'¿Qué tipo de trabajo describe la historia de Kanikosen?',
-          opciones:['El de las tejedoras de una fábrica de seda en la ciudad de Osaka', 'El de los obreros de un barco que procesa cangrejo en alta mar', 'El de los mineros de carbón en las islas del norte de Japón', 'El de los constructores del ferrocarril en la costa de Siberia'],
-          respuesta:1,
-          explicacion:'Kanikosen (barco cangrejo) procesaba cangrejos en alta mar durante semanas. Los trabajadores vivían y trabajaban en condiciones miserables, sin posibilidad de escapar, controlados por capataces violentos.' },
-        { tipo:'reflexion',
-          p:'Los trabajadores del barco son diferentes entre sí pero comparten la misma explotación. ¿Qué les une finalmente?',
-          opciones:['Su odio personal al capataz','La comprensión de que su situación es colectiva y que solo juntos pueden cambiarla','El deseo de volver a sus familias','El aburrimiento de los largos días en alta mar'],
-          respuesta:null,
-          explicacion:'Reflexión sobre conciencia de clase y solidaridad. La obra muestra el proceso de pasar de la queja individual a la organización colectiva. No hay respuesta única: lo importante es que el alumno reflexione sobre qué transforma a individuos dispersos en colectivo.' }
-      ]
-    }
-  },
 
 
   'Vinland Saga': {
@@ -15454,73 +15645,9 @@ const QUIZ_BANCO = {
 
   // ── Filosofia: 5 títulos nuevos ──────────────────────────────────
 
-  'Así habló Zaratustra : el manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el concepto central de Así habló Zaratustra de Nietzsche que introduce el manga?',
-          opciones:['El imperativo categórico: actúa solo según principios que pudieras universalizar','El superhombre (Übermensch): el ser humano que supera los valores convencionales y crea sus propios valores','La voluntad general: la soberanía del pueblo como fuente de todo poder legítimo','El contrato social: los ciudadanos ceden poder al Estado a cambio de protección'],
-          respuesta:1,
-          explicacion:'El Übermensch de Nietzsche no es un ser físicamente superior sino alguien que ha superado la moral convencional ("de rebaño") y crea sus propios valores. Es el punto más alto del pensamiento de Nietzsche y también el más malinterpretado históricamente.' },
-        { tipo:'curriculo',
-          p:'¿Por qué Nietzsche proclama que "Dios ha muerto" en Zaratustra?',
-          opciones:['Porque era ateo y quería provocar a los creyentes','Porque la modernidad ha destruido los fundamentos metafísicos que antes daban sentido a la vida, y ahora el ser humano debe crear ese sentido por sí mismo','Porque la ciencia ha demostrado que Dios no existe','Porque la Iglesia había perdido poder político en Europa'],
-          respuesta:1,
-          explicacion:'"Dios ha muerto" no es un enunciado sobre teología sino sobre cultura: la modernidad (la ciencia, la Ilustración, el liberalismo) ha destruido el sistema de valores metafísicos que antes sustentaba el sentido de la vida. Ahora el ser humano está solo ante la necesidad de crear sentido.' }
-      ]
-    }
-  },
 
-  'El contrato social : el manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es la idea central del Contrato Social de Rousseau según el manga?',
-          opciones:['Los ciudadanos obedecen al Estado porque el Estado los puede castigar','Los ciudadanos ceden parte de su libertad natural a la comunidad a cambio de protección; la soberanía reside en el pueblo, no en el rey','El contrato social es un acuerdo entre ricos y pobres para mantener la desigualdad','El gobierno más justo es la monarquía constitucional'],
-          respuesta:1,
-          explicacion:'Para Rousseau, el contrato social es el acuerdo por el que los individuos crean la comunidad política. Cada uno cede su libertad natural a la "voluntad general" y recibe a cambio la protección de la comunidad. La soberanía reside siempre en el pueblo, no puede cederse permanentemente.' },
-        { tipo:'curriculo',
-          p:'¿Qué diferencia hay entre la "voluntad de todos" y la "voluntad general" en Rousseau?',
-          opciones:['Son exactamente lo mismo: la suma de las voluntades individuales','La voluntad de todos es la suma de intereses particulares; la voluntad general es el bien común que puede diferir de lo que la mayoría desea en un momento concreto','La voluntad general solo existe en las democracias directas','Rousseau no establece esa distinción'],
-          respuesta:1,
-          explicacion:'Esta distinción es clave en Rousseau: la voluntad general apunta al bien común y puede diferir de la voluntad mayoritaria en un momento dado. Si la mayoría vota por algo que daña el bien común, no está expresando la voluntad general. Eso fundamenta los derechos que ninguna mayoría puede violar.' }
-      ]
-    }
-  },
 
-  'El príncipe : el manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿A quién dedica Maquiavelo El príncipe y qué le pide implícitamente?',
-          opciones:['Al Papa León X, pidiéndole que unifique la Iglesia','A Lorenzo de Médici, príncipe de Florencia, ofreciéndole su conocimiento político a cambio de un cargo en el gobierno','Al rey de Francia, pidiéndole que invada Italia','Al pueblo florentino, llamándole a la revolución'],
-          respuesta:1,
-          explicacion:'Maquiavelo escribió El príncipe en 1513, tras ser torturado y exiliado, como un currículum envuelto en un tratado político. Le dedicó el libro a Lorenzo de Médici esperando recuperar su posición en el gobierno. Ese contexto explica su tono pragmático y no idealizante.' },
-        { tipo:'curriculo',
-          p:'¿Qué significa el término "maquiavélico" en el uso común, y en qué se diferencia del pensamiento real de Maquiavelo?',
-          opciones:['En el uso común significa "cruel y tirano"; Maquiavelo era en realidad un defensor de la democracia','En el uso común significa "calculador y sin escrúpulos"; Maquiavelo era en realidad un republicano que describía el poder sin moralizarlo, no necesariamente lo aprobaba','Son exactamente equivalentes: Maquiavelo aprobaba todo lo que describía','Maquiavelo nunca usó esa palabra'],
-          respuesta:1,
-          explicacion:'Maquiavelo describe cómo funciona el poder, no cómo debería funcionar. Era un republicano florentino que admiraba Roma. Lo que popularmente se llama "maquiavélico" es una simplificación de su análisis del príncipe como estudio de la realidad política, no como manual moral.' }
-      ]
-    }
-  },
 
-  'El capital : el manga': {
-    niveles: {
-      bachillerato: [
-        { tipo:'comprension',
-          p:'¿Cuál es el concepto central que introduce El capital de Marx según el manga?',
-          opciones:['El Estado como instrumento de opresión de una clase sobre otra','La plusvalía: la diferencia entre el valor que produce el trabajador y el salario que recibe, que se apropia el capitalista','El materialismo histórico: la historia es la lucha de clases a través del tiempo','El manifiesto comunista: el llamamiento a la revolución proletaria'],
-          respuesta:1,
-          explicacion:'La plusvalía (Mehrwert) es el concepto analítico central de El capital: el trabajador produce más valor del que recibe en forma de salario. Esa diferencia es la fuente de la ganancia capitalista. Marx no inventó el concepto pero lo sistematizó en un análisis económico riguroso.' },
-        { tipo:'reflexion',
-          p:'Marx publicó El capital en 1867. ¿Qué aspectos de su análisis del capitalismo son aún relevantes hoy?',
-          opciones:['Ninguno: el capitalismo ha resuelto todos los problemas que Marx denunciaba','La concentración de riqueza, la alienación del trabajo y la desigualdad sistémica siguen siendo fenómenos verificables en el capitalismo contemporáneo','Solo son relevantes en los países sin democracia','El capital es un texto histórico sin aplicación a la economía actual'],
-          respuesta:null,
-          explicacion:'Reflexión sobre la vigencia de las teorías sociales. Los datos del Oxfam sobre concentración de riqueza, los estudios sobre alienación laboral en la economía de plataformas y las crisis periódicas del capitalismo son puntos de debate legítimos.' }
-      ]
-    }
-  },
 
   'Fénix': {
     niveles: {
@@ -15604,18 +15731,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'El arte de la guerra : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Cuál es el principio central de El arte de la guerra de Sun Tzu?',
-        opciones:['La victoria se obtiene atacando siempre con la mayor fuerza posible','La victoria más alta es vencer sin combatir, conociendo al enemigo y al propio ejército','El ejército mayor siempre gana al menor','La defensa es siempre superior al ataque'],
-        respuesta:1,
-        explicacion:'Sun Tzu (s. V a.C.) propone que la inteligencia estratégica supera a la fuerza bruta. "Conoce a tu enemigo y conócete a ti mismo" es el principio rector. La victoria sin combate es el ideal máximo.' },
-      { tipo:'curriculo', p:'El arte de la guerra se estudia hoy en escuelas de negocio y gestión. ¿Qué dice eso sobre el texto?',
-        opciones:['Que los negocios son una guerra literal','Que sus principios sobre estrategia, información y adaptación tienen aplicación en cualquier contexto competitivo','Que las escuelas de negocio glorifican la violencia','Que Sun Tzu era en realidad un economista'],
-        respuesta:1,
-        explicacion:'Sun Tzu formuló principios sobre información, adaptación, engaño y uso eficiente de recursos que trascienden el contexto militar. Por eso se estudia en MBA, gestión de proyectos y negociación empresarial.' }
-    ]}
-  },
 
   'Tomoji': {
     niveles: { bachillerato: [
@@ -16320,18 +16435,6 @@ const QUIZ_BANCO = {
 
   // ── LENGUAS batch ──────────────────────────────────────────────
 
-  'La divina comedia : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿En qué estructura en tres partes divide Dante La divina comedia?',
-        opciones:['Cielo, Tierra e Infierno','Infierno, Purgatorio y Paraíso: el viaje de Dante desde las profundidades del pecado hasta la presencia de Dios, guiado por Virgilio (razón) hasta el Purgatorio y por Beatriz (fe) hasta el Paraíso','Pasado, Presente y Futuro','El reino de los vivos, el Limbo y el reino de los muertos'],
-        respuesta:1,
-        explicacion:'La Divina Comedia (1308-1321) es un viaje alegórico: Dante atraviesa el Infierno (guiado por Virgilio, símbolo de la razón pagana que puede llegar hasta cierto punto pero no al Paraíso cristiano), el Purgatorio y el Paraíso (donde Beatriz, símbolo de la fe, le lleva hasta la visión de Dios).' },
-      { tipo:'curriculo', p:'¿Por qué la Divina Comedia es importante para la Historia de la Lengua italiana?',
-        opciones:['Porque Dante fue el primer poeta italiano','Porque Dante escribió la Comedia en toscano vernáculo, no en latín culto: esa decisión convirtió el toscano en el modelo para la lengua italiana literaria y contribuyó decisivamente a la formación de la identidad cultural italiana','Porque fue la primera obra impresa en la historia europea','Porque el Papa ordenó que se leyera en latín en toda Europa'],
-        respuesta:1,
-        explicacion:'Dante eligió el toscano vernáculo (no el latín de los sabios) por convicción literaria y política: quería que su obra fuera accesible. Esa decisión, junto con la de Petrarca y Boccaccio, estableció el toscano como base del italiano literario. La Divina Comedia es, entre otras cosas, un acto fundacional de la lengua italiana.' }
-    ]}
-  },
 
   'Ilíada y Odisea : el manga': {
     niveles: { secundaria: [
@@ -16523,80 +16626,10 @@ const QUIZ_BANCO = {
 
   // ── Filosofia manga series ──────────────────────────────────────
 
-  'Crítica de la razón pura : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la pregunta central de la Crítica de la Razón Pura de Kant?',
-        opciones:['¿Qué debemos hacer moralmente?','¿Qué podemos conocer y cuáles son los límites del conocimiento humano?','¿Qué podemos esperar después de la muerte?','¿Cómo funciona el Estado justo?'],
-        respuesta:1,
-        explicacion:'Kant pregunta: ¿qué puede conocer la razón pura (sin experiencia)? Su respuesta divide el conocimiento en fenómenos (lo que podemos conocer) y noúmenos (la "cosa en sí", incognoscible). Es la revolución copernicana de la filosofía.' },
-      { tipo:'curriculo',
-        p:'¿Qué son los "juicios sintéticos a priori" según Kant?',
-        opciones:['Juicios que no aportan información nueva y son verdaderos por definición','Juicios que amplían nuestro conocimiento y son verdaderos antes de la experiencia, como las verdades matemáticas','Juicios que solo son verdaderos si los verificamos empíricamente','Juicios morales universales del imperativo categórico'],
-        respuesta:1,
-        explicacion:'Los juicios sintéticos a priori son el gran descubrimiento de Kant: son informativos (sintéticos) pero no dependen de la experiencia (a priori). Las matemáticas (7+5=12) y la geometría euclidiana son sus ejemplos. Son la base de la ciencia universal.' }
-    ]}
-  },
 
-  'El manifiesto comunista : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Con qué frase comienza El manifiesto comunista de Marx y Engels?',
-        opciones:['"Los trabajadores del mundo no tienen nada que perder salvo sus cadenas"','Un espectro recorre Europa: el espectro del comunismo"','Todo lo sólido se desvanece en el aire"','La historia de todas las sociedades hasta nuestros días es la historia de las luchas de clases"'],
-        respuesta:3,
-        explicacion:'"La historia de todas las sociedades hasta nuestros días es la historia de las luchas de clases." Esta frase inaugural introduce el materialismo histórico: todas las épocas se explican por el conflicto entre clases con intereses antagónicos.' },
-      { tipo:'curriculo',
-        p:'¿Qué diferencia hay entre El manifiesto comunista (1848) y El capital (1867)?',
-        opciones:['Son la misma obra publicada en dos partes','El manifiesto es un texto político de agitación; El capital es un análisis económico académico de 3 volúmenes','El manifiesto fue escrito por Engels solo; El capital por Marx solo','El manifiesto defiende el capitalismo; El capital lo critica'],
-        respuesta:1,
-        explicacion:'El Manifiesto es un panfleto político escrito para activar al movimiento obrero. El Capital es el análisis científico del capitalismo, denso y técnico. Ambos son de Marx (y Engels el primero), pero con propósitos y audiencias completamente distintos.' }
-    ]}
-  },
 
-  'Introducción al psicoanálisis : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el concepto fundamental que introduce Freud con el psicoanálisis?',
-        opciones:['Que el comportamiento humano es completamente predecible y racional','El inconsciente: una parte de la mente que determina nuestra conducta sin que seamos conscientes de ello','Que la mente se puede dividir en funciones cerebrales localizadas','Que los sueños no tienen ningún significado psicológico'],
-        respuesta:1,
-        explicacion:'El inconsciente freudiano es el descubrimiento central: pensamientos, deseos y traumas reprimidos que no accedemos conscientemente pero que determinan nuestra conducta. El psicoanálisis intenta hacerlos conscientes mediante la asociación libre y la interpretación de los sueños.' },
-      { tipo:'curriculo',
-        p:'¿Cuáles son las tres instancias de la segunda tópica freudiana?',
-        opciones:['Consciente, preconsciente e inconsciente','Ello, Yo y Superyó','Id, Ego y Superego en inglés y su equivalente en alemán','Las respuestas 2 y 3 son correctas: son el mismo modelo con nombres equivalentes'],
-        respuesta:3,
-        explicacion:'El Ello (Id) = pulsiones primarias; el Yo (Ego) = principio de realidad que media; el Superyó (Superego) = normas morales internalizadas. Esta tópica (1923) es la más conocida de Freud y la que describe el conflicto psíquico como tensión entre estas tres instancias.' }
-    ]}
-  },
 
-  'Carl G. Jung y la psicología analítica : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la diferencia principal entre Jung y Freud?',
-        opciones:['Jung rechaza completamente el concepto de inconsciente','Jung añade el inconsciente colectivo: una capa compartida por toda la humanidad con arquetipos universales (héroe, madre, sombra)','Jung cree que la neurosis solo tiene causas biológicas','Jung trabaja solo con sueños y Freud solo con asociaciones libres'],
-        respuesta:1,
-        explicacion:'Freud hablaba de un inconsciente personal (reprimido individual). Jung añade el inconsciente colectivo: una herencia psíquica de la humanidad que contiene arquetipos universales (patrones simbólicos que aparecen en todas las culturas). Esta es la ruptura central con Freud.' },
-      { tipo:'curriculo',
-        p:'¿Qué son los arquetipos en la psicología analítica de Jung?',
-        opciones:['Tipos de personalidad medibles con tests psicométricos','Patrones simbólicos universales del inconsciente colectivo que aparecen en mitos, sueños y arte de todas las culturas','Los traumas infantiles reprimidos que determinan la personalidad adulta','Las cuatro funciones psicológicas básicas: pensar, sentir, percibir, intuir'],
-        respuesta:1,
-        explicacion:'Los arquetipos (héroe, sombra, ánima/ánimus, anciano sabio, gran madre) son patrones universales que Jung encontró repetidos en mitos, sueños y arte de todas las culturas. Son como "moldes" del inconsciente colectivo que cada cultura rellena con su propio contenido.' }
-    ]}
-  },
 
-  'La riqueza de las naciones : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el concepto central de La riqueza de las naciones de Adam Smith?',
-        opciones:['El Estado debe controlar toda la economía para garantizar el bien común','La "mano invisible" del mercado: cuando cada individuo persigue su interés propio, involuntariamente beneficia al conjunto de la sociedad','La riqueza de las naciones depende de la cantidad de oro que tienen en sus reservas','Solo el trabajo agrícola genera riqueza real'],
-        respuesta:1,
-        explicacion:'La mano invisible es la metáfora central de Smith: el mercado coordina los intereses individuales sin que nadie lo dirija, generando un orden emergente que beneficia al conjunto. Es el fundamento del pensamiento económico liberal.' },
-      { tipo:'curriculo',
-        p:'¿En qué se diferencia Adam Smith de los mercantilistas que le precedían?',
-        opciones:['Los mercantilistas creían en el libre mercado; Smith defendía el proteccionismo','Los mercantilistas creían que la riqueza eran los metales preciosos; Smith argumentó que la riqueza real es el trabajo productivo y el intercambio libre','Los mercantilistas defendían el liberalismo; Smith el socialismo','No hay diferencias significativas entre sus posiciones'],
-        respuesta:1,
-        explicacion:'El mercantilismo (s. XVI-XVII) creía que la riqueza nacional era la acumulación de oro y plata, fomentando el proteccionismo. Smith (1776) argumentó que la riqueza real es la capacidad productiva: el trabajo, la especialización y el intercambio libre crean más riqueza que la acumulación de metales.' }
-    ]}
-  },
 
   'Los hermanos Karamázov : el manga': {
     niveles: { bachillerato: [
@@ -16613,65 +16646,9 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'La enfermedad mortal : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué denomina Kierkegaard "la enfermedad mortal"?',
-        opciones:['La tuberculosis que asolaba Dinamarca en el siglo XIX','La desesperación: el estado de no querer ser uno mismo o de querer ser otro, que Kierkegaard considera el estado espiritual más grave','La angustia ante la muerte física que paraliza al ser humano','La fe ciega sin razón crítica'],
-        respuesta:1,
-        explicacion:'Para Kierkegaard, la enfermedad mortal no es física: es la desesperación, que define como la incapacidad de ser uno mismo auténticamente. La desesperación no siempre es consciente — hay quienes desesperan sin saberlo.' },
-      { tipo:'curriculo',
-        p:'¿Cuáles son los tres estadios de la existencia según Kierkegaard?',
-        opciones:['Infancia, madurez y vejez','Estético (placer), ético (deber) y religioso (fe que supera la razón)','Individual, social y político','Sensación, percepción y concepto'],
-        respuesta:1,
-        explicacion:'Los tres estadios son modos de existencia: el estético (vive para el placer, el momento, el yo que no se compromete), el ético (vive según el deber y las normas) y el religioso (el salto de fe que supera la razón, como Abraham dispuesto a sacrificar a Isaac). El primero lleva a la desesperación.' }
-    ]}
-  },
 
-  'La muerte de Sócrates : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Por qué fue juzgado y condenado Sócrates en el año 399 a.C.?',
-        opciones:['Por organizar una conspiración contra el gobierno ateniense','Por impiedad (no honrar a los dioses de Atenas) y por corromper a la juventud con su método de cuestionamiento','Por negarse a servir en el ejército ateniense','Por plagiar la filosofía de otros pensadores'],
-        respuesta:1,
-        explicacion:'Sócrates fue acusado de asebeia (impiedad) y de corromper a la juventud. En realidad, el motivo de fondo era político: su método socrático (preguntar hasta demostrar que el interlocutor no sabe lo que cree saber) incomodaba a la élite política ateniense.' },
-      { tipo:'curriculo',
-        p:'Sócrates rechazó la posibilidad de escapar de la prisión aunque podía. ¿Por qué y qué principio filosófico ilustra ese rechazo?',
-        opciones:['Por cobardía: tenía miedo de escapar','Por fidelidad a las leyes: si acepta las leyes cuando le favorecen, debe aceptarlas también cuando le condenan, aunque la condena sea injusta','Por orgullo: prefería morir antes que dar la razón a sus enemigos','Por deseo de martirio para que su filosofía perdurara'],
-        respuesta:1,
-        explicacion:'En el Critón, Sócrates argumenta que escapar rompería el "contrato" con las leyes de Atenas. Es un texto fundacional de la filosofía política sobre la obediencia a la ley y la desobediencia civil. Ilustra la coherencia entre vida y pensamiento que Sócrates exigía.' }
-    ]}
-  },
 
-  'El anticristo : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué critica Nietzsche en El anticristo?',
-        opciones:['La existencia de Dios como ser metafísico','El cristianismo como sistema de valores que celebra la debilidad, la sumisión y el resentimiento de los perdedores, que llama "virtud"','El ateísmo como posición filosófica superficial','El paganismo griego como base de la cultura occidental'],
-        respuesta:1,
-        explicacion:'Nietzsche critica no la existencia de Dios sino los valores del cristianismo: compasión, humildad, igualdad ante Dios. Para él son una "moral de esclavos" que el débil inventa para limitar al fuerte. El Anticristo es la crítica más feroz y directa de Nietzsche al cristianismo.' },
-      { tipo:'curriculo',
-        p:'¿Qué contrasta Nietzsche con la "moral de esclavos" cristiana?',
-        opciones:['La moral budista como alternativa más sabia','La moral de señores: la afirmación de la vida, la fuerza, la creatividad y la voluntad de poder','El nihilismo como respuesta honesta a la ausencia de valores','El pragmatismo americano como filosofía de la acción'],
-        respuesta:1,
-        explicacion:'La "moral de señores" (griegos, romanos) afirma: yo soy bueno, fuerte, creativo. La "moral de esclavos" (judía y cristiana) dice: el poderoso es malo; yo, el débil, soy bueno. Nietzsche no aprueba el dominio brutal, sino la afirmación vital frente al resentimiento disfrazado de virtud.' }
-    ]}
-  },
 
-  'El libro del tao : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el concepto central del Taoísmo de Laozi?',
-        opciones:['El karma: las acciones determinan el renacimiento futuro','El Tao (el Camino): la fuerza no nombrable que subyace a todo y a la que debemos ajustarnos actuando sin forzar (wu wei)','El dharma: el deber cósmico de cada ser según su posición','La maya: la ilusión de la realidad que debemos trascender'],
-        respuesta:1,
-        explicacion:'El Tao (道) es inefable: "el Tao que puede ser nombrado no es el Tao eterno". El wu wei (no-acción) no significa pasividad sino actuar en armonía con la naturaleza de las cosas, sin forzar. Como el agua que no lucha contra las rocas pero las erosiona.' },
-      { tipo:'curriculo',
-        p:'¿En qué se diferencia el Taoísmo de Laozi del Confucianismo?',
-        opciones:['No hay diferencias significativas: son dos nombres para la misma filosofía','El Confucianismo insiste en el ritual, la jerarquía y las relaciones sociales correctas; el Taoísmo valora la espontaneidad, la naturaleza y la disolución del ego en el flujo cósmico','El Taoísmo es ateísta; el Confucianismo es teísta','El Confucianismo es anterior al Taoísmo en 500 años'],
-        respuesta:1,
-        explicacion:'Confucio (551-479 a.C.) y Laozi (s. VI a.C., contemporáneos) representan dos grandes respuestas chinas a cómo vivir bien: el confucianismo mediante el orden social y las normas; el taoísmo mediante la armonía espontánea con la naturaleza. Son complementarios pero parten de premisas opuestas.' }
-    ]}
-  },
 
   'En busca del tiempo perdido: el manga': {
     niveles: { bachillerato: [
@@ -16688,50 +16665,8 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Sobre la libertad : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es el "principio del daño" de John Stuart Mill en Sobre la libertad?',
-        opciones:['El Estado puede limitar cualquier libertad si así lo decide la mayoría','El único motivo legítimo para limitar la libertad de una persona es prevenir daño a otras personas; nunca solo porque otros desaprueben su conducta','El individuo siempre debe ceder ante el bien común cuando entran en conflicto','La libertad debe equilibrarse con la igualdad según decida el Estado'],
-        respuesta:1,
-        explicacion:'El harm principle (principio del daño): nadie puede ser coaccionado salvo para prevenir daño a otros. Ni el gobierno ni la sociedad pueden limitar la libertad de alguien por el bien de esa persona o porque otros desaprueben su conducta. Es el fundamento del liberalismo político moderno.' },
-      { tipo:'curriculo',
-        p:'¿Cuál es la diferencia entre el liberalismo de Mill y el de Locke?',
-        opciones:['Locke defiende la libertad negativa; Mill la libertad positiva y el bienestar social','Locke fundamenta la libertad en derechos naturales pre-políticos; Mill la fundamenta en el utilitarismo: la libertad es buena porque produce más bienestar que su ausencia','Son idénticos: ambos defienden el liberalismo clásico sin diferencias','Locke es más radical que Mill en la defensa de la libertad de expresión'],
-        respuesta:1,
-        explicacion:'Locke (derechos naturales) y Mill (utilitarismo) llegan a conclusiones parecidas sobre la libertad desde premisas distintas. Mill fundamenta la libertad en sus consecuencias: una sociedad libre produce más bien que una autoritaria. Locke la fundamenta en derechos que tenemos independientemente de las consecuencias.' }
-    ]}
-  },
 
-  'Emilio : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué idea sobre la educación defiende Rousseau en el Emilio?',
-        opciones:['El niño es un adulto pequeño que debe ser moldeado desde el principio según las normas sociales','El niño nace bueno y naturalmente curioso; la educación debe respetar ese desarrollo natural en lugar de imponer conocimientos prematuros','La educación debe centrarse en la memorización de textos clásicos desde la infancia','El niño debe aprender solo por imitación de los adultos'],
-        respuesta:1,
-        explicacion:'Rousseau propone la "educación negativa": no imponer conocimientos sino proteger al niño de la corrupción social y permitir que su naturaleza se desarrolle. Emilio aprende de la experiencia directa, no de libros. Esta idea influyó enormemente en la pedagogía moderna (Pestalozzi, Montessori, Dewey).' },
-      { tipo:'curriculo',
-        p:'¿Qué aspecto de la pedagogía de Rousseau conecta con la LOMLOE (2021)?',
-        opciones:['La enseñanza por memorización y examen','El aprendizaje significativo, las situaciones de aprendizaje y el papel del alumno como sujeto activo en lugar de receptor pasivo','La educación diferenciada por género que Rousseau propone para Sofía','La enseñanza religiosa como base de la educación moral'],
-        respuesta:1,
-        explicacion:'La LOMLOE apuesta por el aprendizaje competencial: el alumno como agente activo que aprende haciendo, en situaciones que tienen sentido para él. Esta es exactamente la propuesta rousseauniana frente a la memorización pasiva del modelo tradicional.' }
-    ]}
-  },
 
-  'El paraíso perdido : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Quién es el verdadero protagonista del Paraíso Perdido de Milton?',
-        opciones:['Adán, el primer hombre','Dios, que dirige la acción desde el cielo','Satán, cuya grandeza trágica y rebelión ocupa el centro de la epopeya','Eva, cuya decisión cambia el destino de la humanidad'],
-        respuesta:2,
-        explicacion:'Satán es el personaje más fascinante y complejo del poema. Muchos críticos (Blake, Shelley) argumentaron que Satán es el héroe real: valiente, elocuente, que prefiere "reinar en el Infierno que servir en el Cielo". Milton era puritano, pero creó un Satán que eclipsa a Dios narrativamente.' },
-      { tipo:'curriculo',
-        p:'¿Con qué tradición literaria se inscribe El Paraíso Perdido de Milton?',
-        opciones:['La novela picaresca española del Siglo de Oro','La epopeya clásica (Homero, Virgilio) aplicada a tema bíblico: la caída del hombre como equivalente cristiano de la Ilíada o la Eneida','El drama isabelino de Shakespeare y Marlowe','El ensayo filosófico de la Ilustración francesa'],
-        respuesta:1,
-        explicacion:'Milton escribió El Paraíso Perdido como la gran epopeya cristiana en inglés, equivalente a la Ilíada griega o la Eneida latina. Usa los mismos recursos épicos (invocación a la musa, catálogos, digresiones) pero con el relato bíblico de la Caída como materia.' }
-    ]}
-  },
 
   'Crimen y castigo : el manga': {
     niveles: { bachillerato: [
@@ -17007,20 +16942,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'De la guerra : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Cuál es la idea central de Vom Kriege (De la guerra) de Carl von Clausewitz?',
-        opciones:['La guerra es siempre irracional y debe evitarse a cualquier precio','La guerra es la continuación de la política por otros medios: un instrumento político que sirve a objetivos políticos','La guerra la gana siempre quien tiene más soldados y mejores armas','La guerra es un fenómeno natural inevitable entre los seres humanos'],
-        respuesta:1,
-        explicacion:'"La guerra es la continuación de la política por otros medios" (Clausewitz, 1832) es una de las frases más influyentes en la teoría militar y en la ciencia política. Significa que la guerra no es ruptura con la política sino su extensión por otros instrumentos: la violencia como herramienta política.' },
-      { tipo:'curriculo',
-        p:'¿Con qué debates históricos y actuales conecta el pensamiento de Clausewitz?',
-        opciones:['Solo con guerras del siglo XIX','Con la teoría de las relaciones internacionales (realismo, neorrealismo), el análisis de conflictos actuales y la pregunta de cuándo es legítimo usar la fuerza militar como instrumento de política exterior','Con la filosofía pacifista de Kant y su ideal de paz perpetua','Con el derecho humanitario internacional y las Convenciones de Ginebra'],
-        respuesta:1,
-        explicacion:'Clausewitz sigue siendo el texto de referencia en las academias militares y en las facultades de Relaciones Internacionales. Su idea de que la guerra tiene objetivos políticos explica por qué ciertas guerras "se pierden militarmente pero se ganan políticamente" y viceversa.' }
-    ]}
-  },
 
   'Norte Sur': {
     niveles: { bachillerato: [
@@ -17192,19 +17113,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Kamasutra : el manga': {
-    niveles: { bachillerato: [
-      { tipo:'comprension',
-        p:'¿Qué es el Kamasutra de Vatsyayana y cuándo fue escrito?',
-        opciones:['Un manual de artes marciales del Japón feudal','Un tratado sánscrito del siglo III-IV d.C. sobre el amor, la sexualidad, la vida doméstica y la ciudadanía en la sociedad india clásica, no solo sobre posiciones sexuales como se lo reduce popularmente','Un texto sagrado del hinduismo equivalente al Corán','Un poema épico indio sobre la guerra entre dioses y demonios'],
-        respuesta:1,
-        explicacion:'El Kamasutra (escrito entre los siglos III-IV d.C.) no es solo un manual sexual: es un tratado sobre el kama (el placer como uno de los cuatro objetivos de la vida según el hinduismo), que incluye sobre etiqueta social, la vida en pareja, la psicología del amor y las artes de la seducción.' },
-      { tipo:'curriculo', p:'¿Qué tipo de texto es el Kamasutra de Vatsyayana?',
-        opciones:['Un poema épico sobre una guerra entre dioses', 'Un tratado sobre el placer y la vida en sociedad', 'Un código de leyes redactado por un emperador', 'Un manual de medicina para tratar enfermedades'],
-        respuesta:1,
-        explicacion:'Solo una parte se ocupa de la unión sexual. El resto trata del cortejo, el matrimonio y la vida del ciudadano acomodado en la India antigua, y refleja las desigualdades de su tiempo.' }
-    ]}
-  },
 
   'Los artistas no pisan las flores': {
     niveles: { bachillerato: [
