@@ -103,3 +103,34 @@ for (const ancho of [360, 1280]) {
     expect(await cortados()).toEqual([]);
   });
 }
+
+test('la portada ofrece tres tareas que llevan a su sección', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/recurso.html');
+  await listo(page);
+  const tareas = page.locator('.portada-tareas a');
+  await expect(tareas).toHaveCount(3);
+  await expect(tareas.first()).toBeInViewport();
+  const orden = await page.evaluate(() => document.querySelector('.portada-tareas').getBoundingClientRect().top < document.querySelector('.portada-attribution').getBoundingClientRect().top);
+  expect(orden).toBe(true);
+  for (const id of ['selector-docente', 'situaciones', 'curriculo']) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator(`.portada-tareas a[href="#${id}"]`).click();
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(i => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 80, id), id).toBe(true);
+    expect(page.url()).toContain('#' + id);
+  }
+});
+
+test('el texto corrido va en redonda y no baja de 14 px', async ({ page }) => {
+  await page.goto('/recurso.html');
+  await listo(page);
+  const mal = await page.evaluate(() => {
+    document.querySelectorAll('.sa-panel, .cur-panel, .univ-panel').forEach(e => e.classList.add('active'));
+    return [...document.querySelectorAll('.sa-block p, .sa-block li, .univ-card li, .itin-card li, .cur-table td, .rec-desc, .comp-desc, .celda-cautela, .decision-list dd')]
+      .filter(e => e.checkVisibility() && e.textContent.trim().length > 60)
+      .filter(e => { const g = getComputedStyle(e); return parseFloat(g.fontSize) < 14 || g.fontStyle === 'italic'; })
+      .map(e => e.className + ' ' + e.textContent.trim().slice(0, 40));
+  });
+  expect(mal).toEqual([]);
+});
