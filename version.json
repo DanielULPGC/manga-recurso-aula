@@ -1,7 +1,12 @@
 {
-  "version": "5.101.0",
+  "version": "5.102.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.102.0",
+      "fecha": "2026-12-23",
+      "cambio": "Tabla curricular: Biologia, Geologia y Tutoria cotejadas con el curriculo canario."
+    },
     {
       "version": "5.101.0",
       "fecha": "2026-12-23",
