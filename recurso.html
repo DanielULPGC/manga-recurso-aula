@@ -135,9 +135,9 @@
 }
 </script>
 <link rel="stylesheet" href="css/fuentes.css">
-<link rel="stylesheet" href="css/estilos.css?v=5.104.0">
-<link rel="stylesheet" href="css/editorial.css?v=5.104.0">
-<link rel="stylesheet" href="css/editorial-extras.css?v=5.104.0">
+<link rel="stylesheet" href="css/estilos.css?v=5.105.0">
+<link rel="stylesheet" href="css/editorial.css?v=5.105.0">
+<link rel="stylesheet" href="css/editorial-extras.css?v=5.105.0">
 <link rel="stylesheet" href="css/marco-bloques.css"><!-- Parte I editorial -->
 <link rel="stylesheet" href="css/marco-bloques-2.css"><!-- Parte I nuevosbis -->
 <link rel="stylesheet" href="css/estructura.css"><!-- Navegacion Parte I -->
@@ -145,10 +145,11 @@
 <link rel="stylesheet" href="css/a11y-contrast.css"><!-- G1: corrección de contraste WCAG 1.4.3 -->
 <link rel="stylesheet" href="css/preferencias.css"><!-- G2: panel de accesibilidad (DUA) -->
 <link rel="stylesheet" href="css/andamiaje-lectura.css"><!-- D1: andamiaje de lectura -->
-<link rel="stylesheet" href="css/v551-visual.css?v=5.104.0"><!-- v5.51: refinado visual de bloques nuevos -->
-<link rel="stylesheet" href="css/orden-lectura.css?v=5.104.0"><!-- v5.53: ejercicio de orden de lectura -->
-<link rel="stylesheet" href="css/lectura.css?v=5.104.0"><!-- lectura y portada -->
-<link rel="stylesheet" href="css/movil.css?v=5.104.0"><!-- pantallas estrechas -->
+<link rel="stylesheet" href="css/v551-visual.css?v=5.105.0"><!-- v5.51: refinado visual de bloques nuevos -->
+<link rel="stylesheet" href="css/orden-lectura.css?v=5.105.0"><!-- v5.53: ejercicio de orden de lectura -->
+<link rel="stylesheet" href="css/lectura.css?v=5.105.0"><!-- lectura y portada -->
+<link rel="stylesheet" href="css/navegacion.css?v=5.105.0"><!-- barra móvil, herramientas y estampas -->
+<link rel="stylesheet" href="css/movil.css?v=5.105.0"><!-- pantallas estrechas -->
 </head>
 <body>
 
@@ -166,7 +167,7 @@
     <div>
       <div class="portada-eyebrow">Aula de Cómic · Biblioteca Campus del Obelisco · ULPGC</div>
       <h1 class="portada-h1">El manga como recurso <em>didáctico</em>.</h1>
-      <p class="portada-lede">Recurso interactivo para profesorado: marco pedagógico, catálogo curado de 287 títulos, situaciones de aprendizaje LOMLOE, itinerarios por etapa y materiales imprimibles. Construido sobre el fondo Aula de Cómic de la Biblioteca del Campus del Obelisco.</p>
+      <p class="portada-lede">Qué manga leer, con qué edades y cómo trabajarlo en clase: 287 títulos de la Biblioteca del Campus del Obelisco, con situaciones de aprendizaje y materiales para imprimir.</p>
     </div>
     <aside class="portada-attribution">
       <picture>
@@ -201,41 +202,36 @@
     </a>
   </nav>
 
+  <p class="portada-seguir"><a id="portadaSeguir" href="#parte-i" hidden>Seguir donde lo dejaste: <b></b></a></p>
+
   <h2 class="portada-partes">O recorre el recurso por partes</h2>
 
-  <nav class="portada-paths" aria-label="Caminos de entrada al recurso">
+  <nav class="portada-paths" aria-label="Partes del recurso">
     <a class="path-card" href="#parte-i">
-      <div class="path-num">01</div>
-      <h3 class="path-title">Marco pedagógico</h3>
-      <p class="path-body">Por qué el manga funciona en el aula, decálogo de mediación, anatomía visual de la página y protocolo en tres fases. Para preparar y defender la propuesta.</p>
+      <img class="path-img" src="img/partes/mini-1.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
+      <span class="path-texto"><span class="path-parte">Parte I</span><span class="path-title">Marco pedagógico</span><span class="path-body">Por qué funciona, decálogo de mediación, anatomía de la página y protocolo.</span></span>
     </a>
-
-    <a class="path-card path-card-featured" href="#parte-ii">
-      <div class="path-num">02</div>
-      <span class="path-tag">Especial Infantil · Primaria</span>
-      <h3 class="path-title">Para primeras etapas</h3>
-      <p class="path-body">Selección para primeros lectores, criterios para elegir manga con primeros lectores, protocolo de 25 min y errores frecuentes a evitar en aula.</p>
+    <a class="path-card" href="#parte-ii">
+      <img class="path-img" src="img/partes/mini-2.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
+      <span class="path-texto"><span class="path-parte">Parte II</span><span class="path-title">Primeras etapas</span><span class="path-body">Infantil y Primaria: selección, criterios y errores frecuentes.</span></span>
     </a>
-
     <a class="path-card" href="#parte-iii">
-      <div class="path-num">03</div>
-      <h3 class="path-title">El fondo</h3>
-      <p class="path-body">287 títulos con enlace OPAC, línea del tiempo histórica de 9 eras japonesas, glosario japonés y tabla currículo→manga.</p>
+      <img class="path-img" src="img/partes/mini-3.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
+      <span class="path-texto"><span class="path-parte">Parte III</span><span class="path-title">El fondo</span><span class="path-body">287 títulos, cronología, glosario y tabla curricular.</span></span>
     </a>
-
     <a class="path-card" href="#parte-iv">
-      <div class="path-num">04</div>
-      <h3 class="path-title">Llevar al aula</h3>
-      <p class="path-body">Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y materiales descargables para imprimir o presentar en claustro.</p>
+      <img class="path-img" src="img/partes/mini-4.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
+      <span class="path-texto"><span class="path-parte">Parte IV</span><span class="path-title">Llevar al aula</span><span class="path-body">Situaciones de aprendizaje, itinerarios y materiales.</span></span>
     </a>
   </nav>
+  <p class="portada-credito-img">Imágenes: Katsushika Hokusai y Utagawa Hiroshige, siglo XIX. Dominio público.</p>
 
   <!-- ── Materiales descargables — externos a la página principal ── -->
   <div class="portada-downloads" aria-label="Materiales descargables">
     <span class="pd-eyebrow">Para llevar contigo</span>
     <a class="pd-link" href="manual-docente.html" target="_blank" rel="noopener noreferrer">⎙ Manual docente</a>
     <a class="pd-link" href="pagina-vacia.html" target="_blank" rel="noopener noreferrer">⎙ Plantillas A4</a>
-    <a class="pd-link" href="deck-claustro.html" target="_blank" rel="noopener noreferrer">▶ Deck claustro</a>
+    <a class="pd-link" href="deck-claustro.html" target="_blank" rel="noopener noreferrer">▶ Presentación para el claustro</a>
   </div>
 </section>
 
@@ -857,10 +853,10 @@
     <p class="mb-hm-lead">En <b>1814</b> Hokusai publicó el primer tomo de una serie que llegaría a quince volúmenes, el último de 1878, muerto ya el autor: miles de bocetos de todo —paisajes, oficios, animales, luchadores, fantasmas— reunidos como <i>edehon</i>, libro de modelos para aprendices. Lo tituló <span class="mb-hm-kanji">漫画</span> (<i>man-ga</i>), «dibujos a vuelapluma». No es el manga de hoy ni inventó la palabra, que ya circulaba a finales del siglo XVIII, pero <b>la hizo popular</b>.</p>
 
     <figure class="mb-hm-hero">
-      <span class="hm-seal">Hokusai Manga · página de rostros</span>
-      <img src="img/raices-atlas/hokusai-manga-rostros.jpg" width="2312" height="1488" loading="lazy" alt="Doble página del Hokusai Manga con decenas de rostros y expresiones" decoding="async">
+      <span class="hm-seal">Hokusai Manga · retratos de personas ciegas</span>
+      <img src="img/raices-atlas/hokusai-manga-rostros.jpg" width="2312" height="1488" loading="lazy" alt="Doble página del Hokusai Manga con veinticuatro retratos en cuadrícula de personas ciegas" decoding="async">
       <div class="mb-hm-herobody">
-        <p class="mb-hm-concept"><b>Decenas de expresiones en una sola página.</b> Un estudio del gesto que puede compararse con las hojas de expresiones que hoy se dibujan para cada personaje.</p>
+        <p class="mb-hm-concept"><b>Una cuadrícula de retratos.</b> Los rótulos de la página dicen <i lang="ja-Latn">mekura</i>, «ciego», un término hoy ofensivo en japonés: no son expresiones de un personaje, sino retratos de personas ciegas. Permite comparar la cuadrícula con las hojas de rostros del manga y hablar de cómo se ha representado la discapacidad.</p>
         <p class="mb-hm-cartela">Katsushika Hokusai<br>«Hokusai Manga» · 1814–1878<br>Dominio público — Wikimedia Commons</p>
       </div>
     </figure>
@@ -900,6 +896,7 @@
   <span class="parte-eyebrow">Parte II de IV · Especial Infantil · Primaria</span>
   <h2 class="parte-title">Para <em>primeras etapas</em>.</h2>
   <p class="parte-lede">Selección para primeros lectores, criterios para elegir manga con primeros lectores, protocolo de mediación adaptado y errores frecuentes a evitar.</p>
+  <figure class="parte-estampa"><img src="img/partes/parte-2.jpg" width="880" height="587" loading="lazy" decoding="async" alt="Figuras con máscara y mangas anchas que bailan en distintas posturas."><figcaption>Katsushika Hokusai, <i>Hokusai Manga</i> (1814-1878), detalle. Dominio público.</figcaption></figure>
 </div>
 
 <!-- ══════════════════ GARANTÍA INFANTIL/PRIMARIA ══════════════ -->
@@ -1352,6 +1349,7 @@
   <span class="parte-eyebrow">Parte III de IV</span>
   <h2 class="parte-title">El <em>fondo</em>.</h2>
   <p class="parte-lede">287 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras japonesas, glosario japonés y tabla currículo → manga. La biblioteca, abierta.</p>
+  <figure class="parte-estampa"><img src="img/partes/parte-3.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Grupo de personas que caminan bajo grandes paraguas de papel."><figcaption>Katsushika Hokusai, <i>Hokusai Manga</i> (1814-1878), detalle. Dominio público.</figcaption></figure>
 </div>
 
 <div class="legend" tabindex="0" role="group" aria-label="Leyenda de colores por uso">
@@ -2510,6 +2508,7 @@
   <span class="parte-eyebrow">Parte IV de IV</span>
   <h2 class="parte-title">Llevar al <em>aula</em>.</h2>
   <p class="parte-lede">Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y recursos descargables. Material directamente aplicable.</p>
+  <figure class="parte-estampa"><img src="img/partes/parte-4.jpg" width="1170" height="780" loading="lazy" decoding="async" alt="Varias personas cruzan un puente de madera encorvadas bajo la lluvia."><figcaption>Utagawa Hiroshige, <i>Chaparrón repentino sobre el puente Shin-Ōhashi y Atake</i> (1857), detalle. Dominio público.</figcaption></figure>
 </div>
 
 <!-- ══════════════════ ITINERARIOS ══════════════════ -->
@@ -4517,7 +4516,7 @@
   </span>
   <br>
   <span style="font-size:.75rem; color:var(--grey); font-style:italic;">
-    Última actualización: <span id="pieFecha">23 de diciembre de 2026</span> · <span id="pieVersion">v5.104.0</span> &nbsp;·&nbsp;
+    Última actualización: <span id="pieFecha">23 de diciembre de 2026</span> · <span id="pieVersion">v5.105.0</span> &nbsp;·&nbsp;
     Fondo: 287 títulos &nbsp;·&nbsp;
     Licencia de los contenidos propios: CC BY-NC 4.0 &nbsp;·&nbsp;
     Los derechos de los títulos reseñados pertenecen a sus respectivos autores y editoriales.
@@ -4540,7 +4539,7 @@
   <h3 style="color:var(--gold); font-size:1rem; margin-bottom:.6rem;"><span class="kicker-jp" lang="ja">引用</span>Cómo citar este recurso</h3>
   <p style="font-size:.85rem; color:var(--grey); font-style:italic; margin-bottom:.8rem;">Si empleas este recurso en una publicación, un trabajo académico (TFG, TFM, tesis) o una programación didáctica, puedes citarlo así (APA 7.ª edición):</p>
   <blockquote style="font-size:.9rem; line-height:1.6; margin:0; padding:.9rem 1.1rem; background:rgba(255,252,235,.7); border-left:3px solid var(--gold);">
-    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.104.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
+    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.105.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
   </blockquote>
   <p style="font-size:.8rem; color:var(--grey); margin:.8rem 0 0;">La dirección de la cita es provisional. Mientras no esté activa, el recurso se consulta en <a href="https://danielulpgc.github.io/manga-recurso-aula/" target="_blank" rel="noopener noreferrer">danielulpgc.github.io/manga-recurso-aula</a>. Recurso de acceso abierto bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC 4.0</a>. Indica la fecha de consulta si tu normativa de citación lo requiere.</p>
 </div>
@@ -4872,6 +4871,15 @@
 
 <button type="button" id="gtt-btn" aria-label="Volver al inicio de la página" title="Volver arriba">↑</button>
 
+<!-- ══ BARRA INFERIOR (móvil) ══════════════════════════════════ -->
+<nav class="barra-movil" id="barraMovil" aria-label="Navegación principal">
+  <a href="#portada"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Inicio</a>
+  <a href="#selector-docente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C9.5 4.7 6 4.5 3 5.2v13c3-.7 6.5-.5 9 1.300 2.5-1.800 6-2 9-1.300v-13c-3-.7-6.5-.5-9 1.300zM12 6.5v13"/></svg>Obras</a>
+  <a href="#situaciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H4zM8 20l4-4 4 4M8 8h5M8 12h8"/></svg>Sesiones</a>
+  <button type="button" id="barraBuscar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 10.5m-6.5 0a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0M15.5 15.5L21 21"/></svg>Buscar</button>
+  <button type="button" id="barraMas" aria-expanded="false" aria-controls="fabItems"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Más</button>
+</nav>
+
 <!-- ══ SPEED DIAL — HERRAMIENTAS ══════════════════════════════ -->
 <div id="tools-fab" role="toolbar" aria-label="Herramientas">
   <div class="fab-items" id="fabItems">
@@ -4962,16 +4970,17 @@
        modulos js/*.js   -> consumen la API de app via DOM/eventos
        timeline-jump.js -> navegacion temporal (consume app)
      ============================================================ -->
-<script defer src="assets/libs/d3.min.js?v=5.104.0"></script>
-<script defer src="js/datos.min.js?v=5.104.0"></script>
-<script defer src="js/core/config.js?v=5.104.0"></script>
-<script defer src="js/core/utils.js?v=5.104.0"></script>
-<script defer src="js/core/curriculo.js?v=5.104.0"></script>
-<script defer src="js/app.min.js?v=5.104.0"></script>
+<script defer src="assets/libs/d3.min.js?v=5.105.0"></script>
+<script defer src="js/datos.min.js?v=5.105.0"></script>
+<script defer src="js/core/config.js?v=5.105.0"></script>
+<script defer src="js/core/utils.js?v=5.105.0"></script>
+<script defer src="js/core/curriculo.js?v=5.105.0"></script>
+<script defer src="js/app.min.js?v=5.105.0"></script>
 <script defer src="js/vinetas-generator.js"></script>
 <script defer src="js/catalog-collapse.js"></script>
 <script defer src="js/etapa-selector.js"></script>
 <script defer src="js/left-dock.js"></script>
+<script defer src="js/navegacion.js"></script>
 <script defer src="js/overlay-fab-hide.js"></script>
 <script defer src="js/filter-collapse-sticky.js"></script>
 <script defer src="assets/libs/qrcode.min.js"></script>
@@ -4986,9 +4995,9 @@
 <script defer src="js/planificador.js"></script>
 <script defer src="js/preferencias.js"></script><!-- G2 -->
 <script defer src="js/andamiaje-lectura.js"></script><!-- D1 -->
-<script defer src="js/v551-reveal.js?v=5.104.0"></script><!-- v5.51: revelado sobrio -->
-<script defer src="js/orden-lectura.js?v=5.104.0"></script><!-- v5.53: orden de lectura -->
-<script defer src="js/guia-fix.js?v=5.104.0"></script><!-- Correccion robusta guia didactica -->
+<script defer src="js/v551-reveal.js?v=5.105.0"></script><!-- v5.51: revelado sobrio -->
+<script defer src="js/orden-lectura.js?v=5.105.0"></script><!-- v5.53: orden de lectura -->
+<script defer src="js/guia-fix.js?v=5.105.0"></script><!-- Correccion robusta guia didactica -->
 
 <div id="lecturaOverlay" role="dialog" aria-modal="true" aria-labelledby="lecturaTitleEl" data-close-action="closeLectura">
   <div id="lecturaModal">
@@ -5026,10 +5035,11 @@
      data-close-action="closeGlobalSearch">
   <div id="globalResultsBox">
     <div class="grp-header">
-      <span class="grp-title">Resultados</span>
+      <label class="grp-title" for="grpCampo">Buscar en el recurso</label>
       <span class="grp-count" id="grpCount"></span>
       <button type="button" class="grp-close" data-action="closeGlobalSearch" aria-label="Cerrar resultados">Cerrar ✕</button>
     </div>
+    <div class="grp-campo"><input type="search" id="grpCampo" autocomplete="off" placeholder="Título, autor, tema o asignatura" aria-controls="globalResultsList"></div>
     <div id="globalResultsList" role="listbox"></div>
   </div>
 </div>
@@ -5128,8 +5138,8 @@
     </div>
   </div>
 </div>
-  <script defer src="js/timeline-jump.js?v=5.104.0"></script>
+  <script defer src="js/timeline-jump.js?v=5.105.0"></script>
   <script defer src="js/modo-lectura.js"></script>
-  <script defer src="sw-register.js?v=5.104.0"></script>
+  <script defer src="sw-register.js?v=5.105.0"></script>
 </body>
 </html>

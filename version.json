@@ -1,7 +1,12 @@
 {
-  "version": "5.104.0",
+  "version": "5.105.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.105.0",
+      "fecha": "2026-12-23",
+      "cambio": "Barra inferior en movil, herramientas con nombre, estampas historicas en las partes, portada compacta y buscador general reparado."
+    },
     {
       "version": "5.104.0",
       "fecha": "2026-12-23",

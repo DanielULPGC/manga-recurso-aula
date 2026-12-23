@@ -1,0 +1,129 @@
+/* 5.105.0 · Barra inferior en móvil, herramientas con nombre y estampas de las partes. */
+.barra-movil { display: none; }
+
+@media screen {
+  /* ── Herramientas: lista con nombres y grupos ── */
+  #tools-fab #fabItems.open {
+    display: block !important; position: absolute; right: 0; bottom: 60px; width: 21rem; max-height: min(74vh, 640px);
+    overflow-y: auto; overscroll-behavior: contain; padding: .4rem 1rem 1rem; box-sizing: border-box;
+    background: #fbf7ee; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+    box-shadow: 0 10px 34px rgba(26,16,8,.35);
+  }
+  .menu-titulo { margin: .9rem 0 .25rem; font-style: normal !important; font-size: 1rem; font-weight: 600; color: #6b4a00; }
+  #fabItems #prefFabBtn.con-nombre.has-active::after { position: static; width: auto; height: auto; border: 0; border-radius: 0; background: none; content: attr(data-nombre) " (con ajustes)"; }
+  #fabItems .fab-item[hidden] { display: none !important; }
+  .fab-action.con-nombre {
+    display: flex; align-items: center; gap: .8rem; width: 100% !important; height: auto !important; min-height: 44px;
+    padding: .35rem .5rem; border: 0 !important; border-radius: 4px; box-shadow: none !important; transform: none !important;
+    background: transparent !important; color: var(--ink) !important; text-align: left; justify-content: flex-start; font-size: 0 !important;
+  }
+  .fab-action.con-nombre[style*="display: none"], .fab-action.con-nombre[style*="display:none"] { display: none; }
+  .fab-action.con-nombre::before {
+    content: ""; flex: 0 0 24px; height: 24px; background: currentColor;
+    -webkit-mask: var(--icono) center / contain no-repeat; mask: var(--icono) center / contain no-repeat;
+  }
+  .fab-action.con-nombre::after { content: attr(data-nombre); font: normal 400 1.0625rem/1.3 var(--ed-serif); letter-spacing: 0; text-transform: none; }
+  .fab-action.con-nombre[aria-pressed="true"]::after { content: attr(data-nombre) " (activado)"; font-weight: 600; }
+  .fab-action.con-nombre:hover, .menu-enlace:hover { background: #ece2cb !important; }
+  .fab-action.con-nombre:focus-visible, .menu-enlace:focus-visible { outline: 3px solid #b8341d; outline-offset: -2px; }
+  .menu-ir { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; border-top: 1px solid rgba(26,20,16,.3); margin-top: .8rem; }
+  .menu-ir .menu-titulo { grid-column: 1 / -1; }
+  .menu-enlace { display: flex; align-items: center; min-height: 44px; padding: 0 .5rem; color: var(--ink) !important; font-style: normal !important; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgba(26,20,16,.35); }
+
+  /* ── Estampa histórica en la cabecera de cada parte ── */
+  .parte-estampa { margin: 0; }
+  .parte-estampa img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 3px solid var(--paper); box-sizing: border-box; }
+  .parte-estampa figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.4; color: #f3ede1; }
+}
+@media screen and (min-width: 901px) {
+  .parte-divider:has(> .parte-estampa) { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; column-gap: 3rem; align-content: center; }
+  .parte-divider > .parte-estampa { grid-column: 2; grid-row: 1 / span 5; }
+  .parte-divider:has(> .parte-estampa) > :not(.parte-estampa) { grid-column: 1; }
+  .parte-divider:has(> .parte-estampa) > .parte-eyebrow { align-self: end; }
+}
+@media screen and (max-width: 900px) {
+  .parte-divider > .parte-estampa { margin-top: 1.4rem; max-width: 27rem; }
+}
+
+/* ── Ordenador: «subir» pasa a la derecha, junto a las herramientas, y deja de tapar el inicio de las líneas ── */
+@media screen and (min-width: 761px) {
+  #leftDock { left: auto; right: 5rem; bottom: 1.2rem; }
+  #leftDock .ld-note { display: none; }
+  #leftDock .ld-btn { width: 44px; height: 44px; }
+}
+
+/* ── Móvil: barra inferior ── */
+@media screen and (max-width: 760px) {
+  :root { --barra: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: 78px; }
+  body { padding-bottom: var(--barra) !important; }
+  .barra-movil {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    height: var(--barra); padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box;
+    background: #fbf7ee; border-top: 2px solid var(--ink);
+  }
+  .barra-movil a, .barra-movil button {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0;
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer;
+    font: normal 500 .8125rem/1.1 var(--ed-serif) !important; letter-spacing: 0 !important; text-transform: none; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .barra-movil svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .barra-movil [aria-current], .barra-movil [aria-expanded="true"] { color: #9c2a17; font-weight: 700; }
+  .barra-movil [aria-current]::before, .barra-movil [aria-expanded="true"]::before { content: ""; position: absolute; top: -2px; left: 18%; right: 18%; height: 4px; background: #b8341d; }
+  .barra-movil :focus-visible { outline: 3px solid #b8341d; outline-offset: -4px; }
+
+  /* La barra ocupa el lugar de los botones flotantes. */
+  #leftDock, #tools-fab-toggle, #gtt-btn { display: none !important; }
+  #tools-fab, #tools-fab.fab-hidden { position: static !important; transform: none !important; opacity: 1; pointer-events: auto; }
+  #tools-fab #fabItems.open {
+    position: fixed; left: 0; right: 0; bottom: var(--barra); width: auto; max-height: calc(100dvh - var(--barra) - 72px); z-index: 1001;
+    border-width: 2px 0 0; border-radius: 14px 14px 0 0; padding-bottom: 1.2rem;
+  }
+  body.menu-abierto::after { content: ""; position: fixed; inset: 0 0 var(--barra); z-index: 999; background: rgba(26,16,8,.5); }
+
+  /* Otros avisos y paneles inferiores quedan por encima de la barra, no debajo. */
+  #catalogo-novedad-banner { bottom: var(--barra); }
+  body.has-overlay .barra-movil, body.modo-proyeccion .barra-movil, body.modo-descubrimiento .barra-movil,
+  body.escribiendo .barra-movil, body:has(#globalResultsPanel.open) .barra-movil, body:has(#compDrawer.visible) .barra-movil, body:has(#compDrawer.open) .barra-movil { display: none; }
+}
+@media print { .barra-movil, .parte-estampa { display: none !important; } }
+
+/* ── Buscador ── */
+.grp-campo { padding: .7rem 1rem; border-bottom: 1px solid var(--rule); background: #fbf7ee; }
+#grpCampo { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 .8rem; font: normal 400 1.0625rem var(--ed-serif); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 4px; }
+#grpCampo:focus-visible { outline: 3px solid #b8341d; outline-offset: 1px; }
+#globalResultsBox .grp-title { font: normal 600 1rem var(--ed-serif); letter-spacing: 0; text-transform: none; color: #f5efe0; }
+#globalResultsBox .grp-count { color: #f5efe0; margin-left: auto; margin-right: .8rem; }
+#globalResultsBox .grp-close { color: #f5efe0; min-height: 36px; padding: 0 .8rem; }
+.grp-item-title, .grp-item-sub, .grp-empty { font-style: normal !important; }
+
+#globalResultsBox .grp-item-section-tag { display: none; }
+#globalResultsBox .grp-close { white-space: nowrap; }
+@media (max-width: 480px) { #globalResultsBox .grp-count { font-size: .75rem; } }
+
+/* ── Portada: partes compactas con su estampa ── */
+@media screen {
+  .emocion-picker[hidden] { display: none; }
+  .portada-lede { max-width: 58ch !important; }
+  .portada-seguir { margin: -.9rem 0 1.6rem; }
+  .portada-seguir:has([hidden]) { display: none; }
+  .sa-card, .itin-card, .univ-card, .cat-card { scroll-margin-top: 1rem; }
+  .portada-seguir a { display: inline-block; padding: .6rem 0; line-height: 1.4; font-size: 1.0625rem; color: var(--ink); text-underline-offset: .2em; }
+  .portada-paths { border: 0 !important; gap: 1rem !important; }
+  .path-card, .path-card:nth-child(n) { min-height: 0 !important; padding: 0 !important; gap: 0; border: 1.5px solid var(--ink) !important; border-radius: 4px; overflow: hidden; }
+  .path-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 1.5px solid var(--ink); }
+  .path-texto { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem 1rem; }
+  .path-parte { font-size: .875rem; color: #9c2a17; }
+  .path-card .path-title { font-size: 1.3rem; line-height: 1.2; color: var(--ink); }
+  .path-card:focus-visible { outline: 3px solid #b8341d; outline-offset: 3px; }
+  .portada-credito-img { margin: .5rem 0 0; font-size: .875rem; color: #5b5146; }
+}
+@media screen and (max-width: 1000px) { .portada-paths { grid-template-columns: 1fr 1fr !important; } }
+@media screen and (max-width: 760px) {
+  .portada-paths { grid-template-columns: 1fr !important; gap: .7rem !important; }
+  .path-card { flex-direction: row !important; align-items: stretch; }
+  .path-img { width: 34%; flex: 0 0 34%; height: auto; min-height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1.5px solid var(--ink); }
+  .path-texto { padding: .6rem .8rem .7rem; justify-content: center; }
+  .path-card .path-title { font-size: 1.15rem; }
+}
+@media (max-width: 900px) { .mb-atlas-anchor { position: relative; } }

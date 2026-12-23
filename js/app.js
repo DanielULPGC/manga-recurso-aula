@@ -2422,12 +2422,31 @@ document.addEventListener('click', function(e) {
 /* ── Listeners directos para oninput / onkeydown / onchange ───── */
 function _initDirectListeners() {
   // Búsqueda global — input
-  document.getElementById('globalSearchInput')
+  document.getElementById('globalSearch')
     ?.addEventListener('input', e => globalSearch(e.target.value));
 
   // Búsqueda global — teclado
-  document.getElementById('globalSearchInput')
+  document.getElementById('globalSearch')
     ?.addEventListener('keydown', e => globalSearchKey(e));
+
+  // El panel de resultados lleva su propio campo: tapa el de la página al abrirse
+  document.getElementById('grpCampo')
+    ?.addEventListener('input', e => globalSearch(e.target.value));
+  document.getElementById('grpCampo')
+    ?.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); document.querySelector('.grp-item')?.focus(); }
+    });
+  document.getElementById('globalResultsList')
+    ?.addEventListener('keydown', e => {
+      const item = e.target.closest('.grp-item');
+      if (!item) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); grpActivate(item); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const todos = [...document.querySelectorAll('.grp-item')];
+      const otro = todos[todos.indexOf(item) + (e.key === 'ArrowDown' ? 1 : -1)];
+      (otro || (e.key === 'ArrowUp' ? document.getElementById('grpCampo') : item)).focus();
+    });
 
   // Búsqueda catálogo — input
   document.getElementById('catalogSearch')
@@ -6381,7 +6400,7 @@ const GLOBAL_SEARCH_MIN = window.MANGA_APP_CONFIG?.busquedaGlobal?.minCaracteres
 const GLOBAL_SEARCH_MAX = window.MANGA_APP_CONFIG?.busquedaGlobal?.maxResultadosPorSeccion || 8;   // máximo de resultados por sección
 
 function globalSearch(q) {
-  const term  = q.trim().toLowerCase();
+  const term  = _sinTildes(q.trim());
   const words = term.length >= GLOBAL_SEARCH_MIN
     ? term.split(/\s+/).filter(Boolean)
     : [];
@@ -6390,13 +6409,18 @@ function globalSearch(q) {
   const clearBtn = document.getElementById('globalSearchClear');
   if (clearBtn) clearBtn.classList.toggle('visible', words.length > 0);
 
-  // Also feed the existing catalog search
-  const catInput = document.getElementById('catalogSearch');
-  if (catInput && catInput.value !== q) catInput.value = q;
-  if (typeof searchCatalog === 'function') searchCatalog(q);
+  // Al catálogo solo se le pasa la búsqueda cuando se elige una de sus obras:
+  // hacerlo mientras se escribe desplazaba la página bajo el panel.
 
+  const campo = document.getElementById('grpCampo');
+  const enPanel = document.activeElement === campo;
+  const general = document.getElementById('globalSearch');
+  if (enPanel && general) general.value = q;
   if (words.length === 0) {
-    closeGlobalSearch();
+    if (enPanel) {
+      document.getElementById('globalResultsList').innerHTML = '';
+      document.getElementById('grpCount').textContent = '';
+    } else closeGlobalSearch();
     return;
   }
 
@@ -6406,6 +6430,7 @@ function globalSearch(q) {
     timeline:    _searchSection('.tl .card',  _timelineData,   words, GLOBAL_SEARCH_MAX, '#main-content'),
     itinerarios: _searchSection('.itin-card', _itinCardData,   words, GLOBAL_SEARCH_MAX, '#itinerarios'),
     situaciones: _searchSection('.sa-card',   _saCardData,     words, GLOBAL_SEARCH_MAX, '#situaciones'),
+    universidad: _searchSection('.univ-card', _univCardData,   words, GLOBAL_SEARCH_MAX, '#universidad'),
   };
 
   // ── Render ─────────────────────────────────────────────────
@@ -6421,7 +6446,7 @@ function _catCardData(card) {
     color:  card.querySelector('.cat-card-bar')?.style.background || '#888',
     tag:    'Catálogo',
     scroll: function() {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.scrollIntoView({ behavior: 'instant', block: 'start' });
       card.style.outline = '3px solid var(--gold)';
       setTimeout(() => card.style.outline = '', 1800);
     },
@@ -6440,11 +6465,7 @@ function _timelineData(card) {
     color:  color,
     tag:    'Línea del tiempo',
     scroll: function() {
-      const sc = document.getElementById('sc');
-      if (col && sc) {
-        const colLeft = col.offsetLeft - sc.offsetWidth / 2 + col.offsetWidth / 2;
-        sc.scrollTo({ left: colLeft, behavior: 'smooth' });
-      }
+      card.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
       card.style.outline = '3px solid var(--gold)';
       setTimeout(() => card.style.outline = '', 1800);
     },
@@ -6459,7 +6480,7 @@ function _itinCardData(card) {
     color:  '#2a5a2a',
     tag:    'Itinerarios',
     scroll: function() {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.scrollIntoView({ behavior: 'instant', block: 'start' });
       card.style.outline = '3px solid #2a5a2a';
       setTimeout(() => card.style.outline = '', 1800);
     },
@@ -6474,11 +6495,21 @@ function _saCardData(card) {
     color:  '#2a3a7a',
     tag:    'Situaciones de aprendizaje',
     scroll: function() {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.scrollIntoView({ behavior: 'instant', block: 'start' });
       card.style.outline = '3px solid #2a3a7a';
       setTimeout(() => card.style.outline = '', 1800);
     },
   };
+}
+
+function _univCardData(card) {
+  return { ..._itinCardData(card), sub: card.querySelector('.univ-meta')?.textContent || '',
+    tip: card.querySelector('.univ-titles')?.textContent || '', color: '#4a2a6a', tag: 'Recorridos universitarios' };
+}
+
+// Minúsculas y sin tildes, para que «filosofia» encuentre «Filosofía»
+function _sinTildes(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 // ── Generic section searcher ───────────────────────────────
@@ -6487,7 +6518,7 @@ function _searchSection(selector, dataFn, words, max, sectionHref) {
   document.querySelectorAll(selector).forEach(card => {
     if (found.length >= max) return;
     const data = dataFn(card);
-    const haystack = (data.title + ' ' + data.sub + ' ' + data.tip).toLowerCase();
+    const haystack = _sinTildes(data.title + ' ' + data.sub + ' ' + data.tip);
     if (words.every(w => haystack.includes(w))) {
       found.push({ ...data, card });
     }
@@ -6507,6 +6538,7 @@ function _renderGlobalResults(results, words, rawQuery) {
     timeline:    '⏳ Línea del tiempo',
     itinerarios: '🗺 Itinerarios',
     situaciones: '📋 Situaciones de aprendizaje',
+    universidad: '🎓 Recorridos universitarios',
   };
 
   let totalItems = 0;
@@ -6557,12 +6589,23 @@ function _renderGlobalResults(results, words, rawQuery) {
   list._callbacks = {};
   Object.entries(results).forEach(([key, {items}]) => {
     items.forEach((item, idx) => {
-      list._callbacks[key + '_' + idx] = item.scroll;
+      list._callbacks[key + '_' + idx] = () => {
+        // Si el resultado está en una pestaña cerrada, se abre antes de ir a él
+        if (key === 'catalogo') {
+          const catInput = document.getElementById('catalogSearch');
+          const titulo = item.title.trim();
+          if (catInput) catInput.value = titulo;
+          if (typeof searchCatalog === 'function') searchCatalog(titulo);
+        }
+        const pestana = item.card.closest('[role="tabpanel"]')?.getAttribute('aria-labelledby');
+        if (pestana) document.getElementById(pestana)?.click();
+        item.scroll();
+        setTimeout(item.scroll, 500);
+      };
     });
   });
 
-  panel.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  abrirBuscador(rawQuery);
 }
 
 function grpActivate(el) {
@@ -6578,9 +6621,35 @@ function grpActivate(el) {
   }, 350);
 }
 
+// Abre el panel del buscador; el foco pasa a su campo
+function abrirBuscador(texto = '') {
+  const panel = document.getElementById('globalResultsPanel');
+  const campo = document.getElementById('grpCampo');
+  if (!panel || !campo) return;
+  if (!panel.classList.contains('open')) {
+    panel._origen = document.activeElement;
+    panel.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  if (document.activeElement !== campo) {
+    campo.value = texto;
+    campo.focus({ preventScroll: true });
+    if (!texto) {
+      document.getElementById('globalResultsList').innerHTML = '';
+      document.getElementById('grpCount').textContent = '';
+    }
+  }
+}
+window.abrirBuscador = abrirBuscador;
+
 function closeGlobalSearch() {
   const panel = document.getElementById('globalResultsPanel');
+  const devolverFoco = panel?.contains(document.activeElement);
   panel?.classList.remove('open');
+  if (devolverFoco) {
+    document.body.classList.remove('escribiendo'); // la barra móvil vuelve antes de recibir el foco
+    panel._origen?.focus({ preventScroll: true });
+  }
   document.body.style.overflow = '';
 }
 
@@ -6619,8 +6688,7 @@ function _hlText(text, words) {
 document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
     e.preventDefault();
-    const input = document.getElementById('globalSearch');
-    if (input) { input.focus(); input.select(); }
+    abrirBuscador();
   }
   if (e.key === 'Escape') {
     if (document.getElementById('globalResultsPanel')?.classList.contains('open')) {
@@ -19488,23 +19556,20 @@ document.querySelectorAll('.cur-table').forEach(tabla => {
   new IntersectionObserver(([e]) => document.body.classList.toggle('en-portada', e.isIntersecting), { rootMargin: '0px 0px -60% 0px' }).observe(portada);
 })();
 
-// Accesos de la portada: salto directo a la sección y reajuste si cambia el alto de la página.
-// El desplazamiento animado recorría decenas de pantallas y se detenía fuera de la sección.
-(() => {
-  const portada = document.getElementById('portada');
-  if (!portada) return;
-  portada.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    const destino = a && document.getElementById(a.getAttribute('href').slice(1));
-    if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-    e.preventDefault();
-    const ir = () => destino.scrollIntoView({ behavior: 'instant', block: 'start' });
-    history.pushState(null, '', a.getAttribute('href'));
-    ir();
-    if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
-    destino.focus({ preventScroll: true });
-    const esperas = [150, 500, 1200].map(ms => setTimeout(ir, ms));
-    const parar = () => esperas.forEach(clearTimeout);
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, parar, { once: true, passive: true }));
-  });
-})();
+// Accesos de la portada, la barra móvil y el menú: salto directo a la sección y reajuste
+// si cambia el alto de la página. El desplazamiento animado recorría decenas de pantallas
+// y se detenía fuera de la sección.
+document.addEventListener('click', e => {
+  const a = e.target.closest('#portada a[href^="#"], #barraMovil a[href^="#"], #fabItems a[href^="#"]');
+  const destino = a && document.getElementById(a.getAttribute('href').slice(1));
+  if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  const ir = () => destino.scrollIntoView({ behavior: 'instant', block: 'start' });
+  history.pushState(null, '', a.getAttribute('href'));
+  ir();
+  if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
+  destino.focus({ preventScroll: true });
+  const esperas = [150, 500, 1200].map(ms => setTimeout(ir, ms));
+  const parar = () => esperas.forEach(clearTimeout);
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, parar, { once: true, passive: true }));
+});
