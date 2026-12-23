@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.89.0  (minificacion real, script de release, version unica)
+ * Versión: 5.90.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -14,7 +14,6 @@
  *
  * Estrategia de caché:
  *   · Cache First  → assets estáticos propios (HTML, CSS, JS, datos).
- *   · Network Only → Google Books — nunca se cachean.
  *   · Las tipografías son locales (assets/fonts): las básicas se
  *     precachean y el resto se guarda la primera vez que se usa.
  */
@@ -22,7 +21,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.89.0';
+const CACHE_NAME = 'manga-ulpgc-v5.90.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -113,12 +112,6 @@ const PRECACHE_ASSETS = [
   './js/orden-lectura.js',
 ];
 
-/* ── Dominios que van SIEMPRE a red (nunca se cachean) ────────────
-   · googleapis.com                 → Google Books (portadas) */
-const NETWORK_ONLY_PATTERNS = [
-  'googleapis.com',
-];
-
 /* ── INSTALACIÓN: precachear assets estáticos ─────────────────── */
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -143,13 +136,8 @@ self.addEventListener('activate', event => {
   );
 });
 
-/* ── FETCH: Cache First para assets, Network Only para IA ───── */
+/* ── FETCH: Cache First para assets ───── */
 self.addEventListener('fetch', event => {
-  const url = event.request.url;
-
-  // Network Only: nunca cachear llamadas a APIs de IA
-  if (NETWORK_ONLY_PATTERNS.some(pattern => url.includes(pattern))) return;
-
   // Solo interceptar peticiones GET
   if (event.request.method !== 'GET') return;
 

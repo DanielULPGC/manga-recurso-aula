@@ -1989,14 +1989,11 @@ body.modo-proyeccion .fb { font-size: .75rem; padding: .3rem .7rem; }
   border-radius: 4px; padding: .4rem .5rem;
   transition: background .12s, color .12s;
   text-align: center;
-  background: rgba(245,239,224,.07);
-  color: var(--paper);
-  border: 1px solid rgba(245,239,224,.25);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
 }
-.vitrina-action-btn:hover {
-  background: rgba(245,239,224,.18);
-  border-color: rgba(245,239,224,.5);
-}
+.vitrina-action-btn:hover { background: var(--paper2); }
 
 /* ── MICROFICHA «LLÉVALO AL AULA» ─────────────────────────────── */
 .vitrina-ficha {
@@ -2061,7 +2058,7 @@ body.modo-proyeccion .fb { font-size: .75rem; padding: .3rem .7rem; }
 .vitrina-ficha-ideal {
   display: block; margin-top: .5rem;
   font-family: 'Cinzel', serif; font-size: .75rem;
-  letter-spacing: .06em; color: var(--grey);
+  letter-spacing: .06em; color: var(--ink);
   text-transform: uppercase;
 }
 .vitrina-ficha-tarea strong {
@@ -2835,7 +2832,7 @@ p.sa-alternatives strong { color: var(--ink); }
 /* In vitrina drawer */
 .vitrina-periodo {
   font-family: 'Cinzel', serif; font-size: .75rem;
-  color: rgba(100,120,200,.9); letter-spacing: .05em;
+  color: var(--ink); letter-spacing: .05em;
   margin-bottom: .3rem; display: block;
 }
 
@@ -4487,8 +4484,9 @@ button[onclick*="openRubrica"]:hover { background: rgba(58,26,106,.18); }
   margin-top: .55rem;
 }
 .vitrina-ods-chip {
+  background: var(--paper); border-left: 5px solid;
   font-size: .75rem; font-weight: 700; font-family: 'Cinzel', serif;
-  color: #fff; padding: 2px 7px; border-radius: 3px;
+  color: var(--ink); padding: 2px 7px; border-radius: 3px;
   letter-spacing: .03em;
 }
 
@@ -6979,9 +6977,11 @@ body.modo-proyeccion .emocion-bar { display: none; }
   font-size: 2.2rem; color: rgba(245,239,224,.92);
   text-align: center; padding: .4rem 0; letter-spacing: .1em;
 }
+.vitrina-aviso { background: #8B4A00; }
+.vocab-next { display: block; margin: .6rem auto 0; }
 .vocab-label-hint {
   text-align: center; font-size: .75rem;
-  color: rgba(245,239,224,.45); font-style: italic;
+  color: rgba(245,239,224,.8); font-style: italic;
 }
 .vocab-options {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -7021,7 +7021,7 @@ body.modo-proyeccion .emocion-bar { display: none; }
 .vocab-feedback-err { background: rgba(160,40,40,.15); color: #e07070; }
 .vocab-score {
   margin-top: .7rem; font-size: .75rem;
-  color: rgba(245,239,224,.4); text-align: right;
+  color: rgba(245,239,224,.85); text-align: right;
 }
 .vocab-result {
   text-align: center; padding: 1.5rem .5rem;
