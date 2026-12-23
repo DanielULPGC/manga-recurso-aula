@@ -346,11 +346,28 @@ test('textos: capítulos numerados, citas con referencia y obras de Primaria ade
       const pie = c.textContent.split('Títulos del fondo')[1] || '';
       pie.replace(/Marcar como trabajado.*/s, '').replace(/\([^)]*\)|\. Además.*/gs, '').split(' · ').forEach(t => {
         const n = norm(t);
-        if (!n || /^pendiente|^don quijote/.test(n)) return;
+        if (!n) return;
         if (!primaria.some(x => x.startsWith(n.slice(0, 12)))) dudosas.push(t.trim());
       });
     });
     return { cero: texto.includes('Capítulo 00'), sinRef, dudosas };
   });
   expect(r).toEqual({ cero: false, sinRef: [], dudosas: [] });
+});
+
+test('los itinerarios citan competencias específicas y los recorridos, obras activas del fondo', async ({ page }) => {
+  await page.goto(RECURSO);
+  await page.waitForFunction(() => document.querySelector('.cat-card'));
+  const r = await page.evaluate(() => {
+    // Con número salvo en el área propia de Canarias, que se cita junto a otra numerada.
+    const sinCE = [...document.querySelectorAll('#itinerarios .itin-card')]
+      .filter(c => !/Conexión LOMLOE:.*competencias? específicas? \d/s.test(c.textContent)).map(c => c.querySelector('h3').textContent);
+    const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f¡!¿?★:.,]/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+    const activas = CATALOGO.filter(t => t.niveles.length).map(t => norm(t.titulo));
+    const ajenas = [...document.querySelectorAll('.univ-titles')].flatMap(c =>
+      c.textContent.replace('Títulos del fondo', '').replace(/\([^)]*\)|vol\. 1/g, '').split(' · ').map(norm)
+        .filter(n => n && !activas.some(a => a.startsWith(n.slice(0, 8)))));
+    return { sinCE, ajenas };
+  });
+  expect(r).toEqual({ sinCE: [], ajenas: [] });
 });
