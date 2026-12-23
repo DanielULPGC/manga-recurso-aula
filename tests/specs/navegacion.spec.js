@@ -78,3 +78,25 @@ test('la portada ofrece seguir donde se dejó', async ({ page }) => {
   await page.goto('/recurso.html');
   await expect(page.locator('#portadaSeguir')).toContainText('Situaciones de aprendizaje');
 });
+
+test('las etiquetas de las láminas no pisan el texto', async ({ page }) => {
+  for (const ancho of [390, 768, 1366]) {
+    await abrir(page, ancho);
+    const pisan = await page.evaluate(() => {
+      const clase = '.hm-seal, .ad-seal, .mb-seal, .gw-seal';
+      const textos = [];
+      const paseo = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = paseo.nextNode(); n; n = paseo.nextNode()) {
+        if (!n.data.trim() || !n.parentElement.checkVisibility() || n.parentElement.closest(clase + ', #barraMovil, #tools-fab, #leftDock, #compDrawer')) continue;
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        textos.push(...r.getClientRects());
+      }
+      return [...document.querySelectorAll(clase)].filter(s => s.checkVisibility()).filter(s => {
+        const a = s.getBoundingClientRect();
+        return textos.some(q => q.right > a.left + 1 && q.left < a.right - 1 && q.bottom > a.top + 3 && q.top < a.bottom - 1);
+      }).map(s => s.textContent);
+    });
+    expect(pisan, `a ${ancho} px`).toEqual([]);
+  }
+});

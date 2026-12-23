@@ -30,6 +30,7 @@ Una prueba exige que cada imagen tenga al menos el doble de píxeles que su tama
 - **Buscador general:** no respondía. El código escuchaba un campo con otro identificador. Ahora funciona, no distingue tildes, incluye los recorridos universitarios y abre la pestaña donde está el resultado.
 - **Selector de emociones:** aparecía desplegado aunque estaba marcado como cerrado.
 - **Rótulos «Lámina»:** tres se escapaban a la parte superior de la página en móvil.
+- **Etiqueta sobre el texto:** la de la lámina del *Hokusai Manga* tapaba la última línea del párrafo anterior en ordenador.
 - **Página de retratos del *Hokusai Manga*:** se presentaba como «decenas de expresiones». Sus rótulos dicen *mekura* («ciego»): son retratos de personas ciegas. Se corrige aquí y en `jardin-de-tinta.html`. La lectura procede de los rótulos visibles en la propia lámina; conviene que la confirme alguien con competencia en japonés.
 
 ## Límites

@@ -2,6 +2,8 @@
    con las hojas editoriales. Los cambios que afectan a todas las anchuras van primero. */
 
 .mb-list { list-style: none; }
+/* La etiqueta sobresale 14 px por encima del marco: necesita hueco en todas las anchuras. */
+.mb-hm-hero { margin-top: 3rem !important; }
 .ad-her::before, .hm-her::before { content: "comparable · "; }
 .ad-dev, .hm-theme { margin-top: .9rem !important; }
 .gen-bubble::after { left: calc(50% - 8px); bottom: -9px; }
@@ -32,7 +34,6 @@
     color: #6b4a00;
   }
 
-  .mb-hm-hero { margin-top: 3rem !important; }
   .mb-dec-item > div:not(.mb-fig) { min-width: 0; }
 
   /* Ventanas */
