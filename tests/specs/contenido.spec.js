@@ -413,5 +413,15 @@ test('los paneles con materias de Bachillerato enlazan su currículo oficial', a
   await page.goto(RECURSO);
   const n = await page.evaluate(() => ['c2', 'c3', 'c4', 'c5'].map(c =>
     document.querySelectorAll(`#cur-${c} .cur-oficial a[href$="_BACH.pdf"]`).length));
-  expect(n).toEqual([1, 2, 3, 1]);
+  expect(n).toEqual([1, 3, 3, 3]);
+});
+
+test('la tabla distingue los criterios estatales y enlaza el currículo básico', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => ({
+    filas: document.querySelectorAll('#curriculo .cur-table .cur-saber').length,
+    enlaces: ['c2', 'c3', 'c4', 'c5'].map(c => document.querySelectorAll(`#cur-${c} .cur-oficial a[href*="educagob"]`).length),
+    aviso: /currículo estatal/.test(document.querySelector('#curriculo').textContent),
+  }));
+  expect(r).toEqual({ filas: 38, enlaces: [0, 0, 0, 2], aviso: true });
 });

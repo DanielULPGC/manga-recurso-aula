@@ -1,7 +1,12 @@
 {
-  "version": "5.100.0",
+  "version": "5.101.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.101.0",
+      "fecha": "2026-12-23",
+      "cambio": "Tabla curricular: criterios y saberes basicos de ESO y Bachillerato cotejados con el curriculo canario."
+    },
     {
       "version": "5.100.0",
       "fecha": "2026-12-23",
