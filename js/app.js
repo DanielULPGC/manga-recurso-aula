@@ -3084,7 +3084,7 @@ function ensureVitrinaUI() {
         <div id="vitrineTarea" class="vitrina-ficha-tarea"></div>
       </div>
       <section id="vitrineRelated" class="vitrina-related" style="display:none">
-        <div class="vitrina-section-label">Más obras relacionadas</div>
+        <div class="vitrina-section-label">Más en la línea del tiempo</div>
         <div id="vitrineRelatedList"></div>
       </section>
     </div>
@@ -3118,8 +3118,23 @@ function _makeVirtualCard(title, author, tip, uso, nivel) {
   return div;
 }
 
+// Obra del catálogo a la que se refiere una tarjeta de la línea del tiempo.
+// data-titulo resuelve los nombres abreviados («Death Note»); las notas de
+// contexto y las obras ajenas al fondo devuelven null.
+function _obraDeTarjeta(card) {
+  if (typeof CATALOGO === 'undefined') return null;
+  const n = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const titulo = n(card.getAttribute('data-titulo') || card.querySelector('.ct')?.textContent);
+  return CATALOGO.find(t => n(t.titulo) === titulo) || null;
+}
+
 function openVitrina(card) {
   ensureVitrinaUI();
+  // El panel se comparte con el catálogo: quitar lo que dejó la ficha anterior.
+  const _panel = document.getElementById('vitrineDrawer');
+  _panel.classList.remove('catalog-mode');
+  _panel.querySelector('.vitrina-cover-wrap')?.remove();
+  _panel.querySelector('.vitrina-cat-related')?.remove();
   const vitrineId = card.getAttribute('data-vitrina');
   if (!vitrineId) return;
   const title  = card.querySelector('.ct')?.textContent || '';
@@ -3127,6 +3142,7 @@ function openVitrina(card) {
   const tip    = card.getAttribute('data-tip') || '';
   const uso    = card.getAttribute('data-uso')   || '';
   const nivel  = card.getAttribute('data-nivel') || '';
+  const obra   = _obraDeTarjeta(card);
   let eraName = '', eraColor = 'B8860B';
   const col = card.closest('.col');
   if (col) {
@@ -3152,9 +3168,8 @@ function openVitrina(card) {
   // OPAC search link
   const opacEl = document.getElementById('vitrineOpacLink');
   if (opacEl) {
-    const slug = encodeURIComponent(title.trim()).replace(/%20/g, '+');
-    opacEl.href = 'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3D' + slug;
-    opacEl.style.display = 'block';
+    if (obra) opacEl.href = obra.opac;
+    opacEl.style.display = obra ? 'block' : 'none';
   }
   document.getElementById('vitrineAuthor').textContent  = author;
   const tempDiv = document.createElement('div');
@@ -3177,12 +3192,20 @@ function openVitrina(card) {
     b.textContent = NIVEL_LABELS_V[n] || n;
     metaEl.appendChild(b);
   });
+  if (obra?.sens_label) {
+    const b = document.createElement('span');
+    b.className = 'vitrina-badge vitrina-aviso';
+    b.textContent = obra.sens_label;
+    metaEl.appendChild(b);
+  }
   // Build classroom activity ficha
   buildFicha(uso, nivel);
 
   // ── Botones de acción pedagógica ─────────────────────────────
   // Construir tarjeta virtual compatible con openFicha/openLectura/openExpres/openRubrica
-  const vCard = _makeVirtualCard(title, author, tip, uso, nivel);
+  // Solo las obras del fondo tienen ficha, rúbrica, lectura y actividad.
+  document.getElementById('vitrineActions').style.display = obra ? '' : 'none';
+  const vCard = _makeVirtualCard(obra?.titulo || title, author, tip, uso, nivel);
   const fichaBtn   = document.getElementById('vitrineFichaBtn');
   const rubricaBtn = document.getElementById('vitrineRubricaBtn');
   const lecturaBtn = document.getElementById('vitrineLecturaBtn');
@@ -3254,7 +3277,7 @@ const vitrineActivityTemplates = {
     questions: [
       "¿Quién tiene voz en esta historia? ¿Quién no la tiene?",
       "¿Qué barreras —físicas, sociales o emocionales— enfrenta el personaje principal?",
-      "¿Qué situación del aula o del entorno te recuerda a lo que vive este personaje?"
+      "¿Qué podría cambiar en su entorno para que esas barreras desaparecieran?"
     ],
     microtask: "Escribe una norma de convivencia que este personaje necesitaría tener garantizada en su entorno.",
     ideal: "Inclusión · diversidad funcional · convivencia"
@@ -3276,7 +3299,7 @@ const vitrineActivityTemplates = {
       "¿Existe una respuesta correcta? ¿Por qué sí o por qué no?",
       "¿Con qué valor, principio ético o debate actual lo conectarías?"
     ],
-    microtask: "Escribe en una frase qué harías tú en esa situación y por qué. Comenta con un compañero.",
+    microtask: "Escribe en una frase la mejor razón a favor de cada opción. Comenta con un compañero.",
     ideal: "Filosofía y ética · dilema moral · pensamiento crítico"
   },
   ciencia: {
@@ -3294,7 +3317,7 @@ const vitrineActivityTemplates = {
     questions: [
       "¿Cómo crees que se siente el personaje principal en este momento?",
       "¿Qué gesto, palabra o silencio te hace pensar eso?",
-      "¿Qué harías tú si estuvieras en su lugar?"
+      "¿Qué otras decisiones podría tomar?"
     ],
     microtask: "Escribe una respuesta empática o un consejo breve para el personaje.",
     ideal: "Educación emocional · tutoría · convivencia"
@@ -6481,7 +6504,7 @@ document.addEventListener('keydown', function(e) {
 /* ══════════════════════════════════════════════════════════════
    PANEL DE DETALLE DE TÍTULO — v6.0
    Extiende el vitrina-drawer para tarjetas del catálogo.
-   Muestra portada (Google Books), descripción, relacionados.
+   Muestra descripción, usos y títulos relacionados.
    ══════════════════════════════════════════════════════════════ */
 
 const ODS_COLORS_PANEL = {
@@ -6551,16 +6574,13 @@ function openCatDetail(card) {
   // ODS HTML
   const odsHtml = ods.length
     ? `<div class="vitrina-ods-row">${ods.map(n =>
-        `<span class="vitrina-ods-chip" style="background:${ODS_COLORS_PANEL[n]||'#888'}"
+        `<span class="vitrina-ods-chip" style="border-left-color:${ODS_COLORS_PANEL[n]||'#888'}"
                title="${ODS_NAMES_PANEL[n]||'ODS '+n}">ODS ${n}</span>`
       ).join('')}</div>`
     : '';
 
   coverWrap.innerHTML = `
     <div class="vitrina-cover-placeholder" id="vitrineCoverPlaceholder">📚</div>
-    <img class="vitrina-cover-img loading" id="vitrineCoverImg"
-         alt="Portada de ${titleText.replace(/"/g,'&quot;')}"
-         style="display:none">
     <div class="vitrina-cover-info">
       <span class="vitrina-cover-title">${_esc(titleText)}</span>
       <span class="vitrina-cover-author">${_esc(authorText)}</span>
@@ -6569,9 +6589,6 @@ function openCatDetail(card) {
       ${odsHtml}
     </div>
   `;
-
-  // ── Fetch cover from Google Books (free, no key) ──────────
-  _fetchGoogleBooksCover(titleText, authorText);
 
   // ── Populate existing vitrina fields ─────────────────────
   document.getElementById('vitrineStripe').style.background = color;
@@ -6599,6 +6616,8 @@ function openCatDetail(card) {
   }
 
   // ── Action buttons ────────────────────────────────────────
+  document.getElementById('vitrineActions').style.display = '';
+  document.getElementById('vitrineRelated').style.display = 'none';
   const fichaBtn   = document.getElementById('vitrineFichaBtn');
   const rubricaBtn = document.getElementById('vitrineRubricaBtn');
   const lecturaBtn = document.getElementById('vitrineLecturaBtn');
@@ -6625,36 +6644,6 @@ function openCatDetail(card) {
   document.addEventListener('keydown', drawer._escH);
   if (typeof logActivity === 'function')
     logActivity('viewed', { title: titleText, section: 'Panel de detalle' });
-}
-
-// ── Google Books cover fetch ─────────────────────────────────
-async function _fetchGoogleBooksCover(title, author) {
-  const img         = document.getElementById('vitrineCoverImg');
-  const placeholder = document.getElementById('vitrineCoverPlaceholder');
-  if (!img) return;
-
-  const q   = encodeURIComponent(title + (author ? ' ' + author.split('·')[0] : ''));
-  const url = `https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=1&fields=items(volumeInfo(imageLinks))`;
-
-  try {
-    const res  = await fetch(url);
-    const data = await res.json();
-    const thumb = data?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail;
-
-    if (thumb) {
-      // Upgrade to larger image
-      const hq = thumb.replace('zoom=1', 'zoom=2').replace('http://', 'https://');
-      img.onload = () => {
-        img.classList.remove('loading');
-        img.style.display = 'block';
-        if (placeholder) placeholder.style.display = 'none';
-      };
-      img.onerror = () => { img.style.display = 'none'; };
-      img.src = hq;
-    }
-  } catch (e) {
-    // Google Books unavailable — placeholder stays
-  }
 }
 
 // ── Related titles (same primary uso from CATALOGO[]) ────────
@@ -7298,32 +7287,12 @@ window.generarGuia = async function() {
   btn.textContent = 'Generando…';
 
   const titulo     = document.getElementById('guiaTitulo')?.value || 'Guía didáctica · Fondo manga ULPGC';
-  const incPortadas = document.getElementById('guiaIncPortadas')?.checked;
   const incLomloe   = document.getElementById('guiaIncLomloe')?.checked;
   const incTip      = document.getElementById('guiaIncTip')?.checked;
   const incOds      = document.getElementById('guiaIncOds')?.checked;
 
   // Get full data for selected titles from CATALOGO
   const selected = CATALOGO.filter(t => _guiaSelected.has(t.titulo));
-
-  // Fetch covers in parallel (Google Books)
-  const covers = {};
-  if (incPortadas) {
-    await Promise.allSettled(selected.map(async t => {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3500);
-      try {
-        const q   = encodeURIComponent(t.titulo + ' ' + t.autor.split('·')[0]);
-        const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=1&fields=items(volumeInfo(imageLinks))`, { signal: controller.signal });
-        const data = await res.json();
-        const thumb = data?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail;
-        if (thumb) covers[t.titulo] = thumb.replace('zoom=1','zoom=2').replace('http://','https://');
-      } catch(e) {
-      } finally {
-        clearTimeout(timeout);
-      }
-    }));
-  }
 
   // Build the guide HTML
   const now  = new Date().toLocaleDateString('es-ES', { year:'numeric', month:'long', day:'numeric' });
@@ -7335,11 +7304,6 @@ window.generarGuia = async function() {
     const safeUso = escapeHtml(t.badges?.[0] || t.uso || '');
     const safeNiveles = Array.isArray(t.niveles) ? t.niveles.map(n => escapeHtml(n)).join(' / ') : '';
     const safeOpac = /^https?:\/\//i.test(t.opac || '') ? t.opac : '';
-    const coverHtml = incPortadas && covers[t.titulo]
-      ? `<img src="${escapeHtml(covers[t.titulo])}" alt="Portada de ${safeTitle}"
-              style="width:90px;height:130px;object-fit:cover;border-radius:3px;
-                     box-shadow:0 3px 12px rgba(0,0,0,.3);float:right;margin:0 0 1rem 1rem;">`
-      : '';
     const lomloeHtml = incLomloe
       ? `<p style="font-size:.8rem;color:#555;margin:.4rem 0;">
            <strong>Competencias LOMLOE:</strong> ${escapeHtml(LOMLOE_COMPS[t.uso] || 'CCL, CPSAA')}</p>`
@@ -7357,7 +7321,6 @@ window.generarGuia = async function() {
                 font-family:'EB Garamond',Georgia,serif;position:relative;overflow:hidden;">
       <div style="position:absolute;top:0;left:0;width:5px;height:100%;background:${safeColor}"></div>
       <div style="padding-left:.4rem;">
-        ${coverHtml}
         <h3 style="font-family:'Cinzel',serif;font-size:1.05rem;margin:0 0 .15rem;color:#1a1008;">${safeTitle}</h3>
         <p style="font-size:.82rem;color:#666;margin:0 0 .4rem;font-style:italic;">${safeAutor}</p>
         <span style="display:inline-block;background:${safeColor};color:#fff;font-size:.68rem;
@@ -7465,6 +7428,12 @@ const GLOSARIO_PRONUNCIACIONES = [
   { id: 'gloss-mangaka',        japanese: '漫画家',      romaji: 'mangaka',      label: 'Mangaka' },
   { id: 'gloss-jidaigeki',      japanese: '時代劇',      romaji: 'jidaigeki',    label: 'Jidaigeki' },
   { id: 'gloss-nichijokei',     japanese: '日常系',      romaji: 'nichijō-kei',  label: 'Nichijō-kei' },
+  { id: 'gloss-ukiyoe',         japanese: '浮世絵',      romaji: 'ukiyo-e',      label: 'Ukiyo-e' },
+  { id: 'gloss-kamishibai',     japanese: '紙芝居',      romaji: 'kamishibai',   label: 'Kamishibai' },
+  { id: 'gloss-bushido',        japanese: '武士道',      romaji: 'bushidō',      label: 'Bushidō' },
+  { id: 'gloss-samurai',        japanese: '侍　将軍',    romaji: 'samurai, shōgun', label: 'Samurái y Shōgun' },
+  { id: 'gloss-kabuki',         japanese: '歌舞伎',      romaji: 'kabuki',       label: 'Kabuki' },
+  { id: 'gloss-mecha',          japanese: 'メカ',        romaji: 'meka',         label: 'Mecha' },
 ];
 
 // Estado interno del pronunciador
@@ -8611,7 +8580,7 @@ const LECTURA_TITULOS = {
     nota_docente: 'Relatos breves de Yaro Abe. Una taberna de Shinjuku abre desde las doce de la noche hasta las siete de la mañana. En la carta solo hay sopa con cerdo, pero el dueño prepara lo que le pidan si tiene ingredientes. Entre la clientela hay boxeadores, policías, yakuzas y trabajadores sexuales: conviene elegir los episodios.',
     niveles: { bachillerato: {
       label: 'Bachillerato',
-      antes: ['¿Qué trabajos se hacen de noche en tu ciudad?', '¿Qué plato te recuerda a una persona?'],
+      antes: ['¿Qué trabajos se hacen de noche en tu ciudad?', '¿Qué puede contar un plato sobre quien lo pide?'],
       durante: ['¿Qué pide cada cliente y qué cuenta ese plato de su vida?', '¿Qué sabemos del dueño?', '¿Cómo tratan los clientes a quien es distinto?'],
       despues: ['Escribe un episodio en un local nocturno de Canarias.', 'Compara la estructura con la de un libro de cuentos con marco, como El conde Lucanor.', 'Debate: ¿puede un bar ser una comunidad?'],
       visual: '¿Qué aporta un dibujo tan sencillo?',
@@ -11379,7 +11348,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
 
   const DESPUES_NIVEL = {
     infantil:    [`Dibuja tu escena favorita y cuéntasela a un compañero.`],
-    primaria:    [`Escribe una carta al protagonista contándole qué harías tú en su lugar.`],
+    primaria:    [`Escribe una carta al protagonista con un consejo y explica por qué se lo das.`],
     secundaria:  [`Redacta un párrafo argumentativo sobre el tema central de la obra.`],
     bachillerato:[`Analiza la obra como documento de su época y de su lugar. ¿Qué muestra y qué deja fuera?`],
     universidad: [`Formula una hipótesis de investigación a partir de la obra y señala tres fuentes académicas de contraste.`],
@@ -18155,6 +18124,9 @@ function _vocabRender() {
 
   const q = questions[current];
 
+  // La pista es el significado: el nombre del término sería la respuesta.
+  const pista = document.getElementById(q.id)?.parentElement.querySelector('i')?.textContent || '';
+
   // Build 4 options: correct + 3 random wrong
   const wrong = GLOSARIO_PRONUNCIACIONES
     .filter(g => g.id !== q.id)
@@ -18170,11 +18142,11 @@ function _vocabRender() {
       <p class="vocab-instruction">¿Cuál es la romanización de este término?</p>
       <button type="button" class="vocab-play-btn" id="vocabPlayBtn"
               data-action="_vocabEscuchar" data-ja="${escapeHtml(q.japanese)}" data-romaji="${escapeHtml(q.romaji)}"
-              aria-label="Escuchar pronunciación de ${q.label}">
+              aria-label="Escuchar la pronunciación del término">
         🔊 Escuchar
       </button>
-      <div class="vocab-kanji" lang="ja" aria-label="Kanji del término">${q.japanese}</div>
-      <p class="vocab-label-hint">${q.label}</p>
+      <div class="vocab-kanji" lang="ja">${q.japanese}</div>
+      <p class="vocab-label-hint">Significado: ${escapeHtml(pista)}</p>
     </div>
     <div class="vocab-options" id="vocabOptions">
       ${options.map((opt,i) => `
@@ -18243,11 +18215,21 @@ function _vocabAnswer(selectedId, correctId, btnIdx) {
       : `✗ Era <strong>${correctEntry?.romaji}</strong> — ${correctEntry?.label}`;
   }
 
-  setTimeout(() => {
-    _vocabState.current++;
-    _vocabState.answered = false;
-    _vocabRender();
-  }, 1800);
+  // Avanza quien responde: sin límite de tiempo para leer la corrección.
+  const sig = document.createElement('button');
+  sig.type = 'button';
+  sig.className = 'vocab-btn-pri vocab-next';
+  sig.dataset.action = '_vocabNext';
+  sig.textContent = _vocabState.current + 1 < _vocabState.questions.length ? 'Siguiente' : 'Ver resultado';
+  feedback?.after(sig);
+  sig.focus();
+}
+
+function _vocabNext() {
+  if (!_vocabState) return;
+  _vocabState.current++;
+  _vocabState.answered = false;
+  _vocabRender();
 }
 
 function _vocabShowResult(body, score, total) {

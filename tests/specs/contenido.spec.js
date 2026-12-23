@@ -120,6 +120,9 @@ for (const [nombre, abrir, selector] of [
   ['rúbrica', "openRubricaFor('Pluto'); generarRubrica()", '#rubricaModal'],
   ['cuestionario', "openQuizFor('Pluto', 'ciencia', 'bachillerato')", '#quizModal'],
   ['lectura', "openLecturaFor('Pluto', 'ciencia', 'bachillerato')", '#lecturaModal'],
+  ['vitrina', () => openVitrina(document.querySelector('#tl .card[data-titulo="Death Note Edición integral"]')), '#vitrineDrawer'],
+  ['detalle del catálogo', () => openCatDetail(document.querySelector('.cat-card')), '#vitrineDrawer'],
+  ['vocabulario', () => openVocabTest(), '#vocabModal'],
 ]) {
   test(`ventana de ${nombre}: contraste suficiente también con el sistema en modo oscuro`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -278,4 +281,52 @@ test('no vuelven los enlaces externos retirados y ninguno se repite en Recursos'
   const rotos = /theteachco|manga-ikkyu-san|manga-ghost-house|omusubi-activity|pixton\.com\/school|updates\/new_chapter/;
   expect(urls.filter(u => rotos.test(u))).toEqual([]);
   expect(urls.filter((u, i) => urls.indexOf(u) !== i)).toEqual([]);
+});
+
+test('la prueba de vocabulario no muestra la respuesta y cubre todo el glosario', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    openVocabTest();
+    _vocabState.questions = [...GLOSARIO_PRONUNCIACIONES];
+    _vocabRender();
+    const ids = [...document.querySelectorAll('#glosario .ac > b')].map(b => b.id);
+    const malas = [];
+    for (let k = 0; k < GLOSARIO_PRONUNCIACIONES.length; k++) {
+      const q = _vocabState.questions[_vocabState.current];
+      const zona = document.querySelector('.vocab-question');
+      const visto = zona.textContent + [...zona.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' ');
+      const palabras = visto.toLowerCase().split(/[^\p{L}-]+/u);
+      if (q.romaji.toLowerCase().split(/[ ,]+/).some(w => palabras.includes(w))) malas.push(q.label);
+      document.querySelector('.vocab-opt-btn').click();
+      document.querySelector('.vocab-next').click();
+    }
+    return { malas, sinVoz: ids.filter(i => !GLOSARIO_PRONUNCIACIONES.some(g => g.id === i)), fin: !!document.querySelector('.vocab-result') };
+  });
+  expect(r).toEqual({ malas: [], sinVoz: [], fin: true });
+});
+
+test('la vitrina solo ofrece ficha y préstamo para obras del fondo', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    const malas = [];
+    document.querySelectorAll('#tl .card[data-vitrina]').forEach(c => {
+      openVitrina(c);
+      const obra = _obraDeTarjeta(c);
+      const ver = id => document.getElementById(id).style.display !== 'none';
+      if (ver('vitrineOpacLink') !== !!obra || ver('vitrineActions') !== !!obra) malas.push(c.textContent.trim());
+      if (/no está en el catálogo/.test(c.textContent) && obra) malas.push(c.textContent.trim());
+    });
+    const ct = [...document.querySelectorAll('#tl .card[data-titulo]')];
+    return { malas, sinObra: ct.filter(c => !_obraDeTarjeta(c)).map(c => c.dataset.titulo), n: ct.length };
+  });
+  expect(r).toEqual({ malas: [], sinObra: [], n: 8 });
+});
+
+test('la página no solicita nada a servidores externos', async ({ page, baseURL }) => {
+  const fuera = [];
+  page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith(new URL(baseURL).origin)) fuera.push(r.url()); });
+  await page.goto(RECURSO);
+  await page.evaluate(() => openCatDetail(document.querySelector('.cat-card')));
+  await page.waitForTimeout(500);
+  expect(fuera).toEqual([]);
 });

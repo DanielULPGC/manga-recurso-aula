@@ -3,7 +3,7 @@
 <head>
 <!-- Content Security Policy v5.34 · ver docs/csp-notes.md para el porqué
      de cada origen. Compactada para producción; sin 'unsafe-eval'. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://books.google.com https://books.googleusercontent.com https://*.googleapis.com; connect-src 'self' https://www.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta charset="UTF-8">
   <meta name="theme-color" content="#0e0a04">
   <meta name="mobile-web-app-capable" content="yes">
@@ -135,9 +135,9 @@
 }
 </script>
 <link rel="stylesheet" href="css/fuentes.css">
-<link rel="stylesheet" href="css/estilos.css?v=5.89.0">
-<link rel="stylesheet" href="css/editorial.css?v=5.89.0">
-<link rel="stylesheet" href="css/editorial-extras.css?v=5.89.0">
+<link rel="stylesheet" href="css/estilos.css?v=5.90.0">
+<link rel="stylesheet" href="css/editorial.css?v=5.90.0">
+<link rel="stylesheet" href="css/editorial-extras.css?v=5.90.0">
 <link rel="stylesheet" href="css/marco-bloques.css"><!-- Parte I editorial -->
 <link rel="stylesheet" href="css/marco-bloques-2.css"><!-- Parte I nuevosbis -->
 <link rel="stylesheet" href="css/estructura.css"><!-- Navegacion Parte I -->
@@ -145,8 +145,8 @@
 <link rel="stylesheet" href="css/a11y-contrast.css"><!-- G1: corrección de contraste WCAG 1.4.3 -->
 <link rel="stylesheet" href="css/preferencias.css"><!-- G2: panel de accesibilidad (DUA) -->
 <link rel="stylesheet" href="css/andamiaje-lectura.css"><!-- D1: andamiaje de lectura -->
-<link rel="stylesheet" href="css/v551-visual.css?v=5.89.0"><!-- v5.51: refinado visual de bloques nuevos -->
-<link rel="stylesheet" href="css/orden-lectura.css?v=5.89.0"><!-- v5.53: ejercicio de orden de lectura -->
+<link rel="stylesheet" href="css/v551-visual.css?v=5.90.0"><!-- v5.51: refinado visual de bloques nuevos -->
+<link rel="stylesheet" href="css/orden-lectura.css?v=5.90.0"><!-- v5.53: ejercicio de orden de lectura -->
 </head>
 <body>
 
@@ -1471,7 +1471,7 @@
 <!-- ══════════════════ SENGOKU ══════════════════ -->
 <div class="col" style="width:200px;animation-delay:.12s">
   <div class="cards">
-    <div class="card" data-vitrina="V7" data-uso="historia" data-nivel="bachillerato" data-tip="Vida novelada de Takeda Shingen (1521-1573), señor de la guerra del período Sengoku y rival de Uesugi Kenshin. Obra de Koike y Kojima para público adulto: conviene contrastarla con fuentes históricas.">
+    <div data-titulo="Shingen Takeda : el tigre de Kai" class="card" data-vitrina="V7" data-uso="historia" data-nivel="bachillerato" data-tip="Vida novelada de Takeda Shingen (1521-1573), señor de la guerra del período Sengoku y rival de Uesugi Kenshin. Obra de Koike y Kojima para público adulto: conviene contrastarla con fuentes históricas.">
       <span class="ct">Shingen Takeda</span>
       <span class="ca">KOIKE / KOJIMA · s. XVI</span></div>
     <div class="card" data-vitrina="V9" data-uso="historia emocional" data-nivel="secundaria" data-tip="Hyakkimaru nació sin 48 partes de su cuerpo, que su padre ofreció a unos demonios. Las recupera combatiéndolos, acompañado por Dororo, un pequeño ladrón que da título a la obra. Violencia: desde 14 años, con mediación.">
@@ -1578,13 +1578,13 @@
     <div class="card note" data-tip="El manga japonés se publica primero en revistas semanales o mensuales (Weekly Shōnen Jump, Big Comic Spirits...) en episodios de 15-20 páginas. Si la serie tiene éxito, se recopila en volúmenes tankōbon. Este modelo de serialización explica la estructura episódica del manga, los cliffhangers constantes y la longitud extrema de algunas series. Es el equivalente del folletín del siglo XIX europeo. Entender este sistema es imprescindible para analizar la narrativa manga con rigor académico." data-vitrina="V11" data-uso="visual" data-nivel="bachillerato universidad">
       <span class="ct">El modelo de serialización</span>
       <span class="ca">Revistas semanales → tankōbon</span></div>
-    <div class="card" data-tip="GeGeGe no Kitaro popularizó el imaginario de los yokais en toda una generación. Referencia imprescindible para trabajar el folklore sobrenatural japonés en el aula." data-vitrina="V2" data-uso="historia" data-nivel="primaria secundaria">
+    <div class="card" data-tip="GeGeGe no Kitaro popularizó el imaginario de los yokais en toda una generación. Referencia imprescindible para trabajar el folklore sobrenatural japonés en el aula." data-vitrina="V2" data-uso="historia" data-nivel="secundaria">
       <span class="ct">Kitaro</span>
       <span class="ca">MIZUKI, Shigeru · 1960</span></div>
     <div class="card" data-vitrina="V2" data-uso="historia" data-nivel="secundaria bachillerato" data-tip="Más de ochenta yokais dibujados en corte anatómico, con órganos y poderes inventados por Mizuki. La anatomía es un juego del autor, no parte de la tradición. Para folclore japonés y mitología comparada.">
       <span class="ct">Dentro de los yokais</span>
       <span class="ca">MIZUKI, Shigeru · ed. 2019</span></div>
-    <div class="card" data-vitrina="V7" data-uso="historia visual" data-nivel="bachillerato universidad" data-tip="El ejecutor del sogún, traicionado, recorre el Japón del siglo XVII con su hijo como asesino a sueldo. Obra de gran influencia en el cómic occidental, por ejemplo en Frank Miller. El «código samurái» que muestra es en buena parte una idealización posterior. Violencia extrema: 18+.">
+    <div data-titulo="El Lobo solitario y su cachorro" class="card" data-vitrina="V7" data-uso="historia visual" data-nivel="bachillerato universidad" data-tip="El ejecutor del sogún, traicionado, recorre el Japón del siglo XVII con su hijo como asesino a sueldo. Obra de gran influencia en el cómic occidental, por ejemplo en Frank Miller. El «código samurái» que muestra es en buena parte una idealización posterior. Violencia extrema: 18+.">
       <span class="ct">Lobo solitario y su cachorro</span>
       <span class="ca">KOIKE / KOJIMA · 1970–1976</span></div>
     <div class="card" data-vitrina="V9" data-uso="filosofia emocional" data-nivel="bachillerato" data-tip="Quien come carne de sirena suele morir o transformarse; muy pocos se vuelven inmortales. Yuta, que vive desde hace quinientos años, busca cómo volver a envejecer. Terror, 16+. Para debatir sobre la muerte y el deseo de no morir.">
@@ -1599,7 +1599,7 @@
     <div class="card" data-vitrina="V7" data-uso="historia genero" data-nivel="bachillerato" data-tip="Tsuru, vendida de niña a una casa de geishas, crece entre los años anteriores a la guerra y la penuria de la posguerra. Ficción útil para debatir entre arte y explotación, contrastada con fuentes. Temática adulta: 16+.">
       <span class="ct">Historia de una geisha</span>
       <span class="ca">KAMIMURA, Kazuo · años 70</span></div>
-    <div class="card origin" data-vitrina="V6" data-uso="historia ciencia filosofia" data-nivel="bachillerato universidad" data-tip="Bandas juveniles, ejército y niños con poderes en el Neo-Tokio de 2019. Remite a la memoria nuclear y a los límites del Estado. Que mencione unos Juegos en 2020 es una coincidencia, no una predicción. La película de 1988 contribuyó a difundir el anime fuera de Japón.">
+    <div data-titulo="Akira" class="card origin" data-vitrina="V6" data-uso="historia ciencia filosofia" data-nivel="bachillerato universidad" data-tip="Bandas juveniles, ejército y niños con poderes en el Neo-Tokio de 2019. Remite a la memoria nuclear y a los límites del Estado. Que mencione unos Juegos en 2020 es una coincidencia, no una predicción. La película de 1988 contribuyó a difundir el anime fuera de Japón.">
       <span class="ct">★ Akira, obra bisagra</span>
       <span class="ca">OTOMO, Katsuhiro · 1982–1990</span></div>
   </div>
@@ -1631,7 +1631,7 @@
     <div class="card" data-vitrina="V11" data-uso="visual" data-nivel="bachillerato universidad" data-tip="Autor de referencia para presentar el manga como literatura: Barrio lejano, El almanaque de mi padre, El gourmet solitario. Dibujo detallado, silencios y memoria. Muy leído en Europa: Angulema premió el guion de Barrio lejano (2003) y el dibujo de La cumbre de los dioses (2005).">
       <span class="ct">La obra de Taniguchi</span>
       <span class="ca">TANIGUCHI, Jiro · Shōwa–Heisei</span></div>
-    <div class="card" data-vitrina="V4" data-uso="filosofia" data-nivel="bachillerato" data-tip="Light Yagami halla un cuaderno que mata a la persona cuyo nombre se escribe en él y se erige en juez del mundo. Para debatir sobre justicia, garantías y fines y medios. Hay muertes por suicidio provocado: 16+, con lectura previa.">
+    <div data-titulo="Death Note Edición integral" class="card" data-vitrina="V4" data-uso="filosofia" data-nivel="bachillerato" data-tip="Light Yagami halla un cuaderno que mata a la persona cuyo nombre se escribe en él y se erige en juez del mundo. Para debatir sobre justicia, garantías y fines y medios. Hay muertes por suicidio provocado: 16+, con lectura previa.">
       <span class="ct">Death Note</span>
       <span class="ca">OHBA / OBATA · 2003–2006</span></div>
     <div class="card" data-vitrina="V8" data-uso="lenguas" data-nivel="primaria secundaria" data-tip="Yotsuba, una niña de cinco años, descubre cosas corrientes como si fueran extraordinarias. Humor cotidiano, dibujo claro y ritmo pausado. Para iniciarse en el manga y como lectura para quien aprende japonés.">
@@ -1643,7 +1643,7 @@
     <div class="card" data-tip="La adaptación de Ito de la novela de Shelley conecta el canon literario occidental con el lenguaje visual japonés. Ideal para trabajar intertextualidad y ética científica junto al texto original." data-vitrina="V6" data-uso="ciencia lenguas filosofia" data-nivel="bachillerato">
       <span class="ct">Frankenstein</span>
       <span class="ca">ITO, Junji · 1994</span></div>
-    <div class="card" data-vitrina="V11" data-uso="visual filosofia" data-nivel="bachillerato universidad" data-tip="Un neurocirujano salva a un niño que resulta ser un asesino. Suspense ambientado en Alemania, sobre la responsabilidad por las consecuencias de los propios actos. Gran Premio Cultural Osamu Tezuka en 1999. Violencia: 16+.">
+    <div data-titulo="Monster : [Kanzenban I]" class="card" data-vitrina="V11" data-uso="visual filosofia" data-nivel="bachillerato universidad" data-tip="Un neurocirujano salva a un niño que resulta ser un asesino. Suspense ambientado en Alemania, sobre la responsabilidad por las consecuencias de los propios actos. Gran Premio Cultural Osamu Tezuka en 1999. Violencia: 16+.">
       <span class="ct">Monster</span>
       <span class="ca">URASAWA, Naoki · 1994–2001</span></div>
     <div class="card" data-vitrina="V5" data-uso="genero" data-nivel="secundaria" data-tip="Usagi Tsukino se convierte en la guerrera lunar. Serie decisiva en la difusión internacional del shōjo: heroínas activas y amistad entre chicas. Para analizar la representación de las mujeres en la cultura popular.">
@@ -1652,13 +1652,13 @@
     <div class="card" data-vitrina="V4" data-uso="historia filosofia" data-nivel="bachillerato" data-tip="La humanidad se refugia tras unas murallas de unos gigantes que no son lo que parecen. Para tratar la deshumanización y la propaganda. El uso de símbolos del fascismo ha generado polémica: conviene trabajar las dos lecturas. Violencia extrema: 16+.">
       <span class="ct">Ataque a los Titanes</span>
       <span class="ca">ISAYAMA, Hajime · 2009</span></div>
-    <div class="card" data-tip="La espiral como motivo gráfico infiltrado en todas las capas del relato. Caso de estudio magistral sobre la sofisticación expresiva del lenguaje visual del manga de terror." data-vitrina="V3" data-uso="visual" data-nivel="bachillerato universidad">
+    <div data-titulo="Uzumaki : espiral" class="card" data-tip="La espiral como motivo gráfico infiltrado en todas las capas del relato. Caso de estudio magistral sobre la sofisticación expresiva del lenguaje visual del manga de terror." data-vitrina="V3" data-uso="visual" data-nivel="bachillerato universidad">
       <span class="ct">Uzumaki</span>
       <span class="ca">ITO, Junji · 1998</span></div>
     <div class="card" data-vitrina="V6" data-uso="ciencia" data-nivel="secundaria bachillerato" data-tip="Una princesa busca la paz entre imperios enfrentados mientras un bosque tóxico cubre la tierra. Epopeya sobre la guerra y la ecología. Desde 3.º de ESO.">
       <span class="ct">Nausicaä del valle del viento</span>
       <span class="ca">MIYAZAKI, Hayao · 1982–94</span></div>
-    <div class="card" data-vitrina="V9" data-uso="visual filosofia" data-nivel="bachillerato universidad" data-tip="Un padre arruinado y su hija aceptan un plan para llevarse del Louvre un cuadro de Vermeer. Comedia hecha en colaboración con el museo, para hablar de originales, copias y valor del arte.">
+    <div data-titulo="Mujirushi : el signo de los sueños" class="card" data-vitrina="V9" data-uso="visual filosofia" data-nivel="bachillerato universidad" data-tip="Un padre arruinado y su hija aceptan un plan para llevarse del Louvre un cuadro de Vermeer. Comedia hecha en colaboración con el museo, para hablar de originales, copias y valor del arte.">
       <span class="ct">Mujirushi</span>
       <span class="ca">URASAWA, Naoki · 2017–2018</span></div>
     <div class="card" data-vitrina="V10" data-uso="emocional inclusion" data-nivel="secundaria bachillerato" data-tip="Shōya acosó de niño a Shōko, una compañera sorda, y años después intenta reparar el daño. Trata el acoso, la culpa y el suicidio: desde 3.º de ESO, con lectura previa y coordinación con orientación.">
@@ -1696,7 +1696,7 @@
     <div class="card" data-vitrina="V8" data-uso="lenguas emocional" data-nivel="primaria secundaria" data-tip="Una apasionada de los libros renace como Myne, una niña enferma en un mundo de aire medieval donde los libros son casi inaccesibles, y decide fabricarlos. Para la historia del libro, desde el tercer ciclo de Primaria.">
       <span class="ct">El ratón de biblioteca</span>
       <span class="ca">KAZUKI, Miya · 2019–2021</span></div>
-    <div class="card" data-vitrina="V8" data-uso="visual emocional" data-nivel="primaria secundaria" data-tip="Una niña descubre que la magia se hace dibujando y entra como aprendiz en un taller. Gran calidad gráfica. Para trabajar la creatividad, el esfuerzo y el aprendizaje.">
+    <div data-titulo="Atelier of witch hat = El atelier de sombreros de mago" class="card" data-vitrina="V8" data-uso="visual emocional" data-nivel="primaria secundaria" data-tip="Una niña descubre que la magia se hace dibujando y entra como aprendiz en un taller. Gran calidad gráfica. Para trabajar la creatividad, el esfuerzo y el aprendizaje.">
       <span class="ct">Atelier of Witch Hat</span>
       <span class="ca">SHIRAHAMA, Kamome · 2016–</span></div>
     <div class="card hist" data-vitrina="V7" data-uso="visual historia" data-nivel="secundaria bachillerato" data-tip="Relato ilustrado en acuarela de 1983: un príncipe busca el grano que alimente a su pueblo. Anterior a la película de Nausicaä. Tiene texto, breve, junto a las imágenes. Trata el hambre y la esclavitud.">
@@ -1887,13 +1887,13 @@
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-demographics">Shōnen (少年) · Shōjo (少女)</b>
-      <i>Géneros editoriales por público</i>
+      <i>Categorías editoriales por público</i>
       <s>Shōnen: manga para chicos jóvenes (acción, amistad, superación). Shōjo: manga para chicas jóvenes (emociones, relaciones, identidad). No son géneros narrativos sino categorías editoriales.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-demographics-b">Seinen (青年) · Josei (女性)</b>
-      <i>Géneros editoriales adultos</i>
-      <s>Seinen: manga para hombres adultos — mayor complejidad narrativa y temática. Josei: manga para mujeres adultas — cotidianidad, romance realista, madurez emocional.</s>
+      <i>Categorías editoriales para adultos</i>
+      <s>Seinen: manga para hombres jóvenes y adultos. Josei: manga para mujeres adultas. Indican la revista y el público al que se dirige la obra, no su calidad ni quién puede leerla.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-gekiga">Gekiga (劇画)</b>
@@ -1901,7 +1901,7 @@
       <s>Movimiento surgido a finales de los años cincuenta y consolidado en los sesenta, que reivindica un manga adulto, político y expresionista. El término lo acuñó Yoshihiro Tatsumi en 1957, como reacción al manga orientado al público infantil dominante en la época.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
-      <b id="gloss-yokai">Yokai (妖怪)</b>
+      <b id="gloss-yokai">Yōkai (妖怪)</b>
       <i>Criatura sobrenatural del folklore japonés</i>
       <s>Amplia categoría de seres sobrenaturales — monstruos, espíritus, fenómenos animados — del imaginario popular japonés. Kappa, tanuki, kitsune y oni son los más conocidos.</s>
     </div>
@@ -1912,12 +1912,12 @@
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-taisho">Taishō Roman (大正ロマン)</b>
-      <i>Romanticismo de la Era Taishō</i>
+      <i>Nostalgia de los años 1912-1926</i>
       <s>Estética nostálgica de la Era Taishō (1912–1926): mezcla de kimono y moda occidental, jazz, calles adoquinadas. Contemporánea en parte del <em>art déco</em> europeo. Muy recuperada en el manga actual.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-onomatopeya">Onomatopeya manga</b>
-      <i>Sistema sonoro visual único</i>
+      <i>Sonidos, ambientes y emociones</i>
       <s>El manga japonés usa onomatopeyas no solo para ruidos sino para estados emocionales (ドキドキ, corazón acelerado) y ambientales (しーん, silencio absoluto). Un repertorio más amplio y sistemático que el habitual en el cómic occidental.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
@@ -1933,7 +1933,7 @@
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-ma">Ma (間)</b>
       <i>El intervalo expresivo</i>
-      <s>Noción estética japonesa: intervalo o pausa cargados de sentido. En el manga se aprecia en silencios, vacíos y ritmos lentos. No equivale sin más a la calle, el blanco entre viñetas, donde el lector completa la acción mediante la «clausura» (McCloud). Concepto fundamental para enseñar lectura multimodal e inferencia narrativa.</s>
+      <s>Noción estética japonesa: intervalo o pausa cargados de sentido. En el manga se aprecia en silencios, vacíos y ritmos lentos. No equivale sin más a la calle, el blanco entre viñetas, donde el lector completa la acción mediante la «clausura» (McCloud).</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-chibi">Chibi (ちび)</b>
@@ -1943,12 +1943,12 @@
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-mangaka">Mangaka (漫画家)</b>
       <i>Autor o autora de manga</i>
-      <s>Término para designar a quien crea manga profesionalmente. A diferencia del cómic europeo, muchos mangaka trabajan solos guion y dibujo; otros trabajan con un asistente (<em>assistant</em>) o con un equipo. El ritmo de publicación semanal en revista impone condiciones de trabajo muy exigentes.</s>
+      <s>Persona que crea manga profesionalmente. Muchas escriben y dibujan su obra, a menudo con ayuda de asistentes; otras series reparten guion y dibujo. La publicación semanal en revista impone un ritmo de trabajo muy exigente.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-jidaigeki">Jidaigeki (時代劇)</b>
       <i>Drama histórico</i>
-      <s>Género ambientado en el Japón preindustrial, especialmente en el período Edo. Equivale al <em>western</em> o al drama de época europeo. Muy presente en el fondo: Vagabond, Dororo, Usagi Yojimbo, El Lobo solitario y su cachorro.</s>
+      <s>Género ambientado en el Japón anterior a 1868, sobre todo en la era Edo. Puede compararse con el <em>western</em> o con el drama de época europeo. En el fondo: Vagabond (18+), El Lobo solitario y su cachorro (18+) y Usagi Yojimbo, obra estadounidense inspirada en el género.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-nichijokei">Nichijō-kei (日常系)</b>
@@ -1958,22 +1958,22 @@
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-ukiyoe">Ukiyo-e (浮世絵)</b>
       <i>Imágenes del mundo flotante</i>
-      <s>Estampa xilográfica de la era Edo que retrataba el ocio urbano: teatro, paisajes, cortesanas y luchadores de sumo. Hokusai, Hiroshige, Kuniyoshi y Sharaku son sus maestros. Su línea, su composición y su economía expresiva se comparan a menudo con los del manga, como propone el atlas de este recurso. La relación directa se discute (Exner, 2022).</s>
+      <s>Pintura y, sobre todo, estampa xilográfica de la era Edo que retrataba el ocio urbano: teatro, paisajes, cortesanas y luchadores de sumo. Entre sus autores están Hokusai, Hiroshige, Kuniyoshi y Sharaku. Su línea y su composición se comparan a menudo con las del manga, como propone el atlas de este recurso. La relación directa se discute (Exner, 2022).</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-kamishibai">Kamishibai (紙芝居)</b>
       <i>Teatro de papel</i>
-      <s>Espectáculo callejero de láminas ilustradas narradas en voz alta, muy popular en el Japón de los años treinta a cincuenta. Varios autores de la posguerra se formaron dibujando kamishibai antes de pasar al manga. Hoy se emplea como técnica de narración oral en las aulas de Infantil y Primaria.</s>
+      <s>Espectáculo callejero de láminas ilustradas narradas en voz alta, muy popular en Japón desde los años treinta hasta la llegada de la televisión. Shigeru Mizuki y Sanpei Shirato trabajaron en él antes de dedicarse al manga. Hoy se emplea para contar historias en Infantil y Primaria.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-bushido">Bushidō (武士道)</b>
       <i>El camino del guerrero</i>
-      <s>Código ético atribuido a la clase samurái: lealtad, honor, autodominio y aceptación de la muerte. Su formulación sistemática es tardía (era Meiji), pero ordena el imaginario del manga histórico de samuráis y permite compararlo en clase con el código caballeresco europeo.</s>
+      <s>Ideal ético atribuido a los samuráis: lealtad, honor y autodominio. Como código único es, según Benesch (2014), una construcción de la era Meiji, posterior a la desaparición de esa clase; otros autores ven más continuidad con textos anteriores. Sirve para preguntar cómo se inventan las tradiciones.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-samurai">Samurái (侍) · Shōgun (将軍)</b>
-      <i>Guerrero de élite · general gobernante</i>
-      <s>El samurái es el guerrero de la élite militar japonesa. El shōgun es el general que gobernó de facto el país entre 1192 y 1868, con el emperador reducido a figura simbólica. Ambos protagonizan el jidaigeki y gran parte del manga histórico del fondo.</s>
+      <i>Guerrero · jefe del gobierno militar</i>
+      <s>El samurái pertenece a la clase guerrera del Japón anterior a 1868. El shōgun es el título del jefe militar que gobernó el país, en nombre del emperador, en tres períodos: Kamakura (1192-1333), Muromachi (1338-1573) y Edo (1603-1868). No siempre tuvo el poder efectivo.</s>
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-kabuki">Kabuki (歌舞伎)</b>
@@ -1982,8 +1982,8 @@
     </div>
     <div class="ac" style="border-left-color:var(--gold); background:rgba(255,252,235,.7);">
       <b id="gloss-mecha">Mecha (メカ)</b>
-      <i>Abreviatura de «mechanical»</i>
-      <s>Género protagonizado por robots gigantes pilotados, de Mazinger Z (1972) a Evangelion (1995). Bajo la superficie de acción, plantea la guerra, la técnica y la responsabilidad de quien maneja la máquina, lo que lo hace útil para debates de ética y tecnología.</s>
+      <i>Máquinas y robots gigantes</i>
+      <s>Del inglés <em>mechanism</em>. En japonés, cualquier máquina. En manga y anime nombra sobre todo las historias de robots gigantes pilotados, desde Mazinger Z (1972). Permite hablar de guerra, técnica y responsabilidad de quien maneja la máquina.</s>
     </div>
   </div>
 </section><!-- /glosario -->
@@ -4340,16 +4340,16 @@
     <div class="rec-block">
       <h3>Herramientas digitales para crear manga</h3>
       <div class="rec-item">
-        <a class="rec-link" href="https://clipstudio.net/es" target="_blank" rel="noopener noreferrer">Clip Studio Paint (versión educativa)</a>
-        <div class="rec-desc">Software profesional con plantillas para manga. Versión gratuita para iPad, suscripción para centros educativos.</div>
+        <a class="rec-link" href="https://www.clipstudio.net/es/" target="_blank" rel="noopener noreferrer">Clip Studio Paint</a>
+        <div class="rec-desc">Programa profesional de pago para ilustración y manga, con prueba gratuita y planes para centros educativos.</div>
       </div>
       <div class="rec-item">
         <a class="rec-link" href="https://www.storyboardthat.com" target="_blank" rel="noopener noreferrer">StoryboardThat</a>
-        <div class="rec-desc">Creación de storyboards y tiras cómicas en web. Interfaz accesible desde 2.º ciclo de Primaria. Versión educativa gratuita limitada.</div>
+        <div class="rec-desc">Creación de tiras y guiones gráficos en la web. La versión gratuita limita el número de trabajos por semana. Interfaz en inglés y otros idiomas: probarla antes con el grupo.</div>
       </div>
       <div class="rec-item">
-        <a class="rec-link" href="https://medibangpaint.com" target="_blank" rel="noopener noreferrer">MediBang Paint</a>
-        <div class="rec-desc">Software gratuito de ilustración digital para manga. PC, Mac, iPad y Android. Muy utilizado en clubes de manga escolares.</div>
+        <a class="rec-link" href="https://medibangpaint.com/medibangpaint/" target="_blank" rel="noopener noreferrer">MediBang Paint</a>
+        <div class="rec-desc">Programa de ilustración digital para manga, con versiones para ordenador, tableta y móvil.</div>
       </div>
       <div class="rec-item">
         <a class="rec-link" href="https://www.pixton.com" target="_blank" rel="noopener noreferrer">Pixton for Schools</a>
@@ -4471,7 +4471,7 @@
   </span>
   <br>
   <span style="font-size:.75rem; color:var(--grey); font-style:italic;">
-    Última actualización: <span id="pieFecha">23 de diciembre de 2026</span> · <span id="pieVersion">v5.89.0</span> &nbsp;·&nbsp;
+    Última actualización: <span id="pieFecha">23 de diciembre de 2026</span> · <span id="pieVersion">v5.90.0</span> &nbsp;·&nbsp;
     Fondo: 287 títulos &nbsp;·&nbsp;
     Licencia de los contenidos propios: CC BY-NC 4.0 &nbsp;·&nbsp;
     Los derechos de los títulos reseñados pertenecen a sus respectivos autores y editoriales.
@@ -4494,7 +4494,7 @@
   <h3 style="color:var(--gold); font-size:1rem; margin-bottom:.6rem;"><span class="kicker-jp" lang="ja">引用</span>Cómo citar este recurso</h3>
   <p style="font-size:.85rem; color:var(--grey); font-style:italic; margin-bottom:.8rem;">Si empleas este recurso en una publicación, un trabajo académico (TFG, TFM, tesis) o una programación didáctica, puedes citarlo así (APA 7.ª edición):</p>
   <blockquote style="font-size:.9rem; line-height:1.6; margin:0; padding:.9rem 1.1rem; background:rgba(255,252,235,.7); border-left:3px solid var(--gold);">
-    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.89.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
+    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.90.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
   </blockquote>
   <p style="font-size:.8rem; color:var(--grey); margin:.8rem 0 0;">Recurso de acceso abierto bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC 4.0</a>. Indica la fecha de consulta si tu normativa de citación lo requiere.</p>
 </div>
@@ -4914,12 +4914,12 @@
        modulos js/*.js   -> consumen la API de app via DOM/eventos
        timeline-jump.js -> navegacion temporal (consume app)
      ============================================================ -->
-<script defer src="assets/libs/d3.min.js?v=5.89.0"></script>
-<script defer src="js/datos.min.js?v=5.89.0"></script>
-<script defer src="js/core/config.js?v=5.89.0"></script>
-<script defer src="js/core/utils.js?v=5.89.0"></script>
-<script defer src="js/core/curriculo.js?v=5.89.0"></script>
-<script defer src="js/app.min.js?v=5.89.0"></script>
+<script defer src="assets/libs/d3.min.js?v=5.90.0"></script>
+<script defer src="js/datos.min.js?v=5.90.0"></script>
+<script defer src="js/core/config.js?v=5.90.0"></script>
+<script defer src="js/core/utils.js?v=5.90.0"></script>
+<script defer src="js/core/curriculo.js?v=5.90.0"></script>
+<script defer src="js/app.min.js?v=5.90.0"></script>
 <script defer src="js/vinetas-generator.js"></script>
 <script defer src="js/catalog-collapse.js"></script>
 <script defer src="js/etapa-selector.js"></script>
@@ -4938,9 +4938,9 @@
 <script defer src="js/planificador.js"></script>
 <script defer src="js/preferencias.js"></script><!-- G2 -->
 <script defer src="js/andamiaje-lectura.js"></script><!-- D1 -->
-<script defer src="js/v551-reveal.js?v=5.89.0"></script><!-- v5.51: revelado sobrio -->
-<script defer src="js/orden-lectura.js?v=5.89.0"></script><!-- v5.53: orden de lectura -->
-<script defer src="js/guia-fix.js?v=5.89.0"></script><!-- Correccion robusta guia didactica -->
+<script defer src="js/v551-reveal.js?v=5.90.0"></script><!-- v5.51: revelado sobrio -->
+<script defer src="js/orden-lectura.js?v=5.90.0"></script><!-- v5.53: orden de lectura -->
+<script defer src="js/guia-fix.js?v=5.90.0"></script><!-- Correccion robusta guia didactica -->
 
 <div id="lecturaOverlay" role="dialog" aria-modal="true" aria-labelledby="lecturaTitleEl" data-close-action="closeLectura">
   <div id="lecturaModal">
@@ -5018,8 +5018,6 @@
           <label><input type="text" class="guia-title-input" id="guiaTitulo"
                         placeholder="Título de la guía (opcional)"
                         value="Guía didáctica · Fondo manga ULPGC"></label>
-          <label><input type="checkbox" id="guiaIncPortadas" checked>
-            Incluir portadas (Google Books)</label>
           <label><input type="checkbox" id="guiaIncLomloe" checked>
             Incluir conexión LOMLOE / competencias</label>
           <label><input type="checkbox" id="guiaIncTip" checked>
@@ -5082,8 +5080,8 @@
     </div>
   </div>
 </div>
-  <script defer src="js/timeline-jump.js?v=5.89.0"></script>
+  <script defer src="js/timeline-jump.js?v=5.90.0"></script>
   <script defer src="js/modo-lectura.js"></script>
-  <script defer src="sw-register.js?v=5.89.0"></script>
+  <script defer src="sw-register.js?v=5.90.0"></script>
 </body>
 </html>
