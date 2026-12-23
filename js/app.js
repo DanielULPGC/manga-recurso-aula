@@ -12330,7 +12330,7 @@ document.addEventListener('DOMContentLoaded', initEmocionBar);
 // Tipos de pregunta:
 //   'comprension' → respuesta única correcta, feedback inmediato
 //   'inferencia'  → respuesta única correcta, explicación extendida
-//   'curriculo'   → conecta con competencias LOMLOE, feedback didáctico
+//   'curriculo'   → contexto histórico, literario o científico (etiqueta «Contexto»)
 //   'reflexion'   → sin respuesta única; todas las opciones son válidas.
 //                   Funciona como detonador de debate. No penaliza.
 //
@@ -13623,6 +13623,16 @@ const QUIZ_BANCO = {
         opciones:['Un mapa que señala un tesoro hundido', 'Un recuerdo de infancia ligado al mar', 'Un barco fantasma que llega cada noche', 'Un pez que habla con los pescadores'],
         respuesta:1,
         explicacion:'Tokiko recuerda que un ser mítico la salvó en el mar cuando era pequeña. Ese recuerdo mezcla memoria, leyenda y emoción.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Con quién llega Tokiko al pueblo?',
+        opciones:['Con su abuela', 'Con una amiga', 'Con su padre', 'Con un equipo de natación'],
+        respuesta:2,
+        explicacion:'Sus padres se han separado y ella cambia de casa, de escuela y de amistades.' },
+      { tipo:'comprension', p:'¿Qué duda acompaña a Tokiko?',
+        opciones:['Si su recuerdo del mar ocurrió de verdad', 'Si ganará una competición de pesca', 'Si su escuela cerrará en invierno', 'Si su padre le oculta que es un científico'],
+        respuesta:0,
+        explicacion:'Recuerda que un ser del mar la salvó de pequeña. La memoria puede mezclar lo vivido y lo imaginado.' }
     ]}
   },
 
@@ -13647,13 +13657,10 @@ const QUIZ_BANCO = {
         opciones:['Pedir perdón y aceptar la respuesta que llegue', 'Cambiar de conducta, además de disculparse', 'Escuchar lo que necesita la persona dañada', 'Contar lo ocurrido a quien puede ayudar'],
         respuesta:null,
         explicacion:'Todas las opciones pueden contribuir y ninguna borra lo sucedido. Apoya tu respuesta en una escena de la obra.' },
-        {
-          tipo: 'reflexion',
-          p: 'Shōya causó un daño real. Años después trata de pedir perdón. ¿Es suficiente? ¿Puede el arrepentimiento reparar cualquier daño?',
-          opciones: ['Sí: quien se arrepiente sinceramente merece una segunda oportunidad', 'Depende del daño: algunos actos son irreparables aunque haya arrepentimiento', 'No: las acciones tienen consecuencias permanentes independientemente de la intención posterior', 'No tengo suficiente información para responder con certeza'],
-          respuesta: null,
-          explicacion: 'Esta pregunta no tiene respuesta única. El objetivo es generar debate en el aula sobre la culpa, la responsabilidad y los límites del perdón. Todas las posiciones son defendibles si se argumentan.'
-        },
+        { tipo:'reflexion', p:'¿Basta con arrepentirse para reparar un daño?',
+        opciones:['Sí, si el arrepentimiento es sincero', 'No, si no va acompañado de hechos', 'Depende de lo que necesite la víctima', 'Hay daños que no se pueden reparar'],
+        respuesta:null,
+        explicacion:'Las cuatro respuestas pueden defenderse. Da una razón y busca la escena que más te ha hecho pensar.' },
       ],
       bachillerato: [
         {
@@ -13673,14 +13680,11 @@ const QUIZ_BANCO = {
         { tipo:'curriculo', p:'¿Qué barrera encuentra Shoko en su clase de Primaria?',
         opciones:['La clase apenas adapta su forma de comunicarse', 'El centro no admite a alumnas con audífonos', 'La lengua de signos está prohibida por la ley', 'Los demás alumnos tienen también sordera'],
         respuesta:0,
-        explicacion:'La sordera no explica por sí sola el aislamiento de Shoko: pesa la falta de adaptación del entorno. En España, la LOMLOE establece la inclusión educativa como principio del sistema.' },
-        {
-          tipo: 'reflexion',
-          p: 'La obra muestra que el grupo de clase participó pasivamente del acoso. ¿Tiene el grupo responsabilidad moral aunque no actuara directamente?',
-          opciones: ['Sí: la inacción ante el daño ajeno es una forma de complicidad', 'No: solo el agresor directo es moralmente responsable', 'Depende: la responsabilidad varía según la capacidad de intervenir de cada persona', 'El concepto de responsabilidad colectiva es filosóficamente problemático'],
-          respuesta: null,
-          explicacion: 'Debate filosófico abierto. Conecta con la noción de "banalidad del mal" (Arendt) y con la responsabilidad por omisión en ética aplicada.'
-        },
+        explicacion:'La sordera no explica por sí sola el aislamiento de Shoko: pesa también que casi nadie cambie su manera de comunicarse. Por eso se habla de barreras del entorno.' },
+        { tipo:'reflexion', p:'Parte de la clase vio el acoso y no intervino. ¿Qué responsabilidad tiene?',
+        opciones:['La misma que quien acosa', 'Menor, pero la tiene', 'Depende de lo que podía hacer', 'Ninguna, si no participó'],
+        respuesta:null,
+        explicacion:'Es la responsabilidad por omisión: responder de lo que no se hizo. Defiende tu postura y piensa en lo que habría cambiado la situación.' },
       ],
     },
   },
@@ -13716,13 +13720,10 @@ const QUIZ_BANCO = {
           respuesta: 3,
           explicacion: 'Yad Vashem conserva documentos y testimonios del Holocausto y publica materiales elaborados por especialistas. El museo USHMM ofrece recursos similares. El manga es una obra de ficción y no puede comprobarse a sí mismo.'
         },
-        {
-          tipo: 'reflexion',
-          p: 'Adolf Kaufmann crece como amigo de un niño judío y acaba convirtiéndose en oficial nazi. ¿Puede "el entorno" explicar completamente la elección moral de una persona?',
-          opciones: ['Sí: somos lo que el contexto hace de nosotros; la responsabilidad individual es limitada', 'No: siempre existe un margen de elección moral independientemente del entorno', 'Depende: a mayor presión sistémica, menor responsabilidad individual', 'La pregunta mezcla psicología y ética de forma que no permite una respuesta clara'],
-          respuesta: null,
-          explicacion: 'Conecta con el debate entre determinismo social y responsabilidad moral individual. La "banalidad del mal" de Hannah Arendt (1963) y los experimentos de Milgram (1963) son referencias clave. Pregunta sin respuesta única.'
-        },
+        { tipo:'reflexion', p:'Kaufmann crece como amigo de un niño judío y acaba convertido en oficial nazi. ¿Cómo valoras el peso del entorno?',
+        opciones:['Explica casi toda su decisión', 'Influye, pero siempre pudo elegir', 'Pesa más cuanto más joven es', 'No sirve para justificarlo'],
+        respuesta:null,
+        explicacion:'Explicar una conducta no es justificarla. Hannah Arendt propuso en 1963 la idea de la «banalidad del mal», que sigue discutiéndose. Apóyate en una escena.' },
       ],
     },
   },
@@ -13730,35 +13731,33 @@ const QUIZ_BANCO = {
   'Yotsuba!': {
     niveles: {
       primaria: [
-        {
-          tipo: 'comprension',
-          p: '¿Qué tiene de especial Yotsuba comparada con los niños de su edad en la historia?',
-          opciones: ['Se asombra con las cosas cotidianas, como si fueran nuevas', 'Tiene poderes mágicos y los usa a escondidas de su padre', 'Es la más lista de su clase y resuelve todos los problemas', 'Prefiere estar sola y casi nunca habla con sus vecinos'],
-          respuesta: 0,
-          explicacion: 'El asombro de Yotsuba ante las cosas cotidianas (el aire acondicionado, la lluvia, los girasoles) es el motor emocional de la obra. Azuma usa esa inocencia para mostrar la belleza de lo ordinario.'
-        },
-        {
-          tipo: 'inferencia',
-          p: 'El manga no tiene una trama de aventuras ni un villano. ¿Por qué sigue siendo interesante de leer?',
-          opciones: ['Porque cada capítulo termina con un misterio sin resolver', 'Porque su asombro nos hace mirar de otra forma lo cotidiano', 'Porque los vecinos viven aventuras muy peligrosas cada día', 'Porque enseña las normas de comportamiento de un colegio'],
-          respuesta: 1,
-          explicacion: 'Yotsuba es un ejercicio de "defamiliarización" (Shklovsky, 1917): la mirada fresca de la protagonista devuelve al lector la capacidad de ver lo ordinario como extraordinario. No necesita trama porque la emoción viene de la percepción.'
-        },
-        {
-          tipo: 'curriculo',
-          p: 'Yotsuba es ideal para aprender japonés como lengua extranjera. ¿Por qué?',
-          opciones: ['Porque emplea vocabulario técnico y lo explica en notas al pie', 'Porque cada volumen incluye un glosario y ejercicios de gramática', 'Porque usa un lenguaje cotidiano y las imágenes ayudan a entenderlo', 'Porque sus personajes hablan despacio y repiten todas las frases'],
-          respuesta: 2,
-          explicacion: 'Yotsuba es reconocida en la comunidad de aprendientes de japonés como uno de los mejores materiales auténticos para niveles iniciales: vocabulario accesible, gramática sencilla y contexto visual que facilita la comprensión sin traducción.'
-        },
-        {
-          tipo: 'reflexion',
-          p: '¿Hay algo en tu vida cotidiana que, si lo vieras por primera vez como Yotsuba, te parecería maravilloso? ¿Por qué dejamos de asombrarnos?',
-          opciones: ['Sí: la familiaridad hace que dejemos de percibir lo que tenemos cerca', 'No: el asombro es una característica de la infancia que desaparece naturalmente', 'Depende de la persona: algunos adultos mantienen la capacidad de asombro', 'La pregunta es demasiado filosófica para tener una respuesta práctica'],
-          respuesta: null,
-          explicacion: 'Conecta con la mindfulness (atención plena al presente) y con la idea pedagógica de que la curiosidad puede cultivarse. Pregunta abierta especialmente productiva en Primaria.'
-        },
+        { tipo:'comprension', p:'¿Qué tiene de especial Yotsuba?',
+        opciones:['Se asombra con cosas de cada día', 'Tiene poderes mágicos secretos', 'Resuelve los casos de la policía', 'Casi nunca habla con sus vecinas'],
+        respuesta:0,
+        explicacion:'La lluvia, un columpio o un aparato de casa le parecen una maravilla. Su curiosidad pone en marcha cada historia.' },
+        { tipo:'comprension', p:'En esta historia no hay villanos ni batallas. ¿Por qué interesa leerla?',
+        opciones:['Porque cada capítulo termina con un misterio', 'Porque Yotsuba descubre algo en lo cotidiano', 'Porque sus vecinos viven aventuras peligrosas', 'Porque explica las normas de un colegio'],
+        respuesta:1,
+        explicacion:'Yotsuba mira las cosas como si fueran nuevas. Al leerla, también nosotros nos fijamos en ellas.' },
+        { tipo:'comprension', p:'¿Qué ocurre al comienzo de la historia?',
+        opciones:['Yotsuba gana un concurso de dibujo', 'Yotsuba viaja en un cohete', 'Yotsuba y su padre se mudan de casa', 'Yotsuba pierde a su perro'],
+        respuesta:2,
+        explicacion:'Llegan a un barrio nuevo y conocen a sus vecinas. Muchas aventuras nacen de ese cambio.' },
+        { tipo:'reflexion', p:'¿Qué cosa de cada día te asombraría si la vieras por primera vez?',
+        opciones:['Algo de la naturaleza', 'Un aparato de casa', 'Una comida', 'Un lugar del barrio'],
+        respuesta:null,
+        explicacion:'Todas las respuestas valen. Explica qué te llamaría la atención, como haría Yotsuba.' },
       ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué recurso humorístico se repite en la obra?',
+        opciones:['Los chistes sobre políticos japoneses', 'Las persecuciones con robots', 'Yotsuba entiende a su modo lo cotidiano', 'Los personajes hablan siempre en verso'],
+        respuesta:2,
+        explicacion:'Lo que para los demás es normal, para ella es un descubrimiento. El contraste entre las dos miradas crea el humor.' },
+      { tipo:'comprension', p:'¿Qué puede aprenderse de Japón con esta obra?',
+        opciones:['Aspectos de la vida diaria que conviene contrastar', 'Las leyes vigentes y el sistema de partidos del país', 'La historia completa de sus emperadores y guerras', 'El funcionamiento de su ejército'],
+        respuesta:0,
+        explicacion:'Muestra casas, comidas o fiestas, pero es ficción humorística. Una sola familia no representa a todo un país.' }
+    ],
     },
   },
 
@@ -13772,9 +13771,10 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿Cómo ejerce la medicina Black Jack?',
           opciones:['Con licencia, como director de un hospital público', 'Como estudiante, bajo la supervisión de un cirujano', 'Como médico militar, en zonas de guerra y conflicto', 'Sin licencia, al margen del sistema médico oficial'],
           respuesta:3, explicacion:'Black Jack es un cirujano extraordinario que opera sin licencia, cobra cifras muy altas y vive al margen de la institución médica. Las razones de esa falta de licencia varían según el episodio y la versión. Tezuka, que era médico, usa al personaje para preguntarse si un título garantiza la ética profesional.' },
-        { tipo:'reflexion', p:'Black Jack cobra precios desorbitados por sus operaciones, pero a veces opera gratis. ¿Es ético cobrar por salvar una vida?',
-          opciones:['Nunca: la vida no tiene precio','Sí, el trabajo especializado merece compensación','Depende de la capacidad económica del paciente','Es una pregunta sobre justicia sanitaria, no sobre Black Jack'],
-          respuesta:null, explicacion:'Pregunta abierta sobre ética médica y justicia sanitaria. Conecta con debates reales sobre sistemas de salud públicos y privados.' }
+        { tipo:'reflexion', p:'Black Jack cobra cifras enormes y otras veces opera gratis. ¿Cuándo es justo cobrar por curar?',
+        opciones:['Cuando paga la sanidad pública entre todos', 'Cuando el precio depende de lo que gana el paciente', 'Cuando el precio es el mismo para todo el mundo', 'Nunca: curar debería ser siempre gratuito'],
+        respuesta:null,
+        explicacion:'Hay razones para cada postura. Defiende la tuya con un caso de la obra y piensa qué pasaría con quien no puede pagar.' }
       ]
     }
   },
@@ -13789,10 +13789,10 @@ const QUIZ_BANCO = {
         opciones:['Que lo plantaron los insectos para vengarse', 'Que esconde la entrada a otro reino perdido', 'Que desaparecerá cuando termine la guerra', 'Que filtra la contaminación de la tierra'],
         respuesta:3,
         explicacion:'Parece solo una amenaza, pero sus plantas retienen los venenos y dejan debajo aire y agua limpios. Más adelante la obra complica esta idea.' },
-      { tipo:'curriculo', p:'¿Con qué contenido de Biología y Geología conecta mejor?',
-        opciones:['Los ecosistemas y su recuperación', 'La herencia genética y sus leyes', 'La estructura interna de la célula', 'La evolución de los homínidos'],
+      { tipo:'comprension', p:'¿Qué relación tiene el bosque con las personas de la obra?',
+        opciones:['Lo temen porque no lo comprenden', 'Lo cultivan para vender su madera', 'Lo visitan para pasar las vacaciones', 'Lo plantaron para adornar la ciudad'],
         respuesta:0,
-        explicacion:'Permite tratar las relaciones entre los seres vivos y su medio, la contaminación y la biorremediación. El bosque es inventado y debe compararse con casos reales.' }
+        explicacion:'Muchos quieren destruirlo. Nausicaä lo estudia y descubre qué función cumple. El bosque es inventado, pero en la realidad también hay plantas que ayudan a retirar contaminantes del suelo.' }
     ]}
   },
 
@@ -13807,7 +13807,17 @@ const QUIZ_BANCO = {
         opciones:['Porque arde al chocar con el oxígeno espacial', 'Porque atrae a los satélites con su gravedad', 'Porque se mueve a varios kilómetros por segundo', 'Porque emite radiación que borra los datos'],
         respuesta:2,
         explicacion:'La energía de un choque crece con el cuadrado de la velocidad. En órbita baja los objetos superan los siete kilómetros por segundo, así que un tornillo puede perforar una nave.' }
-    ]}
+    ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué trabajo hace el equipo de Hachimaki?',
+          opciones:['Recoge basura espacial', 'Busca vida en otros planetas', 'Entrena a pilotos militares', 'Vende viajes a la Luna'],
+          respuesta:0,
+          explicacion:'Retira restos de satélites y naves. Es un trabajo poco vistoso y muy necesario.' },
+        { tipo:'curriculo', p:'¿Cómo se puede reducir la basura espacial?',
+          opciones:['Pintando los satélites de blanco', 'Lanzando los cohetes de noche', 'Retirando los satélites que ya no se usan', 'Construyendo satélites mucho más grandes'],
+          respuesta:2,
+          explicacion:'Al reentrar en la atmósfera, muchos se queman. Otros se llevan a órbitas más alejadas, donde estorban menos.' }
+      ]}
   },
 
   'Miss Hokusai': {
@@ -13829,9 +13839,10 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿En qué región del mundo y período histórico se ambienta Bride Stories?',
           opciones:['En el Japón feudal, durante el siglo XVI', 'En la India colonial, durante el siglo XVIII', 'En Asia Central, durante el siglo XIX', 'En la China imperial, durante el siglo X'],
           respuesta:2, explicacion:'La obra está ambientada en Asia Central del siglo XIX con extraordinario rigor etnográfico: vestimenta, bordados, arquitectura, gastronomía y rituales de los pueblos nómadas y sedentarios de la región.' },
-        { tipo:'reflexion', p:'La protagonista Amir llega como novia a un pueblo distinto al suyo. ¿Qué dice esa situación sobre la diversidad cultural en un mismo territorio?',
-          opciones:['Que las culturas distintas no pueden convivir','Que el matrimonio siempre es intercultural','Que la diversidad cultural puede ser fuente de riqueza y también de conflicto','Que las mujeres eran todas iguales en el siglo XIX'],
-          respuesta:null, explicacion:'Reflexión sobre interculturalidad. La obra muestra cómo culturas distintas pueden coexistir, aprender unas de otras y generar tensiones. Conecta con ciudadanía y educación intercultural.' }
+        { tipo:'comprension', p:'Amir llega por su boda a un pueblo con otras costumbres. ¿Qué muestra esa situación?',
+        opciones:['Que todas las familias vivían de la misma manera', 'Que convivir exige aprender unos de otros', 'Que la gente de la región nunca viajaba', 'Que las costumbres no cambian jamás'],
+        respuesta:1,
+        explicacion:'Amir caza, cose y cocina de otro modo. Hay admiración y también malentendidos. Recuerda además que el matrimonio lo acuerdan las familias y que Karluk tiene doce años: hoy lo consideramos una vulneración de derechos.' }
       ]
     }
   },
@@ -13883,9 +13894,10 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿En qué barrio y contexto social comienza la historia de Joe Yabuki?',
           opciones:['En una escuela privada de artes marciales', 'En un puerto pesquero del norte de Hokkaidō', 'En un barrio pobre del Japón de posguerra', 'En una academia militar durante la guerra'],
           respuesta:2, explicacion:'Joe llega a Doya-cho, un barrio de chabolas de Tokio donde viven quienes quedaron fuera del crecimiento económico. Asao Takamori (guion) y Tetsuya Chiba (dibujo), que publicaron la obra entre 1968 y 1973, retratan con dureza la pobreza del Japón de posguerra.' },
-        { tipo:'reflexion', p:'Joe pelea con rabia y sin control al principio. ¿Qué le aporta el boxeo más allá de la técnica?',
-          opciones:['Dinero y fama','Una forma de canalizar la rabia y construir una identidad propia','Un escape del barrio hacia el extranjero','Nada: el boxeo no cambia a las personas'],
-          respuesta:null, explicacion:'Reflexión sobre el deporte como vía de desarrollo personal. El boxeo da a Joe estructura, metas y una identidad cuando todo lo demás es caos.' }
+        { tipo:'comprension', p:'¿Qué encuentra Joe en el boxeo?',
+        opciones:['Un modo de vivir en paz con su barrio', 'Una dirección para su rabia', 'Una carrera sin riesgos', 'Un motivo para volver a la escuela'],
+        respuesta:1,
+        explicacion:'El boxeo le da metas y vínculos, pero también lo lleva a poner en peligro su salud. La obra muestra las dos caras.' }
       ]
     }
   },
@@ -13910,48 +13922,85 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿Quién creó a Astroboy y por qué?',
           opciones:['El profesor Ochanomizu, para ganar un concurso', 'Una empresa de juguetes, para venderlo a los niños', 'El ejército, para usarlo como arma en la guerra', 'El doctor Tenma, para sustituir a su hijo muerto'],
           respuesta:3, explicacion:'El Dr. Tenma creó a Astroboy con la forma de su hijo Tobio, que murió en un accidente. Pero cuando el robot no puede crecer como un niño real, Tenma lo abandona. Astroboy es adoptado por otro científico y decide usar sus poderes para ayudar a los humanos.' },
-        { tipo:'reflexion', p:'Astroboy ayuda a los humanos aunque algunos no le tratan bien por ser robot. ¿Por qué lo hace?',
-          opciones:['Porque está programado para obedecer','Porque quiere demostrar que los robots son mejores que los humanos','Porque cree que hacer el bien es lo correcto, independientemente de cómo le traten','Porque tiene miedo de que lo destruyan si no ayuda'],
-          respuesta:null, explicacion:'Reflexión sobre la bondad como valor intrínseco. Tezuka usa a Astroboy para explorar si la ética puede existir en un ser artificial — y para sugerir que sí.' }
-      ]
+        { tipo:'comprension', p:'Algunas personas tratan mal a Astroboy por ser un robot. ¿Qué hace él?',
+        opciones:['Ayuda a quien lo necesita', 'Se marcha a vivir a la Luna', 'Deja de hablar con los humanos', 'Rompe las máquinas de la ciudad'],
+        respuesta:0,
+        explicacion:'Podría enfadarse y no ayudar, pero no lo hace. ¿Te parece justo cómo lo tratan?' }
+      ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué episodio de Astroboy reescribió Naoki Urasawa en Pluto?',
+        opciones:['El primer viaje a la Luna', 'El robot más grande de la Tierra', 'La venganza del doctor Tenma en Marte', 'El planeta de los insectos'],
+        respuesta:1,
+        explicacion:'Urasawa lo convirtió en una historia de detectives. Comparar las dos versiones muestra cómo cambia un relato con su autor y su época.' },
+      { tipo:'comprension', p:'¿Qué debate actual permite plantear Astroboy?',
+        opciones:['Qué trato merece un ser artificial que parece sentir', 'Cuántos ríos cruzan la ciudad de Tokio', 'Cómo se conservan los alimentos frescos en el espacio', 'Por qué hay estaciones del año'],
+        respuesta:0,
+        explicacion:'La obra comenzó en 1952. Hoy las máquinas conversan, pero eso no demuestra que sientan: es una diferencia que conviene discutir.' }
+    ]
     }
   },
 
   'Makanai': {
     niveles: {
       primaria: [
-        { tipo:'comprension', p:'¿Qué descubre Kiyo que se le da mejor que convertirse en maiko?',
-          opciones:['Cocinar para sus compañeras de la casa', 'Tocar el shamisen en las celebraciones', 'Bailar las danzas tradicionales de Kioto', 'Hablar inglés con los turistas que llegan'],
-          respuesta:0, explicacion:'Kiyo no tiene el talento innato para convertirse en maiko, pero descubre que cocinar para sus compañeras le da una alegría genuina. La obra celebra la vocación cotidiana como forma de felicidad.' },
-        { tipo:'reflexion', p:'Kiyo no consigue su primer sueño pero encuentra algo que le hace feliz. ¿Crees que siempre hay que perseguir el primer sueño que tienes?',
-          opciones:['Sí, rendirse es fracasar','No, los sueños pueden cambiar y eso no es malo','Solo si tienes talento natural para ello','Depende de si te pagan bien por ello'],
-          respuesta:null, explicacion:'Reflexión sobre la flexibilidad de los sueños y la felicidad en lo cotidiano. Conecta con orientación vocacional en Primaria y ESO.' }
+        { tipo:'comprension', p:'¿Qué se le da mejor a Kiyo?',
+        opciones:['Cocinar para sus compañeras', 'Tocar un instrumento antiguo', 'Bailar las danzas de Kioto', 'Hablar inglés con los turistas'],
+        respuesta:0,
+        explicacion:'Fue a Kioto para ser maiko, aprendiz de geiko. Encontró su sitio en la cocina de la casa.' },
+        { tipo:'reflexion', p:'Kiyo cambia de sueño. ¿Qué piensas de cambiar de sueño?',
+        opciones:['Está bien si encuentras otro que te gusta', 'Conviene intentarlo un poco más', 'Depende de por qué se cambia', 'Se pueden tener varios sueños'],
+        respuesta:null,
+        explicacion:'Todas las respuestas valen si das una razón. Piensa en lo que siente Kiyo cuando cocina.' }
+      ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Para qué viajan Kiyo y Sumire a Kioto?',
+          opciones:['Para estudiar cocina francesa', 'Para llegar a ser maikos', 'Para trabajar en un hotel', 'Para visitar a sus abuelos'],
+          respuesta:1,
+          explicacion:'Son amigas y parten con el mismo sueño. Sumire sigue como aprendiz y Kiyo acaba cocinando para la casa.' },
+        { tipo:'curriculo', p:'¿Qué muestra la obra sobre el trabajo de cocinar cada día?',
+          opciones:['Que sostiene la vida de las demás', 'Que solo importa si gana premios', 'Que lo puede hacer cualquiera sin aprender', 'Que es siempre un castigo'],
+          respuesta:0,
+          explicacion:'Los cuidados suelen pasar inadvertidos. La obra los pone en el centro. ¿Quién hace ese trabajo en otras historias que conoces?' }
       ]
     }
   },
 
   'Gon': {
     niveles: {
-      infantil: [
-        { tipo:'comprension', p:'Gon no dice ninguna palabra en todo el manga. ¿Cómo sabemos lo que siente?',
-          opciones:['Por lo que otro personaje cuenta de él', 'Por sus gestos, su cara y lo que hace', 'Por los textos escritos bajo los dibujos', 'Por las canciones que canta en cada página'],
-          respuesta:1, explicacion:'Gon es un manga completamente mudo: no hay texto, solo imágenes. Masashi Tanaka usa el lenguaje visual puro — expresiones, tamaños, composición — para que el lector entienda cada emoción. Es el mejor ejemplo de narración visual sin palabras.' },
-        { tipo:'curriculo', p:'¿Para qué sirve que un libro cuente historias sin palabras?',
-          opciones:['Para que lo usen solo quienes saben dibujar muy bien', 'Para que se pueda terminar sin mirar los dibujos', 'Para que puedan leerlo personas de cualquier idioma y edad', 'Para que una persona adulta invente siempre la historia'],
-          respuesta:2, explicacion:'Los libros sin palabras son accesibles para todos: pueden "leerlos" niños que no saben leer, personas con dificultades lectoras, y lectores de cualquier lengua. Gon puede entenderse en Tokio, Madrid o Nairobi sin traducción.' }
-      ]
+      primaria: [
+        { tipo:'comprension', p:'Gon no dice ninguna palabra. ¿Cómo sabemos lo que siente?',
+        opciones:['Por lo que otro personaje cuenta de él', 'Por sus gestos, su cara y lo que hace', 'Por los textos escritos bajo los dibujos', 'Por las canciones que canta'],
+        respuesta:1,
+        explicacion:'En este manga no hay texto. Hay que fijarse en los ojos, la boca y el movimiento de Gon.' },
+        { tipo:'comprension', p:'¿Quién puede leer un cómic sin palabras?',
+        opciones:['Quien sabe dibujar muy bien', 'Personas que hablan idiomas distintos', 'Quien ha estudiado japonés antes', 'Las personas adultas, nadie más'],
+        respuesta:1,
+        explicacion:'Las imágenes se entienden sin traducirlas. Dos personas pueden contar la misma página de manera diferente.' }
+      ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué es imposible en la historia, según la ciencia?',
+        opciones:['Que un animal busque comida', 'Que un dinosaurio conviva con osos y leones', 'Que las crías sigan a sus padres', 'Que dos animales luchen por el mismo territorio'],
+        respuesta:1,
+        explicacion:'Los dinosaurios no avianos se extinguieron hace unos 66 millones de años, mucho antes de que existieran esos animales.' },
+      { tipo:'comprension', p:'¿Cómo marca el ritmo un cómic sin palabras?',
+        opciones:['Con el número y el tamaño de las viñetas', 'Con la voz del narrador en cada página', 'Con las notas escritas al pie de la página', 'Con el color de las tapas'],
+        respuesta:0,
+        explicacion:'Una viñeta grande detiene la mirada; varias pequeñas y seguidas aceleran la acción.' }
+    ]
     }
   },
 
   'Skip and Loafer': {
     niveles: {
       secundaria: [
-        { tipo:'comprension', p:'¿De dónde viene Mitsumi y por qué eso importa en la historia?',
-          opciones:['De otra gran ciudad, y por eso se siente superior a sus nuevos compañeros', 'De otro país, y por eso le cuesta entender el idioma de sus compañeros', 'De una familia muy rica, y por eso desconoce los problemas cotidianos', 'De un pueblo de la costa de Ishikawa, y eso cambia su mirada sobre Tokio'],
-          respuesta:3, explicacion:'Mitsumi viene de un pueblo pequeño y su asombro ante Tokio es genuino. Pero lejos de ser ingenua, tiene una forma de ver el mundo más directa y menos cínica que sus compañeros urbanos. Su origen es su fortaleza.' },
-        { tipo:'reflexion', p:'Mitsumi es torpe y comete errores frecuentes, pero mantiene una actitud positiva. ¿Crees que eso es realista o es una fantasía?',
-          opciones:['Es fantasía: nadie puede ser siempre positivo','Es realista: hay personas que genuinamente encuentran alegría en lo cotidiano','Es un estereotipo del manga shōjo','Depende de si tienes apoyo a tu alrededor'],
-          respuesta:null, explicacion:'Reflexión sobre optimismo, resiliencia y temperamento. Conecta con psicología positiva y con el trabajo de las emociones en tutoría.' }
+        { tipo:'comprension', p:'¿Qué influye en la mirada de Mitsumi sobre Tokio?',
+        opciones:['Venir de un pueblo pequeño de la costa', 'Haber vivido varios años en el extranjero', 'Pertenecer a una familia de políticos', 'Conocer la ciudad desde que era niña'],
+        respuesta:0,
+        explicacion:'Llega de un pueblo de Ishikawa. Muchas cosas la sorprenden y se atreve a preguntar lo que otros callan.' },
+        { tipo:'reflexion', p:'Mitsumi se equivoca a menudo, pero sigue adelante. ¿Cómo lo ves?',
+        opciones:['Es una fantasía: nadie es siempre así', 'Es realista: hay personas con esa actitud', 'Es exagerado, porque se trata de una comedia', 'Depende del apoyo que tenga alrededor'],
+        respuesta:null,
+        explicacion:'Elige una respuesta y busca una escena que la apoye y otra que la contradiga.' }
       ]
     }
   },
@@ -13962,9 +14011,10 @@ const QUIZ_BANCO = {
         { tipo:'comprension', p:'¿Cuál es la situación vital de Hiroto al comienzo de la obra?',
           opciones:['Tiene un trabajo a tiempo parcial y hereda la casa de una vecina anciana', 'Trabaja muchas horas en una gran empresa y vive en un piso compartido', 'Acaba de volver del extranjero y busca una casa donde poder estudiar', 'Vive con sus padres y escribe una novela sin que nadie más lo sepa'],
           respuesta:0, explicacion:'Hiroto Ikuta tiene 29 años, trabaja a tiempo parcial en un estanque de pesca y no hace planes a largo plazo. Hanae, una vecina anciana de la que se ha hecho amigo, le deja su casa al morir, y allí acoge a su prima Natsumi. En Japón se llama «freeter» a quien encadena empleos temporales. Shinzo retrata esa forma de vida sin juzgarla.' },
-        { tipo:'reflexion', p:'La sociedad japonesa tiene el concepto de "karoshi" (muerte por exceso de trabajo). Hiroto parece lo opuesto. ¿Cuál de los dos extremos te parece más peligroso?',
-          opciones:['El exceso de trabajo','La falta de objetivos','Ambos extremos son igualmente peligrosos','Depende de la persona'],
-          respuesta:null, explicacion:'Reflexión sobre el equilibrio entre trabajo y descanso, entre ambición y suficiencia. Conecta con bienestar emocional y orientación vital.' }
+        { tipo:'reflexion', p:'En Japón existe la palabra «karōshi»: muerte por exceso de trabajo. ¿Qué responde a eso la vida de Hiroto?',
+        opciones:['Que se puede vivir con menos prisa', 'Que no todos pueden permitírselo', 'Que descansar también es necesario', 'Que hace falta algún proyecto'],
+        respuesta:null,
+        explicacion:'Las cuatro lecturas pueden defenderse. Elige una y apóyala en una escena.' }
       ]
     }
   },
@@ -14024,11 +14074,10 @@ const QUIZ_BANCO = {
           opciones:['Pasa de depender de él a rechazarlo poco a poco', 'Se une más que nunca para cuidarlo y protegerlo', 'Busca a los mejores médicos hasta que se cura', 'Abandona la casa el mismo día de la transformación'],
           respuesta:0,
           explicacion:'La transformación de Gregor expone la estructura real de la familia: vivían de su trabajo sin reconocerlo. Al no poder trabajar, Gregor se vuelve una carga. La metamorfosis es también la de la familia.' },
-        { tipo:'curriculo',
-          p:'¿Qué concepto sociológico ilustra la obra de Kafka con la situación de Gregor?',
-          opciones:['La globalización: el comercio entre países lejanos', 'La alienación: la persona reducida a su trabajo', 'La urbanización: el paso del campo a la ciudad', 'La movilidad social: el ascenso gracias al estudio'],
-          respuesta:1,
-          explicacion:'La alienación (Marx, Weber) describe la reducción del trabajador a su función productiva. Gregor era útil mientras producía; al dejar de hacerlo, pierde su lugar en la familia y en la sociedad.' }
+        { tipo:'curriculo', p:'Gregor deja de contar para los suyos cuando ya no puede trabajar. ¿Cómo se llama esa idea?',
+        opciones:['Globalización: el comercio entre países lejanos', 'Alienación: la persona reducida a su trabajo', 'Urbanización: el paso del campo a la ciudad', 'Movilidad social: el ascenso gracias al estudio'],
+        respuesta:1,
+        explicacion:'Marx usó el término «alienación» para describir a quien trabaja sin reconocerse en lo que hace. Aplicarlo a Kafka es una interpretación posible, no la única.' }
       ]
     }
   },
@@ -14045,7 +14094,17 @@ const QUIZ_BANCO = {
         opciones:['El servicio militar de los hijos menores', 'El viaje de estudios por el continente', 'El matrimonio por motivos económicos', 'El trabajo de los niños en las fábricas'],
         respuesta:2,
         explicacion:'Para una mujer sin patrimonio, casarse era la forma más segura de tener ingresos y casa. Por eso preocupa tanto a la señora Bennet.' }
-    ]}
+    ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué primera impresión se lleva Elizabeth de Darcy?',
+          opciones:['Que es tímido y generoso', 'Que es orgulloso y distante', 'Que es divertido y hablador', 'Que es pobre y trabajador'],
+          respuesta:1,
+          explicacion:'En un baile lo oye hablar de ella con desdén. Esa impresión le hace creer después lo malo que otros cuentan de él.' },
+        { tipo:'curriculo', p:'¿Por qué le preocupa tanto a la señora Bennet casar a sus hijas?',
+          opciones:['Porque no podrán heredar la casa familiar', 'Porque quiere viajar sola por Europa', 'Porque la ley obligaba a casarse', 'Porque ellas se lo piden cada día'],
+          respuesta:0,
+          explicacion:'La propiedad pasará a un pariente varón, el señor Collins. Sin herencia y sin apenas trabajos permitidos para ellas, el matrimonio daba seguridad.' }
+      ]}
   },
 
 
@@ -14059,6 +14118,16 @@ const QUIZ_BANCO = {
         opciones:['La necesidad de probar sus límites', 'La culpa por un compañero perdido', 'El deseo de ser el primero en algo', 'La sensación de no saber vivir abajo'],
         respuesta:null,
         explicacion:'La obra deja espacio para varias respuestas. Defiende una con dos escenas y comenta qué precio paga Habu.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué encuentra Fukamachi en Katmandú?',
+        opciones:['Un mapa del tesoro', 'Una cámara antigua', 'El diario de un rey', 'Una brújula de oro'],
+        respuesta:1,
+        explicacion:'Pudo pertenecer a George Mallory, que desapareció en el Everest en 1924. Fukamachi quiere averiguar su historia.' },
+      { tipo:'comprension', p:'¿Qué precio paga Habu por dedicarse a la montaña?',
+        opciones:['Pierde la memoria', 'Tiene que cambiar de nombre', 'Lo expulsan de su país para siempre', 'Se aleja de casi todo el mundo'],
+        respuesta:3,
+        explicacion:'La obra admira su esfuerzo y muestra también lo que deja atrás. Puede discutirse dónde acaba el afán de superación.' }
     ]}
   },
 
@@ -14073,6 +14142,16 @@ const QUIZ_BANCO = {
         opciones:['Un diálogo escrito sin guiones ni comillas', 'Un relato contado por varios personajes a la vez', 'Una voz narradora que recoge lo que piensa el personaje', 'Una carta en la que la protagonista cuenta su historia de amor'],
         respuesta:2,
         explicacion:'El narrador adopta el modo de pensar del personaje sin avisar con un «pensó que». Así se advierte el error de Emma antes que ella misma.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿A quién intenta emparejar Emma?',
+        opciones:['A su amiga Harriet', 'A su padre', 'A una de sus maestras', 'Al rey de Inglaterra'],
+        respuesta:0,
+        explicacion:'Le aconseja rechazar a un pretendiente y buscar otro mejor. Sus consejos la perjudican.' },
+      { tipo:'comprension', p:'¿Qué aprende Emma?',
+        opciones:['A tocar el piano como Jane Fairfax', 'A dirigir una escuela para niñas', 'A reconocer que se equivoca al juzgar', 'A vivir sin la ayuda de su familia'],
+        respuesta:2,
+        explicacion:'Cree conocer los sentimientos de los demás. Admitir el error es parte de su cambio.' }
     ]}
   },
 
@@ -14086,6 +14165,16 @@ const QUIZ_BANCO = {
         opciones:['El vocabulario sobre identidad ha cambiado', 'Es una comedia y exagera las situaciones', 'Las leyes son distintas en cada país', 'La opinión del grupo puede ser diversa'],
         respuesta:null,
         explicacion:'Todas las consideraciones son útiles. Elige la que más influya en tu lectura y explica por qué con un ejemplo.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Con quién va a vivir Masahiko?',
+        opciones:['Con la familia de sus tíos', 'Con un grupo de músicos', 'Con su antiguo profesor', 'Con unos vecinos ancianos'],
+        respuesta:0,
+        explicacion:'Es huérfano y no conocía a esa parte de su familia. La convivencia lo obliga a revisar sus ideas.' },
+      { tipo:'comprension', p:'¿Qué cuestiona la obra con humor?',
+        opciones:['Que las ciudades sean más ruidosas que los pueblos', 'Que haya que estudiar una carrera', 'Que solo exista una manera de ser familia', 'Que los trenes lleguen siempre a su hora'],
+        respuesta:2,
+        explicacion:'Es una comedia de los años noventa. Algunas bromas han envejecido mal y pueden analizarse.' }
     ]}
   },
 
@@ -14174,6 +14263,16 @@ const QUIZ_BANCO = {
         opciones:['Una protesta contra la dictadura militar', 'Una guerra breve contra el Japón vecino', 'Unas elecciones ganadas por sorpresa', 'Un festival de literatura prohibida'],
         respuesta:0,
         explicacion:'El ejército la reprimió y hubo numerosas víctimas. Gwangju marcó al movimiento democrático surcoreano de los años ochenta.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué hacen los miembros del club?',
+        opciones:['Imprimen dinero falso en la universidad', 'Preparan una obra de teatro sobre la universidad', 'Leen y comentan libros que el Gobierno prohíbe', 'Venden novelas a los turistas'],
+        respuesta:2,
+        explicacion:'Kim Hyun Sook empieza la universidad en 1983, durante la dictadura militar. Leer en grupo podía llevar a la cárcel.' },
+      { tipo:'comprension', p:'¿Para qué censura libros una dictadura?',
+        opciones:['Para controlar las ideas y las críticas', 'Para ahorrar papel y tinta en las escuelas', 'Para mejorar la ortografía', 'Para que se lean más periódicos'],
+        respuesta:0,
+        explicacion:'Quien controla lo que se lee intenta controlar lo que se piensa y se discute.' }
     ]}
   },
 
@@ -14205,35 +14304,25 @@ const QUIZ_BANCO = {
           opciones:['Los robots combaten en el espacio contra otras civilizaciones', 'Los robots tienen conciencia propia y se rebelan contra la ley', 'Los robots son juguetes en miniatura que manejan unos niños', 'Los robots son vehículos de trabajo en una ciudad corriente'],
           respuesta:3,
           explicacion:'Patlabor humaniza los robots de ciencia ficción: son excavadoras y grúas mejoradas, no super-armas. Los problemas del equipo son más de papeleo, jerarquía y mantenimiento que de combate épico. Esa normalización es una elección muy consciente de Yuki.' },
-        { tipo:'reflexion',
-          p:'¿Quién es responsable si un labor (robot de trabajo) causa un accidente sin que el operador cometa un error?',
-          opciones:['El operador siempre es responsable','El fabricante del robot','Depende: el diseñador si hay fallo técnico, el operador si hay error humano, la empresa si hay fallo organizativo','Los robots no tienen responsable porque no son personas'],
-          respuesta:null,
-          explicacion:'Pregunta abierta de ética tecnológica. Esta pregunta es real hoy con los vehículos autónomos y los sistemas de IA. Conecta con el debate regulatorio del EU AI Act sobre responsabilidad en sistemas autónomos.' }
+        { tipo:'reflexion', p:'Un robot de trabajo causa un accidente sin que el operador se equivoque. ¿Qué investigarías primero?',
+        opciones:['El diseño del robot', 'El mantenimiento que recibió', 'Las órdenes de la empresa', 'La formación del operador'],
+        respuesta:null,
+        explicacion:'La respuesta cambia a quién se considera responsable. La misma pregunta se plantea hoy con los coches autónomos.' }
       ]
     }
   },
 
   'Sailor Moon': {
     niveles: {
-      primaria: [
-        { tipo:'comprension',
-          p:'¿Qué transforma a Usagi Tsukino en Sailor Moon?',
-          opciones:['Un broche mágico que le entrega la gata Luna', 'Una pastilla que encuentra camino del colegio', 'Un entrenamiento secreto con otras guerreras', 'Una espada antigua que hereda de su abuela'],
-          respuesta:0,
-          explicacion:'La transformación de Sailor Moon es uno de los rituales narrativos más reconocibles del manga shōjo. El broche lunar, la gata parlante Luna y la frase de transformación son elementos icónicos del género magical girl.' },
-        { tipo:'reflexion',
-          p:'Sailor Moon defiende el mundo con la ayuda de sus amigas. ¿Por qué crees que no puede hacerlo sola?',
-          opciones:['Porque es demasiado torpe','Porque las Sailor Senshi son más poderosas que ella','Porque la amistad y el trabajo en equipo son más fuertes que el poder individual','Porque el villano solo puede ser derrotado con un ataque combinado'],
-          respuesta:null,
-          explicacion:'Reflexión sobre el trabajo en equipo y la amistad como valores. La respuesta "correcta" para trabajar en el aula es la C, pero lo que importa es la argumentación del alumno.' }
-      ],
       secundaria: [
-        { tipo:'curriculo',
-          p:'Sailor Moon fue una de las primeras protagonistas de manga de acción que era claramente femenina y no masculinizada. ¿Qué importancia tiene eso?',
-          opciones:['Demuestra que las heroínas deben comportarse como los héroes', 'Muestra a una heroína que es valiente y también vulnerable', 'Indica que la obra solo puede interesar a las lectoras', 'Prueba que antes no existían personajes femeninos en el manga'],
-          respuesta:1,
-          explicacion:'Sailor Moon (1991) cambió la representación de las heroínas: Usagi es poderosa pero también llora, tiene miedo y comete errores. No es una heroína masculinizada. Esa representación tuvo un impacto enorme en generaciones de lectoras.' }
+        { tipo:'comprension', p:'¿Cómo es Usagi como heroína?',
+        opciones:['No siente miedo en ningún momento', 'Es valiente y también se asusta y llora', 'Prefiere luchar siempre sin compañía', 'Solo actúa cuando se lo ordenan'],
+        respuesta:1,
+        explicacion:'Tiene miedo, comete errores y aun así protege a los demás. La obra une la fuerza con la vulnerabilidad.' },
+      { tipo:'comprension', p:'¿Qué idea defiende la historia sobre el grupo de guerreras?',
+        opciones:['Que solo la más fuerte debe decidir', 'Que conviene ocultar los problemas', 'Que se apoyan unas en otras', 'Que la amistad debilita a quien lucha'],
+        respuesta:2,
+        explicacion:'Cada una tiene un carácter y un poder distintos. Juntas afrontan lo que ninguna podría hacer sola.' }
       ]
     }
   },
@@ -14246,12 +14335,11 @@ const QUIZ_BANCO = {
           p:'¿Por qué Hilnama usa el humor en una obra sobre su propio diagnóstico terminal?',
           opciones:['Para que la obra resulte apta para la infancia','Para afrontar el dolor y contarlo a su manera','Para cumplir con el encargo de su editorial','Para ocultar a su familia lo que le ocurre'],
           respuesta:1,
-          explicacion:'El humor como mecanismo de afrontamiento (coping) ante el dolor y la muerte es ampliamente documentado en psicología. Hilnama usa el humor no para minimizar su situación, sino para mantener el control de su propia narrativa y conectar con el lector de forma auténtica.' },
-        { tipo:'reflexion',
-          p:'Hilnama inicia el tratamiento pese al diagnóstico terminal y lo cuenta en viñetas. ¿Qué puede aportar narrar la propia enfermedad?',
-          opciones:['Ordenar lo que se está viviendo','Acompañar a otras personas en la misma situación','Dar a conocer cómo es un tratamiento desde dentro','Todas las anteriores, en distinta medida'],
-          respuesta:null,
-          explicacion:'Reflexión abierta sobre la narración de la enfermedad, la autonomía del paciente y los cuidados paliativos. No hay respuesta única.' }
+          explicacion:'El humor no quita importancia a lo que vive. Le permite decidir cómo lo cuenta y acercarlo a quien lee.' },
+        { tipo:'reflexion', p:'Hilnama cuenta en viñetas su tratamiento. ¿Qué puede aportar narrar la propia enfermedad?',
+        opciones:['Ordenar lo que se está viviendo', 'Acompañar a otras personas enfermas', 'Mostrar un tratamiento desde dentro', 'Decidir qué imagen se da de una misma'],
+        respuesta:null,
+        explicacion:'Las cuatro respuestas pueden defenderse. Apoya la tuya en una página y no hace falta hablar de experiencias personales.' }
       ]
     }
   },
@@ -14425,11 +14513,10 @@ const QUIZ_BANCO = {
           opciones:['Se siente atraído por él y cree entender a sus animales y plantas', 'Le tiene miedo y convence a sus abuelos para volver a la ciudad', 'Trabaja en él como leñador para ayudar a pagar las deudas familiares', 'Lo investiga para resolver un crimen que ocurrió hace muchos años'],
           respuesta:0,
           explicacion:'Wataru, un niño de ciudad, se traslada a vivir con sus abuelos en una zona rural y descubre un bosque que le fascina e inquieta. Tiene la impresión de comprender las voces de los animales y de las plantas. Es la última obra de Taniguchi, que quedó inacabada y se publicó tras su muerte.' },
-        { tipo:'reflexion',
-          p:'¿Qué significa que un árbol tenga cientos de años mientras que una persona vive 80? ¿Cambia eso cómo vemos el tiempo de nuestra propia vida?',
-          opciones:['No cambia nada: el tiempo es el mismo para todos','Pone en perspectiva la brevedad de la vida humana y puede generar tanto ansiedad como calma, dependiendo de cómo lo miremos','Los árboles viven más porque tienen menos problemas que las personas','Solo los ecologistas piensan en el tiempo de los árboles'],
-          respuesta:null,
-          explicacion:'Reflexión filosófica sobre el tiempo, la escala y la perspectiva. Conecta con el concepto japonés de mono no aware (impermanencia) y con el estoicismo (la meditación sobre la brevedad de la vida como estímulo para vivirla mejor).' }
+        { tipo:'reflexion', p:'Un árbol puede vivir cientos de años. ¿Qué te hace pensar eso?',
+        opciones:['Que nuestra vida es breve', 'Que debemos cuidar lo que heredamos', 'Que el tiempo se mide de muchas formas', 'Que el bosque seguirá sin nosotros'],
+        respuesta:null,
+        explicacion:'Pregunta abierta. Elige una idea y relaciónala con lo que Wataru siente en el bosque.' }
       ]
     }
   },
@@ -14605,7 +14692,7 @@ const QUIZ_BANCO = {
       { tipo:'curriculo', p:'La obra trabaja el tema de la esclavitud en el mundo antiguo. ¿Qué dice el sistema de valores de Arslan al respecto comparado con el de su época?',
         opciones:['Que Arslan la acepta como algo propio de su tiempo', 'Que Arslan la mantiene para ganar aliados militares', 'Que Arslan la cuestiona cuando la conoce de cerca', 'Que Arslan ignora que exista en su propio reino'],
         respuesta:2,
-        explicacion:'Arakawa usa a Arslan para plantear preguntas éticas atemporales: ¿puede una persona de buena voluntad mantener un sistema injusto por herencia? ¿Qué responsabilidad tiene el que tiene poder? Conecta con debates históricos reales sobre abolicionismo.' }
+        explicacion:'Arakawa usa a Arslan para plantear preguntas éticas atemporales: ¿puede una persona de buena voluntad mantener un sistema injusto por herencia? ¿Qué responsabilidad tiene el que tiene poder? La misma discusión acompañó a la abolición de la esclavitud en la historia real.' }
     ]}
   },
 
@@ -14651,18 +14738,6 @@ const QUIZ_BANCO = {
   },
 
 
-  'Norte Sur' : {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quién es Alberto Breccia y por qué su inclusión en el catálogo de manga es significativa?',
-        opciones:['Un autor japonés de manga histórico latinoamericano','Un historietista argentino (1919-1993) considerado el mayor maestro del cómic latinoamericano, cuya obra se incluye en el fondo por su calidad artística comparable al mejor manga de autor','Un mangaka brasileño que mezcló técnicas japonesas con la tradición latina','Un editor español que importó el manga a Argentina en los años 70'],
-        respuesta:1,
-        explicacion:'Breccia no es manga stricto sensu, pero su inclusión en un fondo de manga refleja una decisión pedagógica importante: el lenguaje visual del cómic de autor trasciende las fronteras geográficas. Breccia influyó en generaciones de dibujantes japoneses y su técnica de experimentación gráfica es comparable al mejor manga adulto.' },
-      { tipo:'curriculo', p:'¿Qué aporta incluir cómic latinoamericano (Breccia, Pratt, Moebius) en un fondo de manga?',
-        opciones:['Confunde al alumnado sobre qué es el manga','Demuestra que el lenguaje visual del cómic de autor es un fenómeno global que trasciende las fronteras nacionales y permite comparaciones interculturales enriquecedoras','Solo es una decisión administrativa del catálogo','El cómic latinoamericano es siempre inferior al manga japonés'],
-        respuesta:1,
-        explicacion:'Un fondo que incluye Breccia, Pratt o Moebius junto al manga japonés invita a comparar lenguajes visuales, tradiciones narrativas y contextos culturales. Eso enriquece el análisis: el alumno aprende a ver el cómic como medio global, no como producto exclusivamente japonés.' }
-    ]}
-  },
 
   'La fortaleza de papel': {
     niveles: { secundaria: [
@@ -14686,6 +14761,16 @@ const QUIZ_BANCO = {
         opciones:['Como una sucesión de victorias gloriosas', 'Como un asunto que solo atañe a los mandos', 'Desde el sufrimiento de soldados y civiles', 'Desde la neutralidad de los informes'],
         respuesta:2,
         explicacion:'Mizuki perdió un brazo en el frente, Nakazawa sobrevivió a la bomba de Hiroshima y Tezuka vivió los bombardeos de Osaka. Su mirada crítica no es la única: en Japón también se han publicado mangas que idealizan la guerra.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué momento interesa sobre todo a la obra?',
+        opciones:['Los preparativos de la primera batalla', 'Las consecuencias de la guerra en las personas', 'El diseño de los aviones de combate', 'La vida diaria de los generales que vencieron'],
+        respuesta:1,
+        explicacion:'Reúne historias de testigos, partícipes y víctimas. Algunas ocurren cuando la guerra ya ha terminado.' },
+      { tipo:'comprension', p:'¿Cómo se completa un relato como este para estudiar Historia?',
+        opciones:['Con testimonios y estudios históricos', 'Con otra obra de ficción cualquiera', 'Con la opinión de quien lo vende', 'Con el número de páginas que tiene'],
+        respuesta:0,
+        explicacion:'Los relatos son ficción. Ayudan a imaginar la experiencia, pero los hechos se comprueban con otras fuentes.' }
     ]}
   },
 
@@ -14774,7 +14859,7 @@ const QUIZ_BANCO = {
       { tipo:'curriculo', p:'¿Por qué la Ruta de la Seda es culturalmente relevante más allá del comercio?',
         opciones:['Porque sirvió únicamente para mover ejércitos de un país a otro', 'Porque unió China con América antes de los viajes de Colón', 'Porque por ella viajaron también religiones, técnicas e ideas', 'Porque impidió el contacto entre las culturas de Asia y Europa'],
         respuesta:2,
-        explicacion:'La Ruta de la Seda (siglos II a.C. - XV d.C.) fue el mayor sistema de intercambio cultural de la historia: transmitió el budismo de India a China (el viaje de Xuanzang es parte de esa historia), el islamismo al Sureste Asiático, la imprenta china a Europa, y ideas filosóficas en todas direcciones.' }
+        explicacion:'La Ruta de la Seda (siglos II a.C. - XV d.C.) fue una red de caminos por la que circularon mercancías, técnicas y creencias. El budismo llegó por ella de la India a China, y el viaje de Xuanzang forma parte de esa historia. También viajaron el papel y el islam.' }
     ]}
   },
 
@@ -14783,7 +14868,7 @@ const QUIZ_BANCO = {
       { tipo:'comprension', p:'¿Cuál es el elemento histórico real que usa El ojo azul de Horus como motor narrativo?',
         opciones:['Un general griego que conquistó Egipto, como Alejandro Magno', 'Un arquitecto que levantó una pirámide, como hizo Imhotep', 'Un rey niño que murió muy joven, como le ocurrió a Tutankamón', 'Una mujer que gobernó como faraón, como hizo Hatshepsut'],
         respuesta:3,
-        explicacion:'Hatshepsut (reinó 1479-1458 a.C.) fue una de las faraónas más poderosas de la historia de Egipto: hija de Tutmosis I, esposa de Tutmosis II, y después regente de Tutmosis III. Se proclamó faraón y reinó durante unas dos décadas, con Tutmosis III como corregente. Se representaba con la barba postiza y el nemes de los faraones masculinos.' },
+        explicacion:'Hatshepsut (reinó 1479-1458 a.C.) fue una de las mujeres que reinaron en Egipto como faraón: hija de Tutmosis I, esposa de Tutmosis II, y después regente de Tutmosis III. Se proclamó faraón y reinó durante unas dos décadas, con Tutmosis III como corregente. Se representaba con la barba postiza y el nemes de los faraones masculinos.' },
       { tipo:'curriculo', p:'¿Qué dice el caso de Hatshepsut sobre el género en el poder en el Antiguo Egipto?',
         opciones:['Que una mujer podía reinar, pero adoptando símbolos masculinos', 'Que mujeres y hombres accedían al trono en igualdad de condiciones', 'Que las mujeres tenían prohibido participar en ceremonias religiosas', 'Que el trono de Egipto se heredaba siempre de madres a hijas'],
         respuesta:0,
@@ -14982,6 +15067,16 @@ const QUIZ_BANCO = {
         opciones:['Expresar el miedo a perder a la madre', 'Mostrar el respeto debido a la naturaleza', 'Contar cómo se recuerda la propia infancia', 'Dar a los niños un modo de actuar y ayudar'],
         respuesta:null,
         explicacion:'Las cuatro lecturas pueden defenderse. Elige una y apóyala en una escena concreta.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué preocupa a Kenichi al comienzo de la obra?',
+        opciones:['La enfermedad de su madre', 'La venta de la casa familiar', 'Un examen que ha suspendido', 'La marcha de su mejor amigo'],
+        respuesta:0,
+        explicacion:'Pasa una temporada con sus abuelos mientras su madre está en el hospital. La aventura nace de esa preocupación.' },
+      { tipo:'comprension', p:'¿Qué rasgo del cuento tradicional aparece en la historia?',
+        opciones:['El detective que interroga', 'El final que cuenta un juez', 'El animal que ofrece un trato', 'El diario escrito por un rey'],
+        respuesta:2,
+        explicacion:'La salamandra pide ayuda y promete algo a cambio. Muchos cuentos se construyen con un pacto parecido.' }
     ]}
   },
 
@@ -15013,7 +15108,7 @@ const QUIZ_BANCO = {
       { tipo:'curriculo', p:'¿Qué valores trabaja Saint Seiya que lo convirtieron en fenómeno cultural global?',
         opciones:['La amistad, el sacrificio y la perseverancia ante la dificultad', 'La competencia entre compañeros por alcanzar la gloria personal', 'La obediencia a los dioses sin cuestionar nunca sus órdenes', 'La búsqueda del conocimiento lejos de cualquier conflicto'],
         respuesta:0,
-        explicacion:'Saint Seiya conectó con audiencias globales por sus valores: los caballeros de bronce siempre superan sus límites por sus amigos, no por gloria personal. El "pequeño kosmos" (el poder interior que todos tienen) es una metáfora del potencial humano que resuena universalmente.' }
+        explicacion:'Los caballeros de bronce siempre superan sus límites por sus amigos, no por gloria personal. El «cosmos» es la energía interior que cada caballero aprende a despertar.' }
     ]}
   },
 
@@ -15026,7 +15121,7 @@ const QUIZ_BANCO = {
       { tipo:'curriculo', p:'¿Qué tema social serio trabaja Tokyo Revengers detrás de su estructura de acción?',
         opciones:['La presión de los exámenes y el miedo a no aprobarlos', 'La contaminación de las ciudades y sus efectos en la salud', 'La violencia juvenil y las heridas que hay detrás de ella', 'La soledad de las personas mayores en los barrios de Tokio'],
         respuesta:2,
-        explicacion:'Detrás de la acción, Tokyo Revengers trabaja la violencia juvenil como consecuencia de traumas previos: los líderes de las bandas son personas que han sufrido abandono, violencia familiar o bullying. La obra no glorifica las pandillas sino que las muestra como síntoma de algo más profundo.' }
+        explicacion:'Detrás de la acción, Tokyo Revengers trabaja la violencia juvenil como consecuencia de traumas previos: los líderes de las bandas son personas que han sufrido abandono, violencia familiar o acoso. Se discute si la obra critica las bandas o también las embellece: busca una escena para cada postura.' }
     ]}
   },
 
@@ -15129,7 +15224,7 @@ const QUIZ_BANCO = {
       { tipo:'comprension', p:'¿Qué arquetipo representa el Capitán Harlock de Matsumoto y cuáles son sus valores centrales?',
         opciones:['El conquistador que busca riquezas y territorios', 'El soldado disciplinado que nunca discute una orden', 'El pirata rebelde que vive según su propio código', 'El científico que explora el espacio sin ideales'],
         respuesta:2,
-        explicacion:'Harlock es uno de los arquetipos más influyentes del anime y manga: el outsider noble que vive según su propio código ético, en conflicto con una sociedad que ha perdido su alma. Su Arcadia negra es la última nave de la dignidad humana. Sus valores: libertad, lealtad a los propios principios, rechazo de la comodidad sin honor.' },
+        explicacion:'Harlock es uno de los arquetipos más influyentes del anime y manga: un rebelde que vive según su propio código, enfrentado a una sociedad cómoda e indiferente. Defiende la libertad y la lealtad a sus principios.' },
       { tipo:'curriculo', p:'¿Con qué tradición literaria del héroe romántico conecta Harlock?',
         opciones:['Con el guerrero épico que combate por la gloria de su comunidad', 'Con el pícaro que sobrevive entre los poderosos gracias a sus engaños', 'Con el sabio que se retira del mundo para dedicarse a escribir', 'Con el rebelde solitario que se enfrenta a las normas de su sociedad'],
         respuesta:3,
@@ -15207,20 +15302,20 @@ const QUIZ_BANCO = {
       { tipo:'curriculo', p:'¿Qué cultura y qué período histórico reflejan los poemas homéricos?',
         opciones:['La Atenas democrática del siglo V a. C., en tiempos de Pericles', 'Un pasado heroico, con rasgos micénicos y de los siglos posteriores', 'El mundo helenístico que surgió tras las conquistas de Alejandro', 'La Grecia sometida a Roma, cuyos emperadores admiraban su cultura'],
         respuesta:1,
-        explicacion:'Homero (si existió como persona única) compuso en el s. VIII a.C. poemas que narran eventos del s. XII a.C. (la guerra de Troya). Los textos mezclan la memoria de la cultura micénica (el mundo de Agamenón) con la Edad Oscura y la Grecia arcaica del propio Homero.' }
+        explicacion:'Homero (si existió como persona única) compuso en el s. VIII a.C. unos poemas sobre una guerra que la tradición situaba hacia el s. XII a.C. Se discute cuánto hay de histórico en ella. Los textos mezclan la memoria de la cultura micénica (el mundo de Agamenón) con la Edad Oscura y la Grecia arcaica del propio Homero.' }
     ]}
   },
 
   'Don Quijote de la Mancha : el manga': {
     niveles: { secundaria: [
-      { tipo:'comprension', p:'¿Por qué Don Quijote es considerado la primera novela moderna?',
+      { tipo:'curriculo', p:'¿Por qué se considera al Quijote un punto de partida de la novela moderna?',
         opciones:['Porque fue el primer libro que se imprimió en la península ibérica', 'Porque fue la primera obra que se dividió en capítulos numerados', 'Porque sus personajes evolucionan y la novela reflexiona sobre sí misma', 'Porque cuenta hechos reales, comprobados en los archivos de la época'],
         respuesta:2,
-        explicacion:'El Quijote (1605/1615) es "moderna" por varias razones: su protagonista tiene una psicología interior que los personajes medievales no tienen; parodia y reflexiona sobre el género literario que imita; tiene metaficción (en la segunda parte, Don Quijote sabe que es famoso por la primera parte); y su estructura narrativa es radicalmente nueva.' },
-      { tipo:'curriculo', p:'El manga de Don Quijote hace accesible el texto a lectores que no leerían el original. ¿Qué pierde y qué gana en esa adaptación?',
+        explicacion:'Cervantes parodia los libros de caballerías. En la segunda parte (1615), varios personajes ya han leído la primera (1605) y reconocen a don Quijote.' },
+      { tipo:'curriculo', p:'¿Qué pierde y qué gana el Quijote al pasar a manga?',
         opciones:['Pierde a los personajes principales y gana escenas de batallas reales', 'Pierde el humor y las aventuras, y gana exactitud sobre la época', 'Pierde la trama original y gana un final en el que vence don Quijote', 'Pierde riqueza en el lenguaje y gana facilidad para seguir la historia'],
         respuesta:3,
-        explicacion:'La adaptación es siempre una traducción entre medios: algo se pierde (el lenguaje es el mayor activo del Quijote) y algo se gana (la narración visual puede hacer más accesible la trama). La pregunta pedagógica correcta es "¿cómo puede este manga ser una puerta hacia el original?"' }
+        explicacion:'Toda adaptación elige. Compara un capítulo del manga con el mismo pasaje de la novela: ¿qué ha desaparecido y qué has entendido mejor?' }
     ]}
   },
 
@@ -15288,10 +15383,10 @@ const QUIZ_BANCO = {
         opciones:['Un joven cambia de edad con el agua, y la obra reflexiona sobre la vejez', 'Un joven viaja a otra época y compara las costumbres de antes y de ahora', 'Un joven cambia de sexo con el agua, y la obra juega con los estereotipos', 'Un joven oculta su origen noble para poder estudiar artes marciales'],
         respuesta:2,
         explicacion:'Ranma ½ (1987-1996) usa la transformación de género como dispositivo cómico, pero también como exploración: Ranma, que en su forma masculina es "macho" estereotipado, en forma femenina descubre las expectativas que la sociedad tiene sobre las mujeres. Takahashi lo hace con humor pero la subversión de género está presente.' },
-      { tipo:'curriculo', p:'¿Cómo puede Ranma ½, obra de 1987, trabajarse hoy en relación con los debates sobre identidad de género?',
-        opciones:['Presentándola como una obra que defendía los derechos de las personas trans', 'Evitándola en el aula, porque una obra antigua no permite ningún debate', 'Leyéndola solo como comedia, sin comentar cómo trata a sus personajes', 'Situándola en 1987 y analizando qué roles de género cuestiona o repite'],
+      { tipo:'curriculo', p:'Ranma ½ empezó en 1987. ¿Cómo conviene leer hoy sus bromas sobre chicos y chicas?',
+        opciones:['Como una defensa de los derechos de las personas trans', 'Como un retrato exacto de la juventud actual', 'Como bromas que no admiten ningún comentario', 'Situándolas en su época y viendo qué ideas repiten'],
         respuesta:3,
-        explicacion:'Judith Butler publicó El género en disputa en 1990, tres años después del inicio de Ranma ½. Butler argumenta que el género es una "performatividad": una repetición de actos sociales que crea la ilusión de una identidad esencial. Ranma, que "actúa" géneros distintos, puede leerse a través de esa lente con resultados pedagógicos interesantes.' }
+        explicacion:'La obra se burla de los estereotipos y a veces también los repite. Cambiar de cuerpo por una maldición es un recurso cómico: no representa la experiencia de las personas trans.' }
     ]}
   },
 
@@ -15304,6 +15399,16 @@ const QUIZ_BANCO = {
         opciones:['Por una orden secreta de los papas', 'Por el miedo a una epidemia concreta', 'Por la rebeldía de unas hechiceras', 'Por la combinación de varias causas'],
         respuesta:3,
         explicacion:'Se combinaron tensiones entre vecinos, conflictos religiosos, tribunales que admitían la tortura y prejuicios contra las mujeres. Brian Levack calcula unas 45 000 ejecuciones. La tesis de Silvia Federici, que la vincula al origen del capitalismo, es influyente y muy discutida, y no está probado que se persiguiera sobre todo a curanderas.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué busca Johann ante las acusaciones de brujería?',
+        opciones:['Una recompensa del rey y un castillo', 'Una explicación basada en la observación', 'Un conjuro para vencer a las hechiceras', 'Un lugar donde esconderse'],
+        respuesta:1,
+        explicacion:'Se inspira en Johann Weyer, médico del siglo XVI que se opuso a esas persecuciones.' },
+      { tipo:'comprension', p:'¿Por qué no era fiable una confesión obtenida con tortura?',
+        opciones:['Porque se escribía en latín y nadie la leía', 'Porque el tribunal nunca la leía en público', 'Porque se perdía siempre en los archivos reales', 'Porque cualquiera confesaría para que cesara'],
+        respuesta:3,
+        explicacion:'Muchos procesos se apoyaban en confesiones así. Una prueba debe obtenerse sin violencia y poder comprobarse.' }
     ]}
   },
 
@@ -15333,19 +15438,39 @@ const QUIZ_BANCO = {
         opciones:['Ganar siempre y no dar explicaciones', 'Respetar las reglas y saber perder', 'Hablar en secreto con un solo jugador', 'Cambiar las reglas cuando se va perdiendo'],
         respuesta:1,
         explicacion:'Un juego de mesa funciona cuando todos aceptan las mismas reglas. También enseña a pensar antes de decidir y a llevar bien una derrota.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Dónde transcurre la historia?',
+        opciones:['En Osaka', 'En Nagasaki', 'En Kioto', 'En Sapporo'],
+        respuesta:2,
+        explicacion:'Miki, Aya y Midori son compañeras de instituto y comparten la afición por los juegos de mesa.' },
+      { tipo:'comprension', p:'¿Qué necesita un reglamento de juego para funcionar?',
+        opciones:['Que sea claro y todos lo acepten', 'Que solo lo conozca quien va ganando', 'Que cambie en cada turno', 'Que ocupe muchas páginas'],
+        respuesta:0,
+        explicacion:'Las reglas compartidas permiten jugar con desconocidos. Escribirlas bien es un ejercicio de precisión.' }
     ]}
   },
 
   'Canción de Navidad : el manga': {
     niveles: { primaria: [
-      { tipo:'comprension', p:'¿Cuál es la transformación central de Ebenezer Scrooge en el Cuento de Navidad de Dickens?',
-        opciones:['Pasa de ser muy pobre a convertirse en un hombre rico', 'Pasa de vivir en familia a preferir la soledad', 'Pasa de ser un avaro a descubrir la generosidad', 'Pasa de creer en los fantasmas a dejar de temerlos'],
+      { tipo:'comprension', p:'¿Cómo cambia Scrooge a lo largo de la historia?',
+        opciones:['Pasa de ser pobre a ser muy rico', 'Pasa de vivir en familia a querer estar solo', 'Pasa de ser avaro a ser generoso', 'Pasa de ver fantasmas a no temerlos'],
         respuesta:2,
-        explicacion:'El Cuento de Navidad (1843) es una parábola moral sobre la redención: Scrooge se ha ido encerrando en la avaricia y el aislamiento. Los tres espíritus le muestran lo que ha perdido y lo que aún puede cambiar.' },
-      { tipo:'curriculo', p:'¿Qué crítica social hace Dickens en el Cuento de Navidad que sigue siendo relevante?',
-        opciones:['Que las familias gastan demasiado dinero en comida y en regalos', 'Que los niños prefieren jugar en la calle antes que ir al colegio', 'Que la gente del campo no quiere trabajar en las ciudades grandes', 'Que algunos ricos desprecian a los pobres y los culpan de su pobreza'],
+        explicacion:'Tres espíritus le enseñan lo que ha perdido y lo que todavía puede cambiar.' },
+      { tipo:'curriculo', p:'¿Qué critica Charles Dickens en este cuento?',
+        opciones:['Que las familias gasten mucho en regalos', 'Que los niños jueguen en la calle', 'Que la gente viva lejos de la ciudad', 'Que quien tiene mucho no ayude a los demás'],
         respuesta:3,
-        explicacion:'Dickens publicó el Cuento de Navidad en 1843, en plena Revolución Industrial. Scrooge encarna la ideología malthusiana que culpaba a los pobres de su situación. La obra es un alegato contra esa visión y una reivindicación de la responsabilidad colectiva hacia los vulnerables.' }
+        explicacion:'Dickens lo publicó en 1843. En Londres había entonces muchas personas pobres, también niños, que trabajaban muchas horas.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué función tienen los tres espíritus?',
+        opciones:['Castigan a Scrooge con una enfermedad', 'Reparten el dinero entre los vecinos', 'Lo hacen mirar su pasado, su presente y su futuro', 'Le enseñan a dirigir su negocio con más ganancias'],
+        respuesta:2,
+        explicacion:'Scrooge cambia porque ve las consecuencias de su manera de vivir. El futuro que contempla todavía puede evitarse.' },
+      { tipo:'comprension', p:'¿Qué realidad de 1843 denuncia Dickens?',
+        opciones:['La pobreza de muchas familias trabajadoras', 'La falta de libros sobre fantasmas', 'El exceso de fiestas en las casas de Londres', 'La desaparición de los mercados'],
+        respuesta:0,
+        explicacion:'La familia Cratchit trabaja y aun así vive con lo justo. Dickens escribió la obra en plena Revolución Industrial.' }
     ]}
   },
 
@@ -15405,11 +15530,10 @@ const QUIZ_BANCO = {
 
   'Las aventuras de Tom Sawyer.': {
     niveles: { secundaria: [
-      { tipo:'comprension',
-        p:'¿Qué rasgo central de la personalidad de Tom Sawyer lo convierte en un protagonista atractivo?',
+      { tipo:'comprension', p:'¿Qué rasgo hace atractivo a Tom Sawyer?',
         opciones:['Su disciplina para cumplir todas las normas de su tía', 'Su fuerza para vencer en las peleas del colegio', 'Su ingenio para convertir un castigo en un privilegio', 'Su talento para las matemáticas y las ciencias'],
         respuesta:2,
-        explicacion:'La escena de la valla blanca es la más citada de Twain: Tom convierte la corvée (pintar la valla como castigo) en actividad deseable. Ese ingenio para dar la vuelta a las situaciones es el motor cómico y filosófico de la obra: muestra que la motivación transforma la naturaleza del trabajo.' },
+        explicacion:'En la escena de la valla, Tom debe pintarla como castigo y consigue que sus amigos quieran hacerlo por él. Hace deseable un trabajo aburrido.' },
       { tipo:'curriculo',
         p:'¿Qué critica Twain a través del personaje de Tom Sawyer y su entorno?',
         opciones:['La contaminación del río por las fábricas de la región', 'La falta de imaginación de los niños que viven en el campo', 'La ausencia de escuelas y de iglesias en los pueblos del sur', 'La hipocresía y las convenciones de los adultos de su pueblo'],
@@ -15440,11 +15564,10 @@ const QUIZ_BANCO = {
         opciones:['Perdona a Claudio y pide a Hamlet que olvide lo sucedido', 'Comenta la acción desde fuera, sin influir en los personajes', 'Revela un crimen y empuja a Hamlet a la venganza y a la duda', 'Consuela a Ofelia y le anuncia que Hamlet volverá pronto'],
         respuesta:2,
         explicacion:'El fantasma es el detonador de toda la acción, pero también de la duda: ¿es real? ¿Es un demonio que quiere llevar a Hamlet a la condenación? Hamlet no puede actuar sin certeza, y la certeza es imposible. Ahí nace su parálisis.' },
-      { tipo:'curriculo',
-        p:'"Ser o no ser, esa es la cuestión" es el monólogo más citado de la literatura inglesa. ¿Cuál es la pregunta real que Hamlet formula?',
-        opciones:['Si debe casarse con Ofelia antes de marcharse a Inglaterra', 'Si conviene declarar la guerra al príncipe de Noruega', 'Si es preferible ser rey de Dinamarca o seguir estudiando', 'Si merece la pena soportar los sufrimientos de la vida'],
-        respuesta:3,
-        explicacion:'El monólogo no es sobre el suicidio simplemente: es sobre si la vida merece ser vivida dado su sufrimiento inevitable. Solo el miedo a lo desconocido después de la muerte nos hace soportar "los ultrajes de la fortuna". Es una meditación filosófica sobre el valor de la existencia.' }
+      { tipo:'comprension', p:'¿Qué se pregunta Hamlet en el monólogo que empieza «Ser o no ser»?',
+        opciones:['Si debe casarse con Ofelia antes de marcharse a Inglaterra', 'Si conviene declarar la guerra al príncipe de Noruega', 'Cómo responder al dolor y a la injusticia', 'Si prefiere ser rey de Dinamarca o seguir estudiando'],
+        respuesta:2,
+        explicacion:'Hamlet duda entre soportar los males o enfrentarse a ellos, y lo frena el miedo a lo desconocido. Es un personaje solo y sin apoyo. Si un texto como este te remueve, habla con una persona de confianza.' }
     ]}
   },
 
@@ -15463,25 +15586,33 @@ const QUIZ_BANCO = {
 
   'El zorro y el pequeño tanuki': {
     niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Qué son el zorro y el tanuki en el folklore japonés?',
-        opciones:['Animales que cuidan de las casas y nunca salen de ellas', 'Animales inventados hace poco para un videojuego japonés', 'Animales con poderes mágicos que pueden cambiar de forma', 'Animales muy antiguos que ya no existen en ningún lugar'],
+      { tipo:'comprension', p:'¿Qué son el zorro y el tanuki en los cuentos japoneses?',
+        opciones:['Animales que cuidan las casas y nunca salen', 'Animales inventados para un videojuego', 'Animales mágicos que cambian de forma', 'Animales que ya no existen en ningún lugar'],
         respuesta:2,
-        explicacion:'El kitsune (zorro) y el tanuki (perro mapache) son dos de las criaturas más importantes del folclore japonés. El kitsune es inteligente, astuto y a veces traicionero; el tanuki es más bonachón, con poderes de transformación y asociado a la buena suerte.' },
-      { tipo:'curriculo', p:'En los cuentos japoneses, ¿qué saben hacer los zorros y los tanukis?',
-        opciones:['Cambiar de forma', 'Volar muy alto', 'Respirar bajo el agua', 'Hacer que llueva'],
+        explicacion:'El tanuki existe de verdad: es un animal parecido a un mapache. En los cuentos, zorros y tanukis se transforman y gastan bromas.' },
+      { tipo:'comprension', p:'¿Cómo cambia Senzō a lo largo de la historia?',
+        opciones:['Se vuelve cada vez más solitario', 'Aprende a cuidar de otro', 'Olvida todo lo que sabía', 'Se convierte en un tanuki'],
+        respuesta:1,
+        explicacion:'Al principio solo piensa en sí mismo. Manpachi, el pequeño tanuki, lo necesita y eso lo transforma.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Por qué tiene que cuidar Senzō de Manpachi?',
+        opciones:['Porque es su hermano pequeño', 'Porque lo ha ganado en una apuesta', 'Porque los dioses lo han castigado', 'Porque quiere aprender a cocinar'],
+        respuesta:2,
+        explicacion:'Lo castigan por su soberbia. Cuidar a otro lo obliga a pensar en alguien más que en sí mismo.' },
+      { tipo:'comprension', p:'¿Qué es un kitsune?',
+        opciones:['Un zorro del folclore japonés', 'Una espada usada en ceremonias', 'Un templo de montaña', 'Una danza de invierno'],
         respuesta:0,
-        explicacion:'El folclore japonés cuenta que ambos animales pueden transformarse y engañar a las personas. En otros países hay cuentos con animales astutos: ¿conoces alguno?' }
+        explicacion:'Se le atribuyen inteligencia y capacidad de transformarse. Unas leyendas lo presentan como protector y otras, como embaucador.' }
     ]}
   },
 
   'The one pound gospel.': {
     niveles: { secundaria: [
-      { tipo:'comprension',
-        p:'¿Cuál es el elemento central de humor e irrupción en The one pound gospel de Takahashi?',
+      { tipo:'comprension', p:'¿Qué situación da pie al humor en la obra?',
         opciones:['El amor de un boxeador glotón por una monja', 'La rivalidad entre dos cocineros de un torneo', 'El misterio de un robo en un gimnasio de boxeo', 'La amistad entre un maestro y su peor alumno'],
         respuesta:0,
-        explicacion:'Kōsaku Hatanaka es un boxeador con talento que no sabe controlar el apetito, y por eso sube de categoría y pierde combates. La hermana Ángela es la joven novicia de la que se enamora. Takahashi mezcla la comedia física del deporte con la incomodidad del amor imposible y la religión.' },
+        explicacion:'Kōsaku Hatanaka tiene talento, pero no controla el apetito y sube de categoría. La hermana Ángela, joven novicia, intenta ayudarlo.' },
       { tipo:'curriculo',
         p:'Rumiko Takahashi es una de las mangakas más importantes de la historia. ¿Qué caracteriza su estilo?',
         opciones:['El terror psicológico, con finales trágicos y muy pocos diálogos', 'La comedia romántica, con situaciones absurdas y personajes imperfectos', 'La crónica histórica, con datos reales y sin elementos fantásticos', 'La ciencia ficción técnica, con explicaciones sobre máquinas y naves'],
@@ -15527,7 +15658,7 @@ const QUIZ_BANCO = {
       { tipo:'curriculo',
         p:'¿Qué idea comparten los relatos de Bajo un nuevo cielo?',
         opciones:['Que las pérdidas pueden unir a las personas y dejar una enseñanza', 'Que los problemas se resuelven solos si se espera bastante tiempo', 'Que las personas mayores no pueden adaptarse a la vida en la ciudad', 'Que es preferible ocultar las malas noticias a quienes nos rodean'],
-        respuesta:0, explicacion:'Los personajes afrontan la muerte, la enfermedad o el engaño, y encuentran apoyo y sentido en la relación con los demás. Es una interpretación: conviene pedir al alumnado que la defienda con escenas concretas.' }
+        respuesta:0, explicacion:'Los personajes afrontan la muerte, la enfermedad o el engaño, y encuentran apoyo y sentido en la relación con los demás. Es una interpretación: ¿qué escena la apoya mejor?' }
     ]}
   },
 
@@ -15602,16 +15733,25 @@ const QUIZ_BANCO = {
 
   'Dinosan : Dinosaurs Sanctuary': {
     niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Cuál es la premisa de Dinosan y cómo aborda el cuidado de los dinosaurios?',
-        opciones:['Un parque cuida dinosaurios y muestra el trabajo de sus cuidadores', 'Un grupo de cazadores persigue dinosaurios para proteger la ciudad', 'Un granjero usa dinosaurios para trabajar en los campos de cultivo', 'Un colegio organiza carreras de dinosaurios entre varios equipos'],
+      { tipo:'comprension', p:'¿Qué cuenta Dinosan?',
+        opciones:['El trabajo en un parque que cuida dinosaurios', 'La caza de dinosaurios para proteger una ciudad', 'La vida de un granjero que ara con dinosaurios', 'Una carrera de dinosaurios entre colegios'],
         respuesta:0,
-        explicacion:'Dinosan trabaja la ética del cuidado de animales desde la perspectiva de los trabajadores del santuario. Las necesidades de los dinosaurios, su bienestar, los dilemas de mantenerlos en cautividad — todo conecta con temas de ciencia, ética ambiental y trabajo científico.' },
+        explicacion:'Los cuidadores limpian, alimentan y observan a los animales. Cada especie necesita algo distinto.' },
       { tipo:'curriculo',
         p:'¿Qué parte de Dinosan es ficción y no ciencia?',
         opciones:['Que algunos dinosaurios comían plantas y otros comían carne', 'Que algunos dinosaurios no avianos siguen vivos en una isla', 'Que los fósiles ayudan a conocer cómo eran los dinosaurios', 'Que los dinosaurios vivieron mucho antes que los humanos'],
         respuesta:1,
         explicacion:'La premisa es inventada: los dinosaurios no avianos se extinguieron hace unos 66 millones de años. La obra cuenta con un paleontólogo como asesor, así que conviene distinguir esa premisa de los datos sobre anatomía y conducta.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué trabajo empieza Suzume?',
+        opciones:['Guía de un museo de arte', 'Cuidadora en un parque de dinosaurios', 'Piloto de un avión que apaga incendios', 'Veterinaria de una granja'],
+        respuesta:1,
+        explicacion:'Es novata y aprende a la vez que quien lee. El parque pasa además por dificultades económicas.' },
+      { tipo:'comprension', p:'¿Cómo se investiga el comportamiento de los dinosaurios?',
+        opciones:['Con fotografías de la época', 'Con relatos de los primeros humanos', 'Con grabaciones de sonido', 'Con fósiles, huellas y comparaciones'],
+        respuesta:3,
+        explicacion:'También se comparan con aves y cocodrilos. Son conclusiones que pueden cambiar cuando aparecen nuevas pruebas.' }
     ]}
   },
 
@@ -15625,6 +15765,16 @@ const QUIZ_BANCO = {
         opciones:['Que todos los relatos comparten protagonistas', 'Que cada relato puede entenderse por separado', 'Que los argumentos no necesitan interpretación', 'Que sirve para lectores de cualquier edad'],
         respuesta:1,
         explicacion:'Cada historia plantea y cierra su propio conflicto. Al compararlas aparecen los temas y los recursos que el autor repite.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Cómo está formado el libro?',
+        opciones:['Por una sola novela dividida en partes', 'Por relatos que se entienden por separado', 'Por cartas entre dos científicos', 'Por noticias sobre volcanes'],
+        respuesta:1,
+        explicacion:'Son diecisiete relatos de Osamu Tezuka, entre el terror, el misterio y la ciencia ficción.' },
+      { tipo:'comprension', p:'¿Qué suele preparar un final sorprendente?',
+        opciones:['Pistas que solo se entienden después', 'Un resumen del final al comienzo', 'La ausencia de personajes', 'Una explicación del autor en cada página'],
+        respuesta:0,
+        explicacion:'Al releer el relato se descubren detalles que parecían no tener importancia.' }
     ]}
   },
 
@@ -15761,11 +15911,10 @@ const QUIZ_BANCO = {
         opciones:['Una recopilación en tomos amplios de la serie de Stan Sakai', 'Una parodia de la serie, dibujada por otro autor japonés', 'Una novela sin dibujos sobre la infancia del protagonista', 'Una versión para niños pequeños con historias diferentes'],
         respuesta:0,
         explicacion:'Usagi Yojimbo: saga no es una serie nueva: reúne en tomos de gran extensión los cómics publicados por Dark Horse y continúa, por orden cronológico, los dos volúmenes de la etapa de Fantagraphics. Facilita seguir arcos largos y observar la evolución de los personajes.' },
-      { tipo:'curriculo',
-        p:'¿Qué habilidades narrativas trabaja la lectura de una saga larga como Usagi Yojimbo?',
+      { tipo:'comprension', p:'¿Qué exige leer una saga larga?',
         opciones:['Memorizar las fechas de las batallas del período Edo', 'Seguir varias tramas y relacionar episodios lejanos', 'Leer cada episodio sin tener en cuenta los anteriores', 'Traducir al español los nombres de los personajes'],
         respuesta:1,
-        explicacion:'Leer una saga larga desarrolla habilidades de comprensión lectora avanzada: seguir múltiples arcos, recordar información de episodios anteriores, detectar la evolución de personajes y temas. Estas son competencias CCL (comunicación lingüística) de nivel avanzado.' }
+        explicacion:'Un personaje puede volver muchos capítulos después. Tomar notas o dibujar un esquema de personajes ayuda a no perderse.' }
     ]}
   },
 
@@ -15874,15 +16023,24 @@ const QUIZ_BANCO = {
 
   'Mascotas': {
     niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Qué trabaja Mascotas de Jiro Taniguchi sobre la relación entre humanos y animales?',
-        opciones:['El cariño, el cuidado y la pena cuando un animal muere', 'El entrenamiento de perros para ganar competiciones', 'El peligro de los animales salvajes en las montañas', 'El trabajo de los veterinarios en un gran zoológico'],
+      { tipo:'comprension', p:'¿De qué tratan los relatos de Mascotas?',
+        opciones:['Del cariño y el cuidado de los animales', 'De concursos en los que ganan los perros', 'De animales salvajes que atacan un pueblo', 'Del trabajo en un gran zoológico'],
         respuesta:0,
-        explicacion:'Taniguchi retrata el vínculo humano-animal con la misma delicadeza con que retrata los paisajes y los silencios. La mascota no es un objeto sino un ser con su propio tiempo y sus propias necesidades, y los humanos que la cuidan aprenden algo sobre el cuidado y la pérdida.' },
+        explicacion:'Vivir con un animal da alegría y también trabajo. A veces hay que despedirse de él, y es normal sentir pena.' },
       { tipo:'curriculo', p:'¿Qué necesita un animal que vive con una familia?',
         opciones:['Ropa nueva para cada estación del año', 'Cuidados, compañía y visitas al veterinario', 'Quedarse solo para acostumbrarse antes', 'Comer lo mismo que las personas de la casa'],
         respuesta:1,
         explicacion:'Convivir con un animal es una responsabilidad de cada día. Cada especie necesita una alimentación y unos cuidados propios.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿De qué parte el primer relato?',
+        opciones:['De la vejez del perro del autor', 'De un concurso de belleza canina', 'De la compra de un caballo', 'De un viaje con gatos por Europa'],
+        respuesta:0,
+        explicacion:'Taniguchi cuenta los cuidados y la despedida sin adornos. Los demás relatos tratan de la vida con otros animales.' },
+      { tipo:'comprension', p:'¿Qué muestra la obra sobre cuidar a un animal?',
+        opciones:['Que solo es agradable mientras es cachorro', 'Que exige tiempo también cuando envejece', 'Que es tarea exclusiva de los niños', 'Que no cambia la vida de la familia'],
+        respuesta:1,
+        explicacion:'La responsabilidad dura toda la vida del animal.' }
     ]}
   },
 
@@ -15981,16 +16139,407 @@ const QUIZ_BANCO = {
 
   'Atelier of witch hat = El atelier de sombreros de mago': {
     niveles: { primaria: [
-      { tipo:'comprension',
-        p:'¿Cuál es el descubrimiento central que hace Coco al principio de El atelier de sombreros de mago?',
-        opciones:['Que la magia se hace dibujando y se puede aprender', 'Que la magia es un truco hecho con máquinas ocultas', 'Que la magia solo funciona durante la noche de su cumpleaños', 'Que la magia ha desaparecido y ya nadie la recuerda'],
+      { tipo:'comprension', p:'¿Qué descubre Coco sobre la magia?',
+        opciones:['Que se hace dibujando y se puede aprender', 'Que es un truco hecho con máquinas', 'Que solo funciona el día de su cumpleaños', 'Que ya nadie la recuerda'],
         respuesta:0,
-        explicacion:'La gran revelación de Atelier: la magia no es para elegidos, es una disciplina que se aprende como el dibujo o la música. Eso democratiza el acceso a la magia y convierte el aprendizaje técnico (practicar, equivocarse, mejorar) en el núcleo del relato.' },
+        explicacion:'Coco creía que solo eran magos quienes nacían con ese don. En el taller aprende practicando, como quien aprende a dibujar.' },
       { tipo:'curriculo', p:'¿Qué aprende Coco sobre la magia en el taller?',
         opciones:['Que solo depende de haber nacido con talento', 'Que mejora con práctica, errores y ayuda', 'Que conviene aprenderla sola y en secreto', 'Que no hacen falta reglas para usarla'],
         respuesta:1,
         explicacion:'La magia de la obra se dibuja, y dibujar se aprende. Equivocarse y contar con quien enseña forman parte del camino.' }
+    ],
+    secundaria: [
+      { tipo:'comprension', p:'¿Qué secreto protege la sociedad de los magos?',
+        opciones:['Que cualquiera podría aprender magia', 'Que la magia dejó de funcionar', 'Que los magos vienen de otro planeta', 'Que los sombreros dan los poderes'],
+        respuesta:0,
+        explicacion:'La gente cree que se nace con la magia. Coco descubre por accidente que se hace dibujando.' },
+      { tipo:'comprension', p:'¿Qué pregunta plantea ese secreto?',
+        opciones:['Cuánto cuesta un sombrero de mago', 'Quién decide qué conocimientos se comparten', 'Por qué los magos usan pinceles y no plumas', 'Cuántas clases de dragones existen'],
+        respuesta:1,
+        explicacion:'Ocultar un saber puede evitar daños y también conservar privilegios. La obra permite discutir las dos razones.' }
     ]}
+  },
+  'Ekhö mundo espejo, Integral': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué falta en el mundo de Ekhö?',
+        opciones:['El agua potable', 'La electricidad', 'La música', 'El invierno'],
+        respuesta:1,
+        explicacion:'Es un mundo paralelo al nuestro sin electricidad. En él hay dragones y otras criaturas.' },
+      { tipo:'comprension', p:'¿Es Ekhö un manga?',
+        opciones:['Sí: se publicó primero en Japón', 'Sí: se lee de derecha a izquierda', 'No: es un cómic franco-belga', 'No: es una novela sin dibujos'],
+        respuesta:2,
+        explicacion:'Lo firman Arleston y Barbucci. Compararlo con un manga ayuda a ver las diferencias de formato, color y sentido de lectura.' }
+    ] }
+  },
+  'El hombre sediento': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué oficio tiene Mondo Kainage?',
+        opciones:['Catador de venenos del sogún', 'Maestro de caligrafía del palacio', 'Constructor de barcos', 'Actor de teatro nō'],
+        respuesta:0,
+        explicacion:'Prueba lo que va a comer el sogún. Además es hijo secreto suyo, y eso lo mezcla en las intrigas de palacio.' },
+      { tipo:'comprension', p:'¿Cómo hay que leer una intriga ambientada en el siglo XVIII?',
+        opciones:['Como un documento de palacio', 'Como una leyenda sin relación con la historia', 'Como la biografía de un sogún', 'Como ficción que debe contrastarse'],
+        respuesta:3,
+        explicacion:'El período Edo es real; la trama y el protagonista son invención de Koike y Kojima.' }
+    ] }
+  },
+  'El chico de los ojos de gato.': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Quiénes rechazan al protagonista?',
+        opciones:['Solo sus compañeros de clase', 'Los humanos y los monstruos', 'Solo los animales del bosque', 'Los soldados y los políticos'],
+        respuesta:1,
+        explicacion:'No encaja en ningún grupo. Ese lugar intermedio le permite ver la crueldad de unos y de otros.' },
+      { tipo:'comprension', p:'¿Qué papel suele tener el chico en las historias?',
+        opciones:['Es testigo de lo que ocurre', 'Es el juez que dicta sentencia', 'Es el autor de los crímenes', 'Es un detective contratado'],
+        respuesta:0,
+        explicacion:'La obra reúne once relatos de terror. El chico los enlaza, pero no siempre los provoca ni los resuelve.' }
+    ] }
+  },
+  'Tabi no sakana = Bocados de un viaje gourmet': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Para qué recorre Jippensha Ikkū el camino de Tōkaidō?',
+        opciones:['Para huir de una guerra', 'Para visitar a su familia', 'Para elaborar una guía', 'Para vender telas'],
+        respuesta:2,
+        explicacion:'Prepara una guía de comidas y sakes. Es un escritor real, pero el viaje de la obra es una comedia.' },
+      { tipo:'comprension', p:'¿Con qué género español puede compararse?',
+        opciones:['Con el teatro del Siglo de Oro en verso', 'Con la crónica de Indias', 'Con la poesía mística', 'Con la novela picaresca'],
+        respuesta:3,
+        explicacion:'Comparte el viaje, los episodios sueltos y el humor. Hay que buscar también las diferencias.' }
+    ] }
+  },
+  'Dust 8': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Cómo sobreviven los pasajeros?',
+        opciones:['Gracias a unas piedras de la vida', 'Gracias a un médico que viajaba con ellos', 'Porque el avión cae sobre la nieve', 'Porque el piloto evita el accidente'],
+        respuesta:0,
+        explicacion:'El mundo de los espíritus quiere recuperar esas piedras. Por eso su tiempo puede acabarse.' },
+      { tipo:'comprension', p:'¿Qué pregunta plantea la obra?',
+        opciones:['Cómo se construye un avión seguro', 'Qué hacer con el tiempo que nos queda', 'Quién debe pilotar un avión en una tormenta', 'Por qué hay tormentas en el mar'],
+        respuesta:1,
+        explicacion:'Cada superviviente responde a su manera. Tezuka no da una única solución.' }
+    ] }
+  },
+  'Asa, el ejecutor': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿A qué se dedica Yamada Asaemon?',
+        opciones:['Forja armaduras para la guardia del emperador', 'Enseña esgrima a los niños', 'Prueba espadas y ejecuta a condenados', 'Vigila las fronteras del norte'],
+        respuesta:2,
+        explicacion:'Trabaja para el sogunato en Edo. Cada relato se acerca a una persona condenada, a una víctima o al propio verdugo.' },
+      { tipo:'comprension', p:'¿Qué dice la Constitución española sobre la pena de muerte?',
+        opciones:['Que la decide cada comunidad autónoma', 'Que queda abolida, según su artículo 15', 'Que se aplica a los delitos más graves', 'Que no la menciona en ningún artículo'],
+        respuesta:1,
+        explicacion:'El artículo 15 la abolió con una salvedad para las leyes militares en tiempo de guerra, que una ley orgánica suprimió en 1995.' }
+    ] }
+  },
+  'La casa de los insectos': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué le ocurre a la mujer del relato que da título al libro?',
+        opciones:['Estudia insectos en una universidad', 'Hereda una casa llena de colmenas', 'Trabaja en un museo de ciencias', 'Sufre maltrato y se cree un insecto'],
+        respuesta:3,
+        explicacion:'El terror nace de una situación real de violencia. La transformación puede leerse como una forma de escapar de ella.' },
+      { tipo:'comprension', p:'¿Qué distingue al terror psicológico?',
+        opciones:['Que el miedo nace de la mente y de las relaciones', 'Que siempre aparecen fantasmas y otros seres reales', 'Que se desarrolla en castillos medievales', 'Que nunca muere ningún personaje'],
+        respuesta:0,
+        explicacion:'En estos relatos asustan los celos, el control y la locura. Lo sobrenatural, si aparece, queda en duda.' }
+    ] }
+  },
+  'La leyenda de Kujaku': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué suceso abre la lucha por el poder?',
+        opciones:['La llegada de los barcos de Perry', 'La muerte del sogún Ietsuna', 'La rendición de Japón en 1945', 'El terremoto de Kantō de 1923'],
+        respuesta:1,
+        explicacion:'Tokugawa Ietsuna murió en 1680 sin heredero directo. A partir de ese hecho, la obra inventa una trama de magia e intrigas.' },
+      { tipo:'comprension', p:'¿Qué mezcla la obra?',
+        opciones:['Historia, creencias y fantasía', 'Deporte, humor y música popular', 'Ciencia ficción y robots', 'Crónica escolar y romance'],
+        respuesta:0,
+        explicacion:'Separar las tres capas es un buen ejercicio: qué ocurrió, qué se creía y qué se ha inventado.' }
+    ] }
+  },
+  'I.L.': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué sabe hacer I.L.?',
+        opciones:['Viajar al pasado cuando duerme', 'Leer el pensamiento de quienes la rodean', 'Adoptar el aspecto de cualquier persona', 'Hacerse invisible bajo la lluvia'],
+        respuesta:2,
+        explicacion:'Un cineasta alquila sus servicios como doble. Cada encargo muestra lo que alguien quiere ocultar o aparentar.' },
+      { tipo:'comprension', p:'¿Qué tema une los relatos?',
+        opciones:['La conservación de la naturaleza', 'La vida de los deportistas', 'La historia de la navegación', 'La identidad y las apariencias'],
+        respuesta:3,
+        explicacion:'Si alguien puede ocupar el lugar de otra persona sin que se note, ¿qué nos hace ser quienes somos?' }
+    ] }
+  },
+  'Ambassador Magma': {
+    niveles: { primaria: [
+      { tipo:'comprension', p:'¿Qué quiere conseguir Goa?',
+        opciones:['Apoderarse de la Tierra', 'Ganar una carrera de cohetes', 'Encontrar a su familia', 'Aprender a cocinar'],
+        respuesta:0,
+        explicacion:'Es un invasor que llega del espacio. Magma y el niño Mamoru se enfrentan a él.' },
+      { tipo:'comprension', p:'¿En qué se transforma Magma?',
+        opciones:['En un dragón', 'En un cohete', 'En un submarino', 'En una montaña'],
+        respuesta:1,
+        explicacion:'Es un gigante que puede volar cuando cambia de forma.' }
+    ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué tipo de historia es Ambassador Magma?',
+          opciones:['Una aventura con un gigante defensor', 'Un drama sobre una familia de médicos', 'Una crónica de la vida en el campo', 'Un relato policíaco sin fantasía'],
+          respuesta:0,
+          explicacion:'Se publicó entre 1965 y 1967. Los defensores gigantes fueron muy populares en el Japón de esos años.' },
+        { tipo:'curriculo', p:'¿Qué suele expresar una historia de invasión extraterrestre?',
+          opciones:['La forma real de otros planetas', 'El miedo a una amenaza de fuera', 'La receta de un viaje espacial', 'La vida de los astronautas'],
+          respuesta:1,
+          explicacion:'Muchas se escribieron durante la Guerra Fría. Relacionarlas con aquel temor es una interpretación razonable, que debe apoyarse en detalles de la obra.' }
+      ] }
+  },
+  'Kamen Rider': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Quién convierte a Takeshi Hongo en ciborg?',
+        opciones:['El Gobierno de Japón', 'Un médico de su familia', 'La organización Shocker', 'Un grupo de astronautas'],
+        respuesta:2,
+        explicacion:'Lo secuestra para usarlo. Hongo escapa y lucha contra quienes le dieron su fuerza.' },
+      { tipo:'comprension', p:'¿Cómo es el manga en comparación con la serie de televisión?',
+        opciones:['Más infantil', 'Más cómico', 'Exactamente igual', 'Más oscuro'],
+        respuesta:3,
+        explicacion:'Ishinomori creó las dos versiones hacia 1971. El manga insiste en lo que el protagonista ha perdido.' }
+    ] }
+  },
+  'Historias cortas': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Por qué serie es conocido Gosho Aoyama?',
+        opciones:['Por Detective Conan', 'Por Los caballeros del Zodíaco', 'Por One Piece', 'Por Astroboy'],
+        respuesta:0,
+        explicacion:'Estos relatos permiten ver cómo cuenta una historia en pocas páginas.' },
+      { tipo:'comprension', p:'¿Qué ofrece una pista falsa en un relato policíaco?',
+        opciones:['Resuelve el caso antes de tiempo', 'Lleva a sospechar de quien no es', 'Explica quién ha escrito la obra', 'Sustituye al final de la historia'],
+        respuesta:1,
+        explicacion:'Obliga a releer. Un buen relato da también las pistas verdaderas.' }
+    ] }
+  },
+  'Don Dracula': {
+    niveles: { primaria: [
+      { tipo:'comprension', p:'¿Quién vive con el conde Drácula en Tokio?',
+        opciones:['Un grupo de vampiros ingleses', 'Un detective y su perro', 'Su hija Chocola y su criado Igor', 'Los vecinos del edificio'],
+        respuesta:2,
+        explicacion:'La familia se ha mudado a una ciudad moderna y no siempre la entiende.' },
+      { tipo:'comprension', p:'¿Por qué hace gracia la historia?',
+        opciones:['Porque un personaje de miedo tiene problemas corrientes', 'Porque nadie habla en ningún momento de la obra', 'Porque todos los personajes son animales disfrazados', 'Porque ocurre debajo del mar'],
+        respuesta:0,
+        explicacion:'Tezuka toma un personaje terrorífico y lo pone en situaciones cómicas. Eso se llama parodia.' }
+    ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué es una parodia?',
+          opciones:['La copia exacta de una obra famosa', 'La imitación burlesca de algo conocido', 'El resumen de una novela muy larga', 'La traducción de un texto antiguo'],
+          respuesta:1,
+          explicacion:'Para que funcione hay que reconocer el modelo. Aquí es el vampiro de las novelas y del cine.' },
+        { tipo:'curriculo', p:'¿De dónde procede el personaje de Drácula?',
+          opciones:['De una novela de Bram Stoker', 'De un cuento de los hermanos Grimm', 'De una leyenda del Japón de Edo', 'De una obra de teatro de Shakespeare'],
+          respuesta:0,
+          explicacion:'La novela se publicó en 1897. Tezuka lleva al conde a Tokio y lo convierte en un personaje cómico.' }
+      ] }
+  },
+  'Prime Rose': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Por qué entregan a Emiya al reino enemigo?',
+        opciones:['Para que estudie', 'Para sellar la paz', 'Para castigarla por un robo', 'Para que cuide de los animales'],
+        respuesta:1,
+        explicacion:'Es una niña cuando la usan como garantía de un acuerdo. Más tarde se convierte en guerrera.' },
+      { tipo:'comprension', p:'¿Qué conviene observar en el dibujo de la protagonista?',
+        opciones:['Si lleva siempre el mismo peinado', 'Si se parece a otra heroína del mismo autor', 'Si aparece en el centro de la página', 'Si se la dibuja igual que a los guerreros'],
+        respuesta:3,
+        explicacion:'Una heroína puede actuar con valentía y aparecer sexualizada. Las dos cosas pueden ocurrir en la misma página.' }
+    ] }
+  },
+  'X-venture : el cuerpo en crisis : story': {
+    niveles: { primaria: [
+      { tipo:'comprension', p:'¿Cómo viajan los protagonistas por el cuerpo del doctor?',
+        opciones:['Con robots microscópicos', 'Con un tren eléctrico', 'Con un globo de colores', 'Con unas botas mágicas'],
+        respuesta:0,
+        explicacion:'El doctor Darwin está en coma y quieren curarlo. Los robots tan pequeños son parte de la ficción.' },
+      { tipo:'comprension', p:'¿Cómo se comprueba un dato de ciencia de un cómic?',
+        opciones:['Preguntando a alguien si el dibujo es bonito', 'Buscándolo en un libro o una web fiable', 'Leyéndolo dos veces muy despacio', 'Mirando cuántas páginas tiene'],
+        respuesta:1,
+        explicacion:'Un cómic puede enseñar ciencia y también inventar. Por eso conviene comprobarlo.' }
+    ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué parte de la historia es ficción?',
+          opciones:['Que el corazón impulsa la sangre', 'Que unos robots lleven personas por el cuerpo', 'Que el cuerpo está formado por células', 'Que las defensas combaten infecciones'],
+          respuesta:1,
+          explicacion:'La medicina investiga dispositivos diminutos, pero nadie puede viajar dentro de ellos.' },
+        { tipo:'curriculo', p:'Un cómic y tu libro de Biología dan datos distintos. ¿Qué haces?',
+          opciones:['Me quedo con el más entretenido', 'Me quedo con el más antiguo', 'Busco otra fuente fiable y comparo', 'Descarto los dos datos'],
+          respuesta:2,
+          explicacion:'Mira quién firma la información, cuándo se publicó y en qué se basa.' }
+      ] }
+  },
+  'Hinatsuba': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué hace la protagonista que no se esperaba de una mujer?',
+        opciones:['Escribir cartas a su familia', 'Cuidar un jardín', 'Manejar la espada', 'Viajar en barco'],
+        respuesta:2,
+        explicacion:'La historia ocurre en los últimos años del período Edo, cuando las normas sociales eran muy rígidas.' },
+      { tipo:'comprension', p:'¿Qué gobierno llegaba a su fin en esa época?',
+        opciones:['El sogunato Tokugawa', 'El Imperio romano', 'La República de Weimar', 'El reino de Castilla'],
+        respuesta:0,
+        explicacion:'Terminó en 1868 con la restauración Meiji. Los cambios políticos sirven de fondo a la historia.' }
+    ] }
+  },
+  'El fin del mundo de las brujas': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Para qué forma la academia a las brujas?',
+        opciones:['Para curar enfermedades raras', 'Para vengarse de los humanos', 'Para ganar un torneo', 'Para trabajar en palacio'],
+        respuesta:1,
+        explicacion:'Los humanos las utilizaron en el pasado. Alice debe tutelar a Mari, que es humana y no tiene magia.' },
+      { tipo:'comprension', p:'¿Qué pone en duda Alice al conocer a Mari?',
+        opciones:['Que la magia pueda aprenderse', 'Que la academia tenga profesoras', 'Que haya más países en el mundo', 'Que todos los humanos sean enemigos'],
+        respuesta:3,
+        explicacion:'El trato con una persona concreta contradice lo que le habían enseñado sobre todo un grupo.' }
+    ] }
+  },
+  'Blue Fighter': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué mueve al protagonista?',
+        opciones:['Un impulso de autodestrucción', 'El deseo de hacerse famoso', 'La promesa hecha a un maestro', 'La necesidad de pagar unos estudios'],
+        respuesta:0,
+        explicacion:'No busca el éxito. Por eso desconcierta tanto a sus rivales como a quienes viven del boxeo.' },
+      { tipo:'comprension', p:'¿Qué aporta comparar esta obra con El caminante?',
+        opciones:['Comprobar que son del mismo año', 'Saber cuál de las dos obras se vendió mejor', 'Ver registros muy distintos de un dibujante', 'Descubrir que comparten protagonista'],
+        respuesta:2,
+        explicacion:'Es una obra temprana, violenta y con guion ajeno. El Taniguchi más conocido llegó después.' }
+    ] }
+  },
+  'Fireworks': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Por qué quiere escaparse Nazuna?',
+        opciones:['Porque ha suspendido', 'Porque va a mudarse', 'Porque quiere ser actriz', 'Porque ha perdido una apuesta'],
+        respuesta:1,
+        explicacion:'Pide a Norimichi que la acompañe. Él descubre después que puede cambiar lo ocurrido ese día.' },
+      { tipo:'comprension', p:'¿Qué efecto tiene repetir el mismo día?',
+        opciones:['Deja ver cómo cambia todo con una decisión', 'Evita que los personajes se conozcan', 'Hace que la historia no tenga final', 'Explica cómo se fabrican los fuegos artificiales'],
+        respuesta:0,
+        explicacion:'Cada versión parte del mismo momento. Compararlas ayuda a ver causas y consecuencias.' }
+    ] }
+  },
+  'Cheat Sheets': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Cómo son estas historias?',
+        opciones:['Largas y con mucho texto', 'Breves y casi sin palabras', 'Realistas y documentadas', 'Policíacas y con pistas'],
+        respuesta:1,
+        explicacion:'Son tiras de 1982 del artista Tiger Tateishi. Lo importante ocurre en el dibujo.' },
+      { tipo:'comprension', p:'¿Con qué juega el autor para sorprender?',
+        opciones:['Con recetas de cocina', 'Con noticias de actualidad', 'Con refranes antiguos', 'Con ilusiones ópticas'],
+        respuesta:3,
+        explicacion:'Una forma se convierte en otra o un marco deja de ser un marco. Hay que mirar dos veces.' }
+    ] }
+  },
+  'El príncipe del mar': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué buscan Mugi y Matori?',
+        opciones:['A una sirena', 'A un pirata', 'A un profesor perdido', 'A un pescador'],
+        respuesta:0,
+        explicacion:'Mugi no se adapta a la isla y Matori, su compañera de clase, lo ayuda en la búsqueda.' },
+      { tipo:'comprension', p:'¿Qué comparten los tres relatos del libro?',
+        opciones:['Transcurren en un planeta lejano', 'Los protagoniza el mismo detective', 'Hablan de crecer y de sentirse solo', 'Explican cómo se construye un puerto'],
+        respuesta:2,
+        explicacion:'Cada relato puede leerse por separado, pero todos muestran un cambio en la vida de alguien joven.' }
+    ] }
+  },
+  'La invasión de los hongos del espacio': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué transforma a las personas?',
+        opciones:['Un virus informático', 'Unas esporas parásitas', 'Una luz de colores', 'Un perfume secreto'],
+        respuesta:1,
+        explicacion:'Llegan en un platillo volante que se estrella en Japón. La obra se publicó en 1976.' },
+      { tipo:'comprension', p:'¿A qué reino pertenecen los hongos?',
+        opciones:['Al de los animales', 'Al de las plantas sin flores ni semillas', 'Al de las bacterias', 'Al suyo propio, el de los hongos'],
+        respuesta:3,
+        explicacion:'Se parecen a las plantas porque no se desplazan, pero no hacen la fotosíntesis: se alimentan de materia orgánica.' }
+    ] }
+  },
+  'La calma después de la tormenta': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué tienen en común los dos protagonistas?',
+        opciones:['No encuentran refugio en casa ni en la escuela', 'Quieren ganar el mismo campeonato de atletismo', 'Son hermanos, pero ninguno lo sabía', 'Se han mudado desde el extranjero'],
+        respuesta:0,
+        explicacion:'Son compañeros de clase. Descubrirlo los acerca, aunque su amistad no lo resuelve todo.' },
+      { tipo:'comprension', p:'¿Qué ayuda más a un compañero que lo pasa mal?',
+        opciones:['Guardar siempre el secreto, pase lo que pase', 'Escucharlo y avisar a un adulto de confianza', 'Decirle que no es para tanto', 'Contarlo en un grupo de mensajes'],
+        respuesta:1,
+        explicacion:'Escuchar es importante, pero hay problemas que necesitan la ayuda de personas adultas. En el centro, orientación puede atenderlos.' }
+    ] }
+  },
+  'Leviatán': {
+    niveles: { bachillerato: [
+      { tipo:'comprension', p:'¿Qué descubren los escolares en la nave?',
+        opciones:['Que hay un pasajero escondido', 'Que nunca salieron de la Tierra', 'Que solo hay salvación para uno', 'Que el viaje era un examen'],
+        respuesta:2,
+        explicacion:'La noticia rompe la confianza del grupo y empieza una lucha a muerte.' },
+      { tipo:'comprension', p:'¿Con qué idea de Hobbes puede relacionarse?',
+        opciones:['Con el estado de naturaleza', 'Con la división de poderes', 'Con el contrato de los mercaderes', 'Con la bondad natural del ser humano'],
+        respuesta:0,
+        explicacion:'Hobbes escribió en Leviatán (1651) que, sin un poder común, todos viven expuestos a la violencia de los demás.' }
+    ] }
+  },
+  'Historias con aroma a café': {
+    niveles: { secundaria: [
+      { tipo:'comprension', p:'¿Qué une los relatos del libro?',
+        opciones:['El barrio', 'El café', 'Una familia', 'Un viaje'],
+        respuesta:1,
+        explicacion:'Son diecisiete relatos completos. Unos son cotidianos y otros, fantásticos.' },
+      { tipo:'comprension', p:'¿Qué es una elipsis en una historia?',
+        opciones:['Un error del dibujante', 'Un personaje secundario', 'Una nota que explica una palabra rara', 'Una parte que se omite y se imagina'],
+        respuesta:3,
+        explicacion:'El relato salta de un momento a otro y quien lee completa lo que falta.' }
+    ] }
+  },
+  'Romeo y Julieta.': {
+    niveles: {
+      secundaria: [
+        { tipo:'comprension', p:'¿Por qué ocultan Romeo y Julieta su boda?',
+          opciones:['Porque sus familias son enemigas', 'Porque el fraile se lo prohíbe', 'Porque Romeo ya está casado', 'Porque viven en países distintos'],
+          respuesta:0,
+          explicacion:'Montescos y Capuletos llevan años enfrentados. Al ocultarlo, los jóvenes se quedan casi sin nadie a quien pedir ayuda.' },
+        { tipo:'comprension', p:'¿Qué contribuye al final trágico?',
+          opciones:['Una carta que no llega a tiempo', 'Una guerra contra otra ciudad', 'Un viaje de Julieta a Inglaterra', 'Una epidemia que mata a los padres'],
+          respuesta:0,
+          explicacion:'Romeo no recibe la explicación del plan. La muerte de los dos no es una prueba de amor: es el fracaso de todo lo que podía haberse evitado. Si algo de la historia te remueve, habla con una persona de confianza.' }
+      ]
+    }
+  },
+  'El ratón de biblioteca': {
+    niveles: {
+      primaria: [
+        { tipo:'comprension', p:'¿Qué problema tiene Myne para leer?',
+          opciones:['No le gustan los cuentos de su mundo', 'En su mundo casi nadie tiene libros', 'Ha perdido las gafas en el mercado', 'La biblioteca cierra por la tarde'],
+          respuesta:1,
+          explicacion:'Los libros son muy caros y difíciles de hacer. Por eso solo unas pocas personas los tienen.' },
+        { tipo:'comprension', p:'¿Qué decide hacer Myne?',
+          opciones:['Fabricar sus propios libros', 'Viajar a la ciudad en barco', 'Pedir uno prestado al rey', 'Aprender a montar a caballo'],
+          respuesta:0,
+          explicacion:'Prueba con materiales diferentes y se equivoca varias veces. ¿Con qué harías tú un libro?' }
+      ],
+      secundaria: [
+        { tipo:'comprension', p:'¿Qué ventaja tiene Myne sobre quienes la rodean?',
+          opciones:['Los recuerdos de su vida anterior', 'Una fuerza física extraordinaria', 'Una familia muy poderosa', 'Un mapa secreto del reino'],
+          respuesta:0,
+          explicacion:'Fue una lectora adulta en otro mundo. Sabe cómo es un libro, pero le faltan fuerzas, dinero y materiales.' },
+        { tipo:'curriculo', p:'¿Qué cambió en Europa la imprenta de tipos móviles, hacia 1450?',
+          opciones:['Hizo desaparecer la escritura a mano', 'Permitió copiar un texto muchas veces', 'Dio a todo el mundo acceso a la escuela', 'Sustituyó el papel por el pergamino'],
+          respuesta:1,
+          explicacion:'Los libros se abarataron y circularon más, aunque la mayoría de la población seguía sin saber leer. En Asia oriental ya se imprimía desde siglos antes.' }
+      ]
+    }
+  },
+  '¡Kota, ven!': {
+    niveles: {
+      primaria: [
+        { tipo:'comprension', p:'¿Quién es Kota?',
+          opciones:['Un gato callejero', 'Un cachorro de perro', 'Un niño del barrio', 'Un oso de peluche'],
+          respuesta:1,
+          explicacion:'Es un shiba inu, una raza de perro de Japón. El autor cuenta anécdotas de su propia familia.' },
+        { tipo:'comprension', p:'Un cachorro llega a casa. ¿Qué necesita?',
+          opciones:['Quedarse solo desde el primer día', 'Comer de todo, como las personas', 'Cuidados, juego y mucha paciencia', 'Dormir siempre en la calle'],
+          respuesta:2,
+          explicacion:'Al principio no conoce las normas de la casa. Hay que enseñarle con calma y llevarlo al veterinario.' }
+      ]
+    }
   },
 
 }; // fin QUIZ_BANCO
@@ -16021,14 +16570,14 @@ const QUIZ_FALLBACK = {
       p: '¿En qué período histórico o contexto cultural se ambienta esta obra?',
       opciones: ['Japón contemporáneo (siglo XXI)', 'Japón feudal o de la era Meiji (siglos XVII–XIX)', 'Segunda Guerra Mundial o posguerra', 'Un contexto histórico diferente al japonés'],
       respuesta: null,
-      explicacion: 'Pregunta de contextualización. La respuesta varía según el título. El objetivo es que el alumno sitúe la obra en su marco histórico correcto antes de analizarla.'
+      explicacion: 'La respuesta depende de la obra. Busca en ella una fecha, un lugar o un objeto que lo confirme.'
     },
     {
       tipo: 'reflexion',
       p: '¿Puede un manga ser una fuente histórica válida? ¿Qué ventajas y qué riesgos tendría usarlo así?',
       opciones: ['Sí, si el autor documenta bien los hechos', 'No, es entretenimiento y no puede usarse como fuente', 'Solo como fuente secundaria para aproximarse al período', 'Depende del propósito: para motivar, sí; para investigar, no'],
       respuesta: null,
-      explicacion: 'Debate metodológico abierto. Conecta con la historiografía y con la didáctica de las ciencias sociales. No hay respuesta única.'
+      explicacion: 'No hay respuesta única. Toda obra informa también sobre la época en que se hizo.'
     },
   ],
   filosofia: [
@@ -16044,7 +16593,7 @@ const QUIZ_FALLBACK = {
       p: '¿Existe una respuesta correcta al dilema que plantea la obra, o todas las opciones son igual de válidas?',
       opciones: ['Hay una respuesta objetivamente correcta que el autor sugiere', 'Todas las opciones son igual de válidas: la ética es puramente subjetiva', 'No hay respuesta perfecta, pero sí razones mejores que otras para elegir', 'La pregunta solo puede responderse con más información sobre las consecuencias'],
       respuesta: null,
-      explicacion: 'Conecta con el debate entre relativismo moral y ética normativa. El objetivo es que el alumno aprenda a argumentar su posición, no a adoptar una respuesta correcta.'
+      explicacion: 'Lo importante son las razones. Escribe la mejor que tengas y la mejor en contra.'
     },
   ],
   ciencia: [
@@ -16053,14 +16602,14 @@ const QUIZ_FALLBACK = {
       p: '¿Qué avance científico o tecnológico es central en la trama de esta obra?',
       opciones: ['Un avance en inteligencia artificial o robótica', 'Una tecnología biológica o genética', 'Un fenómeno natural extremo o cambio medioambiental', 'Depende de la obra específica'],
       respuesta: null,
-      explicacion: 'Pregunta de contextualización: la respuesta varía según el título. El objetivo es que el alumno identifique el elemento científico o tecnológico central antes de analizarlo.'
+      explicacion: 'La respuesta depende de la obra. Señala la escena en la que se ve mejor.'
     },
     {
       tipo: 'reflexion',
       p: '¿Debería existir un límite ético a lo que la ciencia puede investigar o desarrollar?',
       opciones: ['No: la libertad de investigación es un valor absoluto', 'Sí: hay líneas que la ciencia no debería cruzar por sus consecuencias', 'Depende: los límites deben revisarse según avanza el conocimiento', 'Los límites deben decidirlos los científicos, no los políticos ni la sociedad'],
       respuesta: null,
-      explicacion: 'Debate bioético fundamental. Conecta con los principios de la bioética (Beauchamp y Childress) y con la regulación actual de la IA (EU AI Act) y la edición genética (CRISPR).'
+      explicacion: 'Hay razones para varias posturas. Piensa en quién gana, quién se arriesga y quién lo decide.'
     },
   ],
   visual: [
@@ -16076,7 +16625,7 @@ const QUIZ_FALLBACK = {
       p: '¿Puede una imagen comunicar algo que las palabras no pueden? Pon un ejemplo de esta obra.',
       opciones: ['No: todo lo que una imagen comunica puede decirse con palabras', 'Sí: las imágenes transmiten emociones de forma más directa e inmediata', 'Sí: pero solo en combinación con texto, nunca solas', 'Depende del espectador: la imagen es subjetiva, las palabras son más precisas'],
       respuesta: null,
-      explicacion: 'Debate sobre la especificidad del lenguaje visual. Conecta con la semiótica (Barthes, Eco) y con la teoría del cómic (McCloud, "Understanding Comics", 1993).'
+      explicacion: 'No hay respuesta única. Busca una viñeta e intenta contarla con palabras: ¿qué se pierde?'
     },
   ],
   genero: [
@@ -16098,33 +16647,33 @@ const QUIZ_FALLBACK = {
   inclusion: [
     {
       tipo: 'comprension',
-      p: '¿Qué tipo de diversidad funcional o situación de exclusión representa esta obra?',
-      opciones: ['Discapacidad sensorial (visual, auditiva)', 'Neurodiversidad (TDAH, autismo, dislexia)', 'Exclusión social por origen, clase o situación familiar', 'Varias de las anteriores'],
+      p: '¿Qué barrera encuentra algún personaje de la obra?',
+      opciones: ['Una barrera de comunicación', 'Un prejuicio de los demás', 'La falta de apoyo o de recursos', 'Otra, que explico con mis palabras'],
       respuesta: null,
-      explicacion: 'Pregunta de contextualización. La respuesta varía según el título. Identificar el tipo de diversidad representada es el primer paso del análisis pedagógico.'
+      explicacion: 'La respuesta depende de la obra. Fíjate en lo que hace el entorno, no solo en el personaje.'
     },
     {
       tipo: 'reflexion',
-      p: '¿Qué cambiaría en tu centro o entorno si aplicaras lo que esta obra plantea sobre la inclusión?',
-      opciones: ['Nada: mi entorno ya es suficientemente inclusivo', 'Algo concreto en la organización del espacio o las actividades', 'El modo en que me relaciono con personas con diferentes capacidades', 'La forma en que hablo sobre la diversidad'],
+      p: '¿Qué se podría cambiar para que ese personaje participara como los demás?',
+      opciones: ['El espacio o los horarios', 'La forma de comunicarse', 'La actitud del grupo', 'Las normas'],
       respuesta: null,
-      explicacion: 'Pregunta de transferencia: conecta la lectura con la vida real del alumno. Puede derivar en un proyecto de mejora del centro o del aula.'
+      explicacion: 'Todas las respuestas valen si propones un cambio concreto.'
     },
   ],
   lenguas: [
     {
       tipo: 'comprension',
-      p: '¿Qué reto lingüístico o cultural enfrenta el protagonista en esta obra?',
-      opciones: ['Aprender un idioma desconocido en un contexto de inmersión', 'Comunicarse cuando la lengua o los códigos culturales son una barrera', 'Traducir entre dos idiomas sin perder el significado', 'Todas las anteriores son posibles dependiendo del título'],
+      p: '¿Qué dificultad para entenderse aparece en la obra?',
+      opciones: ['Los personajes hablan lenguas distintas', 'Las costumbres se interpretan mal', 'Alguien no dice lo que piensa', 'Otra, que explico con mis palabras'],
       respuesta: null,
-      explicacion: 'Los mangas de uso pedagógico en lenguas suelen presentar la barrera lingüística como metáfora de la barrera cultural más amplia. Identificar cuál es el conflicto lingüístico central es clave para el análisis.'
+      explicacion: 'La respuesta depende de la obra. Cita una frase o describe un gesto que lo muestre.'
     },
     {
       tipo: 'reflexion',
-      p: '¿Conoces alguna situación real en la que el idioma haya creado o destruido un vínculo importante?',
-      opciones: ['Sí, en mi propio entorno familiar o escolar', 'Sí, pero solo en contextos históricos o de noticias', 'No, en mi entorno todos hablan el mismo idioma', 'La pregunta me parece demasiado personal para responderla aquí'],
+      p: 'Elige una frase de la obra. ¿Qué la hace difícil de traducir?',
+      opciones: ['Un juego de palabras', 'Una costumbre que no conocemos', 'El modo de tratarse', 'Una onomatopeya'],
       respuesta: null,
-      explicacion: 'Pregunta de conexión con la experiencia personal. Especialmente poderosa en grupos con alumnado de origen diverso o con experiencia de migración.'
+      explicacion: 'Intenta decirla de dos maneras y compara qué cambia.'
     },
   ],
 };
@@ -16247,21 +16796,106 @@ function _quizAutoGenerar(title, nivel, uso) {
 /**
  * Preguntas de un título y nivel: banco propio, alias o generación automática.
  */
+// Preguntas abiertas de Bachillerato y Universidad, por uso. Se añaden a las de la
+// etapa más próxima cuando la obra no tiene preguntas propias para el nivel elegido.
+const QUIZ_NIVEL = {
+  historia: {
+    bachillerato: { tipo:'reflexion', p:'¿Qué prueba comprobarías primero si citaras esta obra en un trabajo de Historia?',
+      opciones:['Las fechas y los lugares', 'Los personajes que existieron', 'Las costumbres y los objetos', 'La versión que da del conflicto'], respuesta:null,
+      explicacion:'Las cuatro importan. Elige una, busca una fuente y explica qué has confirmado o corregido.' },
+    universidad: { tipo:'reflexion', p:'Como fuente, ¿sobre qué época informa mejor esta obra?',
+      opciones:['Sobre la época que representa', 'Sobre la época en que se publicó', 'Sobre ambas, de distinta manera', 'Depende de lo que se le pregunte'], respuesta:null,
+      explicacion:'Una ficción histórica es fuente secundaria muy limitada del pasado que cuenta y fuente primaria de la cultura que la produjo. Razona tu elección con un ejemplo.' }
+  },
+  emocional: {
+    bachillerato: { tipo:'reflexion', p:'¿Qué recurso transmite mejor lo que siente el personaje principal?',
+      opciones:['Lo que dice', 'Lo que calla', 'El gesto y la postura', 'El espacio que lo rodea'], respuesta:null,
+      explicacion:'Localiza una viñeta y explica cómo funciona el recurso que has elegido.' },
+    universidad: { tipo:'reflexion', p:'¿Qué demostraría que la lectura ha aumentado la empatía de un grupo?',
+      opciones:['Lo que el grupo declara', 'Un cuestionario antes y después', 'La comparación con otro grupo', 'La observación durante semanas'], respuesta:null,
+      explicacion:'Cada prueba tiene límites. Las declaraciones pueden responder a lo que se espera oír; una comparación bien diseñada permite descartar otras causas.' }
+  },
+  ciencia: {
+    bachillerato: { tipo:'reflexion', p:'¿Qué aspecto científico de la obra te parece más dudoso?',
+      opciones:['Un dato concreto', 'El modo de investigar', 'Las consecuencias que muestra', 'La imagen de quien investiga'], respuesta:null,
+      explicacion:'Busca una fuente fiable sobre el aspecto elegido y explica si tu duda estaba justificada.' },
+    universidad: { tipo:'reflexion', p:'¿Cuándo es útil una simplificación científica en una ficción?',
+      opciones:['Cuando no induce a error', 'Cuando se advierte al lector', 'Cuando despierta preguntas', 'Cuando se corrige después en clase'], respuesta:null,
+      explicacion:'Defiende tu respuesta con una escena y di qué idea equivocada podría dejar.' }
+  },
+  filosofia: {
+    bachillerato: { tipo:'reflexion', p:'¿Cómo plantea la obra su problema principal?',
+      opciones:['Con una decisión difícil', 'Con un diálogo', 'Con las consecuencias de un acto', 'Con una imagen o un símbolo'], respuesta:null,
+      explicacion:'Elige la escena en la que se ve mejor y formula el problema en una pregunta.' },
+    universidad: { tipo:'reflexion', p:'¿Qué relación tiene la obra con el pensamiento filosófico?',
+      opciones:['Ilustra una idea ya formulada', 'Pone a prueba una teoría', 'Simplifica un debate complejo', 'Plantea preguntas propias'], respuesta:null,
+      explicacion:'Pueden darse varias a la vez. Apoya tu lectura en un texto primario.' }
+  },
+  genero: {
+    bachillerato: { tipo:'reflexion', p:'¿Dónde se ve mejor cómo trata la obra los papeles de género?',
+      opciones:['En quién toma las decisiones', 'En quién habla y de qué', 'En cómo se dibujan los cuerpos', 'En qué se premia o se castiga'], respuesta:null,
+      explicacion:'Analiza una escena con el criterio elegido y comprueba si se repite en otra.' },
+    universidad: { tipo:'reflexion', p:'¿Qué condiciona más la lectura de género de esta obra?',
+      opciones:['La época en que se publicó', 'El público al que se dirigía', 'La experiencia de quien lee', 'El marco teórico que se aplica'], respuesta:null,
+      explicacion:'Los cuatro factores influyen. Explica qué cambiaría en tu análisis si variara el que has elegido.' }
+  },
+  visual: {
+    bachillerato: { tipo:'reflexion', p:'¿Qué elemento visual te parece más característico de la obra?',
+      opciones:['El trazo', 'La composición de la página', 'El uso del blanco y el negro', 'El ritmo de las viñetas'], respuesta:null,
+      explicacion:'Compáralo con el de otra obra y muestra un ejemplo de cada una.' },
+    universidad: { tipo:'reflexion', p:'¿Qué hace falta para afirmar que un estilo influyó en otro?',
+      opciones:['Parecidos entre las imágenes', 'Declaraciones de los autores', 'Fechas y contactos documentados', 'Estudios que lo hayan analizado'], respuesta:null,
+      explicacion:'El parecido por sí solo no demuestra influencia. Valora qué aporta cada prueba y cuáles tienes en este caso.' }
+  },
+  lenguas: {
+    bachillerato: { tipo:'reflexion', p:'¿Qué rasgo del lenguaje te parece más propio de la obra?',
+      opciones:['El registro de los personajes', 'El uso de los silencios', 'La ironía', 'Las onomatopeyas'], respuesta:null,
+      explicacion:'Copia un ejemplo breve y explica qué efecto produce.' },
+    universidad: { tipo:'reflexion', p:'¿Qué revela mejor las decisiones de una adaptación o una traducción?',
+      opciones:['Lo que se suprime', 'Lo que se añade', 'Lo que cambia de tono', 'Lo que se conserva intacto'], respuesta:null,
+      explicacion:'Compara un pasaje con su original o con otra versión y describe una decisión concreta.' }
+  },
+  inclusion: {
+    bachillerato: { tipo:'reflexion', p:'¿Cómo representa la obra la diferencia?',
+      opciones:['Como un problema de la persona', 'Como una barrera del entorno', 'Como una riqueza del grupo', 'De varias maneras a la vez'], respuesta:null,
+      explicacion:'Apoya tu respuesta en dos escenas. ¿Apuntan en la misma dirección?' },
+    universidad: { tipo:'reflexion', p:'¿Qué comprobarías antes de valorar esta representación?',
+      opciones:['Quién la ha creado', 'Si se consultó a personas afectadas', 'Qué tópicos repite', 'Cómo la han recibido esas personas'], respuesta:null,
+      explicacion:'Los cuatro datos ayudan. Indica cuál puedes documentar y con qué fuente.' }
+  }
+};
+
+const QUIZ_ORDEN = ['infantil', 'primaria', 'secundaria', 'bachillerato', 'universidad'];
+
+/** Preguntas del banco para un nivel. Si no las hay, toma las de la etapa más
+    próxima (antes la inferior que la superior) y añade una abierta del nivel. */
+function _quizDeBanco(banco, title, nivel, uso) {
+  const niveles = banco?.niveles || {};
+  if (niveles[nivel]?.length) return niveles[nivel];
+  const n = QUIZ_ORDEN.indexOf(nivel);
+  const cerca = QUIZ_ORDEN.filter(k => niveles[k]?.length)
+    .sort((x, y) => {
+      const dx = n - QUIZ_ORDEN.indexOf(x), dy = n - QUIZ_ORDEN.indexOf(y);
+      return (dx < 0 ? 10 - dx : dx) - (dy < 0 ? 10 - dy : dy);
+    })[0];
+  if (!cerca) return null;
+  const entrada = (typeof CATALOGO !== 'undefined') ? CATALOGO.find(t => t.titulo === title) : null;
+  const usoKey  = (entrada?.uso || uso || '').split(' ')[0];
+  const extra   = (QUIZ_NIVEL[usoKey] || QUIZ_NIVEL.visual)[nivel];
+  return extra ? [...niveles[cerca], extra] : niveles[cerca];
+}
+
 function _quizGetPreguntas(title, nivel, uso) {
   // 1. Buscar por título exacto
-  const banco = QUIZ_BANCO[title];
-  if (banco) {
-    const qs = banco.niveles?.[nivel] || Object.values(banco.niveles || {})[0];
-    if (qs?.length) return qs;
-  }
+  const propias = _quizDeBanco(QUIZ_BANCO[title], title, nivel, uso);
+  if (propias) return propias;
 
   // 2. Buscar por alias (mismo que lectura guiada)
   const normKey  = _normalizeTituloLectura(title);
   const aliasKey = LECTURA_ALIAS[normKey];
   if (aliasKey && QUIZ_BANCO[aliasKey]) {
-    const qs = QUIZ_BANCO[aliasKey].niveles?.[nivel]
-            || Object.values(QUIZ_BANCO[aliasKey].niveles || {})[0];
-    if (qs?.length) return qs;
+    const qs = _quizDeBanco(QUIZ_BANCO[aliasKey], title, nivel, uso);
+    if (qs) return qs;
   }
 
   // 3. Generación automática desde datos del catálogo
@@ -16415,7 +17049,7 @@ function _quizRenderQuestion() {
   const tipoBadge = {
     comprension: { label: 'Comprensión',  color: '#2a5a8a' },
     inferencia:  { label: 'Inferencia',   color: '#4a2a6a' },
-    curriculo:   { label: 'Currículo',    color: '#2a6a4a' },
+    curriculo:   { label: 'Contexto',     color: '#2a6a4a' },
     reflexion:   { label: '💬 Reflexión',  color: '#7a5a0a' },
   }[q.tipo] || { label: q.tipo, color: '#444' };
 
