@@ -1,7 +1,12 @@
 {
-  "version": "5.92.0",
+  "version": "5.93.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.93.0",
+      "fecha": "2026-12-23",
+      "cambio": "Textos de las cuatro partes revisados: afirmaciones sin fuente, errores de dato, obras no aptas para la etapa y numeracion de capitulos."
+    },
     {
       "version": "5.92.0",
       "fecha": "2026-12-23",

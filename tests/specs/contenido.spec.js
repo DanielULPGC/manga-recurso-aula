@@ -330,3 +330,27 @@ test('la página no solicita nada a servidores externos', async ({ page, baseURL
   await page.waitForTimeout(500);
   expect(fuera).toEqual([]);
 });
+
+test('textos: capítulos numerados, citas con referencia y obras de Primaria adecuadas a la etapa', async ({ page }) => {
+  await page.goto(RECURSO);
+  await page.waitForFunction(() => document.querySelector('.cat-card'));
+  const r = await page.evaluate(() => {
+    const texto = document.body.textContent;
+    const refs = document.querySelector('#porque').textContent;
+    const sinRef = [['Patall et al., 2008', 'Patall, E. A.'], ['Fernandes et al., 2018', 'Fernandes, M. A.'], ['Solé, 1992', 'Solé, I. (1992)'], ['Cohn, 2013', 'Cohn, N. (2013)']]
+      .filter(([cita, ref]) => texto.includes(cita) && !refs.includes(ref)).map(x => x[0]);
+    const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f¡!¿?]/g, '').toLowerCase().trim();
+    const primaria = [...document.querySelectorAll('.cat-card')].filter(c => /primaria/.test(c.dataset.nivel)).map(c => norm(c.querySelector('.cat-title').textContent));
+    const dudosas = [];
+    document.querySelectorAll('#itinerarios .itin-card').forEach(c => {
+      const pie = c.textContent.split('Títulos del fondo')[1] || '';
+      pie.replace(/Marcar como trabajado.*/s, '').replace(/\([^)]*\)|\. Además.*/gs, '').split(' · ').forEach(t => {
+        const n = norm(t);
+        if (!n || /^pendiente|^don quijote/.test(n)) return;
+        if (!primaria.some(x => x.startsWith(n.slice(0, 12)))) dudosas.push(t.trim());
+      });
+    });
+    return { cero: texto.includes('Capítulo 00'), sinRef, dudosas };
+  });
+  expect(r).toEqual({ cero: false, sinRef: [], dudosas: [] });
+});
