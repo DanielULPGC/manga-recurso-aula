@@ -31,7 +31,7 @@
     const items = catalog().filter(item => {
       if (!q) return true;
       return clean(item.titulo).includes(q) || clean(item.autor).includes(q);
-    }).slice(0, 100);
+    });
 
     if (!items.length) {
       list.innerHTML = '<p class="guia-empty">Sin resultados.</p>';
@@ -42,7 +42,7 @@
     list.innerHTML = items.map(item => {
       const title = item.titulo || '';
       const checked = selected.has(title) ? 'checked' : '';
-      return `<label class="guia-picker-item" tabindex="0">
+      return `<label class="guia-picker-item">
         <input type="checkbox" ${checked} data-guia-title="${esc(title)}">
         <span class="guia-picker-dot" style="background:${esc(item.color || '#7a5a0a')}"></span>
         <span>
@@ -70,7 +70,7 @@
     if (chips) {
       chips.innerHTML = Array.from(selected).map(title => `<span class="guia-chip">
         ${esc(title.length > 30 ? title.slice(0, 30) + '...' : title)}
-        <button type="button" class="guia-chip-rm" data-guia-title="${esc(title)}" aria-label="Quitar ${esc(title)}">x</button>
+        <button type="button" class="guia-chip-rm" data-guia-title="${esc(title)}" aria-label="Quitar ${esc(title)}">✕</button>
       </span>`).join('');
     }
   }
@@ -91,9 +91,15 @@
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
+  // Orientativas: dependen del uso pedagógico principal de cada obra.
+  function competencias(item) {
+    const uso = String(item.uso || '').split(/\s+/)[0];
+    return window.MANGA_CURRICULO?.competenciasLomloePorUso?.[uso] || 'por determinar';
+  }
+
   function guideHtml() {
     const selectedItems = catalog().filter(item => selected.has(item.titulo));
-    const title = $('guiaTitulo')?.value || 'Guia didactica - Fondo manga ULPGC';
+    const title = $('guiaTitulo')?.value || 'Guía didáctica · Fondo manga ULPGC';
     const incLomloe = $('guiaIncLomloe')?.checked;
     const incTip = $('guiaIncTip')?.checked;
     const incOds = $('guiaIncOds')?.checked;
@@ -104,9 +110,9 @@
       <p class="author">${esc(item.autor || '')}</p>
       <p><strong>Uso pedagógico:</strong> ${esc((item.badges && item.badges[0]) || item.uso || '')}</p>
       ${incTip && item.tip ? `<p>${esc(item.tip)}</p>` : ''}
-      ${incLomloe ? `<p><strong>Competencias:</strong> CCL, CPSAA, CCEC</p>` : ''}
+      ${incLomloe ? `<p><strong>Competencias que puede movilizar:</strong> ${esc(competencias(item))}</p>` : ''}
       ${incOds && item.ods?.length ? `<p><strong>ODS:</strong> ${item.ods.map(n => 'ODS ' + esc(n)).join(' · ')}</p>` : ''}
-      ${item.opac ? `<p><a href="${esc(item.opac)}">Ver en catalogo ULPGC</a></p>` : ''}
+      ${item.opac ? `<p><a href="${esc(item.opac)}">Ver en el catálogo de la ULPGC</a></p>` : ''}
     </article>`).join('');
     return `<!doctype html>
 <html lang="es">
@@ -127,7 +133,7 @@ a{color:#145c8a}
 </head>
 <body>
 <h1>${esc(title)}</h1>
-<p class="meta">Biblioteca del Campus del Obelisco · ULPGC · ${esc(now)} · ${selectedItems.length} titulo(s)</p>
+<p class="meta">Biblioteca del Campus del Obelisco · ULPGC · ${esc(now)} · ${selectedItems.length} ${selectedItems.length === 1 ? 'título' : 'títulos'}</p>
 
 ${cards}
 </body>
@@ -142,7 +148,7 @@ ${cards}
     const btn = $('guiaGenBtn');
     if (btn) {
       btn.disabled = true;
-      btn.textContent = 'Generando...';
+      btn.textContent = 'Generando…';
     }
     try {
       const rawTitle = $('guiaTitulo')?.value || 'guia-didactica';
@@ -151,22 +157,24 @@ ${cards}
       window.closeGuia?.();
     } finally {
       if (btn) {
-        btn.textContent = 'Generar guia imprimible';
+        btn.textContent = '⬇ Generar guía imprimible';
         btn.disabled = selected.size === 0;
       }
     }
   }
 
   function openGuide() {
-    const overlay = $('guiaOverlay');
-    overlay?.classList.add('open');
+    const abridor = document.activeElement;
+    $('guiaOverlay')?.classList.add('open');
     document.body.style.overflow = 'hidden';
     if ($('guiaSearch')) $('guiaSearch').value = '';
     renderPicker('');
     updateState();
+    FocusTrap.activate($('guiaModal'), abridor);
   }
 
   function closeGuide() {
+    FocusTrap.deactivate();
     $('guiaOverlay')?.classList.remove('open');
     document.body.style.overflow = '';
   }

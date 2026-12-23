@@ -135,7 +135,6 @@ body.modo-proyeccion header {
 .autocheck-title,
 .card[data-vitrina]::after,
 .cn-label,
-.comp-close-btn2,
 .comp-drawer-title,
 .compact-btn,
 .eje-canario-toggle,
@@ -174,7 +173,6 @@ body.modo-proyeccion header {
 .mediacion-tag,
 .panel-docente-title,
 .parte-divider .parte-title em,
-.pd-btn--pri,
 .pd-cat-stat-val,
 .pd-nota-stars,
 .pd-stat-val,
@@ -422,3 +420,9 @@ button { min-height: 24px; }
 .ods-badge[data-ods="9"],
 .ods-badge[data-ods="12"],
 .ods-badge[data-ods="14"] { color: #1a1008 !important; }
+
+/* Guía de lectura dentro del modo alumno, que siempre tiene fondo oscuro. */
+.alumno-lectura-inline .lectura-phase-name,
+.alumno-lectura-inline .lectura-phase-sub,
+.alumno-lectura-inline .lectura-visual-box,
+.alumno-lectura-inline .lectura-phase ol.lectura-qs li { color: #f0e6d0 !important; }

@@ -164,15 +164,15 @@
   /** Render del selector de títulos (con filtro de texto). */
   function renderPicker(query) {
     var cat = (window.CATALOGO || []);
-    var q = (query || '').trim().toLowerCase();
+    var norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+    var q = norm(query);
     var matches = cat.filter(function (t) {
       if (!q) return true;
-      return (String(t.titulo || '').toLowerCase().indexOf(q) >= 0) ||
-             (String(t.autor || '').toLowerCase().indexOf(q) >= 0);
-    }).slice(0, 60);
+      return (norm(t.titulo).indexOf(q) >= 0) ||
+             (norm(t.autor).indexOf(q) >= 0);
+    });
 
     var list = el('ul', 'andl-picker-list');
-    list.setAttribute('role', 'listbox');
     list.setAttribute('aria-label', 'Resultados de títulos');
 
     if (!matches.length) {
@@ -183,7 +183,6 @@
       var li = el('li');
       var b = el('button', 'andl-picker-opt');
       b.type = 'button';
-      b.setAttribute('role', 'option');
       var strong = el('span', null, t.titulo || 'Sin título');
       var small = el('small', null, t.autor || '');
       b.appendChild(strong); b.appendChild(small);
@@ -229,6 +228,7 @@
     back.type = 'button';
     back.addEventListener('click', renderPickerView);
     bodyEl.appendChild(back);
+    setTimeout(function () { back.focus(); }, 30);   // el botón pulsado ya no existe
 
     var h3 = el('h3', 'andl-result-head', data.titulo);
     bodyEl.appendChild(h3);
