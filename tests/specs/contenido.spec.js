@@ -425,3 +425,17 @@ test('la tabla cita criterios o saberes y no remite al currículo estatal', asyn
   }));
   expect(r).toEqual({ filas: 47, estatal: 0, tutoria: true });
 });
+
+test('los recorridos universitarios no citan asignaturas inexistentes en los planes de la ULPGC', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    const encaja = [...document.querySelectorAll('.univ-card')].map(c =>
+      [...c.querySelectorAll('li')].find(li => /^Dónde encaja/.test(li.textContent.trim()))?.textContent || '');
+    return {
+      vacios: encaja.filter(t => !t).length,
+      malos: encaja.filter(t => /Localización de Productos|Animación Sociocultural|Historia de Asia ·|Ética de la Traducción|Didáctica del Inglés/.test(t)),
+      provisional: /dirección de la cita es provisional/.test(document.getElementById('como-citar').textContent),
+    };
+  });
+  expect(r).toEqual({ vacios: 0, malos: [], provisional: true });
+});
