@@ -413,15 +413,29 @@ test('los paneles con materias de Bachillerato enlazan su currículo oficial', a
   await page.goto(RECURSO);
   const n = await page.evaluate(() => ['c2', 'c3', 'c4', 'c5'].map(c =>
     document.querySelectorAll(`#cur-${c} .cur-oficial a[href$="_BACH.pdf"]`).length));
-  expect(n).toEqual([1, 3, 3, 3]);
+  expect(n).toEqual([1, 3, 3, 4]);
 });
 
-test('la tabla distingue los criterios estatales y enlaza el currículo básico', async ({ page }) => {
+test('la tabla cita criterios o saberes y no remite al currículo estatal', async ({ page }) => {
   await page.goto(RECURSO);
   const r = await page.evaluate(() => ({
     filas: document.querySelectorAll('#curriculo .cur-table .cur-saber').length,
-    enlaces: ['c2', 'c3', 'c4', 'c5'].map(c => document.querySelectorAll(`#cur-${c} .cur-oficial a[href*="educagob"]`).length),
-    aviso: /currículo estatal/.test(document.querySelector('#curriculo').textContent),
+    estatal: document.querySelectorAll('#curriculo a[href*="educagob"]').length,
+    tutoria: /no tiene criterios propios/.test(document.querySelector('#cur-c6').textContent),
   }));
-  expect(r).toEqual({ filas: 38, enlaces: [0, 0, 0, 2], aviso: true });
+  expect(r).toEqual({ filas: 47, estatal: 0, tutoria: true });
+});
+
+test('los recorridos de Primaria, Infantil y Social no citan asignaturas inexistentes en los planes de la ULPGC', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    const encaja = [...document.querySelectorAll('#univ-eprim .univ-card, #univ-einf .univ-card, #univ-esoc .univ-card')].map(c =>
+      [...c.querySelectorAll('li')].find(li => /^Dónde encaja/.test(li.textContent.trim()))?.textContent || '');
+    return {
+      vacios: encaja.filter(t => !t).length,
+      malos: encaja.filter(t => /Animación Sociocultural|Trabajo con Personas Mayores|Orientación y convivencia|Educación intercultural|Tutoría en Infantil/.test(t)),
+      provisional: /dirección de la cita es provisional/.test(document.getElementById('como-citar').textContent),
+    };
+  });
+  expect(r).toEqual({ vacios: 0, malos: [], provisional: true });
 });
