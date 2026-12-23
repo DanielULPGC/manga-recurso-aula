@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.84.0  (minificacion real, script de release, version unica)
+ * Versión: 5.85.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -22,7 +22,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.84.0';
+const CACHE_NAME = 'manga-ulpgc-v5.85.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -81,9 +81,7 @@ const PRECACHE_ASSETS = [
   './sw-register.js',
   './icons/icon.svg',
   './intro/card.html',
-  './img/banner-ulpgc-aulacomic.jpg',
   './img/banner-ulpgc-aulacomic.webp',
-  './img/logo-aula-comic.jpg',
   './img/logo-aula-comic.webp',
   './ficha_trabajo_manga.pdf',
   './assets/libs/react.production.min.js',
