@@ -426,14 +426,14 @@ test('la tabla cita criterios o saberes y no remite al currículo estatal', asyn
   expect(r).toEqual({ filas: 47, estatal: 0, tutoria: true });
 });
 
-test('los recorridos de Primaria, Infantil y Social no citan asignaturas inexistentes en los planes de la ULPGC', async ({ page }) => {
+test('los recorridos universitarios dan ejemplos de asignaturas y no citan las inexistentes', async ({ page }) => {
   await page.goto(RECURSO);
   const r = await page.evaluate(() => {
-    const encaja = [...document.querySelectorAll('#univ-eprim .univ-card, #univ-einf .univ-card, #univ-esoc .univ-card')].map(c =>
-      [...c.querySelectorAll('li')].find(li => /^Dónde encaja/.test(li.textContent.trim()))?.textContent || '');
+    const encaja = [...document.querySelectorAll('.univ-card')].map(c =>
+      [...c.querySelectorAll('li')].find(li => /^Dónde encaja \(ejemplos\)/.test(li.textContent.trim()))?.textContent || '');
     return {
       vacios: encaja.filter(t => !t).length,
-      malos: encaja.filter(t => /Animación Sociocultural|Trabajo con Personas Mayores|Orientación y convivencia|Educación intercultural|Tutoría en Infantil/.test(t)),
+      malos: encaja.filter(t => /Animación Sociocultural|Trabajo con Personas Mayores|Orientación y convivencia|Educación intercultural|Tutoría en Infantil|Localización de Productos|Ética de la Traducción|Didáctica del Inglés|Historia de la Memoria|Cultura Angloamericana/.test(t)),
       provisional: /dirección de la cita es provisional/.test(document.getElementById('como-citar').textContent),
     };
   });

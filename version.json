@@ -1,7 +1,12 @@
 {
-  "version": "5.102.0",
+  "version": "5.103.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.103.0",
+      "fecha": "2026-12-23",
+      "cambio": "Recorridos universitarios: ejemplos de asignaturas de la ULPGC en los ocho grados."
+    },
     {
       "version": "5.102.0",
       "fecha": "2026-12-23",
