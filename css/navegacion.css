@@ -122,6 +122,7 @@
   .portada-paths { grid-template-columns: 1fr 1fr !important; gap: .7rem !important; }
   .path-card { flex-direction: row !important; align-items: stretch; }
   .path-img { width: 34%; flex: 0 0 34%; height: auto; min-height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1.5px solid var(--ink); }
+  .path-img[src*="mini-2"] { object-position: 82% 50%; }
   .path-texto { padding: .6rem .8rem .7rem; justify-content: center; }
   .path-card .path-title { font-size: 1.15rem; }
 }
