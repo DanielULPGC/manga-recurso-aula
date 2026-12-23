@@ -1,7 +1,12 @@
 {
-  "version": "5.94.0",
+  "version": "5.95.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.95.0",
+      "fecha": "2026-12-23",
+      "cambio": "Cuestionarios: preguntas propias en todas las obras y etapas, dirigidas al alumnado; respuestas y datos corregidos; Sailor Moon sin preguntas de Primaria."
+    },
     {
       "version": "5.94.0",
       "fecha": "2026-12-23",
