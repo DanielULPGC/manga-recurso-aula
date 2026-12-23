@@ -1,7 +1,12 @@
 {
-  "version": "5.98.0",
+  "version": "5.99.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.99.0",
+      "fecha": "2026-12-23",
+      "cambio": "Tabla curricular cotejada con los decretos canarios: areas, competencias especificas y materias; se anade la competencia plurilingue."
+    },
     {
       "version": "5.98.0",
       "fecha": "2026-12-23",

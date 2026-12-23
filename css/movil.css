@@ -70,3 +70,6 @@
   .mb-dec-item { gap: .7rem; }
   .mb-dec-item .mb-fig { flex-basis: 56px; height: 56px; }
 }
+
+/* Enlaces a los decretos en los textos de introducción: mismo color que el resto del texto. */
+#curriculo a[href*="gobiernodecanarias"], #itinerarios a[href*="gobiernodecanarias"], .sa-norm a, #situaciones a[href*="gobiernodecanarias"] { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
