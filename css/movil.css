@@ -77,3 +77,4 @@
 /* Tabla curricular: criterio cotejado y enlaces a los currículos oficiales. */
 .cur-crit { font-size: .88em; }
 .cur-oficial { margin: .9rem 0 0; font-size: .92rem; line-height: 1.6; max-width: 70ch; }
+.cur-saber { display: block; margin-top: .3rem; font-size: .84rem; font-weight: 400; line-height: 1.45; }
