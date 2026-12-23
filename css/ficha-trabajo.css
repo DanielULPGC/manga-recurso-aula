@@ -312,8 +312,8 @@ textarea {
   fieldset,
   .review-box {
     break-inside: avoid;
-    margin-bottom: 6mm;
-    padding: 5mm;
+    margin-bottom: 4mm;
+    padding: 4mm;
   }
 
   input,
@@ -328,6 +328,6 @@ textarea {
   }
 
   .page-footer {
-    padding-block: 5mm 0;
+    padding-block: 2mm 0;
   }
 }

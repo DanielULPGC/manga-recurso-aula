@@ -81,6 +81,13 @@
     }
   };
 
+  /** Foco para ensayos, catálogos y libros de láminas (lista SIN_RELATO de app.js). */
+  var FOCO_SIN_RELATO = {
+    durante: 'Localizar la idea principal de cada apartado y las pruebas o imágenes que la apoyan.',
+    pregunta: '«¿Qué afirma esta página? ¿En qué se apoya? ¿Qué aporta la imagen?»',
+    despues: 'Resumir la tesis o el criterio de selección, y señalar qué falta o qué convendría contrastar.'
+  };
+
   /** Foco por defecto si la categoría no está mapeada o es desconocida. */
   var FOCO_DEFAULT = {
     durante: 'Seguir el hilo de la historia y los recursos del lenguaje del manga (sentido de lectura, viñeta y elipsis).',
@@ -109,8 +116,11 @@
    */
   function generar(t) {
     var cat = categoriaPrincipal(t.uso);
-    var foco = FOCO[cat] || FOCO_DEFAULT;
-    var sinopsis = (t.tip || '').trim();
+    var sinRelato = !!(window.SIN_RELATO && window.SIN_RELATO.has(t.titulo));
+    var foco = sinRelato ? FOCO_SIN_RELATO : (FOCO[cat] || FOCO_DEFAULT);
+    var enFrase = function (x) { return x.charAt(0).toLowerCase() + x.slice(1); };
+    // La última frase de la reseña («Para…») se dirige al profesorado: no se lee al grupo.
+    var sinopsis = (t.tip || '').trim().replace(/\s+Para [^.]*\.?$/, '').replace(/\.$/, '');
     var periodo = (t.periodo || '').trim();
     var nivel = (t.niveles && t.niveles.length) ? t.niveles.join(', ') : (t.nivel || '');
     var odsTxt = (t.ods && t.ods.length)
@@ -126,25 +136,25 @@
         hace: 'Muestra la portada o la primera página y, sin desvelar la trama, activa lo que el alumnado ya sabe' +
               (periodo ? (' sobre «' + periodo + '»') : '') + '.',
         pregunta: sinopsis
-          ? ('«Sabiendo solo esto —' + sinopsis + '—, ¿qué creéis que va a pasar y por qué?»')
+          ? ('«' + sinopsis + '. ' + (sinRelato ? '¿Qué esperáis aprender y qué preguntas le haríais al libro?»' : '¿Qué creéis que va a pasar y por qué?»'))
           : '«¿Qué creéis que va a pasar? ¿En qué os fijáis para suponerlo?»',
         porque: 'Anticipar genera expectativas y predispone a una lectura activa; conectar con lo conocido facilita la comprensión.'
       },
       {
         tag: 'Durante la lectura',
         titulo: 'Lectura guiada con foco de comprensión',
-        hace: 'Recuerda el sentido de lectura (derecha → izquierda) y la lectura de la elipsis entre viñetas. Después, ' +
-              foco.durante,
+        hace: (sinRelato ? 'Recorre el índice y los pies de imagen. Después, ' : 'Recuerda el sentido de lectura (derecha → izquierda) y la lectura de la elipsis entre viñetas. Después, ') +
+              enFrase(foco.durante),
         pregunta: foco.pregunta,
         porque: 'La comprensión exige inferir lo que no se muestra y atender al recurso pertinente según el propósito de la lectura.'
       },
       {
         tag: 'Después de leer',
         titulo: 'Síntesis, conexión competencial y metacognición',
-        hace: 'Recompone el sentido global de lo leído y abre la transferencia: ' + foco.despues +
+        hace: 'Recompone el sentido global de lo leído y abre la transferencia: ' + enFrase(foco.despues) +
               (odsTxt ? (' Conecta con los ODS: ' + odsTxt + '.') : ''),
         pregunta: '«¿Qué nos quería contar? ¿Qué estrategia te ha ayudado a entenderlo y qué te ha costado más?»',
-        porque: 'Integrar las partes en un todo, vincularlo con competencias/ODS y reflexionar sobre el propio proceso consolida y transfiere la estrategia lectora (aprender a aprender).'
+        porque: 'Integrar las partes en un todo, vincularlo con competencias y ODS y reflexionar sobre el propio proceso consolida y transfiere la estrategia lectora (aprender a aprender).'
       }
     ];
 

@@ -63,7 +63,7 @@
         <div class="fpdf-foot-r">
           <div class="fpdf-foot-eyebrow">Generado</div>
           <span class="fpdf-date"></span>
-          <span class="fpdf-version">El manga como recurso didáctico · v5.10 · CC BY-NC 4.0</span>
+          <span class="fpdf-version">El manga como recurso didáctico · CC BY-NC 4.0</span>
         </div>
       </footer>
     `;
@@ -74,7 +74,7 @@
   // ── Mapeo uso → sugerencias de aula (1 línea cada una) ──────
   const SUGERENCIAS_POR_USO = {
     historia: [
-      'Contraste con fuentes históricas: contrastar lo narrado con un manual o documento de la época.',
+      'Fuentes históricas: contrastar lo narrado con un manual o un documento de la época.',
       'Línea del tiempo en clase: situar el título en su era con el eje cronológico del recurso.',
       'Investigación complementaria: pedir al alumnado que verifique un dato concreto.',
     ],
@@ -85,28 +85,28 @@
     ],
     emocional: [
       'Identificación de emoción: marcar viñetas que expresan un estado emocional.',
-      'Diario de lector: una entrada breve por sesión sobre qué ha movilizado la lectura.',
+      'Diario de lectura: una entrada breve por sesión sobre un personaje y lo que siente.',
       'Coloquio en círculo de 20 min al cierre de la lectura.',
     ],
     lenguas: [
       'Vocabulario contextual: glosario de términos nuevos del propio título.',
-      'Lectura comparada (RTL vs LTR) — observar la diferencia de ritmo.',
+      'Lectura comparada: de derecha a izquierda y de izquierda a derecha. ¿Cambia el ritmo?',
       'Traducción comentada de una página: comparar versiones si están disponibles.',
     ],
     ciencia: [
-      'Verificación científica: identificar lo plausible vs lo ficticio.',
-      'Conexión con currículo STEM del nivel correspondiente.',
+      'Verificación científica: distinguir lo plausible de lo ficticio.',
+      'Conexión con las materias científicas del nivel correspondiente.',
       'Investigación corta sobre un concepto científico que aparezca.',
     ],
     visual: [
       'Anatomía de la página: aplicar la lámina del manual docente.',
-      'Composición: pedir que recomponer una página y discutir efectos.',
+      'Composición: recomponer una página y comparar los efectos.',
       'Vocabulario gráfico: viñeta, calle, líneas cinéticas, onomatopeya.',
     ],
     genero: [
       'Mapa de personajes: roles y agencia narrativa por género.',
       'Análisis de mirada: punto de vista, sujeto y objeto en la página.',
-      'Comparativa con un título del mismo período y otro enfoque.',
+      'Comparación con un título del mismo período y otro enfoque.',
     ],
     inclusion: [
       'Identificar la barrera principal que el título visibiliza.',
@@ -179,7 +179,7 @@
     if (t.sensitive) {
       const s = document.createElement('span');
       s.className = 'fpdf-sensible';
-      s.textContent = '⚠ ' + (t.sens_label || 'Contenido sensible — leer en aula con mediación');
+      s.textContent = t.sens_label || '⚠ Contenido sensible: leer en el aula con mediación';
       sensRow.appendChild(s);
     }
 
@@ -201,6 +201,10 @@
       opac.removeAttribute('href');
       opac.textContent = 'Consultar disponibilidad en la Biblioteca Campus del Obelisco.';
     }
+
+    // Versión publicada, la misma que muestra el pie
+    const v = document.getElementById('pieVersion')?.textContent.trim();
+    if (v) tpl.querySelector('.fpdf-version').textContent = `El manga como recurso didáctico · ${v.startsWith('v') ? v : 'v' + v} · CC BY-NC 4.0`;
 
     // Fecha de generación
     tpl.querySelector('.fpdf-date').textContent = new Date().toLocaleDateString('es-ES', {

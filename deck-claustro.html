@@ -8,6 +8,7 @@
 <meta name="author" content="Daniel Becerra Romero (Dir.) — Aula de Cómic, Facultad de Ciencias de la Educación, ULPGC">
 <meta name="generator" content="Manga como recurso para el aula · v5.10">
 <title>Manga en el aula — Sesión de formación docente · ULPGC</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fuentes.css">
 <style>
   :root {
@@ -203,6 +204,8 @@
     text-wrap: balance;
     max-width: 1500px;
   }
+  .sec-title--linea { font-size: 80px; max-width: none; white-space: nowrap; margin-bottom: 20px; }
+  .sec-title--linea + .sec-kicker { margin-bottom: 36px; }
   .sec-title em { color: var(--red); font-style: italic; font-weight: 500; }
   .sec-kicker {
     font-family: var(--ed-serif);
@@ -217,13 +220,14 @@
   .grid-3x2 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: 1fr 1fr;
     gap: 0;
     border: 1.5px solid var(--ink);
     margin-top: 40px;
-    height: 540px;
+    height: 610px;
     margin-bottom: 60px;
   }
+  .grid-3x2 > div { min-height: 0; }
   .grid-3x2 > div {
     padding: 36px 36px;
     border-right: 1px solid var(--ink);
@@ -255,7 +259,7 @@
   }
   .gb {
     font-family: var(--ed-serif);
-    font-size: 20px;
+    font-size: 24px;
     line-height: 1.45;
     color: rgba(26,20,16,0.75);
     margin-top: auto;
@@ -267,8 +271,8 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     border: 1.5px solid var(--ink);
-    margin-top: 40px;
-    height: 580px;
+    margin-top: 36px;
+    height: 560px;
   }
   .dec-row > div {
     padding: 28px 24px;
@@ -300,13 +304,13 @@
   .dt {
     font-family: var(--ed-serif);
     font-weight: 600;
-    font-size: 24px;
+    font-size: 30px;
     line-height: 1.15;
     letter-spacing: -0.005em;
   }
   .db {
     font-family: var(--ed-serif);
-    font-size: 16px;
+    font-size: 24px;
     line-height: 1.45;
     color: rgba(26,20,16,0.7);
     margin-top: auto;
@@ -366,11 +370,12 @@
 
   /* SLIDE: anatomía */
   .anat-grid {
+    padding-top: 0;
     display: grid;
     grid-template-columns: 480px 1fr;
     gap: 48px;
-    margin-top: 36px;
-    height: 620px;
+    margin-top: 28px;
+    height: 540px;
   }
   .anat-pg {
     background: var(--paper2);
@@ -446,13 +451,13 @@
     z-index: 4;
     text-transform: uppercase;
   }
-  .anat-legend { display: flex; flex-direction: column; gap: 20px; }
+  .anat-legend { display: flex; flex-direction: column; gap: 12px; }
   .anat-leg-item {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 18px;
     align-items: baseline;
-    padding-bottom: 14px;
+    padding-bottom: 10px;
     border-bottom: 1px dotted var(--soft);
   }
   .anat-leg-item:last-child { border-bottom: none; }
@@ -482,7 +487,7 @@
   .anat-leg-d {
     grid-column: 1 / -1;
     font-family: var(--ed-serif);
-    font-size: 18px;
+    font-size: 22px;
     line-height: 1.45;
     color: rgba(26,20,16,0.72);
     margin-top: 6px;
@@ -584,7 +589,7 @@
   <section data-screen-label="02 Por qué">
     <div class="s-head"><span>Capítulo I · Marco</span><span>Aula de Cómic · ULPGC</span></div>
     <div class="sec-eyebrow">Capítulo I · Marco</div>
-    <h2 class="sec-title">Por qué el manga <em>funciona</em> en el aula.</h2>
+    <h2 class="sec-title sec-title--linea">Por qué el manga <em>funciona</em> en el aula.</h2>
     <p class="sec-kicker">Seis razones pedagógicas, ninguna decorativa, sostienen el resto del recurso.</p>
     <div class="grid-3x2">
       <div class="featured">
@@ -595,7 +600,7 @@
       <div>
         <div class="gn">— 02</div>
         <div class="gt">Densidad narrativa alta</div>
-        <p class="gb">Saltos temporales, puntos de vista, símbolo recurrente. Entrena músculo lector.</p>
+        <p class="gb">Saltos temporales, puntos de vista, símbolo recurrente. Ejercita la atención lectora.</p>
       </div>
       <div>
         <div class="gn">— 03</div>
@@ -615,7 +620,7 @@
       <div>
         <div class="gn">— 06</div>
         <div class="gt">Trabaja la elipsis</div>
-        <p class="gb">La calle entre viñetas es inferencia activa. La mejor escuela de lectura entre líneas.</p>
+        <p class="gb">La calle entre viñetas obliga a inferir lo que no se dibuja.</p>
       </div>
     </div>
     <div class="s-foot"><span>I · Por qué</span><span>02 / 08</span></div>
@@ -697,7 +702,7 @@
   <section data-screen-label="05 Protocolo">
     <div class="s-head"><span>Capítulo III · Marco</span><span>Aula de Cómic · ULPGC</span></div>
     <div class="sec-eyebrow">Capítulo III · Marco</div>
-    <h2 class="sec-title">Antes, durante y después de <em>leer</em>.</h2>
+    <h2 class="sec-title sec-title--linea">Antes, durante y después de <em>leer</em>.</h2>
     <p class="sec-kicker">Protocolo de mediación en tres fases. Tiempos orientativos: 15 / 25 / 10 min.</p>
     <div class="proto-3">
       <article>
@@ -742,7 +747,7 @@
     <div class="s-head"><span>Capítulo IV · Marco</span><span>Aula de Cómic · ULPGC</span></div>
     <div class="sec-eyebrow">Capítulo IV · Marco</div>
     <h2 class="sec-title">Cómo leer una <em>página</em>.</h2>
-    <p class="sec-kicker">Anatomía visual de los seis elementos básicos. Para la primera sesión con el alumnado.</p>
+    <p class="sec-kicker">Los elementos básicos, uno a uno. Para la primera sesión con el alumnado.</p>
     <div class="anat-grid">
       <figure class="anat-pg" role="img" aria-label="Página manga esquemática">
         <div data-area="A">A · Líneas cinéticas</div>

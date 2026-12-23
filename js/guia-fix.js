@@ -108,6 +108,8 @@
     const cards = selectedItems.map(item => `<article class="card" style="border-left-color:${esc(item.color || '#b8860b')}">
       <h2>${esc(item.titulo)}</h2>
       <p class="author">${esc(item.autor || '')}</p>
+      ${item.sens_label ? `<p class="aviso">${esc(item.sens_label)}</p>` : ''}
+      <p><strong>Nivel:</strong> ${esc((item.niveles || []).join(', '))}</p>
       <p><strong>Uso pedagógico:</strong> ${esc((item.badges && item.badges[0]) || item.uso || '')}</p>
       ${incTip && item.tip ? `<p>${esc(item.tip)}</p>` : ''}
       ${incLomloe ? `<p><strong>Competencias que puede movilizar:</strong> ${esc(competencias(item))}</p>` : ''}
@@ -128,6 +130,8 @@ h1{font-size:28px;margin:0 0 6px}
 .card h2{font-size:21px;margin:0 0 4px}
 .author{font-style:italic;color:#6b5a43;margin-top:0}
 a{color:#145c8a}
+.aviso{font-weight:700;color:#8b1a1a}
+@page{size:A4;margin:16mm}
 @media print{body{padding:0}.card{break-inside:avoid}}
 </style>
 </head>
