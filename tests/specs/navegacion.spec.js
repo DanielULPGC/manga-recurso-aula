@@ -58,7 +58,7 @@ test('el buscador general responde, ignora las tildes y abre la pestaña del res
 });
 
 test('las estampas de las partes llevan crédito y resolución suficiente', async ({ page }) => {
-  for (const ancho of [390, 1366]) {
+  for (const ancho of [390, 900, 1366, 1920]) {
     await abrir(page, ancho);
     const datos = await page.evaluate(async () => {
       const imgs = [...document.querySelectorAll('.parte-estampa img, .path-img')];
@@ -67,7 +67,7 @@ test('las estampas de las partes llevan crédito y resolución suficiente', asyn
     expect(datos.length).toBe(7);
     for (const [src, densidad] of datos) expect(densidad, src).toBeGreaterThan(1.95);
   }
-  for (const pie of await page.locator('.parte-estampa figcaption').allInnerTexts()) expect(pie).toMatch(/(Hokusai|Hiroshige).*Dominio público/s);
+  for (const pie of await page.locator('.parte-estampa figcaption').allInnerTexts()) expect(pie).toMatch(/(Hokusai|Hanasato).*Dominio público/s);
 });
 
 test('la portada ofrece seguir donde se dejó', async ({ page }) => {

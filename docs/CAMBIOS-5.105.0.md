@@ -10,14 +10,14 @@ Mejora de diseño (23-12-2026).
 
 ## Imágenes
 
-Solo obras históricas de dominio público, ya alojadas en el recurso y sin alterar salvo el encuadre. Ninguna es generada ni dibujada para la ocasión.
+Solo obras históricas de dominio público, sin alterar salvo el encuadre y el tamaño. Las de las partes II, III y IV las aportó el equipo; estas dos últimas proceden de la Biblioteca Metropolitana de Tokio. Ninguna es generada ni dibujada para la ocasión.
 
 | Lugar | Obra | Original alojado |
 | --- | --- | --- |
 | Parte I | Katsushika Hokusai, *La gran ola de Kanagawa* (c. 1831) | 1280 × 883 |
-| Parte II | Katsushika Hokusai, *Hokusai Manga* (1814-1878), detalle | 960 × 1338 |
-| Parte III | Katsushika Hokusai, *Hokusai Manga* (1814-1878), detalle | 960 × 1337 |
-| Parte IV | Utagawa Hiroshige, *Chaparrón repentino sobre el puente Shin-Ōhashi y Atake* (1857), detalle | 1280 × 1939 |
+| Parte II | Katsushika Hokusai, tortugas del estanque Sayama, en *Hokusai Manga*, tomo VII ([Internet Archive](https://archive.org/details/hokusaimangathes07kats), Brigham Young University, p. 60 del PDF) | 2714 × 4366 |
+| Parte III | Katsushika Hokusai, tienda de estampas de Tsutaya Jūzaburō, en *Ehon azuma asobi* (1802) | 669 × 1047 |
+| Parte IV | Issunshi Hanasato, *Bungaku bandai no takara* (1844-1848), detalle de una escuela *terakoya* | 2594 × 1903 |
 
 Una prueba exige que cada imagen tenga al menos el doble de píxeles que su tamaño en pantalla.
 
@@ -34,4 +34,4 @@ Una prueba exige que cada imagen tenga al menos el doble de píxeles que su tama
 
 ## Límites
 
-Sin pruebas con usuarios, teléfonos reales ni lector de pantalla. Las estampas de las partes II, III y IV acompañan; no ilustran literalmente el contenido.
+Sin pruebas con usuarios, teléfonos reales ni lector de pantalla. El rótulo de la lámina de las tortugas (武蔵 挟山ヶ池) se ha leído sobre la imagen; conviene confirmarlo. La página de la Biblioteca Metropolitana de Tokio donde figura la tienda de Tsutaya no indica condiciones de uso del archivo: la obra es de dominio público, pero conviene confirmarlas.
