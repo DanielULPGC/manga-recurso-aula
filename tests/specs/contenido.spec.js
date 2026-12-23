@@ -371,3 +371,40 @@ test('los itinerarios citan competencias específicas y los recorridos, obras ac
   });
   expect(r).toEqual({ sinCE: [], ajenas: [] });
 });
+
+test('la tabla curricular indica área y competencia en Primaria, y el índice recoge las ocho competencias clave', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => ({
+    sinCompetencia: [...document.querySelectorAll('#cur-c1 .cur-table tr')].slice(1)
+      .filter(tr => !/, C\d/.test(tr.cells[0].textContent)).map(tr => tr.cells[0].textContent),
+    claves: [...new Set([...document.querySelectorAll('.comp-key')].map(e => e.textContent.trim()))].sort(),
+  }));
+  expect(r).toEqual({ sinCompetencia: [], claves: ['CC', 'CCEC', 'CCL', 'CD', 'CE', 'CP', 'CPSAA', 'STEM'] });
+});
+
+test('cada obra de la tabla curricular se cita en una etapa de su ficha', async ({ page }) => {
+  await page.goto(RECURSO);
+  const mal = await page.evaluate(() => {
+    const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const r = [];
+    document.querySelectorAll('#cur-c1, #cur-c2, #cur-c3, #cur-c4, #cur-c5, #cur-c6').forEach(p => p.querySelectorAll('tr').forEach(tr => {
+      if (tr.cells[0].tagName === 'TH') return;
+      const nivel = tr.cells[1].textContent;
+      const etapas = [/Prim/.test(nivel) && 'Primaria', /ESO/.test(nivel.replace(/\(.*\)/, '')) && 'Secundaria', /Bach/.test(nivel) && 'Bachillerato'].filter(Boolean);
+      tr.cells[2].innerHTML.split(/<br\s*\/?>/).forEach(html => {
+        const d = document.createElement('div'); d.innerHTML = html;
+        const t = d.querySelector('.cur-title'); if (!t) return;
+        const pide = /solo Bach/.test(d.textContent) ? ['Bachillerato'] : /solo ESO/.test(d.textContent) ? ['Secundaria'] : etapas;
+        if (!pide.length) return; // Infantil: páginas elegidas, sin etapa en la ficha
+        t.textContent.split('/').forEach(x => {
+          const q = n(x.replace(/\(.*?\)/g, ''));
+          const obras = CATALOGO.filter(o => ` ${n(o.titulo)} `.includes(` ${q} `));
+          if (obras.length && !obras.some(o => pide.some(e => o.niveles.includes(e)))) r.push(`${x.trim()}: ${nivel}`);
+          else if (obras.length) pide.filter(e => !obras.some(o => o.niveles.includes(e))).forEach(e => r.push(`${x.trim()}: falta ${e} (${nivel})`));
+        });
+      });
+    }));
+    return r;
+  });
+  expect(mal).toEqual([]);
+});
