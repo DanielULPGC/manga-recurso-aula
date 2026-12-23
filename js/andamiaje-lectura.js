@@ -52,7 +52,7 @@
     emocional: {
       durante: 'Nombrar las emociones de los personajes y rastrear qué las provoca en la página.',
       pregunta: '«¿Qué siente el personaje en esta viñeta? ¿Qué lo ha provocado? ¿Cómo lo muestra el dibujo?»',
-      despues: 'Relacionar la emoción del personaje con experiencias propias y ponerle palabras (alfabetización emocional).'
+      despues: 'Poner palabras a la emoción del personaje y proponer qué le ayudaría. Sin pedir experiencias personales.'
     },
     filosofia: {
       durante: 'Localizar el dilema o la pregunta de fondo y las posiciones que entran en conflicto.',
@@ -75,7 +75,7 @@
       despues: 'Proponer un apoyo o ajuste que mejoraría la situación del personaje (diseño universal).'
     },
     visual: {
-      durante: 'Leer el lenguaje visual: encuadre, líneas cinéticas, tamaño de viñeta y el espacio entre ellas (ma).',
+      durante: 'Leer el lenguaje visual: encuadre, líneas cinéticas, tamaño de viñeta y la calle, el blanco entre ellas.',
       pregunta: '«¿Por qué esta viñeta es más grande o más rápida? ¿Qué ocurre en el salto entre dos viñetas?»',
       despues: 'Nombrar dos recursos visuales usados y explicar qué efecto buscan en quien lee.'
     }
@@ -133,7 +133,7 @@
       {
         tag: 'Durante la lectura',
         titulo: 'Lectura guiada con foco de comprensión',
-        hace: 'Recuerda el sentido de lectura (derecha → izquierda) y la lectura de la elipsis entre viñetas (ma). Después, ' +
+        hace: 'Recuerda el sentido de lectura (derecha → izquierda) y la lectura de la elipsis entre viñetas. Después, ' +
               foco.durante,
         pregunta: foco.pregunta,
         porque: 'La comprensión exige inferir lo que no se muestra y atender al recurso pertinente según el propósito de la lectura.'

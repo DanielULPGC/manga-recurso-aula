@@ -1,7 +1,12 @@
 {
-  "version": "5.87.0",
+  "version": "5.88.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.88.0",
+      "fecha": "2026-12-23",
+      "cambio": "Canarias en paralelo corregida con fuentes; dos obras mal senaladas como ausentes; Primaria, guias, normativa y generadores revisados."
+    },
     {
       "version": "5.87.0",
       "fecha": "2026-12-23",

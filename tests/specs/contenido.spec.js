@@ -248,3 +248,26 @@ test('ninguna página muestra restos de código', async ({ page }) => {
     expect(await page.evaluate(() => document.body.innerText), ruta).not.toMatch(/-->|<!--|═{4,}|\bundefined\b/);
   }
 });
+
+test('la nota «no está en el catálogo» de la línea del tiempo es cierta', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => {
+    const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ou/g, 'o');
+    const fondo = CATALOGO.map(t => n(`${t.titulo} ${t.autor}`));
+    return [...document.querySelectorAll('#tl .card')].filter(c => /no está en el catálogo/.test(c.textContent))
+      .filter(c => {
+        const titulo = n(c.querySelector('.ct').textContent);
+        const autor = n(c.querySelector('.ca').textContent).split(/[,/·]/)[0].trim();
+        return fondo.some(f => f.includes(titulo) || new RegExp(`\\b${autor}\\b`).test(f));
+      }).map(c => c.querySelector('.ct').textContent);
+  });
+  expect(malas).toEqual([]);
+});
+
+test('una obra con aviso 13+ o superior no se ofrece en Primaria', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => CATALOGO
+    .filter(t => /1[3-8]\+/.test(t.sens_label || '') && /infantil|primaria/.test(t.nivel))
+    .map(t => t.titulo));
+  expect(malas).toEqual([]);
+});

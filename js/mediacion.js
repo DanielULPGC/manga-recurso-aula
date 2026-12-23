@@ -27,7 +27,7 @@
       momento: 'Entre dos viñetas · El ma',
       hace: 'Se detiene en el salto entre dos viñetas y pregunta por lo que no se muestra.',
       pregunta: '«¿Qué ha pasado entre esta viñeta y la siguiente? ¿Cómo lo sabemos?»',
-      porque: 'El espacio entre viñetas (ma) exige inferencia: el lector completa la elipsis. Es comprensión, no decoración.'
+      porque: 'El blanco entre viñetas (la calle) exige inferencia: el lector completa la elipsis. Es comprensión, no decoración.'
     },
     {
       momento: 'Momento de tensión · Recursos visuales',
@@ -37,9 +37,9 @@
     },
     {
       momento: 'Cierre de la página · Síntesis',
-      hace: 'Recompone el conjunto y conecta con la experiencia del alumnado.',
-      pregunta: '«¿Qué nos quería contar esta página? ¿Os ha pasado algo parecido alguna vez?»',
-      porque: 'Integra las partes en un sentido global y vincula el texto con la vida del lector (comprensión profunda).'
+      hace: 'Recompone el conjunto y la relaciona con lo leído antes.',
+      pregunta: '«¿Qué nos quería contar esta página? ¿A qué otra historia os recuerda?»',
+      porque: 'Integra las partes en un sentido global y relaciona la página con otras lecturas.'
     },
     {
       momento: 'Después · Metacognición',

@@ -58,3 +58,5 @@ Longitud de las respuestas, cuestionario automático, obras citadas en la tabla 
 - Conviene comprobar en el ejemplar de *A Silent Voice* la pregunta sobre los bocadillos con letras cortadas: no se ha localizado una fuente académica que la describa.
 - Las sustituciones de la tabla son propuestas y necesitan revisión docente.
 - *Les envahisseurs*: 2013, confirmado por el equipo. Ya figuraba así.
+
+> Rectificación (5.88.0): *Kimetsu no Yaiba* sí está en el catálogo, con su título español, *Guardianes de la noche*.
