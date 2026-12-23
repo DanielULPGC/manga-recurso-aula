@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
  * Contenido y accesibilidad: evita que vuelvan errores ya corregidos
  * (etapas y avisos, cuestionarios, rúbricas, apoyos, servicios externos).
  */
-/* global CATALOGO, QUIZ_BANCO, generarRubricaLocal */
+/* global CATALOGO, QUIZ_BANCO, generarRubricaLocal, _quizAutoGenerar */
 
 const RECURSO = '/recurso.html';
 
@@ -150,3 +150,68 @@ for (const pagina of [RECURSO, '/jardin-de-tinta.html', '/parte-i-marco.html']) 
     for (const r of rutas) expect((await request.get('/' + r)).status(), r).toBe(200);
   });
 }
+
+test('la respuesta correcta no se delata por su longitud', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => {
+    const r = [];
+    for (const [titulo, q] of Object.entries(QUIZ_BANCO)) {
+      for (const preguntas of Object.values(q.niveles || {})) {
+        for (const p of preguntas) {
+          if (p.respuesta === null) continue;
+          const largo = p.opciones.map(o => o.length);
+          const correcta = largo[p.respuesta];
+          const resto = largo.filter((_, i) => i !== p.respuesta);
+          const media = resto.reduce((a, b) => a + b, 0) / resto.length;
+          // Los nombres muy cortos (París, El yo) no dan pistas.
+          if (Math.max(...largo) >= 15 && (correcta / media > 1.3 || correcta / media < 0.7)) r.push(`${titulo}: ${p.p}`);
+        }
+      }
+    }
+    return r;
+  });
+  expect(malas).toEqual([]);
+});
+
+test('la tabla curricular y los itinerarios solo citan obras del catálogo', async ({ page }) => {
+  await page.goto(RECURSO);
+  const fuera = await page.evaluate(() => {
+    const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const fondo = CATALOGO.map(t => n(t.titulo));
+    const citadas = [...document.querySelectorAll('.cur-title')].map(e => e.textContent);
+    document.querySelectorAll('.univ-titles').forEach(e => {
+      const c = e.cloneNode(true); c.querySelector('strong')?.remove();
+      citadas.push(...c.textContent.split('·'));
+    });
+    const ajenas = ['choju giga']; // rollos medievales, no son un título del fondo
+    return citadas.map(s => n(s.replace(/\(.*?\)|vol\. ?\d+/g, ''))).filter(s => s && !ajenas.includes(s) && !fondo.some(t => t.includes(s) || s.includes(t)));
+  });
+  expect(fuera).toEqual([]);
+});
+
+test('ninguna obra 16+ o 18+ de la línea del tiempo se propone para Secundaria', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => [...document.querySelectorAll('#tl .card')]
+    .filter(c => /1[68]\+/.test(c.dataset.tip || '') && /primaria|secundaria/.test(c.dataset.nivel || ''))
+    .map(c => c.querySelector('.ct').textContent));
+  expect(malas).toEqual([]);
+});
+
+test('los cuestionarios automáticos ofrecen descripciones distintas y comparables', async ({ page }) => {
+  await page.goto(RECURSO);
+  const r = await page.evaluate(() => {
+    const malas = []; let n = 0;
+    for (const t of CATALOGO) {
+      const q = _quizAutoGenerar(t.titulo, 'bachillerato', t.uso);
+      if (!q) continue;
+      n++;
+      const largo = q[0].opciones.map(o => o.length);
+      const media = (largo[1] + largo[2] + largo[3]) / 3;
+      if (new Set(q[0].opciones).size !== 4 || largo[0] / media > 1.3 || largo[0] / media < 0.7) malas.push(t.titulo);
+      if (q.slice(1).some(p => p.respuesta !== null)) malas.push(`${t.titulo}: abierta con respuesta fija`);
+    }
+    return { n, malas };
+  });
+  expect(r.malas).toEqual([]);
+  expect(r.n).toBeGreaterThan(280);
+});
