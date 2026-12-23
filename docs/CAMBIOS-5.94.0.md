@@ -10,7 +10,7 @@ Siete obras sin ninguna etapa en el catálogo mostraban una guía y un cuestiona
 
 116 de las 427 guías por obra y etapa eran preguntas comunes, iguales para cualquier obra. Ya no queda ninguna:
 
-- 13 etapas de Secundaria con preguntas propias.
+- 13 etapas de Secundaria con preguntas propias. Su nota docente advierte de que no están contrastadas con el ejemplar.
 - En Bachillerato y Universidad, si falta guía, se conservan las preguntas sobre la obra y se añaden tareas propias de la etapa según su uso pedagógico.
 - Nunca se toma la guía de una etapa superior para otra inferior.
 

@@ -8951,7 +8951,7 @@ const LECTURA_TITULOS = {
   },
   'El pueblo de arena y escamas azules': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público.',
+    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué cambia al mudarse a un pueblo?', '¿Para qué sirven las leyendas de un lugar?'],
@@ -9294,7 +9294,7 @@ const LECTURA_TITULOS = {
 
   'Gon': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta.',
+    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué información se pierde y cuál se gana en un relato sin palabras?', '¿Qué animales no convivieron nunca con los dinosaurios?'],
@@ -9648,7 +9648,7 @@ const LECTURA_TITULOS = {
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
-    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado.',
+    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué forma una familia?', '¿Cómo se hablaba de las personas trans en la televisión de los años noventa?'],
@@ -9789,7 +9789,7 @@ const LECTURA_TITULOS = {
 
   'Planetes': {
     lomloe: ['STEM', 'CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA.',
+    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué es la basura espacial y por qué es peligrosa?', '¿Qué trabajos necesarios apenas se ven?'],
@@ -10345,7 +10345,7 @@ const LECTURA_TITULOS = {
   },
   'Trágica derrota': {
     lomloe: ['CC', 'CCL'],
-    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación.',
+    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué ocurre con la población cuando termina una guerra?', '¿Qué es un testimonio?'],
@@ -10474,7 +10474,7 @@ const LECTURA_TITULOS = {
 
   'La montaña mágica': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo.',
+    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué rasgos tiene un cuento fantástico?', '¿Qué se espera de un pacto en los cuentos?'],
@@ -10537,7 +10537,7 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
     }}
   },
-  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO.',niveles:{ secundaria: {
+  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
       label: 'Secundaria',
       antes: ['¿Cómo vivían las familias trabajadoras en el Londres de 1843?', '¿Qué es la avaricia?'],
       durante: ['¿Qué le enseña cada espíritu a Scrooge?', '¿Qué vida lleva la familia Cratchit?', '¿Qué escena lo hace cambiar?'],
@@ -10622,7 +10622,7 @@ const LECTURA_TITULOS = {
   'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Comedia de artes marciales de 1987-1996. El cambio de sexo es un recurso cómico que permite analizar estereotipos; no es un relato sobre identidad trans. Incluye desnudos cómicos y bromas de acoso que conviene contextualizar: lectura previa.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del otro sexo?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Haz una lista de gestos y tareas que se consideran «de chicos» o «de chicas» en la obra. ¿Quién lo ha decidido?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas hoy?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
   'La verdad sobre las brujas': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género.',
+    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué es un rumor y cómo se extiende?', '¿Qué sabes de la caza de brujas en Europa?'],
@@ -10651,7 +10651,7 @@ const LECTURA_TITULOS = {
 
   // ── Inclusion ─────────────────────────────────────────────────
 
-  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación.',niveles:{ secundaria: {
+  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué se necesita para que un juego funcione en grupo?', '¿Qué juegos de mesa modernos conoces?'],
       durante: ['¿Qué le cuesta a Miki al principio?', '¿Qué aporta cada chica al grupo?', '¿Cómo se explican las reglas en las viñetas?'],
@@ -10735,7 +10735,7 @@ const LECTURA_TITULOS = {
 
   'El zorro y el pequeño tanuki': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés.',
+    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué papel tienen el zorro y el tanuki en las leyendas japonesas?', '¿Se puede educar a alguien sin haberlo elegido?'],
@@ -10852,7 +10852,7 @@ const LECTURA_TITULOS = {
 
   'Dinosan : Dinosaurs Sanctuary': {
     lomloe: ['STEM', 'CC'],
-    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales.',
+    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué funciones tiene hoy un zoológico?', '¿Cómo se sabe cómo era un animal extinguido?'],
@@ -10870,7 +10870,7 @@ const LECTURA_TITULOS = {
 
   'Cráter': {
     lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión.',
+    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué necesita un relato breve para inquietar?', '¿Qué diferencia hay entre misterio y terror?'],
@@ -11144,7 +11144,7 @@ const LECTURA_TITULOS = {
 
   'Mascotas': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
-    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil.',
+    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué responsabilidades tiene quien convive con un animal?', '¿Por qué se abandona a tantos animales? Busca un dato reciente.'],
