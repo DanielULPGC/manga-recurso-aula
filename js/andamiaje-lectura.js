@@ -177,6 +177,7 @@
     var norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
     var q = norm(query);
     var matches = cat.filter(function (t) {
+      if (!(t.niveles || []).length) return false; // retirada de las propuestas de aula
       if (!q) return true;
       return (norm(t.titulo).indexOf(q) >= 0) ||
              (norm(t.autor).indexOf(q) >= 0);

@@ -3716,8 +3716,11 @@ function openFicha(card) {
     `<span class="ficha-badge" style="background:${USO_COLORS_F[u] || '#5a3a1a'}">${USO_LABELS_F[u] || u}</span>`
   ).join('');
   document.getElementById('fichaNiv').textContent = niveles.map(n => NIV_LABELS_F[n] || n).join(' · ');
-  document.getElementById('fichaQuestions').innerHTML = generateQuestions(tip, uso1, title);
-  document.getElementById('fichaLomloe').textContent = lomloeConnection(uso1);
+  const retirada = _sinPropuestaDeAula(title);
+  document.getElementById('fichaQuestions').innerHTML = retirada
+    ? '<p>Esta obra no tiene propuesta de aula: está retirada hasta que se revise el ejemplar.</p>'
+    : generateQuestions(tip, uso1, title);
+  document.getElementById('fichaLomloe').textContent = retirada ? 'Sin conexión curricular propuesta.' : lomloeConnection(uso1);
 
   // ── Cargar notas docentes ──────────────────────────────────
   loadFichaNotas(title);
@@ -4834,6 +4837,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // ── Abrir modal ───────────────────────────────────────────────
   window.openExpres = function(card) {
+    if (_sinPropuestaDeAula(card.querySelector('.cat-title')?.textContent?.trim())) { window.openLectura(card); return; }
     const _opener = document.activeElement;
     currentCard  = card;
     currentIndex = null;
@@ -8648,17 +8652,6 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo cambia la expresión de Light cuando está solo?',
     }}
   },
-  'Death Note': {
-    lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'Guion de Tsugumi Ohba y dibujo de Takeshi Obata (2003-2006). Light Yagami, estudiante brillante, halla un cuaderno que mata a la persona cuyo nombre se escribe en él y se erige en juez del mundo. La edición integral reúne toda la serie en un tomo de 2400 páginas. Muy útil para la ética. Hay muertes por suicidio provocado: leer antes los capítulos elegidos.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué garantías tiene una persona acusada de un delito?', '¿Qué diferencia hay entre justicia y venganza?'],
-      durante: ['¿Cómo justifica Light la primera muerte? ¿Y las siguientes?', '¿Qué métodos discutibles usa L?', '¿Qué opina la población de Kira?'],
-      despues: ['Analiza una decisión de Light desde el utilitarismo y desde la ética de Kant.', 'Busca qué dice la Constitución española sobre la pena de muerte.', 'Debate: ¿quién debe controlar a quien tiene el poder de castigar?'],
-      visual: '¿Cómo cambia la expresión de Light cuando está solo?',
-    }}
-  },
   'Golden Kamuy': {
     lomloe: ['CC', 'CCL', 'CCEC', 'STEM'],
     nota_docente: 'Aventura de Satoru Noda (2014-2022). Tras la guerra ruso-japonesa, el veterano Sugimoto y Asirpa, una joven ainu, buscan en Hokkaidō un oro robado a los ainu. El lingüista Hiroshi Nakagawa asesoró sobre la lengua. La crítica académica (Keller, 2025) valora la imagen viva de la cultura ainu, pero advierte de que deja en segundo plano las injusticias de la colonización. Completar siempre con historia. Violencia explícita.',
@@ -8682,17 +8675,6 @@ const LECTURA_TITULOS = {
     }}
   },
   'Ikigami : Comunicado de muerte': {
-    lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Obra de Motoro Mase (2005-2012). La ley de un Estado ficticio hace que unos pocos jóvenes mueran entre los 18 y los 24 años para que la población valore la vida. Kengo Fujimoto les entrega el aviso con un día de antelación. Cada historia sigue a una persona distinta. Trata la muerte de jóvenes y la desesperación: lectura previa y mediación.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué límites debe tener el poder del Estado sobre la vida de las personas?', '¿Has leído alguna distopía? ¿Qué criticaba?'],
-      durante: ['¿Cómo justifica el Gobierno la ley?', '¿Qué hace cada persona con el tiempo que le queda?', '¿Qué responsabilidad tiene Fujimoto?'],
-      despues: ['Compara la ley con los derechos reconocidos en la Constitución española.', 'Relaciona a Fujimoto con la reflexión de Hannah Arendt sobre la obediencia.', 'Debate: ¿es posible cumplir una orden injusta y seguir siendo inocente?'],
-      visual: '¿Cómo se dibuja el momento en que se entrega el aviso?',
-    }}
-  },
-  'Ikigami': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
     nota_docente: 'Obra de Motoro Mase (2005-2012). La ley de un Estado ficticio hace que unos pocos jóvenes mueran entre los 18 y los 24 años para que la población valore la vida. Kengo Fujimoto les entrega el aviso con un día de antelación. Cada historia sigue a una persona distinta. Trata la muerte de jóvenes y la desesperación: lectura previa y mediación.',
     niveles: { bachillerato: {
@@ -8969,8 +8951,14 @@ const LECTURA_TITULOS = {
   },
   'El pueblo de arena y escamas azules': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público.',
-    niveles: { primaria: {
+    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué cambia al mudarse a un pueblo?', '¿Para qué sirven las leyendas de un lugar?'],
+      durante: ['¿Qué recuerda Tokiko del mar y qué cree haber imaginado?', '¿Cómo la reciben sus vecinos y compañeros?', '¿Qué relación tiene el pueblo con el mar?'],
+      despues: ['Compara dos versiones de una leyenda marinera canaria.', 'Escribe una escena en la que un recuerdo pueda ser real o inventado.'],
+      visual: '¿Cómo se diferencian los recuerdos del presente?',
+    }, primaria: {
       label: 'Primaria',
       antes: ['¿Qué cambia cuando una persona se muda a otro lugar?', '¿Qué leyendas del mar conoces?'],
       durante: ['¿Cómo se siente Tokiko al llegar al pueblo?', '¿Qué recuerdo del mar vuelve a su memoria?', '¿Qué cuentan los vecinos sobre el mar?'],
@@ -8993,7 +8981,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           '¿Qué está haciendo Kota en esta imagen? ¿Cómo lo sabes sin leer las letras?',
-          'Señala la imagen donde Kota parece contento y la donde parece asustado. ¿Qué ves en su cuerpo?',
+          'Señala la imagen donde Kota parece contento y otra en la que parece asustado. ¿Qué ves en su cuerpo?',
           '¿Qué hace la familia con Kota? ¿Y tú cómo llamarías a tu animal?',
         ],
         despues: [
@@ -9024,7 +9012,7 @@ const LECTURA_TITULOS = {
 
   'Yotsuba!': {
     lomloe: ['CCL', 'CP', 'CCEC', 'CPSAA'],
-    nota_docente: 'Obra muy utilizada por quienes empiezan a leer en japonés y buena introducción al manga cotidiano. En Primaria, funciona como ventana a la vida japonesa; en Secundaria, como texto auténtico de análisis cultural.',
+    nota_docente: 'Obra muy utilizada por quienes empiezan a leer en japonés y buena introducción al manga cotidiano. En Primaria, funciona como ventana a la vida japonesa; en Secundaria, como texto para el análisis cultural.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -9051,7 +9039,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           'Busca tres escenas donde la vida familiar japonesa sea claramente distinta a la española. ¿Qué diferencias estructurales explican esas diferencias?',
-          'El japonés de Yotsuba es sencillo y cotidiano. Identifica cinco estructuras gramaticales que se repiten. ¿Qué función tienen?',
+          'Yotsuba habla de un modo propio. Busca tres expresiones que se repitan en la traducción. ¿Qué dicen de su carácter?',
         ],
         despues: [
           'A partir de una escena de Yotsuba, redacta el mismo momento en prosa literaria española. ¿Qué información añades? ¿Qué pierdes?',
@@ -9091,7 +9079,7 @@ const LECTURA_TITULOS = {
           '¿Qué diferencia hay entre "saber leer" y "tener acceso a los libros"? ¿Existe esa diferencia hoy?',
         ],
         durante: [
-          'Identifica tres obstáculos reales e históricos que el manga recrea con precisión.',
+          'Identifica tres obstáculos para conseguir libros. ¿Cuáles puedes comprobar en una fuente histórica?',
           'Myne usa conocimientos del siglo XXI en un mundo medieval. ¿Qué dilemas éticos plantea eso? ¿Es una ventaja o un problema?',
         ],
         despues: [
@@ -9105,7 +9093,7 @@ const LECTURA_TITULOS = {
 
   'Atelier of Witch Hat': {
     lomloe: ['CCEC', 'CCL', 'CE', 'CPSAA'],
-    nota_docente: 'La magia como metáfora del aprendizaje: en este mundo, la magia se aprende copiando y practicando. Cada página es una obra de arte; usar páginas del proceso de dibujo de los personajes para hablar sobre el aprendizaje como proceso.',
+    nota_docente: 'La magia como metáfora del aprendizaje: en este mundo, la magia se aprende copiando y practicando. Usar páginas en las que los personajes dibujan para hablar del aprendizaje como proceso.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -9115,7 +9103,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           'Coco aprende magia copiando. ¿En qué se parece eso a cómo aprendes tú en clase?',
-          '¿Cuándo la protagonista comete un error, ¿cómo reacciona? ¿Cómo reaccionarías tú?',
+          'Cuando la protagonista comete un error, ¿cómo reacciona? ¿Qué otras reacciones serían posibles?',
         ],
         despues: [
           'Dibuja un "hechizo" propio usando solo formas geométricas. Escribe qué efecto tiene.',
@@ -9134,7 +9122,7 @@ const LECTURA_TITULOS = {
           'La sociedad del manga controla quién puede aprender magia. ¿Qué dice eso sobre el acceso al conocimiento?',
         ],
         despues: [
-          'Compara el estilo visual de Atelier of Witch Hat con un manga que conozcas. ¿Qué decisiones estéticas diferencia a Shirahama de otros mangaka?',
+          'Compara el estilo visual de Atelier of Witch Hat con un manga que conozcas. ¿Qué decisiones estéticas diferencian a Shirahama de otros mangaka?',
           '¿Puede el manga ser considerado arte? Argumenta con evidencias visuales de la propia obra.',
         ],
         visual: 'Analiza el uso de la línea en dos páginas: una de acción y una de contemplación. ¿Cómo cambia el trazo? ¿Qué emociones genera cada tipo de línea?',
@@ -9146,7 +9134,7 @@ const LECTURA_TITULOS = {
 
   'A Silent Voice': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Abordar con cuidado en grupos donde pueda haber víctimas o agresores identificables. Leer la SA completa antes de llevarla al aula. Incluye ideación suicida y una tentativa de suicidio: lectura previa completa y coordinación con orientación antes de llevarla al aula. Recomendable desde 3.º de ESO, en tutoría y educación inclusiva.',
+    nota_docente: 'Trata el acoso a una alumna sorda e incluye ideación suicida y una tentativa de suicidio. Exige lectura previa completa y coordinación con orientación. Extremar el cuidado si en el grupo hay víctimas o agresores identificables. Recomendable desde 3.º de ESO, en tutoría y educación inclusiva.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -9203,16 +9191,16 @@ const LECTURA_TITULOS = {
           '¿Qué diferencia hay entre "gestión medioambiental" y "rendición al colapso ecológico"? ¿Cuál es la posición de Nausicaä?',
         ],
         durante: [
-          'El Mar de la Podredumbre es presentado primero como amenaza y luego como algo distinto. ¿Cuándo cambia tu percepción como lector? ¿Qué datos nuevos aporta Miyazaki?',
+          'El bosque tóxico se presenta primero como amenaza y luego como algo distinto. ¿Cuándo cambia tu percepción como lector? ¿Qué datos nuevos aporta Miyazaki?',
           '¿Cómo se relaciona Nausicaä con los insectos (Ohmu)? ¿Qué dice eso sobre su filosofía?',
           'Identifica tres facciones o posiciones ante el medio ambiente en la obra. ¿Con cuál conectas más con datos medioambientales reales?',
         ],
         despues: [
-          'Conecta con Biología o Ciencias de la Tierra: ¿qué fenómenos reales describe el Mar de la Podredumbre metafóricamente?',
+          'Conecta con Biología o Ciencias de la Tierra: ¿qué fenómenos reales puede representar el bosque tóxico?',
           'Compara la posición ética de Nausicaä con el utilitarismo ambiental y el ecologismo profundo (Naess). ¿Cuál le queda más cerca?',
           'Redacta un breve manifiesto medioambiental desde el punto de vista de Nausicaä aplicado a un problema local canario.',
         ],
-        visual: 'Analiza el uso de la trama y del trazo para diferenciar el mundo contaminado del interior del Mar de la Podredumbre. ¿Qué efecto produce ese contraste?',
+        visual: 'Analiza el uso de la trama y del trazo para diferenciar el mundo contaminado del interior del bosque tóxico. ¿Qué efecto produce ese contraste?',
       },
       universidad: {
         label: 'Universidad',
@@ -9268,7 +9256,7 @@ const LECTURA_TITULOS = {
           'Los humanos viven unos 80 años; los elfos, siglos. ¿Cambia eso la forma de valorar el tiempo?',
         ],
         durante: [
-          '¿Qué aprende Frieren sobre los humanos después de su muerte? ¿Por qué no lo entendió antes?',
+          '¿Qué aprende Frieren sobre los humanos después de la muerte de Himmel? ¿Por qué no lo entendió antes?',
           'Identifica tres momentos donde el tiempo se representa visualmente de forma distinta al ritmo "normal" de la narración.',
           '¿Cómo construyen los autores la emoción sin recurrir a escenas dramáticas explícitas?',
         ],
@@ -9306,9 +9294,14 @@ const LECTURA_TITULOS = {
 
   'Gon': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta.',
-    niveles: {
-      infantil: {
+    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué información se pierde y cuál se gana en un relato sin palabras?', '¿Qué animales no convivieron nunca con los dinosaurios?'],
+      durante: ['¿Cómo sabemos qué quiere Gon?', '¿Qué comportamientos animales son realistas y cuáles exagerados?', '¿Qué viñetas aceleran la acción y cuáles la detienen?'],
+      despues: ['Escribe el guion técnico de una página: plano, acción y duración.', 'Compara tu narración de una página con la de otra persona: ¿en qué difieren?'],
+      visual: '¿Qué efecto tiene un dibujo tan detallado en una historia imposible?',
+    }, infantil: {
         label: 'Infantil',
         antes: [
           '¿Puedes contar una historia sin usar ninguna palabra? Inténtalo con gestos.',
@@ -9364,7 +9357,7 @@ const LECTURA_TITULOS = {
           'Busca en internet qué es un "obento" japonés. ¿En qué se parece y diferencia al bocadillo de tu recreo?',
           'Dibuja el plato que cocinarías tú si fueras Kiyo para animar a alguien triste.',
         ],
-        visual: 'Fíjate en cómo dibuja el autor la comida. ¿Te da hambre? ¿Qué hace el dibujante para que la comida se vea tan apetecible?',
+        visual: 'Fíjate en cómo dibuja el autor la comida. ¿Qué hace el dibujo para que se noten el color, el calor o la textura?',
       },
       secundaria: {
         label: 'Secundaria',
@@ -9378,8 +9371,8 @@ const LECTURA_TITULOS = {
           '¿Qué te llama la atención del ritmo narrativo? ¿Por qué hay tan pocos conflictos?',
         ],
         despues: [
-          'Busca información sobre el decrecimiento del número de maiko en Japón. ¿Por qué disminuyen? ¿Qué dice eso sobre el cambio cultural?',
-          'Conecta con Geografía: ¿dónde está Kioto? ¿Por qué es la capital cultural de Japón?',
+          'Busca información sobre el descenso del número de maiko en Japón. ¿Por qué disminuyen? ¿Qué dice eso sobre el cambio cultural?',
+          'Conecta con Geografía: ¿dónde está Kioto? ¿Por qué se la suele llamar capital cultural de Japón?',
         ],
         visual: 'Compara el diseño de página de Makanai con el de un manga de acción. ¿Qué diferencias hay en tamaño de viñetas, uso del espacio y ritmo visual?',
       },
@@ -9390,23 +9383,6 @@ const LECTURA_TITULOS = {
     lomloe: ['CCEC', 'CPSAA', 'CCL'],
     nota_docente: 'Referente histórico del manga shōjo y del género magical girl. Sailor Moon es una obra sobre la amistad femenina como motor narrativo y sobre protagonistas activas que se enfrentan al mal con valentía. El manga incluye combates y muertes, y la editorial estadounidense lo recomienda desde los 13 años. Advertir que los primeros volúmenes tienen algunos rasgos de la época (años 90) que conviene contextualizar.',
     niveles: {
-      primaria: {
-        label: 'Primaria',
-        antes: [
-          '¿Conoces a Sailor Moon? ¿Por qué crees que sigue siendo tan popular después de 30 años?',
-          'Usagi es torpe, llora mucho y no le gustan los estudios. ¿Puede ser esa persona una heroína?',
-        ],
-        durante: [
-          '¿Cómo cambia Usagi cuando se convierte en Sailor Moon? ¿Cambia por dentro también?',
-          '¿Qué papel juegan las amigas de Usagi? ¿Podría ella sola salvar el mundo?',
-          '¿Hay personajes masculinos que la ayuden? ¿Cuál es su papel?',
-        ],
-        despues: [
-          '¿En qué se parece Sailor Moon a los superhéroes que conoces? ¿En qué es diferente?',
-          'Dibuja a tu "sailor" personal: ¿qué poderes tendría y cómo se llamaría?',
-        ],
-        visual: 'La transformación de Usagi en Sailor Moon siempre sigue la misma secuencia visual. Descríbela: ¿qué ocurre? ¿Por qué crees que se repite siempre igual?',
-      },
       secundaria: {
         label: 'Secundaria',
         antes: [
@@ -9430,12 +9406,12 @@ const LECTURA_TITULOS = {
 
   'Dororo': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Dororo trata de Hyakkimaru, un niño al que su padre ofreció 48 partes de su cuerpo a demonios antes de nacer. Nace sin órganos ni extremidades, construido de prótesis, y recorre el Japón feudal recuperando su cuerpo. Metáfora poderosa sobre identidad, integridad y el precio de los pactos. Advertir que hay escenas de violencia moderada.',
+    nota_docente: 'Dororo trata de Hyakkimaru, un niño al que su padre ofreció 48 partes de su cuerpo a demonios antes de nacer. Sobrevive gracias a prótesis y recorre el Japón feudal recuperando su cuerpo. Permite hablar de la identidad y de la responsabilidad. Hay combates y muertes: 14+. No presentar la discapacidad como un castigo ni como una carencia que haya que reparar.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          'Imagina que te falta algo fundamental. ¿Qué harías para recuperarlo?',
+          '¿Qué hace que una persona sea ella misma: su cuerpo, su memoria o sus actos?',
           'El padre de Hyakkimaru sacrificó a su hijo antes de que naciera. ¿Puede un padre hacer algo así? ¿Qué dice eso de él?',
         ],
         durante: [
@@ -9482,7 +9458,7 @@ const LECTURA_TITULOS = {
 
   'Hirayasumi': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'El manga del descanso y la suficiencia. Especialmente útil en tutoría universitaria para trabajar el síndrome del impostor, la presión por el rendimiento y el bienestar. En Secundaria, puede usarse para introducir el debate sobre el modelo de vida de "trabajar para vivir vs. vivir para trabajar".',
+    nota_docente: 'El manga del descanso y la suficiencia. Útil en tutoría universitaria para hablar de la presión por el rendimiento. En Secundaria, puede usarse para introducir el debate sobre el modelo de vida de «trabajar para vivir» frente a «vivir para trabajar».',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -9507,7 +9483,7 @@ const LECTURA_TITULOS = {
 
   'Tengo cáncer terminal, pero estoy bien': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Obra autobiográfica de Hilnama, autora japonesa fallecida en 2022, sobre el cáncer de colon en fase terminal que le diagnosticaron a los 38 años. Usar con extrema sensibilidad: puede haber alumnado con experiencias de duelo cercanas. Consultar con orientación antes. Muy poderosa en bachillerato y universidad para trabajar bioética y escritura del yo.',
+    nota_docente: 'Obra autobiográfica de Hilnama, autora japonesa fallecida en 2022, sobre el cáncer de colon en fase terminal que le diagnosticaron a los 38 años. Usar con extrema sensibilidad: puede haber alumnado con experiencias de duelo cercanas. Consultar con orientación antes. Útil en Bachillerato y Universidad para trabajar bioética y escritura del yo.',
     niveles: {
       bachillerato: {
         label: 'Bachillerato',
@@ -9517,7 +9493,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           '¿Cómo usa Hilnama el humor en la obra? ¿Por qué funciona sin quitarle profundidad?',
-          '¿Qué decide hacer Hilnama con el tiempo que le queda? ¿Te parece la decisión correcta?',
+          '¿Qué decide hacer Hilnama con el tiempo que le queda? ¿Qué valores hay detrás de esa decisión?',
           '¿Cómo representa visualmente la enfermedad? ¿Qué metáforas usa?',
         ],
         despues: [
@@ -9548,7 +9524,7 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'Conecta con Tecnología: ¿qué son los cobots (robots colaborativos) actuales? ¿Se parecen a los labors?',
-          'El EU AI Act (2024) regula los sistemas de IA de alto riesgo. Los labors los pilota una persona: ¿qué tendría que cambiar para que esa ley los afectara?',
+          'El Reglamento europeo de inteligencia artificial (2024) regula los sistemas de IA de alto riesgo. Los labors los pilota una persona: ¿qué tendría que cambiar para que esa ley los afectara?',
           'Debate: ¿debe haber un "botón de apagado" obligatorio en cualquier máquina autónoma?',
         ],
         visual: 'Compara el diseño de los labors con robots reales actuales (Boston Dynamics, ASIMO). ¿Qué predijo Yuki con acierto y qué no?',
@@ -9567,7 +9543,7 @@ const LECTURA_TITULOS = {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          '¿Qué significa sentirse "un bicho raro" en tu grupo? ¿Has tenido alguna vez esa sensación?',
+          '¿Qué queremos decir cuando llamamos a alguien «bicho raro»? ¿Qué efecto tiene?',
           'Gregor Samsa se despierta convertido en un insecto gigante. Antes de leer: ¿cómo crees que reaccionarán él y su familia?',
         ],
         durante: [
@@ -9630,13 +9606,13 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           'Habu entrena con una dedicación que excluye prácticamente todo lo demás. ¿Te parece admirable, peligroso o ambas cosas?',
-          '¿Qué diferencia hay entre la motivación del periodista Fukamachi (la historia periodística) y la de Habu (el alpinismo per se)?',
+          '¿Qué diferencia hay entre la motivación del fotógrafo Fukamachi, que busca una historia, y la de Habu, que busca la montaña?',
           'Identifica el momento en que entiendes que Habu no sube por fama sino por algo más íntimo. ¿Cuál es ese momento?',
         ],
         despues: [
           'A Mallory se le atribuye esta respuesta cuando le preguntaron por qué quería escalar el Everest: "Because it is there." ¿Qué quiere decir esa respuesta?',
           'Conecta con Psicología: Mihaly Csikszentmihalyi describió el "flow" como el estado de absorción total en una tarea. ¿Reconoces ese estado en Habu?',
-          'Reflexión: ¿Qué actividad te produce algo parecido al "flow"? ¿Qué lo tiene en común con el alpinismo de Habu?',
+          'Reflexión: ¿Qué actividad te produce algo parecido al "flow"? ¿Qué tiene en común con el alpinismo de Habu?',
         ],
         visual: 'Taniguchi es famoso por sus fondos. Elige una doble página de montaña y analiza: encuadre, perspectiva, uso del espacio vacío. ¿Cómo transmite la inmensidad y el silencio?',
       },
@@ -9672,8 +9648,14 @@ const LECTURA_TITULOS = {
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
-    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado.',
-    niveles: { bachillerato: {
+    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué forma una familia?', '¿Cómo se hablaba de las personas trans en la televisión de los años noventa?'],
+      durante: ['¿Qué ideas previas tiene Masahiko y cómo cambian?', '¿Cómo se tratan entre sí los miembros de la familia?', '¿Qué bromas resultan hoy discutibles?'],
+      despues: ['Reescribe una broma de la obra para que no se burle de nadie.', 'Haz una lista de actitudes de la familia que faciliten la convivencia.'],
+      visual: '¿Qué indican la ropa y los gestos? ¿Te han llevado a suponer algo?',
+    }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué entiendes por identidad de género? ¿Y por expresión de género?', 'La obra comenzó en 1996. ¿Cómo se trataba este tema en la televisión de entonces?'],
       durante: ['¿Cómo reacciona Masahiko al conocer a su familia? ¿Cómo cambia?', '¿Por qué no se aclara cuál es el sexo de Shion?', '¿Qué bromas te parecen respetuosas y cuáles no?'],
@@ -9752,7 +9734,7 @@ const LECTURA_TITULOS = {
           'La obra usa el humor para comparar dos culturas. ¿Qué dice sobre la universalidad de ciertas necesidades humanas?',
         ],
         despues: [
-          'Investiga: ¿qué queda de las termas romanas en España? ¿Hay restos arqueológicos en Canarias?',
+          'Investiga: ¿qué queda de las termas romanas en España? ¿Qué presencia romana se ha documentado en el islote de Lobos?',
           'Conecta con Historia: ¿en qué siglo vivió el protagonista Lucius? ¿Qué emperadores gobernaban entonces?',
           'Crea tu propia "comparación intercultural": elige un aspecto de la vida cotidiana y compara cómo se hace en Japón y en España.',
         ],
@@ -9761,8 +9743,8 @@ const LECTURA_TITULOS = {
       bachillerato: {
         label: 'Bachillerato',
         antes: [
-          'Las termas romanas eran espacios públicos mixtos (inicialmente). ¿Qué dice eso sobre la sociedad romana?',
-          '¿Qué concepto de "higiene" tenían los romanos comparado con la Edad Media? ¿Y con el Japón contemporáneo?',
+          '¿Quién podía entrar en las termas? ¿Compartían espacio y horario hombres y mujeres? Busca una fuente.',
+          '¿Es cierto el tópico de que en la Edad Media nadie se bañaba? Compruébalo.',
         ],
         durante: [
           '¿Qué dice la obra sobre el concepto de "progreso" técnico? ¿Puede una civilización "antigua" ser más avanzada que otra más reciente en ciertos aspectos?',
@@ -9787,7 +9769,7 @@ const LECTURA_TITULOS = {
       bachillerato: {
         label:'Bachillerato',
         antes: [
-          'Cuando se publicó el capítulo donde moría Rikiishi (1970), fanáticos japoneses organizaron un funeral real. ¿Qué dice eso sobre el poder del manga como medio?',
+          'Cuando se publicó el capítulo donde moría Rikiishi (1970), sus seguidores organizaron un funeral de verdad. ¿Qué dice eso sobre el poder del manga como medio?',
           '¿Has seguido alguna vez una serie tan intensamente que sentiste las emociones de los personajes como propias?',
         ],
         durante: [
@@ -9807,9 +9789,14 @@ const LECTURA_TITULOS = {
 
   'Planetes': {
     lomloe: ['STEM', 'CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA.',
-    niveles: {
-      bachillerato: {
+    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué es la basura espacial y por qué es peligrosa?', '¿Qué trabajos necesarios apenas se ven?'],
+      durante: ['¿Qué hace el equipo en una jornada de trabajo?', '¿Qué peligros corren?', '¿Con qué sueña Hachimaki y cómo cambia su idea?'],
+      despues: ['Busca en la web de la ESA cuántos objetos se siguen en órbita y haz un gráfico.', 'Escribe el parte de trabajo de un miembro del equipo.'],
+      visual: '¿Cómo se representa la falta de gravedad?',
+    }, bachillerato: {
         label: 'Bachillerato',
         antes: [
           '¿Qué es la basura espacial? ¿Cuántos objetos orbitales artificiales hay actualmente? (Investiga antes.)',
@@ -9830,40 +9817,14 @@ const LECTURA_TITULOS = {
     },
   },
 
-  'Bride Stories': {
-    lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Kaoru Mori investigó durante años la cultura nómada y sedentaria de Asia Central del siglo XIX para esta obra. El nivel de detalle etnográfico (bordados, gastronomía, arquitectura, vestimenta) es extraordinario y verificable. Usar en Historia para trabajar culturas no europeas y para contrastar con la representación estereotipada de "Oriente".',
-    niveles: {
-      secundaria: {
-        label: 'Secundaria',
-        antes: [
-          '¿Qué imagen tienes de Asia Central? ¿De dónde viene esa imagen?',
-          '¿Qué es el matrimonio concertado? ¿Existe hoy? ¿En qué culturas?',
-        ],
-        durante: [
-          'Amir llega como novia a un clan distinto al suyo. ¿Cómo muestra la obra que la "diferencia" puede ser riqueza en lugar de problema?',
-          '¿Qué habilidades específicas tiene Amir que resultan sorprendentes para su nuevo entorno? ¿Por qué sorprenden?',
-          'Mori dibuja los bordados y los tejidos con un detalle extraordinario. ¿Qué función narrativa tienen esos objetos?',
-        ],
-        despues: [
-          'Investiga: ¿qué países actuales corresponden al Asia Central del siglo XIX que retrata la obra? ¿Qué ocurrió en esa región en ese período?',
-          'Conecta con Geografía: ¿qué era la Ruta de la Seda? ¿Por qué pasaba por esa región?',
-          'Reflexión: la obra trata el matrimonio como institución cultural, no solo sentimental. ¿Qué funciones tiene el matrimonio en distintas culturas?',
-        ],
-        visual: 'Mori es famosa por sus páginas de patrones textiles. Elige una y analiza: ¿qué función narrativa tiene? ¿Por qué dedica páginas enteras a un bordado?',
-      },
-    },
-  },
-
-
   'Skip and Loafer': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Uno de los mangas más accesibles y emocionalmente inteligentes de la última década. Especialmente útil en tutoría de 1.º-2.º ESO y en trabajo con alumnado que llega nuevo a un grupo. El mensaje sobre la adaptación, la diferencia y la amistad sin filtros es muy directo y eficaz.',
+    nota_docente: 'Mitsumi deja su pueblo para estudiar en un instituto de Tokio. Útil en tutoría de la ESO, sobre todo cuando llega alumnado nuevo a un grupo. No pedir experiencias personales en público.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          '¿Has llegado alguna vez a un sitio nuevo donde no conocías a nadie? ¿Cómo fue?',
+          '¿Qué ayuda a alguien que llega a un sitio donde no conoce a nadie?',
           'Mitsumi viene de un pueblo pequeño y llega a Tokio. ¿Qué crees que le va a parecer más difícil?',
         ],
         durante: [
@@ -9874,7 +9835,7 @@ const LECTURA_TITULOS = {
         despues: [
           'Conecta con tu experiencia: ¿hay alguien en tu clase o grupo al que no conoces bien y podrías conocer mejor?',
           'Skip and Loafer trabaja la idea de que la autenticidad puede ser contagiosa. ¿Estás de acuerdo?',
-          'Reflexión: ¿hay cosas de ti mismo que muestras solo a ciertas personas? ¿Por qué?',
+          'Reflexión: ¿por qué mostramos cosas distintas según con quién estamos?',
         ],
         visual: 'Takamatsu usa mucho el espacio vacío alrededor de los personajes cuando están solos o incómodos. ¿Cómo cambia ese espacio cuando están en grupo o relajados? Busca dos ejemplos de cada tipo.',
       },
@@ -9902,7 +9863,7 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'Dibuja a tu propio robot héroe. ¿Qué poderes tendría? ¿Cómo trataría a los humanos?',
-          '¿Crees que los robots podrían tener sentimientos reales? ¿Qué necesitaría un robot para que dieras que "siente"?',
+          '¿Crees que los robots podrían tener sentimientos reales? ¿Qué necesitaría un robot para que dijeras que «siente»?',
         ],
         visual: 'Los ojos de Astroboy son enormes. ¿Por qué Tezuka los dibujó así? Busca otros personajes del manga actual y compara el tamaño de los ojos. ¿Qué comunican los ojos grandes?',
       },
@@ -9914,7 +9875,7 @@ const LECTURA_TITULOS = {
         ],
         durante: [
           'Astroboy lucha por la paz entre humanos y robots. ¿Es esa lucha relevante hoy con los debates sobre IA?',
-          'Tezuka creó el manga un año después de que Alan Turing publicara su test de inteligencia (1950). ¿Conoces ese test? ¿Lo pasaría Astroboy?',
+          'Tezuka publicó el manga dos años después de que Alan Turing propusiera su prueba (1950). ¿Conoces ese test? ¿Lo pasaría Astroboy?',
           'Identifica tres momentos donde Astroboy sufre por ser diferente. ¿Cómo reacciona?',
         ],
         despues: [
@@ -9928,7 +9889,7 @@ const LECTURA_TITULOS = {
 
   'Black Jack': {
     lomloe: ['CPSAA', 'CCL', 'CC', 'STEM'],
-    nota_docente: 'Black Jack plantea problemas de ética médica en historias breves. Casi todos los capítulos son autónomos, lo que permite seleccionar casos específicos según el tema de clase. Conectar con bioética, justicia sanitaria y el debate sobre la medicina pública vs. privada.',
+    nota_docente: 'Black Jack plantea problemas de ética médica en historias breves. Casi todos los capítulos son autónomos, lo que permite seleccionar casos específicos según el tema de clase. Conectar con bioética, justicia sanitaria y el debate sobre la sanidad pública y la privada.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -9981,7 +9942,7 @@ const LECTURA_TITULOS = {
         durante: [
           '¿Qué imagen tiene Mizuki de sus mandos militares? ¿Y de los soldados rasos como él?',
           '¿Cómo trata los castigos y las órdenes que ponen en peligro a los soldados?',
-          '¿Qué relación desarrolla Mizuki con los nativos de la isla donde está destinado? ¿Qué dice eso sobre la guerra?',
+          '¿Qué relación desarrolla Mizuki con los habitantes de la isla donde está destinado? ¿Qué dice eso sobre la guerra?',
         ],
         despues: [
           'Conecta con Historia: ¿qué ocurrió en la isla de Nueva Bretaña entre 1942 y 1945?',
@@ -10022,7 +9983,7 @@ const LECTURA_TITULOS = {
           'Mr. Knightley critica a Emma directamente cuando se equivoca. ¿Qué relación revela esa dinámica?',
         ],
         despues: [
-          'El "free indirect discourse" (discurso indirecto libre) de Austen crea una ironía especial. ¿Puede el manga reproducir esa ironía? ¿Cómo lo intenta?',
+          'El estilo indirecto libre de Austen crea una ironía especial. ¿Puede el manga reproducir esa ironía? ¿Cómo lo intenta?',
           'Conecta con Orgullo y Prejuicio: ¿qué visión del matrimonio tiene Austen en cada caso? ¿Evoluciona entre una obra y la otra?',
           'Redacta: ¿es Emma una protagonista simpática? ¿Puede una protagonista antipática ser convincente en una novela?',
         ],
@@ -10087,7 +10048,7 @@ const LECTURA_TITULOS = {
         despues: [
           'Investiga: ¿qué es el Museo de la Paz de la Prefectura de Okinawa? ¿Qué testimonios recoge?',
           'El IV Convenio de Ginebra, sobre la población civil, es de 1949. ¿Qué lecciones de la guerra recoge? ¿Se habrían cumplido en Okinawa?',
-          'Reflexión: Okinawa tiene aún hoy bases militares americanas que generan tensión social. ¿Qué deuda histórica hay en esa situación?',
+          'Reflexión: Okinawa tiene aún hoy bases militares estadounidenses que generan tensión social. ¿Qué deuda histórica hay en esa situación?',
         ],
         visual: 'Higa alterna viñetas de trazo casi documental con páginas de gran expresividad visual (pájaros, mar, cielo). ¿Qué función narrativa cumplen esas páginas "poéticas" en medio del horror?',
       },
@@ -10111,12 +10072,12 @@ const LECTURA_TITULOS = {
 
   'Usagi Yojimbo': {
     lomloe: ['CC', 'CCL', 'CCEC'],
-    nota_docente: 'Stan Sakai nació en Kioto y creció en Hawái. Usagi Yojimbo es una de las obras más respetadas sobre el período Edo, por su rigor histórico y cultural. Es un cómic estadounidense, no un manga: útil para comparar ambas tradiciones y para abordar la cultura japonesa desde una perspectiva intercultural.',
+    nota_docente: 'Stan Sakai nació en Kioto y creció en Hawái. Usagi Yojimbo se ambienta en el Japón de comienzos del período Edo y cuida los detalles históricos. Es un cómic estadounidense, no un manga: útil para comparar ambas tradiciones y para abordar la cultura japonesa desde una perspectiva intercultural.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          'Un autor americano de origen japonés escribe sobre el Japón feudal. ¿Qué retos y qué ventajas tiene esa posición?',
+          'Un autor estadounidense de origen japonés escribe sobre el Japón feudal. ¿Qué retos y qué ventajas tiene esa posición?',
           '¿Por qué crees que un conejo samurái es el protagonista? ¿Qué permite el uso de animales para contar una historia histórica?',
         ],
         durante: [
@@ -10127,7 +10088,7 @@ const LECTURA_TITULOS = {
         despues: [
           'Investiga: ¿qué es el período Edo (1603-1868)? ¿Qué tipo de gobierno había? ¿Quién era el shogun?',
           'Compara la figura del rōnin (samurái sin señor) con la de un caballero andante medieval europeo. ¿Qué tienen en común?',
-          'El bushido es el código ético del samurái. Busca sus principios principales. ¿Cuáles aparecen en la conducta de Usagi?',
+          'El bushidō como código escrito y popular es sobre todo de la era Meiji. ¿Qué valores sigue Usagi y cuáles pueden documentarse en el período Edo?',
         ],
         visual: 'Sakai usa un estilo sencillo pero con mucha precisión en los detalles históricos (armaduras, arquitectura, herramientas). ¿Cómo equilibra la simplicidad del diseño de personajes con el realismo histórico de los fondos?',
       },
@@ -10198,7 +10159,7 @@ const LECTURA_TITULOS = {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          '¿Qué significa "tener agencia"? ¿Qué diferencia hay entre ser protagonista de tu propia historia y ser espectador?',
+          '¿Qué significa decidir por una misma? ¿Qué diferencia hay entre ser protagonista de tu propia historia y ser espectador?',
           'Yona vive encerrada en un palacio sin conocer la realidad de su reino. ¿Conoces algo de tu entorno social que prefieres no ver?',
         ],
         durante: [
@@ -10209,7 +10170,7 @@ const LECTURA_TITULOS = {
         despues: [
           'Yona descubre que el sistema que la protegía causaba sufrimiento a otros. ¿Qué responsabilidad tiene cuando lo sabe?',
           'Conecta con tu entorno: ¿hay sistemas o privilegios de los que te beneficias sin haber elegido activamente hacerlo? ¿Tienes responsabilidad sobre sus consecuencias?',
-          'Reflexión: ¿qué diferencia hay entre el valor físico de Yona al final y su valor moral al principio? ¿Cuál es más importante?',
+          'Reflexión: ¿en qué se distinguen el valor físico y el valor moral de Yona? Pon un ejemplo de cada uno.',
         ],
         visual: 'El diseño de Yona cambia visualmente a lo largo de la obra: ropa, postura, expresión. Busca una imagen del principio y otra del final y analiza esas diferencias. ¿Qué comunica el diseño visual sobre su transformación?',
       },
@@ -10276,9 +10237,6 @@ const LECTURA_TITULOS = {
   },
 
 
-
-
-  'La pequeña forastera': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Cuento oscuro sobre una niña humana, Shiva, y el ser maldito que la cuida, a quien llama Maestro. En su mundo, el contacto con los seres del exterior transmite una maldición. No hay un pueblo que la acoja: es una historia de abandono, miedo y afecto. Requiere mediación por la presencia de la muerte.',niveles:{secundaria:{label:'Secundaria',antes:['¿Por qué tememos a quienes son diferentes?','¿Qué hace que alguien sea familia?'],durante:['¿Qué sabe Shiva y qué le oculta el Maestro?','¿Qué separa el interior del exterior?','¿Quién resulta más peligroso en la obra?'],despues:['¿Protege una mentira contada para no hacer daño? Argumenta.','¿A qué cuentos tradicionales te recuerda y en qué se diferencia?'],visual:'¿Qué significan el blanco y el negro en los personajes y en los fondos?'}}},
 
 
   'Eagle': {
@@ -10350,7 +10308,7 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo contrasta el dibujo delicado de los rostros con la dureza de lo que se cuenta?',
     }}
   },
-  'La heroica leyenda de Arslan': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Fantasía épica, con dibujo de Hiromu Arakawa, a partir de las novelas de Yoshiki Tanaka. El reino de Pars se inspira en la antigua Persia, pero es inventado: no sirve como fuente histórica. Útil para trabajar liderazgo y valores políticos.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la Persia medieval?','¿Qué es un esclavo? ¿Cuándo terminó la esclavitud legalmente?'],durante:['¿Cuándo cuestiona Arslan la esclavitud? ¿Qué le abre los ojos?','¿Qué cualidades muestra como futuro líder?','¿Qué papel tiene Daryun?'],despues:['¿Cuándo se abolió legalmente la esclavitud en distintos países?','¿Diferencia entre "buen rey" y "rey fuerte"?'],visual:'¿Cómo adapta Arakawa su estilo al mundo medieval persa?'}}},
+  'La heroica leyenda de Arslan': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Fantasía épica, con dibujo de Hiromu Arakawa, a partir de las novelas de Yoshiki Tanaka. El reino de Pars se inspira en la antigua Persia, pero es inventado: no sirve como fuente histórica. Útil para trabajar liderazgo y valores políticos.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la Persia medieval?','¿Qué es un esclavo? ¿Cuándo terminó la esclavitud legalmente?'],durante:['¿Cuándo cuestiona Arslan la esclavitud? ¿Qué le abre los ojos?','¿Qué cualidades muestra como futuro líder?','¿Qué papel tiene Daryun?'],despues:['¿Cuándo se abolió legalmente la esclavitud en distintos países?','¿Qué diferencia hay entre un buen rey y un rey fuerte?'],visual:'¿Cómo adapta Arakawa su estilo al mundo medieval persa?'}}},
   'Issak': {lomloe:['CC','CCEC','CCL'],nota_docente:'Ficción histórica ambientada en 1620, en los inicios de la guerra de los Treinta Años: un tirador japonés armado con un arcabuz combate como mercenario en Europa mientras busca al asesino de su maestro. Útil para la Europa del siglo XVII. Contiene violencia bélica.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué causas religiosas y políticas tuvo la guerra de los Treinta Años?','¿Cómo llegaron las armas de fuego europeas a Japón en el siglo XVI?'],durante:['¿Qué mueve a Issak y qué mueve a los ejércitos que lo rodean?','¿Cómo reaccionan los personajes europeos ante él?','¿Qué papel desempeñan los mercenarios en la obra?'],despues:['Localiza en un mapa los territorios implicados en la guerra en 1620.','¿Qué elementos son históricos y cuáles pertenecen a la ficción?'],visual:'¿Cómo representa el dibujo un asedio y qué información aporta sobre la guerra de la época?'}}},
   'La leyenda de madre Sarah': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
@@ -10387,8 +10345,14 @@ const LECTURA_TITULOS = {
   },
   'Trágica derrota': {
     lomloe: ['CC', 'CCL'],
-    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación.',
-    niveles: { bachillerato: {
+    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué ocurre con la población cuando termina una guerra?', '¿Qué es un testimonio?'],
+      durante: ['¿Quién cuenta la historia y cuántos años han pasado?', '¿Qué le quitó la guerra a cada personaje?', '¿Qué prefieren callar?'],
+      despues: ['Elige un relato y ordena sus hechos en una línea del tiempo.', 'Compáralo con un episodio de La fortaleza de papel.'],
+      visual: '¿Cómo distingue el dibujo el presente de los recuerdos?',
+    }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Cuándo termina una guerra para quienes la han vivido?', '¿Qué fue Manchukuo?'],
       durante: ['¿Quién recuerda en cada relato y qué prefiere callar?', '¿Qué consecuencias de la guerra siguen presentes años después?', '¿Aparecen los personajes como víctimas, como responsables o como ambas cosas?'],
@@ -10476,12 +10440,11 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo se representa la diferencia de tamaño entre los barcos?',
     }}
   },
-  'Cuentos de un pasado lejano : konjaku monogatari': {lomloe:['CCL','CCEC','CC'],nota_docente:'Adaptación de los Konjaku Monogatari (s. XII). Algunos cuentos tienen contenido sexual explícito en su argumento: lectura previa y selección. La cultura letrada del Japón medieval y su apertura a China e India.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué son los Konjaku Monogatari originales?','¿Cómo describe el folklore el mundo sobrenatural en el Japón medieval?'],durante:['¿Qué tipos de historias hay en la colección?','¿Hay influencia budista en los cuentos? ¿Cómo se nota?','¿Cómo adapta Mizuki el material medieval a su estilo visual?'],despues:['Compara un cuento de la colección con un cuento europeo medieval (Decamerón, Canterbury Tales).','¿Qué dice la coexistencia de historias de India, China y Japón sobre la cultura Heian?'],visual:'¿Cambia el estilo de Mizuki para adaptarse al período histórico medieval?'}}},
+  'Cuentos de un pasado lejano : konjaku monogatari': {lomloe:['CCL','CCEC','CC'],nota_docente:'Adaptación de los Konjaku Monogatari (s. XII). Algunos cuentos tienen contenido sexual explícito en su argumento: lectura previa y selección. Muestra la cultura letrada del final del período Heian y su apertura a China e India.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Qué son los Konjaku Monogatari originales?','¿Cómo describe el folklore el mundo sobrenatural en el Japón medieval?'],durante:['¿Qué tipos de historias hay en la colección?','¿Hay influencia budista en los cuentos? ¿Cómo se nota?','¿Cómo adapta Mizuki el material medieval a su estilo visual?'],despues:['Compara un cuento de la colección con un cuento europeo medieval (Decamerón, Cuentos de Canterbury).','¿Qué dice la coexistencia de historias de India, China y Japón sobre la cultura Heian?'],visual:'¿Cambia el estilo de Mizuki para adaptarse al período histórico medieval?'}}},
 
 
-  'Dentro de los yokais': {lomloe:['CCEC','CCL','CP'],nota_docente:'Láminas de más de ochenta yokais en corte anatómico, con textos de Mizuki. La anatomía es una invención humorística del autor. Útil para Cultura Japonesa y Patrimonio Cultural Inmaterial.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué son los yōkai? ¿De dónde vienen?','¿Conoces enciclopedias de seres mitológicos de otras culturas?'],durante:['¿Qué criterios usa el autor para clasificar los yōkai?','¿Hay yōkai benévolos, malignos, o ambivalentes?','¿Qué relación tienen con el entorno natural japonés?'],despues:['Compara el tratamiento de los yōkai con el de los monstruos en el folklore europeo.','¿Cómo han evolucionado los yōkai en el manga y anime contemporáneos?'],virtual:'¿Qué diferencia hay en el diseño visual de los yōkai amistosos y los peligrosos?'}}},
   'Son Goku, el héroe de la ruta de la seda': {lomloe:['CCL','CC','CP'],nota_docente:'Adaptación libre del Viaje al Oeste, uno de los cuatro clásicos de la literatura china, con guion de Kazuo Koike y dibujo de Goseki Kojima. La diosa Kannon, convertida en humana, se hace pasar por el monje. La Ruta de la Seda como canal cultural.',niveles:{secundaria:{label:'Secundaria',antes:['¿Conoces la historia de Viaje al Oeste? ¿O a Dragon Ball?','¿Qué es la Ruta de la Seda?'],durante:['¿Cómo adaptan Koike y Kojima al rey mono? ¿Quién ocupa el lugar del monje del relato clásico?','¿Qué aventuras y pruebas enfrenta el grupo?','¿Qué culturas atraviesan en la Ruta de la Seda?'],despues:['¿Cómo influyó Viaje al Oeste en Dragon Ball de Toriyama?','¿Qué religiones y filosofías transmitió la Ruta de la Seda?'],visual:'¿Cómo representa el manga los paisajes de Asia Central?'}}},
-  'El ojo azul de Horus': {lomloe:['CC','CCL','CCEC'],nota_docente:'Hatshepsut, la gran faraona, en manga. Útil para Historia Antigua y estudios de género.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Hatshepsut? ¿Por qué es histórica y políticamente excepcional?','¿Cómo se representaba el poder en el Antiguo Egipto?'],durante:['¿Cómo justifica la protagonista su derecho a gobernar?','¿Qué resistencias encuentra de los hombres de la corte?','¿Qué simboliza el nemes y la barba postiza que usa?'],despues:['Investiga a Hatshepsut histórica: ¿cómo borró su sucesor su memoria?','¿Qué dice el caso de Hatshepsut sobre el género y el poder?'],visual:'¿Cómo representa el manga la iconografía del Antiguo Egipto?'}}},
+  'El ojo azul de Horus': {lomloe:['CC','CCL','CCEC'],nota_docente:'Hatshepsut, la gran faraona, en manga. Útil para Historia Antigua y estudios de género.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Hatshepsut? ¿Por qué es histórica y políticamente excepcional?','¿Cómo se representaba el poder en el Antiguo Egipto?'],durante:['¿Cómo justifica la protagonista su derecho a gobernar?','¿Qué resistencias encuentra de los hombres de la corte?','¿Qué simbolizan el nemes y la barba postiza que usa?'],despues:['Investiga a Hatshepsut histórica: ¿cómo borró su sucesor su memoria?','¿Qué dice el caso de Hatshepsut sobre el género y el poder?'],visual:'¿Cómo representa el manga la iconografía del Antiguo Egipto?'}}},
   'Guardianes de la noche': {lomloe:['CCL','CCEC','CC'],nota_docente:'Acción sobrenatural ambientada en la era Taishō: Tanjirō se une a un cuerpo de cazadores para curar a su hermana, convertida en demonio. Violencia frecuente, con sangre y amputaciones: seleccionar fragmentos. La época es un marco de ficción, no una reconstrucción histórica. Útil para Cultura Japonesa y folklore.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué es la Era Taishō? ¿Con qué período europeo coincide?','¿Qué son los Oni (demonios) del folklore japonés?'],durante:['¿Cómo mezcla la obra modernidad y tradición?','¿Qué técnicas usan los Guardianes para combatir a los Oni?','¿Hay personajes que empatizan con los demonios?'],despues:['¿Por qué el período Taishō es frecuente en el manga sobrenatural?','Compara los Oni del manga con los demonios del folklore europeo.'],visual:'¿Cómo diferencia visualmente el mundo moderno de los seres sobrenaturales?'}}},
   'Tokio día a día': {
     lomloe: ['CCEC', 'CCL', 'CPSAA'],
@@ -10511,8 +10474,14 @@ const LECTURA_TITULOS = {
 
   'La montaña mágica': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo.',
-    niveles: { primaria: {
+    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué rasgos tiene un cuento fantástico?', '¿Qué se espera de un pacto en los cuentos?'],
+      durante: ['¿Qué preocupa a Kenichi y a su hermana?', '¿Qué pide la salamandra y qué ofrece?', '¿Cuándo empieza a dudar el lector de si todo es real?'],
+      despues: ['Compara el pacto con el de otro cuento que conozcas.', 'Investiga una leyenda canaria ligada a una montaña y cuéntala en una página ilustrada.'],
+      visual: '¿Qué hace el color cuando aparece lo fantástico?',
+    }, primaria: {
       label: 'Primaria',
       antes: ['¿Qué cuentos conoces en los que un animal ayuda a cambio de un favor?', '¿Qué lugar de tu entorno te parecía mágico en la infancia?'],
       durante: ['¿Qué preocupa a Kenichi y a Sakiko mientras viven con sus abuelos?', '¿Qué pide la salamandra y qué ofrece a cambio?', '¿Qué papel tiene la montaña en la vida del pueblo?'],
@@ -10531,8 +10500,8 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo usa Asano la luz y la sombra de los edificios?',
     }}
   },
-  'Saint Seiya : los caballeros del Zodíaco': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Jóvenes guerreros con armaduras inspiradas en las constelaciones protegen a la reencarnación de Atenea. Usa la mitología griega con mucha libertad y muestra combates con sangre. Útil para Cultura Clásica y para trabajar valores.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la mitología griega? ¿Qué dioses reconoces?','¿Cuáles de las constelaciones de los caballeros conoces?'],durante:['¿Qué dioses y figuras mitológicas aparecen? ¿Son fieles a la mitología original?','¿Qué valores trabaja la obra sistemáticamente?','¿Por qué la amistad es la fuente del poder más alto?'],despues:['Investiga las constelaciones de los caballeros (Pegaso, Andrómeda, Dragón). ¿Qué mitos griegos les corresponden?','¿Por qué conectó Saint Seiya con audiencias tan diferentes globalmente?'],visual:'¿Cómo diseña las armaduras combinando estética griega y japonesa?'}}},
-  'Tokyo revengers': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Viaje temporal y violencia juvenil. La edición digital en inglés se recomienda a partir de 17 años. Útil para CPSAA y para trabajar el bullying y los ciclos de violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Si pudieras volver al pasado para cambiar algo, qué cambiarías?','¿Qué sabes sobre las pandillas juveniles en Japón?'],durante:['¿Qué aprende Takemichi cada vez que viaja al pasado?','¿Qué dice la obra sobre las causas de la violencia en las pandillas?','¿Hay personajes que te generen empatía aunque hagan cosas malas?'],despues:['Conecta con Psicología: ¿qué factores llevan a los jóvenes a unirse a pandillas?','¿Puede alguien "elegir" no ser violento cuando creció en un entorno violento?'],visual:'¿Cómo representa el manga la tensión y el miedo sin necesariamente mostrar la violencia explícita?'}}},
+  'Saint Seiya : los caballeros del Zodíaco': {lomloe:['CCL','CCEC','CPSAA'],nota_docente:'Jóvenes guerreros con armaduras inspiradas en las constelaciones protegen a la reencarnación de Atenea. Usa la mitología griega con mucha libertad y muestra combates con sangre. Útil para Cultura Clásica y para trabajar valores.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de la mitología griega? ¿Qué dioses reconoces?','¿Cuáles de las constelaciones de los caballeros conoces?'],durante:['¿Qué dioses y figuras mitológicas aparecen? ¿Son fieles a la mitología original?','¿Qué valores trabaja la obra sistemáticamente?','¿Por qué la amistad es la fuente del poder más alto?'],despues:['Investiga las constelaciones de los caballeros (Pegaso, Andrómeda, Dragón). ¿Qué mitos griegos les corresponden?','¿Por qué conectó Saint Seiya con públicos tan distintos?'],visual:'¿Cómo diseña las armaduras combinando estética griega y japonesa?'}}},
+  'Tokyo revengers': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Viaje temporal y violencia juvenil. La edición digital en inglés se recomienda a partir de 17 años. Útil para CPSAA y para trabajar el acoso y los ciclos de violencia.',niveles:{bachillerato:{label:'Bachillerato',antes:['¿Si pudieras volver al pasado para cambiar algo, qué cambiarías?','¿Qué sabes sobre las pandillas juveniles en Japón?'],durante:['¿Qué aprende Takemichi cada vez que viaja al pasado?','¿Qué dice la obra sobre las causas de la violencia en las pandillas?','¿Hay personajes que te generen empatía aunque hagan cosas malas?'],despues:['Conecta con Psicología: ¿qué factores llevan a los jóvenes a unirse a pandillas?','¿Puede alguien "elegir" no ser violento cuando creció en un entorno violento?'],visual:'¿Cómo representa el manga la tensión y el miedo sin necesariamente mostrar la violencia explícita?'}}},
   'Amor es cuando cesa la lluvia': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
     nota_docente: 'Akira Tachibana, de 17 años, deja el atletismo por una lesión y se enamora de Kondo, su jefe, de 45. Hay menor de edad, diferencia de edad y relación laboral: tratar con claridad el consentimiento y el abuso de poder. La obra también habla de recuperar una vocación abandonada.',
@@ -10568,7 +10537,13 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
     }}
   },
-  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO.',niveles:{primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Conoces alguien que solo piense en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
+  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Cómo vivían las familias trabajadoras en el Londres de 1843?', '¿Qué es la avaricia?'],
+      durante: ['¿Qué le enseña cada espíritu a Scrooge?', '¿Qué vida lleva la familia Cratchit?', '¿Qué escena lo hace cambiar?'],
+      despues: ['Lee el comienzo de la novela y compáralo con el del manga.', 'Debate: ¿basta la generosidad de una persona para acabar con la pobreza?'],
+      visual: '¿Cómo cambia el dibujo de Scrooge de principio a fin?',
+    }, primaria:{label:'Primaria',antes:['¿Qué es ser avaro? ¿Qué personaje de cuento solo piensa en acumular cosas?','¿Puede alguien muy malo volverse bueno? ¿Qué necesitaría?'],durante:['¿Qué le muestran los tres espíritus a Scrooge?','¿En qué momento cambia Scrooge? ¿Qué lo provoca?','¿Qué trata de hacer al día siguiente?'],despues:['¿Por qué Dickens escribió este cuento en 1843 en plena Revolución Industrial?','¿Qué puede hacer hoy alguien que tiene mucho para ayudar a quien tiene poco?'],visual:'¿Cómo representa el manga a los tres espíritus visualmente?'}}},
 
   // ── Ciencia batch ─────────────────────────────────────────────
 
@@ -10627,8 +10602,7 @@ const LECTURA_TITULOS = {
 
   'Ilíada y Odisea : el manga': {lomloe:['CCL','CC','CCEC'],nota_docente:'Versión muy condensada de las dos epopeyas, del estudio Variety Art Works. Según reseñas de lectores, omite episodios de la Odisea como los de Circe y las sirenas: cotejar qué falta es una buena actividad. Útil para Cultura Clásica y Literatura Universal.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué diferencia hay entre la Ilíada y la Odisea?','¿Qué personajes conoces de la guerra de Troya?'],durante:['¿Cómo trata el manga la violencia de la Ilíada?','¿Qué aventuras de la Odisea aparecen y cuáles faltan?','¿Cómo representa a los dioses interviniendo en los asuntos humanos?'],despues:['¿Existió realmente Troya? ¿Qué dice la arqueología?','Conecta con Historia: ¿qué período histórico reflejan los poemas homéricos?'],visual:'¿Cómo diseña el manga la estética griega antigua (vestuario, arquitectura, armas)?'}}},
   'Don Quijote de la Mancha : el manga': {lomloe:['CCL','CCEC'],nota_docente:'Adaptación muy condensada del estudio japonés Variety Art Works. La investigación ha analizado cómo acerca la novela a las convenciones del manga (Monzó, Dialnet). Usar el manga primero, luego fragmentos del original.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Don Quijote? ¿Por qué es tan famoso?','¿Qué es una novela de caballerías? ¿Por qué Cervantes las parodia?'],durante:['¿En qué situaciones Don Quijote confunde la realidad con la ficción?','¿Sancho Panza es solo un personaje cómico?','¿Hay momentos en que Don Quijote tiene razón y los demás están equivocados?'],despues:['Lee el primer capítulo del texto original. ¿Qué pierde el manga del lenguaje de Cervantes?','¿Por qué el Quijote es "la primera novela moderna"?'],visual:'¿Cómo representa el manga la diferencia entre lo que ve Don Quijote y la realidad?'}}},
-  'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre justicia retributiva vs. restaurativa.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
-  'Las aventuras de Tom Sawyer': {lomloe:['CCL','CC'],nota_docente:'Twain y la América pre-Civil War desde la perspectiva infantil. Puerta de entrada a Huckleberry Finn.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabe Tom sobre la esclavitud que le rodea? ¿Cómo reacciona ante ella?','¿Cuándo se situaría históricamente la novela?'],durante:['¿Qué aventuras de Tom tienen consecuencias reales?','¿Huck Finn es más libre que Tom? ¿Por qué?','¿Hay adultos en la obra que sirvan de modelo positivo?'],despues:['¿En qué se diferencia Tom Sawyer de Huckleberry Finn?','Conecta con la América del s.XIX: ¿qué era la vida en el Mississippi?'],visual:'¿Cómo representa el manga el río Mississippi como espacio narrativo?'}}},
+  'El conde de Montecristo': {lomloe:['CCL','CC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Nokman Poon. Condensa en 400 páginas una novela muy extensa. Útil para Literatura del siglo XIX y para debatir sobre justicia.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué hace que una venganza sea justa o injusta?','¿Conoces otras grandes historias de venganza en la cultura popular?'],durante:['¿Cómo transforma la prisión a Edmond Dantès?','¿Su venganza produce justicia o solo más daño?','¿Hay inocentes que sufren por su venganza?'],despues:['Conecta con el debate sobre la justicia que castiga y la que repara.','¿Qué sistema judicial habría evitado la injusticia original?'],visual:'¿Cómo representa el manga la transformación física y psicológica de Dantès?'}}},
   'Romeo y Julieta.': {lomloe:['CCL','CCEC'],nota_docente:'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Julien Choy. Usar antes del texto original. Trata el suicidio de los protagonistas: requiere mediación.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué sabes de Romeo y Julieta? ¿Es solo una historia de amor?','¿Por qué los Montesco y los Capuleto se odian?'],durante:['¿Qué impide a los protagonistas pedir ayuda a sus familias?','¿La tragedia era evitable? ¿Qué hubiera cambiado el final?','¿Hay personajes que intentan detener el conflicto?'],despues:['Lee el balcón (Acto II, Escena 2) en el texto original. ¿Qué pierde el manga del verso shakespeariano?','¿Por qué esta historia sigue siendo universal 400 años después?'],visual:'¿Cómo adapta el manga el formato teatral original?'}}},
   'Helena y el Señor Lobo Malo': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'Helena, una niña huérfana que lee y dibuja cuentos, conoce a su autor preferido, que firma como señor Lobo Malo y aparece con cabeza de lobo. No es una versión de Caperucita. Trata el duelo, la orfandad y el valor de las historias. Requiere mediación: muerte del padre, posible suicidio y hermano en coma.',niveles:{secundaria:{label:'Secundaria',antes:['¿Para qué sirven las historias en los momentos difíciles?','¿Qué esperas de una persona a la que admiras y no conoces?'],durante:['¿Por qué lee y dibuja cuentos Helena?','¿Cómo cambia la relación entre Helena y el autor?','¿Quién oculta información a Helena y por qué?'],despues:['¿Cuándo ayuda una historia y cuándo sirve para no ver la realidad? Argumenta.','Escribe el comienzo del cuento que dibujaría Helena.'],visual:'¿Qué expresa la cabeza de lobo que no expresaría un rostro humano?'}}},
 
@@ -10645,11 +10619,17 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo representa Kamimura la soledad en medio del bullicio nocturno?',
     }}
   },
-  'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Comedia de artes marciales de 1987-1996. El cambio de sexo es un recurso cómico que permite analizar estereotipos; no es un relato sobre identidad trans. Incluye desnudos cómicos y bromas de acoso que conviene contextualizar: lectura previa.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del género contrario?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Lee la idea de Butler sobre el género como performatividad. ¿Cómo aplica a Ranma?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas en 2025?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
+  'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Comedia de artes marciales de 1987-1996. El cambio de sexo es un recurso cómico que permite analizar estereotipos; no es un relato sobre identidad trans. Incluye desnudos cómicos y bromas de acoso que conviene contextualizar: lectura previa.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del otro sexo?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Haz una lista de gestos y tareas que se consideran «de chicos» o «de chicas» en la obra. ¿Quién lo ha decidido?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas hoy?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
   'La verdad sobre las brujas': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género.',
-    niveles: { bachillerato: {
+    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué es un rumor y cómo se extiende?', '¿Qué sabes de la caza de brujas en Europa?'],
+      durante: ['¿De qué se acusa a las mujeres y con qué pruebas?', '¿Qué explicación busca Johann?', '¿Qué arriesga al llevar la contraria?'],
+      despues: ['Haz una tabla: acusación, prueba y otra explicación posible.', 'Busca quién fue Johann Weyer y señala un dato que coincida con la obra y otro que no.'],
+      visual: '¿Cómo se dibujan la luz y la sombra en las escenas de miedo?',
+    }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué sabes de la caza de brujas en Europa? ¿En qué época fue más intensa?', '¿Cómo se explicaba entonces la enfermedad mental?'],
       durante: ['¿Qué explicaciones busca Johann ante los supuestos casos de brujería?', '¿Por qué se acusa sobre todo a mujeres?', '¿Qué riesgos corre quien contradice la opinión dominante?'],
@@ -10671,7 +10651,13 @@ const LECTURA_TITULOS = {
 
   // ── Inclusion ─────────────────────────────────────────────────
 
-  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación.',niveles:{primaria:{label:'Primaria',antes:['¿Juegas a juegos de mesa? ¿Qué aprendes cuando juegas?','Aya acaba de mudarse a Kioto y Miki es muy tímida. ¿Cómo pueden hacerse amigas?'],durante:['¿Qué juegos de mesa aparecen? ¿Los conoces?','¿Cómo ayudan los juegos a que Miki, Aya y Midori se hagan amigas?','¿Hay conflictos en el grupo? ¿Cómo se resuelven?'],despues:['¿Qué competencias trabajan los juegos de mesa?','Propón un juego de mesa que usarías en clase para trabajar un tema específico.'],visual:'¿Cómo muestra el manga la timidez de Miki y su evolución?'}}},
+  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué se necesita para que un juego funcione en grupo?', '¿Qué juegos de mesa modernos conoces?'],
+      durante: ['¿Qué le cuesta a Miki al principio?', '¿Qué aporta cada chica al grupo?', '¿Cómo se explican las reglas en las viñetas?'],
+      despues: ['Escribe las instrucciones de un juego en diez frases y pruébalas con otra persona.', 'Diseña un juego sencillo con un objetivo y tres reglas.'],
+      visual: '¿Cómo muestra el dibujo la emoción de una partida?',
+    }, primaria:{label:'Primaria',antes:['¿Juegas a juegos de mesa? ¿Qué aprendes cuando juegas?','Aya acaba de mudarse a Kioto y Miki es muy tímida. ¿Cómo pueden hacerse amigas?'],durante:['¿Qué juegos de mesa aparecen? ¿Los conoces?','¿Cómo ayudan los juegos a que Miki, Aya y Midori se hagan amigas?','¿Hay conflictos en el grupo? ¿Cómo se resuelven?'],despues:['¿Qué se aprende con un juego de mesa?','Propón un juego de mesa que usarías en clase para trabajar un tema específico.'],visual:'¿Cómo muestra el manga la timidez de Miki y su evolución?'}}},
 
 
   // ── Fichas filosofia manga series (16) ───────────────────────────
@@ -10726,22 +10712,10 @@ const LECTURA_TITULOS = {
     nota_docente: 'Edición de Norma (colección Clásicos Manga), adaptada por Crystal S. Chan y dibujada por Kuma Chan. Incluye un asesinato, y el personaje de Joe el Indio responde a un estereotipo racista de la época que conviene analizar. La escena de la valla blanca puede reproducirse en clase como actividad de rol para luego analizarla.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Qué castigo recibirías tú si tienes que pintar una valla? ¿Cómo lo convertirías en algo soportable?', '¿Qué diferencia hay entre un "niño malo" de verdad y un niño simplemente curioso y travieso?'],
+      antes: ['¿Cómo convertirías una tarea pesada, como pintar una valla, en algo soportable?', '¿Qué diferencia hay entre un "niño malo" de verdad y un niño simplemente curioso y travieso?'],
       durante: ['¿Cómo convence Tom a sus amigos de pintar la valla? ¿Qué psicología usa?', '¿La tía Polly es solo un obstáculo para Tom o hay algo más en su relación?', '¿Huck Finn es más libre que Tom? ¿A qué precio?'],
       despues: ['Lee el capítulo de la valla blanca en el texto original de Twain. ¿Qué humor específico de Twain no aparece en el manga?', 'Conecta con Sociología: ¿qué dice Twain sobre la forma en que las personas valoran lo que tienen que conquistar?', 'Reflexión: ¿has convertido alguna vez una tarea aburrida en algo interesante? ¿Cómo?'],
       visual: 'La escena de la valla blanca tiene un potencial visual enorme. ¿Cómo la resuelve el manga? ¿Usa bien el lenguaje cómico visual?',
-    }}
-  },
-
-  'La metamorfosis : el manga': {
-    lomloe: ['CCL', 'CPSAA'],
-    nota_docente: 'Útil como primer acercamiento a Kafka. Usar el manga primero; luego el texto original en pequeños fragmentos. Lo más valioso es el tono: un narrador en tercera persona, muy cercano a la perspectiva de Gregor, cuenta lo absurdo como si fuera cotidiano. Compárese con lo que hace el manga.',
-    niveles: { secundaria: {
-      label: 'Secundaria',
-      antes: ['¿Qué queremos decir cuando llamamos a alguien «bicho raro»? ¿Qué efecto tiene?', '¿Qué harías si un día te despertaras siendo literalmente diferente a los demás?'],
-      durante: ['¿Cómo reacciona cada miembro de la familia ante la transformación de Gregor? ¿Cambia esa reacción con el tiempo?', '¿Por qué el padre de Gregor reacciona con más violencia que la madre o la hermana?', '¿En qué momento la historia deja de ser sobre Gregor y empieza a ser sobre su familia?'],
-      despues: ['Lee el primer párrafo del texto original de Kafka. ¿Qué tono tiene? ¿Es igual en el manga?', 'Conecta con tu experiencia: ¿hay momentos en que sientes que "no encajas" y que los demás no te entienden?', 'Reflexión: ¿la familia de Gregor es cruel o está simplemente superada por una situación imposible?'],
-      visual: '¿Cómo dibuja el manga a Gregor-insecto? ¿Cuánto te muestra y cuánto deja a tu imaginación? ¿Por qué esa decisión?',
     }}
   },
 
@@ -10761,8 +10735,14 @@ const LECTURA_TITULOS = {
 
   'El zorro y el pequeño tanuki': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés.',
-    niveles: { primaria: {
+    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué papel tienen el zorro y el tanuki en las leyendas japonesas?', '¿Se puede educar a alguien sin haberlo elegido?'],
+      durante: ['¿Por qué castigan los dioses a Senzō?', '¿Qué aprende Senzō al cuidar de Manpachi?', '¿Qué elementos proceden de la mitología japonesa?'],
+      despues: ['Compara a Senzō con el zorro de una fábula de Esopo.', 'Busca qué es un kitsune y señala qué rasgos conserva la obra.'],
+      visual: '¿Cómo se nota en el dibujo el cambio de carácter de Senzō?',
+    }, primaria: {
       label: 'Primaria',
       antes: ['¿Conoces al zorro de Pinocho o de algún cuento? ¿Cómo es?', '¿Qué es un tanuki? ¿En qué se diferencia de un mapache?'],
       durante: ['¿Cómo es el zorro de esta historia? ¿Es bueno, malo, o algo intermedio?', '¿Qué poderes tiene el tanuki? ¿Cómo los usa?', '¿El zorro y el tanuki acaban siendo amigos? ¿Por qué?'],
@@ -10773,12 +10753,12 @@ const LECTURA_TITULOS = {
 
   'The one pound gospel.': {
     lomloe: ['CPSAA', 'CCL'],
-    nota_docente: 'Rumiko Takahashi en modo comedia romántica + deporte. Serie breve, de cuatro tomos en Japón, con episodios de estructura parecida. Publicada en una revista para público adulto. Usar para trabajar el género de comedia romántica y sus convenciones, y para analizar cómo el humor puede abordar temas serios (fe, vocación, tentación).',
+    nota_docente: 'Rumiko Takahashi en modo comedia romántica + deporte. Serie breve, de cuatro tomos en Japón, con episodios de estructura parecida. Publicada en una revista para público adulto. Usar para trabajar el género de comedia romántica y sus convenciones, y para analizar cómo el humor puede abordar temas serios (fe, vocación, disciplina). Evitar comentarios sobre el peso o la comida del alumnado.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Puede alguien tener una vocación muy clara (ser monja, boxear) y al mismo tiempo tentaciones que la contradicen?', '¿El humor puede tratar temas serios (la fe religiosa, la vocación) sin faltarles el respeto?'],
-      durante: ['¿Cómo usa Takahashi el cuerpo de Kōsaku (su incapacidad de controlar el peso) como elemento cómico y también como metáfora?', '¿La hermana Ángela es solo el "interés romántico" o tiene una historia propia?', '¿Qué dice la obra sobre la coexistencia de la fe sincera y las contradicciones humanas?'],
-      despues: ['Conecta con la comedia clásica: el personaje con un defecto que complica todo es un arquetipo desde Aristófanes. ¿Qué defecto tiene Kōsaku? ¿Cómo lo usa Takahashi?', 'Reflexión: ¿hay alguna contradicción entre algo en lo que crees y algo que haces? ¿Cómo la gestionas?', 'Escribe un capítulo alternativo donde Kōsaku tiene que combatir sin poder hacer dieta. ¿Qué pasa?'],
+      antes: ['¿Puede alguien tener una vocación muy clara (ser monja, boxear) y dudar de ella?', '¿El humor puede tratar temas serios (la fe religiosa, la vocación) sin faltarles el respeto?'],
+      durante: ['¿Qué le cuesta a Kōsaku de la disciplina del boxeo y cómo lo convierte Takahashi en comedia?', '¿La hermana Ángela es solo el "interés romántico" o tiene una historia propia?', '¿Qué dice la obra sobre la coexistencia de la fe sincera y las contradicciones humanas?'],
+      despues: ['Conecta con la comedia clásica: el personaje con un defecto que complica todo es un arquetipo desde Aristófanes. ¿Qué defecto tiene Kōsaku? ¿Cómo lo usa Takahashi?', 'Reflexión: ¿hay alguna contradicción entre algo en lo que crees y algo que haces? ¿Cómo la gestionas?', 'Escribe una escena en la que Kōsaku cumpla una promesa que le cuesta mucho.'],
       visual: 'La comedia física visual (slapstick) es central en el manga de Takahashi. ¿Qué recursos visuales usa para hacer graciosa una caída o una expresión de horror?',
     }}
   },
@@ -10846,7 +10826,7 @@ const LECTURA_TITULOS = {
 
   'Dentro de los yokais.': {
     lomloe: ['CCEC', 'CCL', 'CC'],
-    nota_docente: 'Láminas de más de ochenta yokais en corte anatómico, con textos de Mizuki. La anatomía es una invención humorística del autor, no parte de la tradición. Usar como herramienta de comparación cultural: los yokai japoneses vs. seres míticos de otras culturas. Conectar con Mitología Comparada.',
+    nota_docente: 'Láminas de más de ochenta yokais en corte anatómico, con textos de Mizuki. La anatomía es una invención humorística del autor, no parte de la tradición. Usar como herramienta de comparación cultural: los yokai japoneses y los seres míticos de otras culturas. Conectar con Mitología Comparada.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Conoces algún ser sobrenatural del folklore canario o español? ¿Qué hace? ¿Qué representa?', '¿Por qué crees que todas las culturas inventan criaturas sobrenaturales?'],
@@ -10872,8 +10852,14 @@ const LECTURA_TITULOS = {
 
   'Dinosan : Dinosaurs Sanctuary': {
     lomloe: ['STEM', 'CC'],
-    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales.',
-    niveles: { primaria: {
+    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué funciones tiene hoy un zoológico?', '¿Cómo se sabe cómo era un animal extinguido?'],
+      durante: ['¿Qué tareas aprende Suzume?', '¿Qué problemas económicos tiene el parque?', '¿Qué comportamientos de los dinosaurios se explican?'],
+      despues: ['Elige una especie de la obra y contrasta tres datos con un museo o una enciclopedia.', 'Debate: ¿deberían recuperarse especies extinguidas?'],
+      visual: '¿Cómo se muestra el tamaño de los animales en la página?',
+    }, primaria: {
       label: 'Primaria',
       antes: ['¿Conoces algún parque natural o zoológico? ¿Qué diferencias hay entre los dos?', '¿Es posible cuidar bien a un animal muy grande y peligroso?'],
       durante: ['¿Qué hace el equipo del santuario cuando un dinosaurio está enfermo?', '¿Hay conflictos entre el bienestar de los dinosaurios y la seguridad de las personas?', '¿Qué aprenden los trabajadores del santuario que no sabían antes?'],
@@ -10884,8 +10870,14 @@ const LECTURA_TITULOS = {
 
   'Cráter': {
     lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión.',
-    niveles: { bachillerato: {
+    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué necesita un relato breve para inquietar?', '¿Qué diferencia hay entre misterio y terror?'],
+      durante: ['¿Qué decisión del personaje pone en marcha la historia?', '¿Qué pistas anuncian el final?', '¿Qué emoción deja el desenlace?'],
+      despues: ['Resume el relato en tres frases sin desvelar el final.', 'Escribe otro final en media página y explica qué cambia.'],
+      visual: '¿Cómo usa Tezuka las sombras para crear tensión?',
+    }, bachillerato: {
       label: 'Bachillerato',
       antes: ['¿Qué necesita un relato breve para inquietar a quien lo lee?', '¿Qué diferencias hay entre terror, misterio y ciencia ficción?'],
       durante: ['¿A qué género pertenece el relato elegido? ¿Qué rasgos lo demuestran?', '¿Qué decisión del personaje desencadena el conflicto?', '¿El final es cerrado o abierto? ¿Qué efecto produce?'],
@@ -10914,7 +10906,7 @@ const LECTURA_TITULOS = {
       label: 'Secundaria',
       antes: ['¿Qué sabes de los experimentos médicos nazis? ¿Cuándo ocurrieron y qué consecuencias tuvieron?', '¿Puede alguien ser responsable de algo que le dieron sin pedirlo?'],
       durante: ['¿Cómo reacciona Akira al descubrir el origen del Big X? ¿Qué hace con ese poder heredado?', '¿Quién intenta controlar a Akira y por qué? ¿Qué dicen esos personajes sobre el poder?', '¿Hay diferencia entre usar el poder para el bien con un origen malo?'],
-      despues: ['Conecta con la Segunda Guerra Mundial: ¿cuándo terminó la ocupación americana de Japón? ¿Cómo vivía el público japonés de 1963 esa herencia?', 'Reflexión: ¿puede algo con origen en el mal ser usado para el bien? ¿Eso lo legitima?', 'Compara Big X con Astroboy: dos obras de Tezuka del mismo período con personajes que tienen poderes no elegidos. ¿Qué temas comparten?'],
+      despues: ['Conecta con la Segunda Guerra Mundial: ¿cuándo terminó la ocupación estadounidense de Japón? ¿Cómo vivía el público japonés de 1963 esa herencia?', 'Reflexión: ¿puede algo con origen en el mal ser usado para el bien? ¿Eso lo legitima?', 'Compara Big X con Astroboy: dos obras de Tezuka del mismo período con personajes que tienen poderes no elegidos. ¿Qué temas comparten?'],
       visual: 'Big X usa el recurso del tamaño variable: Akira se convierte en gigante. ¿Cómo gestiona el manga el cambio de escala? ¿Qué dice eso del poder?',
     }}
   },
@@ -11152,11 +11144,17 @@ const LECTURA_TITULOS = {
 
   'Mascotas': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
-    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil.',
-    niveles: { primaria: {
+    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué responsabilidades tiene quien convive con un animal?', '¿Por qué se abandona a tantos animales? Busca un dato reciente.'],
+      durante: ['¿Qué cuidados necesita el animal en cada relato?', '¿Cómo cambia la vida de las personas que lo cuidan?', '¿Cómo se cuenta la vejez del perro?'],
+      despues: ['Consulta qué obligaciones fija la Ley 7/2023 para quien tiene un perro.', 'Escribe una página de diario desde el punto de vista de quien cuida al animal.'],
+      visual: '¿Cómo expresa Taniguchi lo que siente un animal sin convertirlo en persona?',
+    }, primaria: {
       label: 'Primaria',
       antes: ['¿Tienes o has tenido una mascota? ¿Qué es lo que más recuerdas de ella?', '¿Qué necesita una mascota de las personas que la cuidan?'],
-      durante: ['¿Cómo cuidan los personajes de la obra a sus mascotas? ¿Qué aprenden de ellas?', '¿Hay alguna escena donde la mascota muere o se pierde? ¿Cómo lo vives?', '¿Qué dice Taniguchi sobre la relación entre humanos y animales?'],
+      durante: ['¿Cómo cuidan los personajes de la obra a sus mascotas? ¿Qué aprenden de ellas?', '¿Cómo se despiden los personajes de un animal?', '¿Qué dice Taniguchi sobre la relación entre humanos y animales?'],
       despues: ['Dibuja a tu mascota (real o imaginaria) y escribe tres cosas que le dirías.', 'Conecta con Ciencias: ¿qué necesidades básicas tienen los animales domésticos?', 'Reflexión: ¿qué te enseña un animal que un ser humano no puede enseñarte?'],
       visual: '¿Cómo dibuja Taniguchi las expresiones de los animales? ¿Los hace "humanos" en sus expresiones o los mantiene como animales?',
     }}
@@ -11229,21 +11227,399 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo usa Mori las sombras y el trazo para transmitir fuerza física?',
     }}
   },
-
-
-  'Atelier of witch hat = El atelier de sombreros de mago': {
-    lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Manga de magia y aprendizaje para Primaria. La magia como metáfora del aprendizaje artístico. Usar en Primaria para trabajar la perseverancia y el crecimiento a través del esfuerzo.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Has aprendido a hacer algo difícil practicando muchas veces? ¿Qué aprendiste? ¿Cómo te sentiste cuando por fin lo conseguiste?', '¿Qué sería para ti tener poderes mágicos? ¿Qué harías con ellos?'],
-      durante: ['¿Qué tiene que aprender Coco para hacer magia? ¿Es fácil al principio?', '¿Cómo la ayudan sus profesores y sus compañeros cuando se equivoca?', '¿Hay algún momento en que Coco quiere rendirse? ¿Qué la hace continuar?'],
-      despues: ['Dibuja el "hechizo" que te gustaría aprender: ¿qué símbolo usarías?', 'Escribe: "Lo más difícil que he aprendido es... y lo conseguí porque..."', 'Reflexión: ¿hay algo que llevas tiempo queriendo aprender pero no has empezado? ¿Qué te lo impide?'],
-      visual: '¿Cómo muestra el manga el proceso de aprendizaje de la magia? ¿Se ve el esfuerzo y los errores, o solo el resultado final?',
+  'Ekhö mundo espejo, Integral': {
+    lomloe: ['CCL', 'CCEC', 'CP'],
+    nota_docente: 'Cómic franco-belga de Arleston y Barbucci, no manga. Fourmille viaja a Nueva York y aterriza en un mundo paralelo sin electricidad. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué cambiaría en una ciudad que no tuviera electricidad?', '¿Qué diferencias conoces entre un álbum europeo y un manga?'],
+      durante: ['¿Qué reconoce Fourmille de su mundo y qué le sorprende?', '¿Con qué se sustituyen las máquinas en Ekhö?', '¿Qué situaciones resultan cómicas y por qué?'],
+      despues: ['Elige un aparato eléctrico e inventa cómo funcionaría en Ekhö.', 'Compara una página con otra de un manga: sentido de lectura, color y número de viñetas.'],
+      visual: '¿Qué detalles de Nueva York se reconocen en el dibujo?',
     }}
   },
-
+  'El hombre sediento': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima. Mondo Kainage es catador de venenos del sogún e hijo secreto suyo. Violencia y sexo: reservar al profesorado o a páginas elegidas. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué función tenía un catador en una corte?', '¿Cómo se transmitía el poder en el sogunato Tokugawa?'],
+      durante: ['¿Qué arriesga Mondo Kainage en su trabajo?', '¿Quién conoce su origen y qué consecuencias tiene?', '¿Qué intereses se enfrentan en palacio?'],
+      despues: ['Separa en una tabla lo que puede comprobarse en una historia del período Edo y lo que es ficción.', 'Compara la lealtad de Mondo con la de Ogami en El lobo solitario y su cachorro.', 'Debate: ¿se debe lealtad a quien no te reconoce?'],
+      visual: '¿Cómo se representa la tensión en una escena de comida?',
+    }}
+  },
+  'El chico de los ojos de gato.': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Clásico de Kazuo Umezz iniciado en 1967: once historias de terror en las que el chico es testigo más que protagonista. Imágenes muy perturbadoras. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué convierte a alguien en un monstruo a ojos de los demás?', '¿Qué función tiene un personaje que observa la historia sin causarla?'],
+      durante: ['¿Por qué rechazan al chico los humanos y también los monstruos?', '¿Qué hacen las personas de cada historia que resulta más cruel que lo sobrenatural?', '¿Cuándo interviene el chico y cuándo solo mira?'],
+      despues: ['Compara al chico con la criatura de Frankenstein.', 'Elige una historia y explica qué miedo de su época puede reflejar.', 'Debate: ¿necesita el terror mostrar imágenes desagradables?'],
+      visual: '¿Cómo se dibujan los ojos del protagonista y qué efecto producen?',
+    }}
+  },
+  'Tabi no sakana = Bocados de un viaje gourmet': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Comedia de fondo histórico. En 1794, el escritor Jippensha Ikkū recorre el camino de Tōkaidō para elaborar una guía de comidas y sakes. Aparece el consumo de alcohol. Evitar comentarios sobre lo que come cada estudiante. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué era el camino de Tōkaidō y qué ciudades unía?', '¿Quién fue Jippensha Ikkū y qué escribió?'],
+      durante: ['¿Qué busca el escritor en cada parada?', '¿Qué oficios y costumbres del camino aparecen?', '¿Qué episodios parecen documentados y cuáles inventados?'],
+      despues: ['Compara al viajero con un pícaro de la literatura española.', 'Sitúa el recorrido en un mapa y busca una estampa de Hiroshige sobre el mismo camino.', 'Escribe una entrada de guía sobre un producto canario, con su historia.'],
+      visual: '¿Cómo se diferencian en el dibujo el paisaje, la posada y la comida?',
+    }}
+  },
+  'Dust 8': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Osamu Tezuka. Los supervivientes de un accidente aéreo viven gracias a unas piedras que el mundo de los espíritus quiere recuperar. Trata la muerte: mediación y atención a los duelos recientes. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué harías con un tiempo extra que no esperabas?', '¿Qué rasgos tiene un relato fantástico?'],
+      durante: ['¿Cómo han sobrevivido los pasajeros?', '¿Qué hace cada uno con el tiempo que le queda?', '¿Quién quiere recuperar las piedras y por qué?'],
+      despues: ['Elige a un pasajero y explica si cambia su manera de vivir.', 'Escribe la noticia del accidente en cien palabras.'],
+      visual: '¿Cómo distingue Tezuka el mundo de los vivos del de los espíritus?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Da valor a la vida saber que es limitada?', '¿Qué otras obras conoces en las que se negocia con la muerte?'],
+      durante: ['¿Qué decisión toma cada superviviente y qué valores revela?', '¿Es justo que las piedras se recuperen?', '¿Qué episodios comparten estructura?'],
+      despues: ['Lee un fragmento de Sobre la brevedad de la vida, de Séneca, y relaciónalo con un episodio.', 'Compara la obra con Fénix, también de Tezuka.', 'Debate: ¿merece alguien más tiempo que otra persona?'],
+      visual: '¿Cómo se organiza la página cuando aparece lo sobrenatural?',
+    }}
+  },
+  'Asa, el ejecutor': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'Guion de Kazuo Koike y dibujo de Goseki Kojima. Yamada Asaemon prueba las espadas del sogún y ejecuta a los condenados en Edo. Relatos casi siempre independientes. Violencia explícita: elegir el episodio. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Para qué servían las ejecuciones públicas?', '¿Qué países mantienen hoy la pena de muerte? Busca una fuente reciente.'],
+      durante: ['¿Qué se cuenta de la persona condenada antes de su muerte?', '¿Cómo entiende Asaemon su oficio?', '¿Qué pesa más en la condena: el delito o la posición social?'],
+      despues: ['Compara a Asaemon con Charles-Henri Sanson en Innocent.', 'Lee el artículo 15 de la Constitución española y explica qué dice sobre la pena de muerte.', 'Debate: ¿es responsable de una ejecución quien la lleva a cabo?'],
+      visual: '¿Qué momento de la ejecución se muestra y cuál se deja fuera?',
+    }}
+  },
+  'La casa de los insectos': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Siete relatos de Kazuo Umezz (1968-1973) sobre celos, violencia y locura, muchos dentro del matrimonio. Violencia machista: coordinar con orientación y no pedir relatos personales. En España, el 016 atiende a las víctimas. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué diferencia hay entre terror sobrenatural y terror psicológico?', '¿Qué señales permiten reconocer una relación de control?'],
+      durante: ['¿Desde qué personaje se cuenta la historia? ¿Es fiable?', '¿Qué hechos se explican como locura y podrían explicarse como maltrato?', '¿Quién podría haber ayudado y no lo hizo?'],
+      despues: ['Compara el relato que da título al libro con La metamorfosis, de Kafka.', 'Averigua qué recursos públicos atienden a las víctimas de violencia machista en Canarias.', 'Debate: ¿denuncia la obra el maltrato o lo usa para asustar?'],
+      visual: '¿Cómo se deforma la casa a medida que crece el miedo?',
+    }}
+  },
+  'La leyenda de Kujaku': {
+    lomloe: ['CCL', 'CCEC', 'CC'],
+    nota_docente: 'Fantasía histórica de Kazuo Koike y Goseki Kojima, en dos tomos y para público adulto. Comienza en 1680, tras la muerte del sogún Ietsuna. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Quién fue Tokugawa Ietsuna y qué problema dejó su muerte?', '¿Qué diferencia hay entre religión, magia y superstición?'],
+      durante: ['¿Quién aspira al poder y con qué apoyos?', '¿Qué papel tienen los rituales en las intrigas?', '¿Qué personajes son históricos?'],
+      despues: ['Busca quién sucedió a Ietsuna y compáralo con lo que cuenta la obra.', 'Clasifica cinco elementos de la obra: historia, creencia o invención.', 'Debate: ¿por qué recurre un Gobierno a lo sagrado para justificarse?'],
+      visual: '¿Cómo se representa lo sobrenatural dentro de un dibujo realista?',
+    }}
+  },
+  'I.L.': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Relatos fantásticos de Osamu Tezuka para lectores adultos. Un cineasta en declive alquila como doble a I.L., mujer capaz de adoptar el aspecto de cualquiera. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué oficios consisten en ocupar el lugar de otra persona?', '¿Es lo mismo la identidad que la apariencia?'],
+      durante: ['¿Para qué contrata cada cliente a I.L.?', '¿Qué sabemos de ella cuando no imita a nadie?', '¿Quién decide lo que hace I.L. y quién se beneficia?'],
+      despues: ['Compara a I.L. con Toshiko, de El libro de los insectos humanos.', 'Relaciona un episodio con los vídeos falsos creados con inteligencia artificial: ¿qué se parece y qué no?', 'Debate: ¿tiene derecho alguien a usar la imagen de otra persona?'],
+      visual: '¿Qué recursos del cine reconoces en las viñetas?',
+    }}
+  },
+  'Ambassador Magma': {
+    lomloe: ['CCL', 'STEM', 'CCEC'],
+    nota_docente: 'Aventura de ciencia ficción de Osamu Tezuka (1965-1967). Magma, un gigante que se transforma en cohete, defiende la Tierra con ayuda del niño Mamoru. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { primaria: {
+      label: 'Primaria',
+      antes: ['¿Qué necesitaría una nave para viajar por el espacio?', '¿Qué hace que un personaje sea un héroe?'],
+      durante: ['¿Qué quiere Goa?', '¿Cómo ayuda Mamoru a Magma?', '¿En qué momentos resulta importante trabajar en equipo?'],
+      despues: ['Dibuja un robot que se transforme y explica para qué sirve.', 'Cuenta un episodio en cuatro viñetas.'],
+      visual: '¿Cómo se nota en el dibujo que Magma es un gigante?',
+    }, secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué se sabía del espacio en 1965?', '¿Qué invasiones extraterrestres conoces del cine o de los cómics?'],
+      durante: ['¿Con qué medios quiere dominar Goa la Tierra?', '¿Qué relación hay entre Magma y Mamoru?', '¿Qué aspectos de la obra te parecen propios de los años sesenta?'],
+      despues: ['Compara a Magma con Astroboy: origen, poderes y relación con los humanos.', 'Haz una línea del tiempo con tres hechos de la carrera espacial entre 1957 y 1969.'],
+      visual: '¿Cómo representa Tezuka la velocidad y la transformación?',
+    }}
+  },
+  'Kamen Rider': {
+    lomloe: ['CCL', 'STEM', 'CCEC'],
+    nota_docente: 'Manga de Shotaro Ishinomori de 1971, más oscuro que la serie de televisión. La organización Shocker secuestra a Takeshi Hongo y lo convierte en ciborg. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué es un ciborg?', '¿Qué héroes conoces que no eligieron sus poderes?'],
+      durante: ['¿Qué le hace Shocker a Hongo?', '¿Qué pierde Hongo al transformarse?', '¿Por qué lucha contra quienes le dieron su fuerza?'],
+      despues: ['Compara a Kamen Rider con otro superhéroe: origen, traje y enemigo.', 'Busca un ejemplo real de prótesis avanzada y explica para qué sirve.'],
+      visual: '¿Qué rasgos de insecto tiene el traje?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Dónde termina una persona y empieza una máquina?', '¿Qué ocurría en Japón hacia 1971?'],
+      durante: ['¿Se considera Hongo todavía humano? ¿En qué se nota?', '¿Qué representa Shocker?', '¿Qué cambia si el héroe procede del mismo lugar que sus enemigos?'],
+      despues: ['Compara el tratamiento del ciborg con el de The ghost in the shell.', 'Contrasta una escena del manga con otra de la serie de televisión.', 'Debate: ¿puede hacerse justicia con un medio obtenido por la fuerza?'],
+      visual: '¿Qué ambientes y sombras hacen más oscuro el manga?',
+    }}
+  },
+  'Historias cortas': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Relatos breves de Gosho Aoyama, creador de Detective Conan: detectives, béisbol, ciencia ficción y superpoderes. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué necesita una historia para contarse en pocas páginas?', '¿Qué sabes de Detective Conan?'],
+      durante: ['¿Cuál es el problema de cada relato y cuándo aparece?', '¿Qué pistas adelantan el final?', '¿A qué género pertenece cada uno?'],
+      despues: ['Resume un relato en tres frases: planteamiento, nudo y desenlace.', 'Escribe un caso policíaco de una página con dos pistas y una pista falsa.'],
+      visual: '¿En qué se reconocen los personajes de Aoyama?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿En qué se diferencia un relato breve del primer capítulo de una serie?', '¿Qué suele repetirse en las obras tempranas de un autor?'],
+      durante: ['¿Cómo dosifica Aoyama la información?', '¿Qué relato depende más de la sorpresa y cuál de los personajes?', '¿Qué recursos volverán en Detective Conan?'],
+      despues: ['Compara la estructura de dos relatos de géneros distintos.', 'Aplica a un relato las reglas del cuento policíaco: ¿juega limpio con quien lee?', 'Debate: ¿es una obra menor la que precede al éxito?'],
+      visual: '¿Cómo se prepara la sorpresa al pasar la página?',
+    }}
+  },
+  'Don Dracula': {
+    lomloe: ['CCL', 'CCEC', 'CP'],
+    nota_docente: 'Comedia de terror de Osamu Tezuka. El conde Drácula se instala en Tokio con su hija Chocola y su criado Igor. Leer el ejemplar antes de usarlo en Primaria. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { primaria: {
+      label: 'Primaria',
+      antes: ['¿Qué sabes de los vampiros?', '¿Puede dar risa un personaje de miedo?'],
+      durante: ['¿Qué le cuesta a Drácula de vivir en Tokio?', '¿Cómo es Chocola? ¿En qué se parece a otras niñas?', '¿Qué situaciones te hacen gracia?'],
+      despues: ['Dibuja a otro monstruo que se muda a tu barrio y cuenta un problema que tendría.', 'Escribe una norma de convivencia para la familia Drácula.'],
+      visual: '¿Qué detalles del dibujo dan risa en lugar de miedo?',
+    }, secundaria: {
+      label: 'Secundaria',
+      antes: ['¿De dónde procede el personaje de Drácula?', '¿Qué es una parodia?'],
+      durante: ['¿Qué rasgos del vampiro clásico conserva Tezuka y cuáles cambia?', '¿Qué choques hay entre las costumbres del conde y la ciudad?', '¿Quién resuelve los problemas en la familia?'],
+      despues: ['Compara al conde con el de Bram Stoker en un fragmento breve de la novela.', 'Convierte una escena de terror en una escena cómica.'],
+      visual: '¿Cómo se exageran los gestos para hacer reír?',
+    }}
+  },
+  'Prime Rose': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Fantasía heroica y ciencia ficción de Osamu Tezuka, con viajes en el tiempo. Emiya, princesa entregada de niña al reino enemigo, se convierte en guerrera. La protagonista aparece sexualizada: elegir las páginas y nombrarlo en clase. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué rasgos suele tener una princesa de ficción?', '¿Por qué se usaba a veces a los hijos de los reyes como garantía de paz?'],
+      durante: ['¿Qué decisiones toma Emiya y cuáles toman por ella?', '¿Qué cambia cuando descubre su origen?', '¿Qué lugar ocupan la magia y la ciencia?'],
+      despues: ['Compara a Emiya con Nausicaä: objetivos, ropa y manera de resolver conflictos.', 'Rediseña el traje de la protagonista para una batalla y justifica los cambios.'],
+      visual: '¿Se dibuja igual a los guerreros que a las guerreras?',
+    }}
+  },
+  'X-venture : el cuerpo en crisis : story': {
+    lomloe: ['STEM', 'CCL', 'CPSAA'],
+    nota_docente: 'Cómic divulgativo a color, de origen malasio, en tres tomos; no es un manga japonés. Un grupo de jóvenes viaja por el cuerpo del doctor Darwin con robots microscópicos. Contrastar los datos con el libro de texto. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { primaria: {
+      label: 'Primaria',
+      antes: ['¿Qué órganos conoces y para qué sirven?', '¿Cómo se puede ver lo que es muy pequeño?'],
+      durante: ['¿Por qué viajan al cuerpo del doctor?', '¿Qué partes del cuerpo visitan?', '¿Qué peligros encuentran?'],
+      despues: ['Dibuja el recorrido en una silueta del cuerpo.', 'Comprueba en tu libro un dato que aparezca en el cómic.'],
+      visual: '¿Qué colores y formas usa el dibujo para cada parte del cuerpo?',
+    }, secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué aparatos y sistemas forman el cuerpo humano?', '¿Qué es la divulgación científica?'],
+      durante: ['¿Qué función del cuerpo se explica en el capítulo?', '¿Qué información es ciencia y qué es aventura?', '¿Cómo se representan las células o los microbios?'],
+      despues: ['Haz una tabla con tres datos: comprobado, simplificado o inventado.', 'Busca una aplicación real de la medicina a escala microscópica.'],
+      visual: '¿Ayuda el dibujo a entender el tamaño real de lo que se muestra?',
+    }}
+  },
+  'Hinatsuba': {
+    lomloe: ['CCL', 'CC', 'CCEC'],
+    nota_docente: 'La vida de una mujer que maneja la espada en los últimos años del período Edo y desafía lo que se espera de ella. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué se esperaba de una mujer en el Japón del siglo XIX?', '¿Qué estaba cambiando en Japón en los últimos años de los Tokugawa?'],
+      durante: ['¿Cómo aprende a manejar la espada la protagonista?', '¿Quién la apoya y quién se opone?', '¿Qué renuncias le exige su decisión?'],
+      despues: ['Busca si hubo mujeres guerreras en Japón y con qué fuentes se conocen.', 'Compara su situación con la de una mujer de la misma época en España.'],
+      visual: '¿Qué detalles de ropa y postura cambian cuando empuña la espada?',
+    }}
+  },
+  'El fin del mundo de las brujas': {
+    lomloe: ['CCL', 'CPSAA', 'CC'],
+    nota_docente: 'Fantasía de Kujira con romance entre chicas. En una academia que forma a brujas para vengarse, Alice debe tutelar a Mari, una humana sin magia. No preguntar por la orientación del alumnado. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Cómo se transmite el odio de una generación a otra?', '¿Qué imagen tienen las brujas en los cuentos?'],
+      durante: ['¿Por qué quieren vengarse las brujas?', '¿Qué piensa Alice de los humanos al principio?', '¿Qué cambia cuando conoce a Mari?'],
+      despues: ['Escribe el discurso que Alice haría para evitar la venganza.', 'Compara a estas brujas con las de un cuento tradicional.'],
+      visual: '¿Cómo muestra el dibujo la distancia o la cercanía entre Alice y Mari?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Puede ser justa una venganza colectiva?', '¿Qué fue la caza de brujas en Europa?'],
+      durante: ['¿Qué enseña la academia y qué oculta?', '¿Qué arriesga Alice al acercarse a Mari?', '¿Qué personajes defienden la venganza y con qué razones?'],
+      despues: ['Relaciona la obra con un caso histórico de reconciliación tras un conflicto.', 'Compara el papel de la bruja con el de La verdad sobre las brujas.', 'Debate: ¿hereda un grupo la culpa de sus antepasados?'],
+      visual: '¿Qué símbolos visuales se asocian a la magia y al poder?',
+    }}
+  },
+  'Blue Fighter': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Obra temprana de Jiro Taniguchi con guion de Caribu Marley, para público adulto. Un boxeador impasible se mueve entre el boxeo clandestino y el profesional. Violencia y autodestrucción: mediación. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué se busca en un deporte de combate, además de ganar?', '¿Qué diferencia hay entre un combate reglado y otro clandestino?'],
+      durante: ['¿Qué sabemos de los motivos del protagonista?', '¿Quién gana dinero con sus combates?', '¿Cómo reaccionan los demás ante su indiferencia?'],
+      despues: ['Compara al protagonista con Joe, de Joe del mañana.', 'Busca qué dicen las asociaciones médicas sobre los golpes en la cabeza en el boxeo.', 'Debate: ¿puede admirarse a quien se destruye?'],
+      visual: '¿En qué se distingue este dibujo del Taniguchi de El caminante?',
+    }}
+  },
+  'Fireworks': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Adaptación de una obra de Shunji Iwai. Nazuna quiere escaparse antes de mudarse y Norimichi descubre que puede cambiar lo ocurrido ese día. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué decisión pequeña puede cambiar un día entero?', '¿Por qué cuesta decir lo que se siente?'],
+      durante: ['¿Por qué quiere irse Nazuna?', '¿Qué cambia cada vez que se repite el día?', '¿Qué opinan los amigos de Norimichi?'],
+      despues: ['Dibuja un esquema con las versiones del día y sus diferencias.', 'Escribe una conversación en la que Nazuna pueda explicar lo que le ocurre.'],
+      visual: '¿Cómo se distinguen en el dibujo las versiones del mismo día?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué reglas suelen tener las historias con saltos en el tiempo?', '¿Qué cambia al adaptar una película a viñetas?'],
+      durante: ['¿Qué desea Norimichi y qué desea Nazuna? ¿Coinciden?', '¿Resuelve algo repetir el día?', '¿Qué responsabilidad tienen los adultos?'],
+      despues: ['Compara la obra con Barrio lejano: ¿para qué sirve volver atrás en cada una?', 'Contrasta una escena con la película de animación.', 'Debate: ¿es mejor decidir sin saber las consecuencias?'],
+      visual: '¿Qué función tienen los fuegos artificiales en la composición?',
+    }}
+  },
+  'Cheat Sheets': {
+    lomloe: ['CCEC', 'CCL'],
+    nota_docente: 'Colección de tiras de 1982 (Tora no Maki) del artista Tiger Tateishi. Historias breves y casi mudas, con ilusiones ópticas y humor del absurdo. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué es una ilusión óptica?', '¿Puede tener gracia algo que no se entiende del todo?'],
+      durante: ['¿Qué regla de la realidad se rompe en la tira?', '¿En qué viñeta se produce la sorpresa?', '¿Qué papel tiene el marco de la viñeta?'],
+      despues: ['Ordena las viñetas recortadas de una tira y explica tus decisiones.', 'Crea una tira muda en la que un objeto se convierta en otro.'],
+      visual: '¿Qué líneas o formas se repiten de una viñeta a otra?',
+    }}
+  },
+  'El príncipe del mar': {
+    lomloe: ['CCL', 'CPSAA', 'CCEC'],
+    nota_docente: 'Tres relatos de Kaori Ozaki sobre crecer y sentirse solo. En el principal, Mugi no se adapta a una isla del sur de Japón y Matori le ayuda a buscar a una sirena. Trata el duelo: preguntar antes por la situación del grupo. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué dificultades tiene quien llega a una isla desde fuera?', '¿Qué leyendas del mar conoces?'],
+      durante: ['¿Qué echa de menos Mugi?', '¿Por qué le ayuda Matori?', '¿Qué significa la sirena para cada uno?'],
+      despues: ['Compara la isla de la obra con la tuya: paisaje, distancias y costumbres.', 'Escribe la carta que Mugi enviaría a un amigo de su antigua ciudad.'],
+      visual: '¿Cómo cambia el dibujo del mar según el ánimo de Mugi?',
+    }}
+  },
+  'La invasión de los hongos del espacio': {
+    lomloe: ['STEM', 'CCL', 'CCEC'],
+    nota_docente: 'Terror y ciencia ficción de Marina Shirakawa (1976), con digresiones sobre biología y leyendas de hongos. Horror corporal: 14+. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿En qué se diferencian los hongos de las plantas y de los animales?', '¿Qué es un parásito?'],
+      durante: ['¿Cómo llegan las esporas y cómo se extienden?', '¿Qué cambia en las personas afectadas?', '¿Qué explicaciones científicas da la obra?'],
+      despues: ['Comprueba dos datos sobre hongos en una fuente científica.', 'Busca un hongo parásito real y compáralo con los de la obra.'],
+      visual: '¿Cómo se representa la transformación paso a paso?',
+    }}
+  },
+  'La calma después de la tormenta': {
+    lomloe: ['CPSAA', 'CCL', 'CC'],
+    nota_docente: 'Dos compañeros de clase no encuentran refugio ni en casa ni en la escuela. Manga breve de Nao Takami. Coordinar con orientación, no pedir confidencias y recordar a quién se puede acudir en el centro. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué hace que un lugar sea un refugio?', '¿A quién se puede pedir ayuda en un centro escolar?'],
+      durante: ['¿Qué les falta a los protagonistas en casa y en la escuela?', '¿Qué descubren que tienen en común?', '¿Qué personas adultas aparecen y qué hacen?'],
+      despues: ['Escribe qué podría haber hecho un docente en una escena concreta.', 'Diseña un cartel con los recursos de ayuda de tu centro.'],
+      visual: '¿Cómo se representan la tormenta y la calma?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué obligaciones tiene una familia con un menor? ¿Y la escuela?', '¿Qué diferencia hay entre estar solo y no tener apoyo?'],
+      durante: ['¿Qué señales de malestar aparecen y quién las ve?', '¿Qué aporta la amistad y qué no puede resolver?', '¿Qué se cuenta con palabras y qué solo con imágenes?'],
+      despues: ['Busca en la Ley Orgánica 8/2021 qué debe hacer quien detecta una situación de desprotección.', 'Compara la obra con A Silent Voice: ¿qué papel tiene el grupo?', 'Debate: ¿basta la amistad cuando fallan los adultos?'],
+      visual: '¿Cómo usa el autor los espacios vacíos?',
+    }}
+  },
+  'Leviatán': {
+    lomloe: ['CCL', 'CC', 'CPSAA'],
+    nota_docente: 'Ciencia ficción de supervivencia de Shiro Kuroi. En una nave a la deriva, unos escolares descubren que solo hay salvación para uno. Violencia entre menores: 16+. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es el Leviatán en la Biblia? ¿Y en Hobbes?', '¿Cambian las normas morales en una emergencia?'],
+      durante: ['¿Cómo se rompe la confianza en el grupo?', '¿Quién propone cooperar y qué le ocurre?', '¿Es cierta y completa la información que tienen?'],
+      despues: ['Relaciona la situación con el estado de naturaleza de Hobbes.', 'Compara la obra con El señor de las moscas, de William Golding.', 'Debate: ¿es legítimo un sorteo cuando no pueden salvarse todos?'],
+      visual: '¿Cómo transmite el dibujo el encierro y la escala de la nave?',
+    }}
+  },
+  'Historias con aroma a café': {
+    lomloe: ['CCL', 'CCEC', 'CPSAA'],
+    nota_docente: 'Antología de Tetsuya Toyoda: diecisiete relatos autoconclusivos unidos por el café, de lo cotidiano a lo fantástico. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
+      label: 'Secundaria',
+      antes: ['¿Qué puede unir a varios relatos distintos?', '¿Qué objeto cotidiano serviría para contar una historia?'],
+      durante: ['¿Qué papel tiene el café en el relato elegido?', '¿Quiénes se encuentran y qué cambia después?', '¿El relato es realista o fantástico? ¿Cómo lo sabes?'],
+      despues: ['Elige un objeto cotidiano y escribe un relato de una página en el que sea importante.', 'Ordena tres relatos del más realista al más fantástico.'],
+      visual: '¿Qué cuentan las viñetas sin texto?',
+    }, bachillerato: {
+      label: 'Bachillerato',
+      antes: ['¿Qué es una elipsis?', '¿Qué diferencia hay entre una antología y una novela por episodios?'],
+      durante: ['¿Qué no se explica en el relato y qué efecto tiene?', '¿Qué tono domina y con qué recursos se consigue?', '¿Hay ecos entre unos relatos y otros?'],
+      despues: ['Compara dos relatos de tono distinto: ritmo, diálogo y final.', 'Escribe un relato nuevo para la antología y justifica su lugar en el índice.', 'Relaciona un relato con otro de La cantina de medianoche.'],
+      visual: '¿Cómo se representa algo que no puede verse, como un aroma?',
+    }}
+  },
 }; // fin LECTURA_TITULOS
+
+/**
+ * Tareas propias de Bachillerato y Universidad. Completan la guía de una obra
+ * que solo está redactada para una etapa anterior: se conservan sus preguntas
+ * sobre la obra y cambian las tareas.
+ */
+const LECTURA_PROFUNDIZA = {
+  bachillerato: {
+    historia:  ['Contrasta un episodio con una fuente histórica: qué confirma, qué matiza y qué no puede comprobarse.', 'Escribe un comentario de 300 palabras sobre la obra como documento de la época en que se publicó.'],
+    emocional: ['Analiza la evolución de un personaje con tres escenas y explica qué recursos la hacen creíble.', 'Compara el tema central con el de otra obra literaria que hayas leído este curso.'],
+    ciencia:   ['Elige un dato o una idea científica de la obra y compruébalo con dos fuentes fiables.', 'Expón un dilema de la obra con un argumento a favor, otro en contra y tu conclusión.'],
+    filosofia: ['Formula el problema filosófico de la obra y relaciónalo con un autor del programa.', 'Escribe una disertación breve: tesis, argumento, objeción y respuesta.'],
+    genero:    ['Analiza una escena: quién habla, quién decide y desde qué mirada se dibuja.', 'Compara cómo se representan los papeles de género en la obra y en otra de distinta época.'],
+    visual:    ['Comenta una página: composición, planos, ritmo y sentido de lectura.', 'Compara el estilo con el de otra corriente artística o el de otro autor, con dos ejemplos de cada uno.'],
+    lenguas:   ['Localiza tres problemas de traducción y propón otra solución para uno de ellos.', 'Reescribe una escena para un público de otra cultura y justifica los cambios.'],
+    inclusion: ['Identifica una barrera del entorno que aparezca en la obra y propón cómo eliminarla.', 'Busca cómo valora la obra una persona o una asociación del colectivo representado.'],
+  },
+  universidad: {
+    historia:  ['Contrasta un episodio con dos estudios académicos: qué confirman, qué matizan y qué omite la obra.', 'Analiza la obra como fuente: autoría, fecha, destinatarios, finalidad y límites.'],
+    emocional: ['Analiza cómo se construye la emoción en una secuencia: focalización, ritmo, silencio y expresión facial.', 'Revisa dos estudios sobre lectura de ficción y empatía, y valora qué demuestran y qué no.'],
+    ciencia:   ['Compara un contenido científico de la obra con una revisión académica reciente.', 'Valora la obra como divulgación: rigor, simplificaciones y posibles malentendidos.'],
+    filosofia: ['Reconstruye el argumento de una escena y discútelo con un texto primario.', 'Explica qué aporta la forma del manga al problema filosófico y qué deja fuera.'],
+    genero:    ['Analiza una secuencia desde los estudios de género y justifica la elección del marco teórico.', 'Sitúa la obra en su demografía editorial y explica qué lectores previstos condicionan la representación.'],
+    visual:    ['Comenta la puesta en página con las categorías de un autor (McCloud, Groensteen o Eisner).', 'Formula una hipótesis sobre el estilo y propón un corpus de cinco obras para comprobarla.'],
+    lenguas:   ['Compara dos traducciones de una misma página, o la traducción con el original, y clasifica las soluciones.', 'Analiza el tratamiento de onomatopeyas y referencias culturales con terminología traductológica.'],
+    inclusion: ['Analiza si la obra adopta un modelo médico o social de la discapacidad, con ejemplos.', 'Contrasta la representación con un estudio o un testimonio del colectivo.'],
+  },
+};
+const LECTURA_TAREA_DOCENTE = 'Explica para qué etapa sería adecuada, qué páginas elegirías y con qué mediación.';
+
+/** Obras retiradas de las propuestas de aula: no tienen ningún nivel en el catálogo. */
+function _sinPropuestaDeAula(titulo) {
+  const t = typeof CATALOGO !== 'undefined' && CATALOGO.find(x => x.titulo === titulo);
+  return !!t && !(t.niveles || []).length;
+}
+
+/** Guía propia de un título. El título exacto manda sobre el alias: hay ediciones distintas. */
+function _lecturaEspecifica(titulo) {
+  return LECTURA_TITULOS[titulo] || LECTURA_TITULOS[LECTURA_ALIAS[_normalizeTituloLectura(titulo)]] || null;
+}
+
+/** Guía de una etapa. Si falta, parte de la etapa anterior más próxima; nunca de una superior. */
+function _lecturaDeNivel(titulo, nivel) {
+  const esp = _lecturaEspecifica(titulo);
+  if (!esp) return null;
+  if (esp.niveles[nivel]) return esp.niveles[nivel];
+  const extra = LECTURA_PROFUNDIZA[nivel];
+  const base = nivel === 'universidad' ? (esp.niveles.bachillerato || esp.niveles.secundaria)
+    : nivel === 'bachillerato' ? esp.niveles.secundaria : null;
+  if (!extra || !base) return null;
+  const uso = (CATALOGO.find(t => t.titulo === titulo)?.uso || '').split(' ').find(u => extra[u]) || 'visual';
+  return {
+    ...base,
+    label: nivel === 'universidad' ? 'Universidad' : 'Bachillerato',
+    despues: [...extra[uso], nivel === 'universidad' ? LECTURA_TAREA_DOCENTE : base.despues[base.despues.length - 1]],
+  };
+}
 
 
 /* ══════════════════════════════════════════════════════════════════
@@ -11252,7 +11628,7 @@ const LECTURA_TITULOS = {
 
    Problema resuelto:
      la mayoría de los títulos del fondo tienen fichas de lectura específicas
-     (LECTURA_TITULOS). Los 14 restantes caen al fallback genérico
+     (LECTURA_TITULOS). Una obra nueva sin guía caería al fallback genérico
      (LECTURA_TEMPLATES), que sirve las mismas preguntas para cualquier obra.
 
    Estrategia (100% offline, sin API):
@@ -11458,24 +11834,27 @@ function _lecturaAutoGenerar(entrada, nivel) {
     const contentEl = document.getElementById('lecturaContent');
     tabsEl.innerHTML = ''; contentEl.innerHTML = '';
 
-    // Buscar guía específica: primero match exacto, luego alias normalizado
-    const normKey  = _normalizeTituloLectura(title);
-    const aliasKey = LECTURA_ALIAS[normKey];
-    const specific = LECTURA_TITULOS[aliasKey] || LECTURA_TITULOS[title];
+    const specific = _lecturaEspecifica(title);
+    const retirada = _sinPropuestaDeAula(title);
+    if (retirada) {
+      contentEl.innerHTML = '<div class="lectura-body"><p class="lectura-retirada">Esta obra no tiene propuesta de aula. ' +
+        'Está retirada hasta que se revise el ejemplar, por su contenido o porque no se ha comprobado su adecuación. ' +
+        'No se ofrecen guía, cuestionario ni actividad exprés.</p></div>';
+    }
 
     // Si no hay guía específica, buscar la entrada en el catálogo para autogenerar
     const _catEntrada = !specific && typeof CATALOGO !== 'undefined'
       ? CATALOGO.find(t => t.titulo === title)
       : null;
 
-    (nivel.length ? nivel : ['secundaria']).forEach((n, idx) => {
+    (retirada ? [] : nivel.length ? nivel : ['secundaria']).forEach((n, idx) => {
       const isFirst  = idx === 0;
       const tplGen   = LECTURA_TEMPLATES[n];
       // Prioridad: 1.º específica  2.º autogenerada  3.º genérica
       const tplAuto  = !specific && _catEntrada
         ? _lecturaAutoGenerar(_catEntrada, n)
         : null;
-      const tplSpc   = specific?.niveles?.[n] || tplAuto;
+      const tplSpc   = _lecturaDeNivel(title, n) || tplAuto;
       if (!tplGen && !tplSpc) return;
 
       if (tplAuto?._autogenerada) {
@@ -11557,6 +11936,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
 
     // Nota docente: específica > autogenerada desde catálogo
     const notaTexto = specific?.nota_docente
+      || (retirada ? _catEntrada?.tip : null)
       || (_catEntrada ? (() => {
             const ods1 = _catEntrada.ods?.[0];
             const odsNombre = ods1 ? `ODS ${ods1} — ${LECTURA_AUTO_ODS[ods1] || ''}` : null;
@@ -15909,6 +16289,7 @@ window.openQuiz = function(card) {
   if (!card) return;
 
   const title  = (card.querySelector('.cat-title')?.textContent  || '').trim();
+  if (_sinPropuestaDeAula(title)) { window.openLectura(card); return; }
   const autor  = (card.querySelector('.cat-author')?.textContent || '').trim();
   const uso    = (card.getAttribute('data-uso')    || 'visual').split(' ')[0];
   const nivStr = (card.getAttribute('data-nivel')  || 'secundaria');
@@ -17474,11 +17855,8 @@ function _alumnoPaso3(body) {
   const container = document.getElementById('alumnoLecturaInline');
   if (!container) return;
 
-  const normKey  = _normalizeTituloLectura(_alumnoState.titulo);
-  const aliasKey = LECTURA_ALIAS[normKey];
-  const specific = LECTURA_TITULOS[aliasKey] || LECTURA_TITULOS[_alumnoState.titulo];
   const nivel    = (_alumnoState.nivel || 'secundaria').split(' ')[0];
-  const tplSpc   = specific?.niveles?.[nivel] || specific?.niveles?.[Object.keys(specific?.niveles||{})[0]];
+  const tplSpc   = _lecturaDeNivel(_alumnoState.titulo, nivel);
   const tplGen   = LECTURA_TEMPLATES?.[nivel];
 
   if (tplSpc) {
