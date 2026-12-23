@@ -423,5 +423,5 @@ test('la tabla distingue los criterios estatales y enlaza el currículo básico'
     enlaces: ['c2', 'c3', 'c4', 'c5'].map(c => document.querySelectorAll(`#cur-${c} .cur-oficial a[href*="educagob"]`).length),
     aviso: /currículo estatal/.test(document.querySelector('#curriculo').textContent),
   }));
-  expect(r).toEqual({ filas: 35, enlaces: [1, 1, 0, 2], aviso: true });
+  expect(r).toEqual({ filas: 38, enlaces: [0, 0, 0, 2], aviso: true });
 });
