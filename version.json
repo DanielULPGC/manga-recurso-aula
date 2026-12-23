@@ -1,7 +1,12 @@
 {
-  "version": "5.88.0",
+  "version": "5.89.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.89.0",
+      "fecha": "2026-12-23",
+      "cambio": "Enlaces externos revisados: seis caidos, licencias de imagenes corregidas y referencias completas; hitos canarios contrastados."
+    },
     {
       "version": "5.88.0",
       "fecha": "2026-12-23",
