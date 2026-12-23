@@ -1,6 +1,6 @@
 // Actividades exprés ajustadas a la obra y aviso de los cuestionarios sin contrastar.
 const { test, expect } = require('@playwright/test');
-/* global CATALOGO, QUIZ_BANCO, QUIZ_SIN_CONTRASTAR, _actividadesExpres, openQuizFor */
+/* global filterByTitle, CATALOGO, QUIZ_BANCO, QUIZ_SIN_CONTRASTAR, _actividadesExpres, openQuizFor */
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/recurso.html');
@@ -44,4 +44,19 @@ test('las tarjetas con actividades de aula tienen el botón exprés y abre la ac
     .find(c => c.querySelector('.cat-title').textContent.trim() === 'Pluto').querySelector('.cat-expres-btn').click());
   await expect(page.locator('#expresTitleLine')).toHaveText('Pluto');
   await expect(page.locator('#expresOverlay')).toHaveClass(/open/);
+});
+
+test('en el móvil, los resultados de búsqueda muestran el título y el autor completos', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => filterByTitle('Pluto'));
+  const card = page.locator('.cat-card:visible', { hasText: 'Pluto' }).first();
+  await expect(card.locator('.cat-expres-btn')).toBeVisible();
+  const r = await card.evaluate(e => {
+    const t = e.querySelector('.cat-title'), a = e.querySelector('.cat-author');
+    return { ancho: t.getBoundingClientRect().width / e.getBoundingClientRect().width,
+      cortado: [a, ...e.querySelectorAll('.cat-card-actions button')].some(x => x.scrollWidth > x.clientWidth + 1), sale: e.scrollWidth > e.clientWidth + 1 };
+  });
+  expect(r.ancho).toBeGreaterThan(0.6);
+  expect(r.cortado).toBe(false);
+  expect(r.sale).toBe(false);
 });

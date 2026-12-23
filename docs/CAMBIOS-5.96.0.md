@@ -5,6 +5,7 @@ Corrección editorial y técnica (23-12-2026).
 ## Errores corregidos
 
 - **El botón «Exprés» no aparecía en ninguna tarjeta del catálogo.** Se intentaba añadir antes de que existieran las tarjetas. Solo se llegaba a estas actividades desde otras ventanas.
+- **Resultados de búsqueda en el móvil:** el título se partía letra a letra y el autor quedaba cortado. La tarjeta se lee ahora en una sola columna, con los botones debajo.
 - **Actividades que no encajaban con la obra:**
   - Obras mudas (*Gon*, *Cheat Sheets*): se pedía quitar unos textos que no tienen. Ahora cuentan con tres actividades propias.
   - Antologías: se preguntaba por «el protagonista». Las consignas hablan ahora de un personaje, una escena o una página.
@@ -23,4 +24,4 @@ Las demás preguntas se revisaron con las fichas y sus fuentes externas, tampoco
 
 ## Pruebas
 
-`tests/specs/expres.spec.js` (3): actividades según formato y etapa, aviso y botón en las tarjetas de las obras propuestas para el aula.
+`tests/specs/expres.spec.js` (4): actividades según formato y etapa, aviso y botón en las tarjetas de las obras propuestas para el aula, y resultados de búsqueda en el móvil.
