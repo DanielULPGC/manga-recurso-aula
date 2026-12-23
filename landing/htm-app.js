@@ -270,7 +270,7 @@
 
   /* ─── CAPABILITIES (3 cards) ────────────────────────────────── */
   const CAPS = [
-    { iconKey: 'timeline', t:'Línea del tiempo', b:'Nueve eras de Japón desde Heian (s. XII) hasta Reiwa. 57 títulos del fondo situados cronológicamente con tooltip pedagógico y enlace al OPAC.', tags:['9 eras','57 títulos hitos','Tooltips docentes','Línea occidental paralela'], cta:'Abrir la línea →', h:'recurso.html?timeline=1#sc' },
+    { iconKey: 'timeline', t:'Línea del tiempo', b:'Nueve eras de Japón, de Heian (794) a Reiwa. Obras y notas situadas cronológicamente con tooltip pedagógico y enlace al OPAC.', tags:['9 eras','Obras y notas hitos','Tooltips docentes','Línea occidental paralela'], cta:'Abrir la línea →', h:'recurso.html?timeline=1#sc' },
     { iconKey: 'catalog',  t:'Catálogo curado', b:'287 títulos del fondo con descripción pedagógica, badges de uso, nivel y ODS. Filtros cruzados, búsqueda y fichas con sugerencias de aula.', tags:['287 fichas','7 áreas pedagógicas','Filtros ODS','Búsqueda libre'], cta:'Explorar el catálogo →', h:'recurso.html#catalogo' },
     { iconKey: 'lomloe',   t:'Situaciones LOMLOE', b:'Cinco situaciones de aprendizaje completas (Infantil → Bachillerato) con competencias clave, saberes básicos, secuencia de tareas e instrumentos de evaluación.', tags:['5 niveles','Competencias clave','Saberes básicos','Rúbrica generada IA'], cta:'Ver situaciones →', h:'recurso.html#situaciones' },
   ];

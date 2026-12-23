@@ -2680,7 +2680,7 @@ function showRec(id, ev) {
 
 
 // ── Buscador de catálogo ────────────────────────────────────────
-function searchCatalog(q) {
+function searchCatalog(q, soloTitulo = false) {
   const cards    = document.querySelectorAll('.cat-card');
   const grid     = document.getElementById('catGrid');
   const section  = document.getElementById('catalogo');
@@ -2718,7 +2718,10 @@ function searchCatalog(q) {
       (authorEl?.textContent || '') + ' ' + tip
     ).toLowerCase();
 
-    const match = words.every(w => fullText.includes(w));
+    // Desde un botón con título completo se busca esa obra, no sus palabras sueltas.
+    const match = soloTitulo
+      ? (titleEl?.textContent || '').trim().toLowerCase() === term
+      : words.every(w => fullText.includes(w));
 
     if (match) {
       card.classList.add('search-match');
@@ -3950,7 +3953,8 @@ function filterByTitle(title) {
   const searchInput = document.getElementById('catalogSearch');
   if (searchInput) {
     searchInput.value = query;
-    if (typeof searchCatalog === 'function') searchCatalog(query);
+    const exacto = CATALOGO.some(t => t.titulo.trim().toLowerCase() === query.trim().toLowerCase());
+    if (typeof searchCatalog === 'function') searchCatalog(query, exacto);
     searchInput.focus();
   }
   const target = document.getElementById('catalogSearch') || document.getElementById('catalogo');
@@ -4206,7 +4210,7 @@ function setMapaView(view) {
 }
 
 const LECTURA_TEMPLATES = {
-  infantil: { label:'Infantil', comprension:['¿Qué personaje te ha gustado más y por qué?','¿Qué pasa al principio, en el medio y al final?','¿Cómo se siente el personaje principal? ¿Cómo lo sabes?'], visual:'Elige una imagen que te haya llamado la atención. ¿Qué ves? ¿Qué colores usa el dibujante?', reflexion:'¿Te recuerda esta historia a algo que te haya pasado a ti o a alguien que conoces?' },
+  infantil: { label:'Infantil', comprension:['¿Qué personaje te ha gustado más y por qué?','¿Qué pasa al principio, en el medio y al final?','¿Cómo se siente el personaje principal? ¿Cómo lo sabes?'], visual:'Elige una imagen que te haya llamado la atención. ¿Qué ves? ¿Qué colores usa el dibujante?', reflexion:'¿Qué le dirías al personaje principal si pudieras hablar con él?' },
   primaria: { label:'Primaria', comprension:['¿Cuál es el problema principal de la historia? ¿Cómo se resuelve?','¿Qué características tiene el protagonista? ¿Cambia a lo largo del relato?','¿En qué lugar y época ocurre la historia? ¿Cómo lo sabes?'], visual:'Observa cómo el dibujante usa los planos: ¿hay imágenes muy cercanas y muy lejanas? ¿Qué efecto produce cada una?', reflexion:'¿Qué mensaje crees que quiere transmitir el autor? ¿Estás de acuerdo?' },
   secundaria: { label:'Secundaria', comprension:['¿Cuál es el conflicto central y cómo evoluciona?','¿Cómo se construye el protagonista? Describe su arco de transformación.','¿Qué relación hay entre el dibujo y el texto? ¿Se complementan o contradicen?'], visual:'Analiza una viñeta clave: encuadre, líneas de movimiento, expresión facial y uso del color. ¿Qué aporta lo visual que no dice el texto?', reflexion:'¿Qué valores o dilemas éticos plantea la obra? Razona con ejemplos concretos.' },
   bachillerato: { label:'Bachillerato', comprension:['¿Qué posición ideológica o filosófica puede detectarse en la obra?','Analiza la estructura narrativa: tiempo, narrador, focalización y ritmo visual.','¿Cómo se relaciona la obra con su contexto histórico y cultural?'], visual:'Aplica el concepto de "encuadre como argumento": ¿qué queda fuera del plano? ¿Qué decisiones visuales revelan la intención del autor?', reflexion:'¿En qué tradición literaria o artística inscribirías esta obra? Justifica con referencias externas.' },
@@ -4406,7 +4410,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   // Patch searchCatalog to log activity
   const _orig = window.searchCatalog;
-  if (typeof _orig==='function') window.searchCatalog=function(q){_orig(q);if(q&&q.trim().length>1)logActivity('searches',{term:q.trim()});};
+  if (typeof _orig==='function') window.searchCatalog=function(q,soloTitulo){_orig(q,soloTitulo);if(q&&q.trim().length>1)logActivity('searches',{term:q.trim()});};
 });
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -5424,12 +5428,12 @@ var catalogExpanded = false;
 const DOCENTE_RUTAS = {
   primeros: {
     label: 'Iniciar manga sin fricción',
-    titles: ['Yotsuba!', 'El ratón de biblioteca', '¡Kota, ven!', 'Astroboy'],
+    titles: ['Yotsuba!', 'El ratón de biblioteca', '¡Kota, ven!', 'Astroboy', 'El zorro y el pequeño tanuki', 'Dinosan : Dinosaurs Sanctuary'],
     note: 'Selección suave para leer el código visual antes de entrar en obras densas.'
   },
   memoria: {
     label: 'Memoria, historia y conflicto',
-    titles: ['Autobiografía', 'Vagabond', 'Vinland Saga', 'La época de Botchan', 'Kanikosen', 'Adolf'],
+    titles: ['La fortaleza de papel', 'Autobiografía', 'Vinland Saga', 'La época de Botchan', 'Kanikosen', 'Adolf'],
     note: 'Para conectar contexto histórico, punto de vista y conversación ética.'
   },
   cuerpo: {
@@ -5439,7 +5443,7 @@ const DOCENTE_RUTAS = {
   },
   identidad: {
     label: 'Identidad y adolescencia',
-    titles: ['La pequeña forastera', 'El gourmet solitario', 'Cielos radiantes', 'Ranma 1', 'Family Compo', 'Nana'],
+    titles: ['La pequeña forastera', 'El gourmet solitario', 'Cielos radiantes', 'Skip and Loafer', 'Family Compo', 'Torpe de nacimiento'],
     note: 'Lecturas para tutoría, identidad, convivencia y alfabetización emocional.'
   },
   yokai: {
@@ -9328,7 +9332,7 @@ const LECTURA_TITULOS = {
         label: 'Primaria',
         antes: [
           '¿Qué es una geisha? ¿Y una maiko? ¿Dónde viven y qué hacen?',
-          'Kiyo no consigue lo que quería al principio. ¿Te ha pasado que algo que no querías al principio resultó ser mejor?',
+          'Kiyo no consigue lo que quería al principio. ¿Puede algo que no querías acabar siendo una buena noticia?',
         ],
         durante: [
           '¿Qué platos prepara Kiyo? ¿Reconoces algún ingrediente?',
@@ -9462,8 +9466,8 @@ const LECTURA_TITULOS = {
       secundaria: {
         label: 'Secundaria',
         antes: [
-          '¿Qué es para ti tener éxito? ¿Lo mismo que para tus padres?',
-          '¿Has sentido alguna vez que deberías estar haciendo más, aunque en ese momento ya estuvieras bien?',
+          '¿Qué se entiende por tener éxito? ¿Significa lo mismo para distintas generaciones?',
+          '¿Por qué cuesta a veces descansar sin sentir que se pierde el tiempo?',
         ],
         durante: [
           '¿Cómo pasa el tiempo Hiroto? ¿Te parece una pérdida de tiempo o algo valioso?',
@@ -9498,7 +9502,7 @@ const LECTURA_TITULOS = {
         despues: [
           'Conecta con Filosofía: ¿qué dicen los estoicos sobre la muerte? ¿Y Epicuro?',
           'La obra es un manga autobiográfico. ¿Qué diferencia una autobiografía dibujada de otra escrita?',
-          'Reflexión: ¿cambiaría algo en tu vida si supieras que tienes un tiempo limitado? ¿Qué dice eso de lo que valoras ahora?',
+          'Reflexión: ¿qué decide contar Hilnama y qué puede haber dejado fuera? No hace falta hablar de experiencias personales.',
         ],
         visual: 'Hilnama se dibuja como un conejo entre personas. ¿Qué distancia crea ese recurso y cómo cambia la lectura de su enfermedad?',
       },
@@ -9537,13 +9541,13 @@ const LECTURA_TITULOS = {
 
   'La metamorfosis': {
     lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'La metamorfosis de Kafka en manga es el puente más eficaz hacia el texto original. Usar el manga para activar la comprensión de los elementos centrales antes de leer el texto en prosa. Conectar con la alienación laboral como tema de actualidad.',
+    nota_docente: 'El manga puede servir de puente hacia el texto original de Kafka. Usar el manga para activar la comprensión de los elementos centrales antes de leer el texto en prosa. Conectar con la alienación laboral como tema de actualidad.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
         antes: [
           '¿Qué significa sentirse "un bicho raro" en tu grupo? ¿Has tenido alguna vez esa sensación?',
-          'Gregor Samsa se despierta convertido en un insecto gigante. Antes de leer: ¿qué crees que harías tú si eso te pasara? ¿Y tu familia?',
+          'Gregor Samsa se despierta convertido en un insecto gigante. Antes de leer: ¿cómo crees que reaccionarán él y su familia?',
         ],
         durante: [
           'La transformación de Gregor es literalmente física. ¿Qué crees que representa de forma simbólica?',
@@ -9552,7 +9556,7 @@ const LECTURA_TITULOS = {
         ],
         despues: [
           'La alienación es el proceso por el que una persona se vuelve extraña a sí misma o a su entorno. ¿Cómo aparece ese concepto en la historia?',
-          'Conecta con tu propia experiencia: ¿hay situaciones en que sientes que "trabajas como un insecto" sin que nadie te vea como persona?',
+          '¿En qué situaciones se trata a alguien por lo que produce y no por quien es? Busca un ejemplo en la obra y otro en la actualidad.',
           'Lee las primeras páginas del texto original de Kafka. ¿Qué añade el texto escrito que el manga no puede mostrar? ¿Y al revés?',
         ],
         visual: 'Compara la primera viñeta donde vemos a Gregor como insecto con la última página. ¿Cómo ha cambiado el uso del espacio, la luz y el encuadre? ¿Qué dice ese cambio sobre la historia?',
@@ -9713,7 +9717,7 @@ const LECTURA_TITULOS = {
 
   'Thermae Romae': {
     lomloe: ['CCL', 'CC', 'CCEC'],
-    nota_docente: 'La comedia intercultural de Yamazaki es uno de los mejores ejemplos de manga histórico con documentación rigurosa y presentación accesible. El contraste Roma-Japón es el motor del humor pero también de la comparación cultural genuina. Útil en Historia Antigua y para introducir el concepto de interculturalidad.',
+    nota_docente: 'La comedia intercultural de Yamazaki combina documentación sobre la Roma de Adriano y fantasía. El contraste Roma-Japón es el motor del humor pero también de la comparación cultural genuina. Útil en Historia Antigua y para introducir el concepto de interculturalidad.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -9757,7 +9761,7 @@ const LECTURA_TITULOS = {
 
   'Joe del mañana': {
     lomloe: ['CPSAA', 'CC', 'CCL'],
-    nota_docente: 'Guion de Asao Takamori y dibujo de Tetsuya Chiba. Joe del mañana (Ashita no Joe) es una de las obras más influyentes de la historia del manga. El boxeo como escape de la pobreza es un tema universal. La muerte de Tōru Rikiishi (antagonista) dio lugar a un funeral público en Tokio en 1970 — dato que ilustra perfectamente el impacto cultural del manga. Usar ese dato como activación.',
+    nota_docente: 'Guion de Asao Takamori y dibujo de Tetsuya Chiba. Joe del mañana (Ashita no Joe) es una de las obras más influyentes de la historia del manga. El boxeo como escape de la pobreza es un tema universal. La muerte de Tōru Rikiishi (antagonista) dio lugar a un funeral público en Tokio en 1970. Ese dato puede servir para abrir la sesión.',
     niveles: {
       bachillerato: {
         label:'Bachillerato',
@@ -9773,7 +9777,7 @@ const LECTURA_TITULOS = {
         despues: [
           'El boxeo aparece en muchas historias como metáfora de la lucha por la dignidad. ¿Conoces otras? (Rocky, Million Dollar Baby, etc.)',
           'Conecta con Historia: ¿cómo era el Japón de los años 60? ¿Qué diferencias de clase social existían?',
-          'Reflexión: Joe lucha literalmente. ¿Contra qué luchas tú metafóricamente en tu vida cotidiana?',
+          'Reflexión: ¿contra qué lucha Joe fuera del cuadrilátero? Justifícalo con dos escenas.',
         ],
         visual: 'El manga de los años 60-70 tiene un estilo visual muy diferente al contemporáneo. ¿Qué diferencias notas en el trazo, las expresiones y la composición de página? ¿Afecta eso a tu experiencia de lectura?',
       },
@@ -9903,7 +9907,7 @@ const LECTURA_TITULOS = {
 
   'Black Jack': {
     lomloe: ['CPSAA', 'CCL', 'CC', 'STEM'],
-    nota_docente: 'Black Jack trabaja la ética médica de forma más eficaz que cualquier caso clínico abstracto. Cada capítulo es autónomo, lo que permite seleccionar casos específicos según el tema de clase. Conectar con bioética, justicia sanitaria y el debate sobre la medicina pública vs. privada.',
+    nota_docente: 'Black Jack plantea problemas de ética médica en historias breves. Casi todos los capítulos son autónomos, lo que permite seleccionar casos específicos según el tema de clase. Conectar con bioética, justicia sanitaria y el debate sobre la medicina pública vs. privada.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -10168,7 +10172,7 @@ const LECTURA_TITULOS = {
 
   'Yona : Princesa del Amanecer': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Manga shōjo de fantasía histórica con un arco narrativo de desarrollo excepcional. Yona pasa de protagonista pasiva a agente activa. Especialmente útil en ESO para trabajar la construcción de la agencia personal y el descubrimiento de la responsabilidad social. Es una serie larga y continuada, que conviene empezar por el primer tomo. El detonante es violento: el primo de Yona asesina a su padre, el rey.',
+    nota_docente: 'Manga shōjo de ambientación histórica imaginaria. Yona pasa de vivir protegida a decidir por sí misma. Útil en la ESO para tratar la autonomía y la responsabilidad social. Es una serie larga y continuada, que conviene empezar por el primer tomo. El detonante es violento: el primo de Yona asesina a su padre, el rey.',
     niveles: {
       secundaria: {
         label: 'Secundaria',
@@ -10531,7 +10535,7 @@ const LECTURA_TITULOS = {
       visual: '¿Qué consigue Abe con un dibujo tan sencillo?',
     }}
   },
-  'La posada de los objetos perdidos': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'A una vieja posada llegan personas que buscan algo que perdieron, un objeto o algo menos tangible. Relatos enlazados, de tono melancólico, sobre el recuerdo y el arrepentimiento. Los huéspedes son personas, no objetos con espíritu. Requiere mediación por la tristeza de algunas historias.',niveles:{secundaria:{label:'Secundaria',antes:['¿Has perdido algo que no fuera un objeto?','¿Por qué guardamos cosas que ya no usamos?'],durante:['¿Qué busca cada huésped y qué encuentra?','¿Qué sabemos de quienes trabajan en la posada?','¿Qué pistas da la obra sobre el lugar?'],despues:['Elige a un huésped y explica qué representa su objeto.','Escribe la llegada de un huésped nuevo a la posada.'],visual:'¿Cómo crea el dibujo una atmósfera de calma y misterio?'}}},
+  'La posada de los objetos perdidos': {lomloe:['CPSAA','CCL','CCEC'],nota_docente:'A una vieja posada llegan personas que buscan algo que perdieron, un objeto o algo menos tangible. Relatos enlazados, de tono melancólico, sobre el recuerdo y el arrepentimiento. Los huéspedes son personas, no objetos con espíritu. Requiere mediación por la tristeza de algunas historias.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué cosas que no son objetos pueden perderse?','¿Por qué guardamos cosas que ya no usamos?'],durante:['¿Qué busca cada huésped y qué encuentra?','¿Qué sabemos de quienes trabajan en la posada?','¿Qué pistas da la obra sobre el lugar?'],despues:['Elige a un huésped y explica qué representa su objeto.','Escribe la llegada de un huésped nuevo a la posada.'],visual:'¿Cómo crea el dibujo una atmósfera de calma y misterio?'}}},
   'El almanaque de mi padre': {
     lomloe: ['CPSAA', 'CCL'],
     nota_docente: 'Yōichi vuelve a Tottori para el funeral de su padre, con quien apenas tenía trato, y lo conoce por los recuerdos de otras personas. No hay viaje en el tiempo, a diferencia de Barrio lejano. Trata el duelo: preguntar antes por la situación del grupo.',
@@ -10713,7 +10717,7 @@ const LECTURA_TITULOS = {
     nota_docente: 'Útil como primer acercamiento a Kafka. Usar el manga primero; luego el texto original en pequeños fragmentos. Lo más valioso es el tono: un narrador en tercera persona, muy cercano a la perspectiva de Gregor, cuenta lo absurdo como si fuera cotidiano. Compárese con lo que hace el manga.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Alguna vez te has sentido "como un bicho raro"? ¿Qué ocurrió?', '¿Qué harías si un día te despertaras siendo literalmente diferente a los demás?'],
+      antes: ['¿Qué queremos decir cuando llamamos a alguien «bicho raro»? ¿Qué efecto tiene?', '¿Qué harías si un día te despertaras siendo literalmente diferente a los demás?'],
       durante: ['¿Cómo reacciona cada miembro de la familia ante la transformación de Gregor? ¿Cambia esa reacción con el tiempo?', '¿Por qué el padre de Gregor reacciona con más violencia que la madre o la hermana?', '¿En qué momento la historia deja de ser sobre Gregor y empieza a ser sobre su familia?'],
       despues: ['Lee el primer párrafo del texto original de Kafka. ¿Qué tono tiene? ¿Es igual en el manga?', 'Conecta con tu experiencia: ¿hay momentos en que sientes que "no encajas" y que los demás no te entienden?', 'Reflexión: ¿la familia de Gregor es cruel o está simplemente superada por una situación imposible?'],
       visual: '¿Cómo dibuja el manga a Gregor-insecto? ¿Cuánto te muestra y cuánto deja a tu imaginación? ¿Por qué esa decisión?',
@@ -10725,7 +10729,7 @@ const LECTURA_TITULOS = {
     nota_docente: 'El manga ayuda a seguir el enredo de personajes y motivos antes de leer el texto. Trata la muerte y el suicidio: mediación. Usar para la comprensión de la trama; luego fragmentos del texto para análisis.',
     niveles: { secundaria: {
       label: 'Secundaria',
-      antes: ['¿Te ha pasado alguna vez que sabes lo que deberías hacer pero no lo haces? ¿Por qué?', '¿Puedes confiar siempre en lo que ves o escuchas? ¿Cómo sabes cuándo algo es verdad?'],
+      antes: ['¿Por qué alguien puede saber lo que debe hacer y no hacerlo?', '¿Puedes confiar siempre en lo que ves o escuchas? ¿Cómo sabes cuándo algo es verdad?'],
       durante: ['¿Por qué Hamlet monta la obra de teatro ("la trampa para el rey")? ¿Qué quiere demostrar?', '¿Ofelia es una víctima pasiva o hay algo más en su historia?', '¿Cómo tratan a Hamlet las personas que dicen quererle (Gertrudis, Polonio, sus amigos)?'],
       despues: ['Lee el monólogo "Ser o no ser" en el texto original. ¿Qué diferencia hay entre leerlo y verlo representado?', 'Conecta: ¿conoces situaciones reales en que alguien sabía lo que debía hacer pero no actuó? ¿Por qué ocurre eso?', 'Reflexión: ¿eres tú más de actuar o de reflexionar? ¿Qué ventajas y qué costes tiene cada modo?'],
       visual: 'La escena del fantasma del padre de Hamlet: ¿cómo distingue el manga lo sobrenatural de lo real? Compara la primera aparición, que ven también los guardias, con la de la alcoba, que Gertrudis no percibe.',
@@ -11275,14 +11279,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
   if (!entrada?.tip || !entrada?.uso) return null;
 
   const titulo  = entrada.titulo || '';
-  const tip     = entrada.tip;
   const uso     = (entrada.uso || 'visual').split(' ')[0];
-  const ods     = entrada.ods || [];
-  const ods1    = ods[0] ? `ODS ${ods[0]} — ${LECTURA_AUTO_ODS[ods[0]] || ''}` : null;
-  const badge1  = (entrada.badges || [])[0] || 'esta área';
-
-  // Extraer la primera oración del tip como anzuelo de comprensión
-  const tipFrase = tip.split(/[.。!?]/).filter(s => s.trim().length > 10)[0]?.trim() || tip;
 
   // ── PLANTILLAS DE FASE ANTES por uso ────────────────────────────
   const ANTES = {
@@ -11292,9 +11289,9 @@ function _lecturaAutoGenerar(entrada, nivel) {
       `Observa la portada durante 30 segundos: ¿qué época, lugar o conflicto te sugiere?`,
     ],
     emocional: [
-      `¿Has vivido alguna situación parecida a la que describe «${titulo}»? ¿Cómo la gestionaste?`,
+      `Mira la portada y el título. ¿Qué crees que le ocurre al personaje principal de «${titulo}»?`,
       `¿Qué emociones crees que va a trabajar esta obra? ¿Por qué lo intuyes así?`,
-      `¿Qué esperas sentir mientras lees? ¿Sueles notar tus emociones cuando lees ficción?`,
+      `¿Con qué recursos puede un dibujo mostrar miedo, alegría o vergüenza?`,
     ],
     ciencia: [
       `¿Qué sabes sobre el campo científico o tecnológico que aborda «${titulo}»?`,
@@ -11302,13 +11299,13 @@ function _lecturaAutoGenerar(entrada, nivel) {
       `¿Has visto películas o series sobre este tema? ¿Qué imagen dan de la ciencia?`,
     ],
     filosofia: [
-      `¿Cuál es la pregunta filosófica que más te inquieta? ¿Crees que «${titulo}» podría plantearla?`,
+      `¿Qué pregunta filosófica sugieren el título y la portada de «${titulo}»?`,
       `¿Tiene el arte obligación de dar respuestas, o basta con hacer buenas preguntas?`,
-      `Piensa en un dilema ético que hayas enfrentado. ¿Qué criterios usaste para decidir?`,
+      `¿Qué criterios sirven para decidir cuando ninguna opción es buena?`,
     ],
     genero: [
       `¿Qué ideas previas tienes sobre género e identidad? ¿De dónde vienen?`,
-      `¿Has leído o visto obras que representen identidades distintas a la tuya? ¿Cómo te afectó?`,
+      `¿Qué personajes femeninos y masculinos recuerdas de otros cómics? ¿Qué papel tenían?`,
       `¿Qué significa «representación» en el arte? ¿Por qué importa?`,
     ],
     visual: [
@@ -11317,14 +11314,14 @@ function _lecturaAutoGenerar(entrada, nivel) {
       `Observa la portada: ¿qué información te da solo el color, la composición y el trazo?`,
     ],
     lenguas: [
-      `¿Has vivido alguna experiencia donde el idioma fuera una barrera o un puente?`,
+      `¿En qué situaciones puede un idioma ser una barrera o un puente?`,
       `¿Qué crees que pierde una obra al ser traducida? ¿Y qué puede ganar?`,
       `¿Por qué aprender una lengua es también aprender una cultura?`,
     ],
     inclusion: [
       `¿Qué significa para ti la inclusión? ¿Es lo mismo que tolerancia o que igualdad?`,
-      `¿Has sentido alguna vez que no encajabas en un grupo? ¿Qué hiciste?`,
-      `¿Cómo debería actuar un centro educativo ante la diversidad funcional?`,
+      `¿Qué puede hacer un grupo para que nadie quede fuera?`,
+      `¿Qué barreras puede encontrar una persona con discapacidad en un centro educativo?`,
     ],
   };
 
@@ -11337,11 +11334,11 @@ function _lecturaAutoGenerar(entrada, nivel) {
     ],
     emocional: [
       `¿Cuál es el momento de mayor tensión emocional hasta ahora? ¿Cómo lo transmite el dibujo?`,
-      `¿Cómo gestiona el personaje principal sus emociones? ¿Lo consideras un buen modelo?`,
+      `¿Cómo reacciona el personaje principal ante lo que siente? ¿Qué otras reacciones serían posibles?`,
       `¿Hay algún personaje con quien te resulte difícil empatizar? ¿Por qué?`,
     ],
     ciencia: [
-      `${tipFrase.length > 20 ? `La obra describe: «${tipFrase}». ¿Qué implicaciones científicas o éticas ves?` : `¿Qué conocimiento científico necesitas para entender plenamente esta obra?`}`,
+      `¿Qué conocimientos científicos hacen falta para entender la obra? ¿Cuáles tendrías que consultar?`,
       `¿El autor distingue entre ciencia real y ficción especulativa? ¿Cómo lo sabes?`,
       `¿Qué consecuencias no previstas tienen las tecnologías que aparecen en la obra?`,
     ],
@@ -11361,7 +11358,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
       `¿Hay un color, trazo o composición recurrente que funcione como leitmotiv visual?`,
     ],
     lenguas: [
-      `¿Qué elementos culturales del original japonés aparecen en la traducción? ¿Cómo los ha tratado el traductor?`,
+      `¿Qué referencias culturales aparecen? ¿Se explican en nota, se adaptan o se dejan como están?`,
       `¿Hay expresiones, onomatopeyas o giros que no tienen equivalente directo en español? ¿Cómo se han resuelto?`,
       `¿Qué dice la obra sobre la comunicación cuando la lengua falla como herramienta?`,
     ],
@@ -11374,9 +11371,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
 
   // ── PLANTILLAS DE FASE DESPUÉS por nivel ───────────────────────
   const DESPUES_BASE = [
-    ods1
-      ? `¿Cómo conecta «${titulo}» con el ${ods1}? ¿Qué propone o critica la obra respecto a ese objetivo?`
-      : `¿Qué problema social o humano plantea «${titulo}»? ¿Sigue vigente hoy?`,
+    `¿Qué problema social o humano plantea «${titulo}»? ¿Sigue vigente hoy?`,
     `¿Ha cambiado esta lectura alguna idea que tenías? ¿Cuál y por qué?`,
     `Si recomendaras «${titulo}» a alguien, ¿qué le dirías que va a encontrar sin desvelar el final?`,
   ];
@@ -11385,7 +11380,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
     infantil:    [`Dibuja tu escena favorita y cuéntasela a un compañero.`],
     primaria:    [`Escribe una carta al protagonista contándole qué harías tú en su lugar.`],
     secundaria:  [`Redacta un párrafo argumentativo sobre el tema central de la obra.`],
-    bachillerato:[`Analiza la obra como documento cultural de su época. ¿Qué dice de la sociedad japonesa?`],
+    bachillerato:[`Analiza la obra como documento de su época y de su lugar. ¿Qué muestra y qué deja fuera?`],
     universidad: [`Formula una hipótesis de investigación a partir de la obra y señala tres fuentes académicas de contraste.`],
   };
 
@@ -11399,11 +11394,6 @@ function _lecturaAutoGenerar(entrada, nivel) {
     bachillerato:`Aplica el concepto de «encuadre como argumento» a una página de «${titulo}»: ¿qué queda fuera del plano? ¿Qué decisiones visuales revelan la intención del autor? ¿En qué tradición artística sitúas su estilo?`,
     universidad: `Elabora un análisis semiótico de la puesta en página: distribución de viñetas, peso visual, dirección de lectura y uso del silencio gráfico. Relaciona con al menos una referencia teórica (McCloud, Groensteen, Eisner).`,
   };
-
-  // ── Nota docente autogenerada ────────────────────────────────────
-  const notaDocente = ods1
-    ? `«${titulo}» conecta con el ${ods1} y puede trabajarse desde ${badge1}. El tip pedagógico: ${tipFrase.slice(0, 120)}.`
-    : `«${titulo}» es una obra de ${badge1}. Punto de entrada recomendado: ${tipFrase.slice(0, 120)}.`;
 
   // ── Ensamblar la ficha ───────────────────────────────────────────
   const usoKey = uso in ANTES ? uso : 'visual';
@@ -16764,41 +16754,41 @@ const ADAPTACIONES_BD = [
     autor_orig: 'SHELLEY, Mary',
     anio_orig:  1818,
     tipo:       'literaria',
-    relacion:   'Reinterpretación',
-    nota:       'Ito mantiene la trama central pero la traslada al lenguaje visual del horror cósmico japonés. El doctor Víctor Frankenstein es sustituido por una figura más ambigua moralmente.',
+    relacion:   'Adaptación',
+    nota:       'Ito sigue de cerca la novela de Shelley y subraya el horror físico de la criatura. La pregunta central se mantiene: qué debe quien crea a lo que ha creado.',
     curriculo:  'CCL · Literatura Universal (Bachillerato) · Filosofía (dilema ético creación)',
   },
   {
     manga:     'Macbeth',
-    mangaka:   'MANGA CLÁSICOS',
+    mangaka:   'CHAN, Crystal S. · CHOY, Julien',
     original:  'Macbeth',
     autor_orig: 'SHAKESPEARE, William',
     anio_orig:  1606,
     tipo:       'literaria',
-    relacion:   'Adaptación fiel',
-    nota:       'Adaptación de la tragedia shakespeariana que mantiene la estructura dramática y los temas del poder y la ambición, con recursos visuales propios del manga shōjo.',
-    curriculo:  'CCL · Literatura Universal · Teatro (3.º-4.º ESO)',
+    relacion:   'Adaptación',
+    nota:       'Edición de Norma. Mantiene la estructura de la tragedia. Permite comparar un monólogo en escena, en el texto y en viñetas.',
+    curriculo:  'CCL · Literatura Universal (Bachillerato) · Artes escénicas',
   },
   {
     manga:     'Romeo y Julieta',
-    mangaka:   'MANGA CLÁSICOS',
+    mangaka:   'IGARASHI, Yumiko',
     original:  'Romeo y Julieta',
     autor_orig: 'SHAKESPEARE, William',
     anio_orig:  1597,
     tipo:       'literaria',
-    relacion:   'Adaptación fiel',
-    nota:       'La tragedia de los Montesco y Capuleto adaptada al formato manga, con énfasis en la expresión emocional característica del shōjo.',
+    relacion:   'Adaptación',
+    nota:       'Versión romántica y expresiva de la dibujante de Candy Candy. El fondo tiene también la de Crystal S. Chan y Julien Choy (2020): se pueden comparar. Trata el suicidio: requiere mediación.',
     curriculo:  'CCL · Literatura Universal · Lengua Castellana y Literatura (ESO)',
   },
   {
     manga:     'Don Quijote de la Mancha : el manga',
-    mangaka:   'MANGA CLÁSICOS',
+    mangaka:   'VARIETY ART WORKS',
     original:  'Don Quijote de la Mancha',
     autor_orig: 'CERVANTES, Miguel de',
     anio_orig:  1605,
     tipo:       'literaria',
-    relacion:   'Adaptación fiel',
-    nota:       'El caballero de la triste figura en formato manga: una puerta de entrada al texto cervantino para lectores reticentes. Respeta el arco narrativo y los episodios canónicos.',
+    relacion:   'Adaptación muy condensada',
+    nota:       'Selecciona unos pocos episodios de una novela muy extensa. Buen punto de partida para comprobar qué se conserva y qué se pierde.',
     curriculo:  'CCL · Literatura Española · Lengua Castellana y Literatura (3.º-4.º ESO, Bachillerato)',
   },
   {
@@ -16809,8 +16799,8 @@ const ADAPTACIONES_BD = [
     anio_orig:  -500,
     tipo:       'historica',
     relacion:   'Libre reinterpretación',
-    nota:       'Tezuka toma grandes libertades históricas y artísticas con la vida del Buda histórico. Funciona mejor como obra filosófica que como fuente histórica rigurosa.',
-    curriculo:  'CC · Filosofía · Ética (ESO) · Historia de las Religiones (Bachillerato)',
+    nota:       'Vida muy novelada, con personajes inventados y humor. No sirve como fuente histórica por sí sola.',
+    curriculo:  'CC · Filosofía · Historia de las religiones (Bachillerato)',
   },
   {
     manga:     'Adolf',
@@ -16830,9 +16820,9 @@ const ADAPTACIONES_BD = [
     autor_orig: 'YOSHIKAWA, Eiji',
     anio_orig:  1935,
     tipo:       'literaria',
-    relacion:   'Adaptación libre con fuentes históricas adicionales',
-    nota:       'Inoue basa su obra en la novela de Yoshikawa y en el "Libro de los cinco anillos" del Musashi histórico (1584-1645). Añade profundidad filosófica no presente en la novela.',
-    curriculo:  'CCL · Historia de Japón · Filosofía (código de honor, bushido)',
+    relacion:   'Adaptación libre',
+    nota:       'Inoue parte de la novela de Yoshikawa, que ya mezclaba historia e invención, y añade episodios propios. Violencia y sexo: 18+.',
+    curriculo:  'CCL · Historia de Japón · Filosofía (Bachillerato, páginas elegidas)',
   },
   {
     manga:     'Nausicaä : del valle del viento',
@@ -16842,18 +16832,18 @@ const ADAPTACIONES_BD = [
     anio_orig:  1982,
     tipo:       'propia',
     relacion:   'Obra original',
-    nota:       'Aunque influenciada por la ecoficción occidental (Le Guin) y la mitología japonesa, Nausicaä es una obra completamente original. La película posterior (1984) se basa en los primeros capítulos del manga.',
+    nota:       'Obra original de Miyazaki. La película de 1984 recoge solo la primera parte de la historia, que en el manga continúa hasta 1994.',
     curriculo:  'STEM · CC · Ecología · Ciencias de la Tierra · Filosofía ambiental',
   },
   {
     manga:     'Pluto',
     mangaka:   'URASAWA, Naoki',
-    original:  'Astro Boy (manga original)',
+    original:  'Astroboy, episodio «El robot más grande del mundo»',
     autor_orig: 'TEZUKA, Osamu',
-    anio_orig:  1952,
+    anio_orig:  1964,
     tipo:       'literaria',
-    relacion:   'Reinterpretación adulta de un arco argumental',
-    nota:       'Urasawa reescribe el arco "El robot más poderoso del mundo" de Astroboy como thriller filosófico adulto. Homenaje, no copia: los personajes son reconocibles pero radicalmente transformados.',
+    relacion:   'Reinterpretación de un episodio',
+    nota:       'Urasawa y Nagasaki convierten el episodio de Tezuka en una historia de detectives y cambian el punto de vista: el protagonista es Gesicht, un personaje secundario del original.',
     curriculo:  'CCL · Filosofía de la mente · Ética IA · Intertextualidad',
   },
   {
@@ -16864,7 +16854,7 @@ const ADAPTACIONES_BD = [
     anio_orig:  1982,
     tipo:       'propia',
     relacion:   'Obra original',
-    nota:       'Obra completamente original de ciencia ficción. Influyó profundamente en el cyberpunk occidental (The Matrix, Ghost in the Shell). La película de 1988 es posterior al manga y se basa en los primeros volúmenes.',
+    nota:       'Obra original de ciencia ficción. La película de 1988, dirigida por el propio Otomo, se estrenó antes de que terminara el manga y cambia parte de la historia.',
     curriculo:  'CC · Historia de Japón (trauma nuclear) · Ciencia y Tecnología · Filosofía política',
   },
   {
@@ -16875,7 +16865,7 @@ const ADAPTACIONES_BD = [
     anio_orig:  2003,
     tipo:       'propia',
     relacion:   'Obra original',
-    nota:       'Aunque trabaja el arquetipo del "vigilante justiciero" presente en la literatura universal, Death Note es una obra original que dialoga filosóficamente con Kant, Rawls y el debate sobre justicia retributiva.',
+    nota:       'Obra original. Puede leerse con ayuda de Kant, del utilitarismo o del debate sobre las garantías procesales: es una propuesta de aula, no una influencia documentada.',
     curriculo:  'CCL · Filosofía Moral · Ética (Bachillerato) · Ciudadanía',
   },
   {
@@ -16885,8 +16875,8 @@ const ADAPTACIONES_BD = [
     autor_orig: 'ITO, Junji',
     anio_orig:  1998,
     tipo:       'propia',
-    relacion:   'Obra original con influencias del horror cósmico',
-    nota:       'Obra original de horror, aunque dialoga claramente con la tradición del horror cósmico de H.P. Lovecraft. La espiral como motivo aparece también en "La espiral" de Junji Ito como motivo independiente.',
+    relacion:   'Obra original',
+    nota:       'Obra original de terror. Se compara con frecuencia con el horror cósmico de H. P. Lovecraft.',
     curriculo:  'CCL · Literatura Comparada · Alfabetización Visual · Narrativa del horror',
   },
   {
@@ -16897,7 +16887,7 @@ const ADAPTACIONES_BD = [
     anio_orig:  2020,
     tipo:       'propia',
     relacion:   'Obra original',
-    nota:       'Deconstrucción del género de fantasía de aventuras (JRPG). Dialoga con temas filosóficos del duelo y la temporalidad presentes en Proust y Heidegger, pero sin fuente directa.',
+    nota:       'Obra original. Empieza donde suelen acabar las historias de aventuras: después de la victoria. Puede compararse con textos literarios y filosóficos sobre el tiempo y el duelo.',
     curriculo:  'CPSAA · CCL · Filosofía (muerte, tiempo, duelo) · Literatura Universal',
   },
   {
@@ -16908,8 +16898,74 @@ const ADAPTACIONES_BD = [
     anio_orig:  2003,
     tipo:       'propia',
     relacion:    'Obra original (manga cotidiano / nichijō-kei)',
-    nota:       'Obra completamente original del género de la vida cotidiana. Referencia mundial para la enseñanza de japonés como L2. Sin adaptaciones de otras obras.',
+    nota:       'Obra original sobre la vida cotidiana. Se usa también como lectura para aprender japonés.',
     curriculo:  'CP · CCL · Lengua Japonesa (L2) · Cultura Japonesa',
+  },
+  {
+    manga:     'Kokoro',
+    mangaka:   'YOSHIZAKI, Nagi',
+    original:  'Kokoro',
+    autor_orig: 'SŌSEKI, Natsume',
+    anio_orig:  1914,
+    tipo:       'literaria',
+    relacion:   'Adaptación',
+    nota:       'Un estudiante se acerca a un hombre solitario que oculta una culpa antigua. Trata el suicidio: requiere mediación. Compárese con La época de Botchan, que no adapta una novela, sino que retrata a su autor.',
+    curriculo:  'CCL · Literatura Universal (Bachillerato)',
+  },
+  {
+    manga:     'Orgullo y prejuicio',
+    mangaka:   'KING, Stacy · TSE, Po',
+    original:  'Orgullo y prejuicio',
+    autor_orig: 'AUSTEN, Jane',
+    anio_orig:  1813,
+    tipo:       'literaria',
+    relacion:   'Adaptación',
+    nota:       'Permite seguir la trama antes de leer fragmentos de la novela. ¿Cómo se dibuja la ironía de la voz narradora?',
+    curriculo:  'CCL · Lengua y Literatura (desde 3.º de ESO) · Literatura Universal',
+  },
+  {
+    manga:     'Crimen y castigo : el manga',
+    mangaka:   'VARIETY ARTWORKS',
+    original:  'Crimen y castigo',
+    autor_orig: 'DOSTOIEVSKI, Fiódor',
+    anio_orig:  1866,
+    tipo:       'literaria',
+    relacion:   'Adaptación muy condensada',
+    nota:       'Reduce mucho una novela extensa. Actividad: buscar cómo muestra el dibujo lo que Raskólnikov piensa.',
+    curriculo:  'CCL · Literatura Universal · Filosofía (Bachillerato)',
+  },
+  {
+    manga:     'Kanikosen',
+    mangaka:   'FUJIO, Go',
+    original:  'Kanikosen',
+    autor_orig: 'KOBAYASHI, Takiji',
+    anio_orig:  1929,
+    tipo:       'literaria',
+    relacion:   'Adaptación',
+    nota:       'Trabajadores de un barco cangrejero se rebelan contra los abusos. La novela le costó a su autor la persecución policial; murió torturado en 1933.',
+    curriculo:  'CC · Historia del Mundo Contemporáneo · Economía (Bachillerato)',
+  },
+  {
+    manga:     'Las Montañas de la Locura',
+    mangaka:   'TANABE, Gou',
+    original:  'En las montañas de la locura',
+    autor_orig: 'LOVECRAFT, H. P.',
+    anio_orig:  1936,
+    tipo:       'literaria',
+    relacion:   'Adaptación',
+    nota:       'El fondo tiene varias adaptaciones de Lovecraft hechas por Tanabe. Interesa comparar cómo se dibuja lo que la prosa solo sugiere. Horror: 16+.',
+    curriculo:  'CCL · Literatura Universal · Dibujo (Bachillerato)',
+  },
+  {
+    manga:     'Los años dulces',
+    mangaka:   'TANIGUCHI, Jiro',
+    original:  'El cielo es azul, la tierra blanca',
+    autor_orig: 'KAWAKAMI, Hiromi',
+    anio_orig:  2001,
+    tipo:       'literaria',
+    relacion:   'Adaptación',
+    nota:       'Taniguchi adapta una novela contemporánea: el ritmo pausado y los silencios sustituyen a buena parte de la narración.',
+    curriculo:  'CCL · Literatura Universal (Bachillerato)',
   },
 ];
 

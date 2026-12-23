@@ -186,6 +186,7 @@ async function propagateFooter(version) {
   await patchFile('recurso.html', [
     [/(<span id="pieFecha">)[^<]*/, `$1${d} de ${MESES[m - 1]} de ${y}`, 'fecha del pie'],
     [/(<span id="pieVersion">)[^<]*/, `$1v${version}`, 'version del pie'],
+    [/(<span class="cita-version">)[^<]*/, `$1${version}`, 'version de la cita'],
   ]);
 }
 

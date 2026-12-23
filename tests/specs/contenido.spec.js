@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
  * Contenido y accesibilidad: evita que vuelvan errores ya corregidos
  * (etapas y avisos, cuestionarios, rúbricas, apoyos, servicios externos).
  */
-/* global CATALOGO, QUIZ_BANCO, generarRubricaLocal, _quizAutoGenerar */
+/* global CATALOGO, QUIZ_BANCO, generarRubricaLocal, _quizAutoGenerar, _lecturaAutoGenerar, filterByTitle */
 
 const RECURSO = '/recurso.html';
 
@@ -173,20 +173,38 @@ test('la respuesta correcta no se delata por su longitud', async ({ page }) => {
   expect(malas).toEqual([]);
 });
 
-test('la tabla curricular y los itinerarios solo citan obras del catálogo', async ({ page }) => {
+test('la tabla, los itinerarios y el índice LOMLOE solo citan obras del catálogo', async ({ page }) => {
   await page.goto(RECURSO);
   const fuera = await page.evaluate(() => {
     const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const fondo = CATALOGO.map(t => n(t.titulo));
-    const citadas = [...document.querySelectorAll('.cur-title')].map(e => e.textContent);
-    document.querySelectorAll('.univ-titles').forEach(e => {
+    // Con espacios a los lados se comparan palabras enteras: «gon» no vale para «dragon ball».
+    const fondo = CATALOGO.map(t => ` ${n(t.titulo)} `);
+    const citadas = [...document.querySelectorAll('.cur-title, .comp-title-chip, .cx-obra b')].flatMap(e => e.textContent.split('→'));
+    document.querySelectorAll('.univ-titles, .itin-titles').forEach(e => {
       const c = e.cloneNode(true); c.querySelector('strong')?.remove();
       citadas.push(...c.textContent.split('·'));
     });
-    const ajenas = ['choju giga']; // rollos medievales, no son un título del fondo
-    return citadas.map(s => n(s.replace(/\(.*?\)|vol\. ?\d+/g, ''))).filter(s => s && !ajenas.includes(s) && !fondo.some(t => t.includes(s) || s.includes(t)));
+    const ajenas = /^(choju giga|pendiente aun no hay)/; // rollos medievales y avisos, no son títulos
+    return citadas.map(s => n(s.replace(/\(.*?\)|vol\. ?\d+/g, ''))).filter(s => s && !ajenas.test(s) &&
+      !fondo.some(t => t.includes(` ${s} `) || ` ${s} `.includes(t)));
   });
   expect(fuera).toEqual([]);
+});
+
+test('las guías automáticas no piden experiencias personales', async ({ page }) => {
+  await page.goto(RECURSO);
+  const malas = await page.evaluate(() => {
+    const r = new Set();
+    for (const t of CATALOGO) for (const nivel of ['primaria', 'secundaria', 'bachillerato', 'universidad']) {
+      const g = _lecturaAutoGenerar(t, nivel);
+      if (!g) continue;
+      for (const q of [...g.antes, ...g.durante, ...g.despues, g.visual]) {
+        if (/has vivido|has sentido|te ha pasado|hayas enfrentado|undefined/i.test(q)) r.add(q);
+      }
+    }
+    return [...r];
+  });
+  expect(malas).toEqual([]);
 });
 
 test('ninguna obra 16+ o 18+ de la línea del tiempo se propone para Secundaria', async ({ page }) => {
@@ -214,4 +232,19 @@ test('los cuestionarios automáticos ofrecen descripciones distintas y comparabl
   });
   expect(r.malas).toEqual([]);
   expect(r.n).toBeGreaterThan(280);
+});
+
+test('los botones con título llevan solo a esa obra', async ({ page }) => {
+  await page.goto(RECURSO);
+  for (const titulo of ['Gon', 'Arte', 'Autobiografía']) {
+    await page.evaluate(t => filterByTitle(t), titulo);
+    await expect(page.locator('.cat-card.search-match .cat-title')).toHaveText([titulo]);
+  }
+});
+
+test('ninguna página muestra restos de código', async ({ page }) => {
+  for (const ruta of ['/recurso.html', '/parte-i-marco.html', '/manual-docente.html', '/deck-claustro.html', '/jardin-de-tinta.html']) {
+    await page.goto(ruta);
+    expect(await page.evaluate(() => document.body.innerText), ruta).not.toMatch(/-->|<!--|═{4,}|\bundefined\b/);
+  }
 });
