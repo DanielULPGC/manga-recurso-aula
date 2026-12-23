@@ -853,6 +853,19 @@
 
 </deck-stage>
 
+<script>
+  // En el móvil, la columna de miniaturas ocupaba media pantalla.
+  if (matchMedia('(max-width: 760px)').matches) document.querySelector('deck-stage').setAttribute('no-rail', '');
+</script>
+<p class="gira">Gira el móvil para ver las diapositivas más grandes. Toca los lados para avanzar o retroceder.</p>
+<style>
+  .gira { display: none; }
+  @media screen and (max-width: 760px) and (orientation: portrait) {
+    .gira { display: block; position: fixed; left: 0; right: 0; top: 0; z-index: 10; margin: 0; padding: 14px 18px;
+      background: #1a1410; color: #f3ede1; font: 15px/1.45 Georgia, serif; text-align: center; }
+  }
+  @media print { .gira { display: none !important; } }
+</style>
 <script src="deck-stage.js"></script>
 <script type="application/json" id="speaker-notes">
 [
