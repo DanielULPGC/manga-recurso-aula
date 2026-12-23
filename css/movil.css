@@ -73,3 +73,7 @@
 
 /* Enlaces a los decretos en los textos de introducción: mismo color que el resto del texto. */
 #curriculo a[href*="gobiernodecanarias"], #itinerarios a[href*="gobiernodecanarias"], .sa-norm a, #situaciones a[href*="gobiernodecanarias"] { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+
+/* Tabla curricular: criterio cotejado y enlaces a los currículos oficiales. */
+.cur-crit { font-size: .88em; }
+.cur-oficial { margin: .9rem 0 0; font-size: .92rem; line-height: 1.6; max-width: 70ch; }
