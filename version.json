@@ -1,7 +1,12 @@
 {
-  "version": "5.95.0",
+  "version": "5.96.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.96.0",
+      "fecha": "2026-12-23",
+      "cambio": "Actividades expres reescritas y ajustadas a la etapa y al formato de la obra; aviso en los cuestionarios sin contrastar con el ejemplar."
+    },
     {
       "version": "5.95.0",
       "fecha": "2026-12-23",

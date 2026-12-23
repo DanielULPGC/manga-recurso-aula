@@ -4728,7 +4728,7 @@ document.addEventListener('DOMContentLoaded', function() {
   ]);
   const PLANTILLAS_SIN_RELATO = [
     ['opinion',
-     '<strong>¿Qué defiende? (2+3 min)</strong><br>Abre <em>{titulo}</em> por una página. 2 minutos individuales: escribe en una frase qué idea transmite y en qué se apoya. Después: comparad en parejas. ¿Os convence la prueba que ofrece?',
+     '<strong>¿Qué defiende? (2+3 min)</strong><br>Abre <em>{titulo}</em> por una página. 2 minutos individuales: escribe en una frase qué idea transmite y en qué se apoya. Después, comparadla en parejas. ¿Os convence la prueba que ofrece?',
      'CCL · CC · Tesis y pruebas'],
     ['visual',
      '<strong>Texto e imagen (5 min)</strong><br>Elige una imagen de <em>{titulo}</em>. Describe qué se ve y después explica qué función cumple en la página: ¿informa, demuestra o adorna?',
@@ -4743,93 +4743,133 @@ document.addEventListener('DOMContentLoaded', function() {
   const PLANTILLAS = {
     historia: [
       ['opinion',
-       '<strong>Pregunta de opinión (1+4 min)</strong><br>Lee la descripción de <em>{titulo}</em>. ¿Crees que el manga es una fuente histórica fiable? Escribe tu postura en 2 frases. Después: 4 personas comparten su respuesta en voz alta. El grupo busca puntos en común.',
-       'CC · Pensamiento histórico y crítico'],
+       '<strong>¿Fuente de qué? (1+4 min)</strong><br>Lee la descripción de <em>{titulo}</em>. ¿Qué te enseñaría sobre la época que cuenta y qué sobre la época en que se dibujó? Escribe una frase para cada una. Después, cuatro personas leen la suya y el grupo las compara.',
+       'CC · Pensamiento histórico'],
       ['visual',
-       '<strong>Fuente o ficción (5 min)</strong><br>El argumento de <em>{titulo}</em> mezcla hechos reales y ficción. En parejas: identificad qué elementos de la descripción parecen históricamente documentados y cuáles probablemente son inventados. Poned en común en 2 minutos.',
-       'CC · Análisis de fuentes históricas'],
+       '<strong>Hecho, duda o invención (5 min)</strong><br>Haz tres columnas: hecho comprobable, dudoso e inventado. En parejas, repartid en ellas lo que dice la descripción de <em>{titulo}</em>. Para un dato dudoso, anotad dónde lo comprobaríais.',
+       'CC · Contraste de fuentes'],
       ['escritura',
-       '<strong>Entrada de diario (5 min)</strong><br>Escribe una entrada de diario como si fueras un personaje secundario de <em>{titulo}</em> que acaba de vivir el acontecimiento principal. Máximo 5 frases. Fecha la entrada con el período histórico de la obra.',
-       'CCL · Escritura creativa en contexto histórico'],
+       '<strong>Titular con prueba (5 min)</strong><br>Escribe un titular y dos frases sobre un hecho histórico relacionado con <em>{titulo}</em>. En la última línea, indica qué documento necesitarías para poder publicarlo.',
+       'CCL · CC · Escritura informativa'],
     ],
     filosofia: [
       ['opinion',
-       '<strong>El dilema (2+3 min)</strong><br><em>{titulo}</em> plantea una situación moralmente compleja. 2 minutos de reflexión individual: ¿qué otras decisiones podía tomar el protagonista? Después: una persona argumenta a favor de la decisión del personaje, otra en contra.',
-       'CPSAA · Argumentación ética y pensamiento crítico'],
+       '<strong>Dos razones (2+3 min)</strong><br>Formula en una pregunta el problema principal de <em>{titulo}</em>. Durante dos minutos, escribe la mejor razón a favor de una respuesta y la mejor en contra. Después, defiende en voz alta la que menos te convenza.',
+       'CPSAA · CC · Argumentación'],
       ['visual',
-       '<strong>¿Qué preguntaría Sócrates? (5 min)</strong><br>Piensa en el protagonista de <em>{titulo}</em>. Formula la pregunta más incómoda que Sócrates le haría — una que el personaje no pueda responder fácilmente. Escríbela y compártela con quien tengas al lado.',
-       'CCL · Mayéutica y diálogo filosófico'],
+       '<strong>Una idea en una viñeta (5 min)</strong><br>Dibuja en una sola viñeta, sin texto, una idea de <em>{titulo}</em>. Tu pareja intenta adivinarla. ¿Qué parte de la idea no cabe en una imagen?',
+       'CCEC · CCL · Representar un concepto'],
       ['escritura',
-       '<strong>Tesis en 3 frases (5 min)</strong><br>Resume el conflicto filosófico de <em>{titulo}</em> en exactamente 3 frases: (1) el problema, (2) la postura del protagonista, (3) tu propia opinión razonada. No uses más de 3 frases.',
+       '<strong>Tesis en tres frases (5 min)</strong><br>Resume en tres frases un problema que plantea <em>{titulo}</em>: el problema, la respuesta que da la obra y tu opinión razonada.',
        'CCL · CPSAA · Síntesis argumentativa'],
     ],
     emocional: [
       ['opinion',
-       '<strong>El termómetro emocional (5 min)</strong><br>¿Qué emoción domina en <em>{titulo}</em>? Cada persona escribe la suya en un papel sin mostrarlo. A la cuenta de tres, todos la revelan. ¿Hay consenso? Debatid 2 minutos: ¿por qué cada persona eligió la suya?',
-       'CPSAA · Identificación y regulación emocional'],
+       '<strong>¿Cómo lo sabemos? (5 min)</strong><br>Escribe en un papel una emoción que aparezca en <em>{titulo}</em>, sin mostrarla. A la señal, comparadla en grupos de cuatro. Buscad qué gesto, palabra o silencio de la obra apoya cada respuesta.',
+       'CPSAA · CCL · Inferir emociones'],
       ['escritura',
-       '<strong>Carta al personaje (5 min)</strong><br>Escribe una carta breve al protagonista de <em>{titulo}</em>. Solo tienes 3 frases: una para mostrar que le entiendes, una para preguntarle algo, una para darle un consejo. Sin introducción ni despedida.',
-       'CCL · CPSAA · Empatía y escritura expresiva'],
+       '<strong>Lo que no dice (5 min)</strong><br>Elige una escena de <em>{titulo}</em>. Escribe en tres frases lo que un personaje piensa y no dice. Subraya la palabra que mejor lo muestra.',
+       'CCL · CPSAA · Escritura e inferencia'],
       ['visual',
-       '<strong>Línea emocional (5 min)</strong><br>Dibuja en tu cuaderno una línea horizontal. Marca el inicio y el final de <em>{titulo}</em> en los extremos. Después traza cómo crees que va cambiando la emoción del protagonista a lo largo de la historia. Compárala en pareja.',
-       'CPSAA · Representación visual de procesos emocionales'],
+       '<strong>Línea de la historia (5 min)</strong><br>Traza una línea horizontal y marca tres momentos de <em>{titulo}</em>. Dibuja la línea más alta o más baja según cómo se siente un personaje en cada uno. Compárala con la de tu pareja: ¿en qué punto no coincidís?',
+       'CPSAA · CCEC · Evolución de un personaje'],
     ],
     visual: [
       ['visual',
-       '<strong>El encuadre habla (5 min)</strong><br>Imagina la viñeta más importante de <em>{titulo}</em>. Descríbela en voz alta o por escrito: ¿qué tipo de plano usarías (primer plano, plano general…)? ¿Qué parte de la escena quedaría fuera del cuadro? ¿Por qué esa elección?',
-       'CCEC · Análisis del lenguaje visual y narrativo'],
+       '<strong>El encuadre habla (5 min)</strong><br>Elige una viñeta de <em>{titulo}</em>. ¿Se ve de cerca o de lejos? ¿Desde arriba, desde abajo o de frente? Imagina la misma escena con otro encuadre y explica qué cambiaría.',
+       'CCEC · Lenguaje visual'],
       ['opinion',
-       '<strong>Sin palabras (5 min)</strong><br>Si quitaras todos los textos de <em>{titulo}</em>, ¿se entendería la historia solo con las imágenes? Debate en parejas: ¿qué se ganaría? ¿qué se perdería? ¿Hay obras donde las imágenes dicen más que las palabras?',
-       'CCEC · CCL · Relación texto-imagen en narrativa gráfica'],
+       '<strong>Sin palabras (5 min)</strong><br>Tapad los textos de una página de <em>{titulo}</em>. ¿Se entiende solo con las imágenes? En parejas, decidid qué información se pierde y qué gana la página.',
+       'CCEC · CCL · Relación entre texto e imagen'],
       ['escritura',
-       '<strong>Rediseña la portada (5 min)</strong><br>Describe en un párrafo cómo rediseñarías la portada de <em>{titulo}</em> para que llegue a personas de tu edad. ¿Qué imagen usarías? ¿Qué colores? ¿Cambiarías el título? Justifica cada decisión.',
-       'CCEC · Creación e interpretación de imágenes'],
+       '<strong>Otra portada (5 min)</strong><br>Describe en un párrafo una portada nueva para <em>{titulo}</em>: imagen, colores y lugar del título. Justifica una de tus decisiones con algo que ocurra en la obra.',
+       'CCL · CCEC · Creación razonada'],
     ],
     ciencia: [
       ['opinion',
-       '<strong>¿Es posible? (2+3 min)</strong><br>El concepto científico de <em>{titulo}</em> — ¿es ciencia real, ciencia futura o ciencia imposible? 2 minutos de investigación mental individual. Después: cada persona defiende su postura con un argumento. Votad al final.',
-       'STEM · Pensamiento científico y evaluación de evidencias'],
+       '<strong>¿Es posible? (2+3 min)</strong><br>Elige un elemento científico o técnico de <em>{titulo}</em>. ¿Existe hoy, podría existir o contradice lo que sabemos? Escribe tu respuesta y una razón. Después, el grupo decide qué habría que comprobar.',
+       'STEM · Evaluación de pruebas'],
       ['visual',
-       '<strong>El científico critica (5 min)</strong><br>Imagina que un investigador real lee <em>{titulo}</em>. En parejas: listad un error científico probable y un acierto probable que encontraría. Basaos en la descripción. ¿Importa que el manga no sea 100% preciso?',
-       'STEM · Pensamiento crítico sobre representaciones científicas'],
+       '<strong>Acierto y licencia (5 min)</strong><br>En parejas, anotad algo de <em>{titulo}</em> que pueda ser científicamente correcto y algo que parezca una licencia de la ficción. Decid en qué fuente comprobaríais cada cosa.',
+       'STEM · Ciencia y ficción'],
       ['escritura',
-       '<strong>Dilema ético en 5 frases (5 min)</strong><br>La tecnología o ciencia de <em>{titulo}</em> existe hoy (o podría existir pronto). Escribe 5 frases: 2 argumentos a favor de usarla, 2 en contra, y 1 frase con tu postura personal.',
-       'STEM · CPSAA · Ética científica y tecnológica'],
+       '<strong>A favor, en contra y yo (5 min)</strong><br>Piensa en una técnica o un poder que aparezca en <em>{titulo}</em>. Escribe una frase a favor de usarlo, otra en contra y una tercera con tu postura. ¿Quién debería decidirlo?',
+       'STEM · CC · Ética de la ciencia'],
     ],
     genero: [
       ['opinion',
-       '<strong>El test de Bechdel (5 min)</strong><br>El test de Bechdel pregunta: ¿hay en la obra dos personajes femeninos que hablen entre sí de algo que no sea un hombre? Debatid si <em>{titulo}</em> lo pasaría. ¿Es este un buen criterio para evaluar una obra? ¿Por qué sí o no?',
-       'CC · Análisis de representación de género en medios'],
+       '<strong>La prueba de Bechdel (5 min)</strong><br>La prueba pregunta si hay dos personajes femeninos que hablen entre sí de algo que no sea un hombre. ¿La superaría <em>{titulo}</em>? Discutid después qué detecta esta prueba y qué deja fuera.',
+       'CC · Representación en los medios'],
       ['escritura',
-       '<strong>Intercambio de roles (5 min)</strong><br>Elige al protagonista de <em>{titulo}</em>. Reescribe en 3 frases el arranque de la historia con los géneros de los personajes principales intercambiados. ¿Cambia algo más que el género? ¿Cambiaría la recepción de la obra?',
-       'CC · CPSAA · Perspectiva de género en narrativa'],
+       '<strong>¿Quién decide? (5 min)</strong><br>Elige una escena de <em>{titulo}</em>. Escribe en tres frases quién habla, quién decide y quién paga las consecuencias. ¿Tiene que ver con lo que se esperaba de mujeres y hombres?',
+       'CC · CCL · Análisis de relaciones de poder'],
       ['visual',
-       '<strong>Publicidad de época vs. hoy (5 min)</strong><br>Si <em>{titulo}</em> se publicara hoy, ¿cómo sería su campaña publicitaria comparada con la de su época original? Describid en parejas dos decisiones concretas que cambiarían. ¿Por qué habrían cambiado?',
-       'CC · CCEC · Evolución de representaciones culturales'],
+       '<strong>Cómo se dibuja (5 min)</strong><br>Compara cómo aparecen dos personajes en una página de <em>{titulo}</em>: postura, tamaño, ropa y lugar en la viñeta. ¿Se los dibuja con el mismo criterio?',
+       'CCEC · CC · Análisis de la imagen'],
     ],
     lenguas: [
       ['opinion',
-       '<strong>Traduce sin diccionario (5 min)</strong><br>Buscad en grupos de 3 el título original de <em>{titulo}</em>. ¿Se ha traducido, se ha adaptado o se ha dejado igual? Proponed otra traducción y justificadla.',
-       'CP · CCL · Mediación lingüística e intercultural'],
+       '<strong>El título, a examen (5 min)</strong><br>¿Qué promete el título <em>{titulo}</em> a quien no conoce la obra? En grupos de tres, proponed otro título y defendedlo con una razón.',
+       'CCL · Interpretación y argumentación'],
       ['escritura',
-       '<strong>Préstamo cultural (5 min)</strong><br>El manga como forma artística viajó de Japón al mundo. Escribe 3 frases sobre qué crees que se mantuvo en ese viaje, qué cambió y qué ganó. Luego: ¿conoces otro ejemplo de algo que viajó de una cultura a otra y cambió por el camino?',
-       'CP · CCEC · Transferencia e hibridación cultural'],
+       '<strong>Decirlo de otra manera (5 min)</strong><br>Elige una frase breve de <em>{titulo}</em>. Reescríbela para un mensaje a una amistad y para una carta formal. ¿Qué has tenido que cambiar?',
+       'CCL · Registro y adecuación'],
       ['visual',
-       '<strong>Expresión sin traducción (5 min)</strong><br>En <em>{titulo}</em> hay elementos visuales que no necesitan traducción (onomatopeyas gráficas, expresiones faciales exageradas…). En parejas: buscad 3 convenciones visuales del manga que entenderías en cualquier idioma. ¿Por qué funcionan?',
-       'CP · CCEC · Lenguaje visual como comunicación universal'],
+       '<strong>Texto que se ve (5 min)</strong><br>Busca en una página de <em>{titulo}</em> un bocadillo, una letra o una onomatopeya con una forma especial. Explica qué información da esa forma que no dan las palabras.',
+       'CCL · CCEC · Tipografía y sentido'],
     ],
     inclusion: [
       ['opinion',
-       '<strong>¿Quién falta? (5 min)</strong><br>Piensa en los personajes de <em>{titulo}</em>. ¿Qué tipo de persona no está nunca representada en esta historia? Debatid: ¿importa que las obras de ficción representen a todo el mundo? ¿Cuándo sí y cuándo no?',
-       'CC · Análisis crítico de representación y diversidad'],
+       '<strong>¿Qué lo impide? (5 min)</strong><br>Elige un personaje de <em>{titulo}</em> que tenga dificultades para participar. En parejas, separad lo que depende de él y lo que depende de los demás o del lugar. ¿Qué se podría cambiar primero?',
+       'CC · CPSAA · Barreras del entorno'],
       ['escritura',
-       '<strong>Barrera invisible (5 min)</strong><br>El protagonista de <em>{titulo}</em> se enfrenta a obstáculos en su contexto. Escribe 3 frases sobre qué barreras encontraría ese mismo personaje si viviera en Las Palmas de Gran Canaria hoy. ¿Serían las mismas o diferentes?',
-       'CC · CPSAA · Transferencia de contexto y empatía'],
+       '<strong>Una norma mejor (5 min)</strong><br>Escribe una norma para que un grupo como el de <em>{titulo}</em> cuente con todas las personas. Debe caber en una frase y poder cumplirse mañana.',
+       'CC · CCL · Convivencia'],
       ['visual',
-       '<strong>Otro punto de vista (5 min)</strong><br>Cuenta el argumento de <em>{titulo}</em> en 5 frases desde la perspectiva del personaje más secundario o menos visible de la historia. ¿Cambia algo importante? ¿Qué partes de la historia original desaparecen o cobran más importancia?',
-       'CCL · CC · Perspectiva múltiple y empatía narrativa'],
+       '<strong>Otro punto de vista (5 min)</strong><br>Elige una escena de <em>{titulo}</em> y cuéntala en cuatro frases desde la mirada de alguien que aparece poco. ¿Qué detalle cobra importancia?',
+       'CCL · CC · Perspectiva'],
     ],
   };
+
+  // Lenguaje y tareas para Primaria.
+  const PLANTILLAS_PRIMARIA = [
+      ['visual',
+       '<strong>La viñeta favorita (5 min)</strong><br>Elige una viñeta de <em>{titulo}</em>. Cuenta qué pasa en ella, qué crees que ha pasado antes y qué va a pasar después. Tu pareja comprueba si acertaste.',
+       'CCL · Secuencia narrativa · Primaria'],
+      ['escritura',
+       '<strong>Bocadillo nuevo (5 min)</strong><br>Elige una viñeta de <em>{titulo}</em> y tapa el texto con un papel. Escribe otro bocadillo que encaje con las caras y los gestos. Léelo en voz alta: ¿ha cambiado la escena?',
+       'CCL · CCEC · Texto e imagen · Primaria'],
+      ['opinion',
+       '<strong>¿Qué harías? (2+3 min)</strong><br>Piensa en un problema que tenga un personaje de <em>{titulo}</em>. Durante dos minutos, dibuja o escribe dos maneras de resolverlo. En parejas, elegid la mejor y dad una razón.',
+       'CPSAA · Toma de decisiones · Primaria'],
+  ];
+
+  // Obras mudas: no tiene sentido pedir que se quiten o se reescriban sus textos.
+  const MUDAS = new Set(['Gon', 'Cheat Sheets']);
+  const PLANTILLAS_MUDAS = [
+      ['visual',
+       '<strong>Cuéntala en voz alta (5 min)</strong><br>Elige una página de <em>{titulo}</em>. En parejas, una persona la cuenta en voz alta y la otra escucha sin mirar. Después, la segunda mira la página: ¿qué detalle faltaba?',
+       'CCEC · CCL · Lectura de imágenes'],
+      ['opinion',
+       '<strong>Antes, después, a la vez (5 min)</strong><br>Escoged dos viñetas seguidas de <em>{titulo}</em>. ¿Cuánto tiempo pasa entre una y otra? Señalad en el dibujo qué os da la pista.',
+       'CCEC · El tiempo en la viñeta'],
+      ['escritura',
+       '<strong>Ponle sonido (5 min)</strong><br>Elige tres viñetas de <em>{titulo}</em> y escribe una onomatopeya para cada una. ¿Mejora la página o el silencio funcionaba mejor? Da una razón.',
+       'CCL · CCEC · Imagen y sonido'],
+  ];
+
+  /** Actividades adecuadas a la obra: por formato, por etapa y por uso. */
+  function actividadesExpres(title, usoTarjeta) {
+    if (SIN_RELATO.has(title)) return PLANTILLAS_SIN_RELATO;
+    if (MUDAS.has(title)) return PLANTILLAS_MUDAS;
+    const entrada = (typeof CATALOGO !== 'undefined') ? CATALOGO.find(t => t.titulo === title) : null;
+    const niveles = entrada?.niveles || [];
+    const porUso  = PLANTILLAS[(entrada?.uso || usoTarjeta || 'visual').split(/\s+/)[0]] || PLANTILLAS.visual;
+    if (!niveles.includes('Primaria')) return porUso;
+    if (niveles.length === 1) return PLANTILLAS_PRIMARIA;
+    return [...PLANTILLAS_PRIMARIA, ...porUso.map(([t, h, c]) => [t, h, c + ' · Desde Secundaria'])];
+  }
+  window._actividadesExpres = actividadesExpres;
 
   // ── Estado ────────────────────────────────────────────────────
   let currentCard  = null;
@@ -4862,8 +4902,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function renderExpres() {
     if (!currentCard) return;
     const title = currentCard.querySelector('.cat-title')?.textContent?.trim() || '';
-    const uso   = (currentCard.getAttribute('data-uso') || '').split(/\s+/)[0] || 'visual';
-    const pool  = SIN_RELATO.has(title) ? PLANTILLAS_SIN_RELATO : (PLANTILLAS[uso] || PLANTILLAS.visual);
+    const pool  = actividadesExpres(title, currentCard.getAttribute('data-uso'));
 
     // Pick next activity (cycle, not repeat consecutive)
     let idx;
@@ -4893,19 +4932,26 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    // Inject "⚡ Exprés" button into every cat-card-actions
-    document.querySelectorAll('.cat-card').forEach(card => {
-      const actions = card.querySelector('.cat-card-actions');
-      if (!actions || actions.querySelector('.cat-expres-btn')) return;
-      const btn = document.createElement('button');
-      btn.type      = 'button';
-      btn.className = 'cat-expres-btn';
-      btn.title     = 'Actividad exprés para el aula (5 min)';
-      btn.textContent = '⚡ Exprés';
-      btn.onclick   = () => window.openExpres(card);
-      // Insert before the OPAC link (which is outside actions), after last button
-      actions.appendChild(btn);
-    });
+    // Botón «Exprés» en las tarjetas. renderCatalog() es diferido: hace falta
+    // el observador para las que se crean después.
+    function ponerBotones(raiz) {
+      raiz.querySelectorAll('.cat-card').forEach(card => {
+        const actions = card.querySelector('.cat-card-actions');
+        if (!actions || actions.querySelector('.cat-expres-btn')) return;
+        const btn = document.createElement('button');
+        btn.type      = 'button';
+        btn.className = 'cat-expres-btn';
+        btn.title     = 'Actividad exprés para el aula (5 min)';
+        btn.textContent = '⚡ Exprés';
+        btn.addEventListener('click', () => window.openExpres(card));
+        actions.appendChild(btn);
+      });
+    }
+    ponerBotones(document);
+    const grid = document.getElementById('catGrid') || document.getElementById('catalogo');
+    if (grid && window.MutationObserver) {
+      new MutationObserver(() => ponerBotones(grid)).observe(grid, { childList: true, subtree: true });
+    }
   });
 
 })();
@@ -16865,6 +16911,68 @@ const QUIZ_NIVEL = {
   }
 };
 
+// Preguntas redactadas a partir de la ficha, aún no contrastadas con el ejemplar.
+// Al validarlas con la obra delante, se quita de aquí el título o la etapa.
+const QUIZ_SIN_CONTRASTAR = {
+  'El pueblo de arena y escamas azules': ['secundaria'],
+  'Yotsuba!': ['secundaria'],
+  'Planetes': ['secundaria'],
+  'Astroboy': ['secundaria'],
+  'Makanai': ['secundaria'],
+  'Gon': ['secundaria'],
+  'Orgullo y Prejuicio': ['secundaria'],
+  'La cumbre de los dioses': ['secundaria'],
+  'Emma': ['secundaria'],
+  'Family Compo': ['secundaria'],
+  'El club de los libros prohibidos': ['secundaria'],
+  'Trágica derrota': ['secundaria'],
+  'La montaña mágica': ['secundaria'],
+  'La verdad sobre las brujas': ['secundaria'],
+  'After School Dice Club': ['secundaria'],
+  'Canción de Navidad : el manga': ['secundaria'],
+  'El zorro y el pequeño tanuki': ['secundaria'],
+  'Dinosan : Dinosaurs Sanctuary': ['secundaria'],
+  'Cráter': ['secundaria'],
+  'Mascotas': ['secundaria'],
+  'Atelier of witch hat = El atelier de sombreros de mago': ['secundaria'],
+  'Ekhö mundo espejo, Integral': ['secundaria'],
+  'El hombre sediento': ['bachillerato'],
+  'El chico de los ojos de gato.': ['bachillerato'],
+  'Tabi no sakana = Bocados de un viaje gourmet': ['bachillerato'],
+  'Dust 8': ['secundaria'],
+  'Asa, el ejecutor': ['bachillerato'],
+  'La casa de los insectos': ['bachillerato'],
+  'La leyenda de Kujaku': ['bachillerato'],
+  'I.L.': ['bachillerato'],
+  'Ambassador Magma': ['primaria', 'secundaria'],
+  'Kamen Rider': ['secundaria'],
+  'Historias cortas': ['secundaria'],
+  'Don Dracula': ['primaria', 'secundaria'],
+  'Prime Rose': ['secundaria'],
+  'X-venture : el cuerpo en crisis : story': ['primaria', 'secundaria'],
+  'Hinatsuba': ['secundaria'],
+  'El fin del mundo de las brujas': ['secundaria'],
+  'Blue Fighter': ['bachillerato'],
+  'Fireworks': ['secundaria'],
+  'Cheat Sheets': ['secundaria'],
+  'El príncipe del mar': ['secundaria'],
+  'La invasión de los hongos del espacio': ['secundaria'],
+  'La calma después de la tormenta': ['secundaria'],
+  'Leviatán': ['bachillerato'],
+  'Historias con aroma a café': ['secundaria'],
+  'Romeo y Julieta.': ['secundaria'],
+  'El ratón de biblioteca': ['primaria', 'secundaria'],
+  '¡Kota, ven!': ['primaria'],
+};
+
+function _quizSinContrastar(title, nivel) {
+  const clave = QUIZ_BANCO[title] ? title : LECTURA_ALIAS[_normalizeTituloLectura(title)];
+  const pendientes = QUIZ_SIN_CONTRASTAR[clave];
+  if (!pendientes) return false;
+  // Si la etapa no tiene preguntas propias, se muestran las de otra etapa pendiente.
+  return pendientes.includes(nivel) || !QUIZ_BANCO[clave].niveles[nivel];
+}
+
 const QUIZ_ORDEN = ['infantil', 'primaria', 'secundaria', 'bachillerato', 'universidad'];
 
 /** Preguntas del banco para un nivel. Si no las hay, toma las de la etapa más
@@ -17006,6 +17114,8 @@ function _quizStart(title, nivel, uso) {
   const preguntas = [].concat(_quizGetPreguntas(title, nivel, uso)).map(_quizBarajar);
 
   _quizState = { title, nivel, preguntas, current: 0, score: 0, answered: 0, answered_reflection: 0 };
+
+  document.getElementById('quizAviso').hidden = !_quizSinContrastar(title, nivel);
 
   // Mostrar puntuación previa si existe
   const scores  = _quizLoadScores();
