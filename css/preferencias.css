@@ -109,7 +109,7 @@ html[data-lectura="on"] :focus-visible {
   border-bottom: 1.5px solid var(--ink);
 }
 .pref-header h2 {
-  margin: 0; font-size: 1.05rem; color: var(--gold-text);
+  margin: 0; font-size: 1.05rem; color: #e0b040;
   font-family: 'Cinzel', 'Shippori Mincho B1', serif; letter-spacing: .04em;
 }
 .pref-close {

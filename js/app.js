@@ -502,6 +502,11 @@ const FocusTrap = (() => {
   let _container  = null;   // Elemento modal activo
   let _returnEl   = null;   // Elemento al que devolver el foco
   let _handler    = null;   // Listener de teclado activo
+  let _entrada    = null;   // Temporizador: foco hacia la ventana
+  let _vuelta     = null;   // { el, t }: foco pendiente de devolver
+
+  const _visible = el => el.isConnected && !el.closest('[inert]') &&
+    (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0);
 
   /**
    * Devuelve la lista ordenada de elementos focusables dentro del contenedor.
@@ -510,7 +515,7 @@ const FocusTrap = (() => {
    */
   function _getFocusables(container) {
     return Array.from(container.querySelectorAll(FOCUSABLE))
-      .filter(el => !el.closest('[hidden]') && !el.closest('[aria-hidden="true"]'));
+      .filter(el => !el.closest('[aria-hidden="true"]') && _visible(el));
   }
 
   function _closeActiveDialog() {
@@ -520,6 +525,9 @@ const FocusTrap = (() => {
       window[action]();
       return true;
     }
+    // Ventanas sin acción declarada: usar su propio botón de cierre.
+    const cerrar = _container?.querySelector('button[aria-label^="Cerrar"]');
+    if (cerrar) { cerrar.click(); return true; }
     return false;
   }
 
@@ -531,21 +539,26 @@ const FocusTrap = (() => {
   function activate(modalEl, returnEl) {
     if (!modalEl) return;
 
-    // Limpiar trampa anterior si quedara activa
-    deactivate();
+    // Si una ventana acaba de cerrarse para abrir esta, hereda su destino de
+    // vuelta; si no, el foco pendiente saldría de la ventana nueva.
+    const heredado = _vuelta?.el || (_container && _container !== modalEl ? _returnEl : null);
+    if (_vuelta) { clearTimeout(_vuelta.t); _vuelta = null; }
+    if (_handler) { document.removeEventListener('keydown', _handler, true); _handler = null; }
 
     _container = modalEl;
-    _returnEl  = returnEl || document.activeElement;
+    _returnEl  = heredado || returnEl || document.activeElement;
 
     const focusables = _getFocusables(_container);
 
     // Mover foco al primer elemento focusable (o al propio modal si no hay)
     if (focusables.length > 0) {
       // Pequeño delay para que la transición CSS del modal termine
-      setTimeout(() => focusables[0]?.focus(), 50);
+      clearTimeout(_entrada);
+      _entrada = setTimeout(() => focusables[0]?.focus(), 50);
     } else {
       _container.setAttribute('tabindex', '-1');
-      setTimeout(() => _container.focus(), 50);
+      clearTimeout(_entrada);
+      _entrada = setTimeout(() => modalEl.focus(), 50);
     }
 
     _handler = function(e) {
@@ -593,11 +606,16 @@ const FocusTrap = (() => {
     }
 
     // Devolver foco al elemento que disparó el modal
+    clearTimeout(_entrada);
     if (_returnEl && typeof _returnEl.focus === 'function') {
       // Delay mínimo para que el modal termine de cerrarse antes de mover el foco
-      setTimeout(() => {
-        try { _returnEl.focus(); } catch { /* elemento ya no existe */ }
-      }, 60);
+      const el = _returnEl;
+      _vuelta = { el, t: setTimeout(() => {
+        _vuelta = null;
+        // Un botón del menú flotante queda oculto al plegarse: volver al menú.
+        const destino = _visible(el) ? el : (el.closest?.('#fabItems') ? document.getElementById('tools-fab-toggle') : null);
+        destino?.focus();
+      }, 60) };
     }
 
     _container = null;
@@ -607,6 +625,7 @@ const FocusTrap = (() => {
 
   return Object.freeze({ activate, deactivate });
 })();
+window.FocusTrap = FocusTrap;   // preferencias.js, andamiaje-lectura.js y guia-fix.js la buscan aquí
 
 /* ══════════════════════════════════════════════════════════════════
    CatalogoLocal — Capa de edición del catálogo sobre SafeStorage
@@ -1266,6 +1285,7 @@ function openPanelDocente(tab = 'stats') {
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'panelDocenteTitle');
     overlay.className = 'panel-docente-overlay';
+    overlay.dataset.closeAction = 'closePanelDocente';
     document.body.appendChild(overlay);
     overlay.addEventListener('click', e => {
       if (e.target === overlay) closePanelDocente();
@@ -1291,7 +1311,7 @@ function openPanelDocente(tab = 'stats') {
           <button type="button"
                   role="tab"
                   id="pd-tab-${t.id}"
-                  aria-controls="pd-panel-${t.id}"
+                  aria-controls="panelDocenteBody"
                   aria-selected="${t.id === tab ? 'true' : 'false'}"
                   class="pd-tab${t.id === tab ? ' active' : ''}"
                   data-action="switchPanelDocenteTab" data-arg="${t.id}">
@@ -3706,6 +3726,10 @@ function fichaNotasKey(title) {
 // ── Hints para la escala de estrellas ────────────────────────
 const STAR_HINTS = ['','Muy baja','Baja','Media','Alta','Muy alta'];
 
+function _estrellasMarcadas() {
+  return document.querySelectorAll('.ficha-star.on').length;
+}
+
 function syncFichaStarsA11y(val) {
   document.querySelectorAll('.ficha-star').forEach(s => {
     s.setAttribute('aria-pressed', String(parseInt(s.dataset.val) <= val));
@@ -3739,7 +3763,6 @@ function saveFichaNotas() {
   const title = document.getElementById('fichaModal')?.dataset.activeTitle || '';
   if (!title) return;
   const key = fichaNotasKey(title);
-  const val = parseInt(document.querySelector('.ficha-star.on:last-of-type')?.dataset.val || '0');
   // Count filled-on stars properly
   let starVal = 0;
   document.querySelectorAll('.ficha-star').forEach(s => { if (s.classList.contains('on')) starVal = parseInt(s.dataset.val); });
@@ -3787,7 +3810,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const stars = document.querySelectorAll('.ficha-star');
       let newVal = val;
       // Click on already-active last star → deselect
-      const currentVal = parseInt(document.querySelector('.ficha-star.on:last-of-type')?.dataset.val || '0');
+      const currentVal = _estrellasMarcadas();
       if (currentVal === val) newVal = 0;
       stars.forEach(s => s.classList.toggle('on', parseInt(s.dataset.val) <= newVal));
       syncFichaStarsA11y(newVal);
@@ -3799,7 +3822,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('fichaStarHint').textContent = STAR_HINTS[v] || '';
     });
     star.addEventListener('mouseleave', function() {
-      const currentVal = parseInt(document.querySelector('.ficha-star.on:last-of-type')?.dataset.val || '0');
+      const currentVal = _estrellasMarcadas();
       document.getElementById('fichaStarHint').textContent = currentVal ? STAR_HINTS[currentVal] : '';
     });
   });
@@ -4271,7 +4294,7 @@ function openLectura(card) {
       <div class="lectura-qs"><ol>${tpl.comprension.map(q=>`<li>${q}</li>`).join('')}</ol></div>
       <span class="lectura-section-lbl">Alfabetización visual</span>
       <div class="lectura-visual-box">${tpl.visual}</div>
-      <span class="lectura-section-lbl">Reflexión personal</span>
+      <span class="lectura-section-lbl">Reflexión</span>
       <div class="lectura-reflection">${tpl.reflexion}</div>
     </div>`;
     contentEl.appendChild(panel);
@@ -6639,9 +6662,7 @@ function openCatDetail(card) {
   drawer.inert = false;
   drawer.setAttribute('aria-hidden', 'false');
   drawer._triggerCard = card;
-  drawer.querySelector('.vitrina-close').focus();
-  drawer._escH = e => { if(e.key === 'Escape') _closeDetail(); };
-  document.addEventListener('keydown', drawer._escH);
+  FocusTrap.activate(drawer, card.querySelector('a, button') || card);
   if (typeof logActivity === 'function')
     logActivity('viewed', { title: titleText, section: 'Panel de detalle' });
 }
@@ -11395,6 +11416,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
    */
   window.openLectura = function(card) {
     if (!card) return;
+    const _opener = document.activeElement;
     const title  = (card.querySelector('.cat-title')?.textContent || '').trim();
     const author = (card.querySelector('.cat-author')?.textContent || '').trim();
     const nivel  = (card.getAttribute('data-nivel') || 'secundaria').split(' ').filter(Boolean);
@@ -11435,6 +11457,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
       btn.type = 'button';
       btn.className = 'lectura-nivel-tab' + (isFirst ? ' active' : '');
       btn.textContent = (tplSpc || tplGen)?.label || n;
+      btn.id = 'lectura-tab-' + n;
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', isFirst ? 'true' : 'false');
       btn.setAttribute('aria-controls', 'lectura-panel-' + n);
@@ -11495,7 +11518,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
           <div class="lectura-qs"><ol>${tplGen.comprension.map(q => `<li>${q}</li>`).join('')}</ol></div>
           <span class="lectura-section-lbl">Alfabetización visual</span>
           <div class="lectura-visual-box">${tplGen.visual}</div>
-          <span class="lectura-section-lbl">Reflexión personal</span>
+          <span class="lectura-section-lbl">Reflexión</span>
           <div class="lectura-reflection">${tplGen.reflexion}</div>
         </div>`;
       }
@@ -11527,6 +11550,7 @@ function _lecturaAutoGenerar(entrada, nivel) {
 
     document.getElementById('lecturaOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+    FocusTrap.activate(document.getElementById('lecturaModal'), _opener);
     if (typeof logActivity === 'function') logActivity('viewed', { title, section: 'Ficha de lectura' });
   };
 })();
@@ -17255,6 +17279,7 @@ function _ensureAlumnoModal() {
   const overlay = document.createElement('div');
   overlay.id            = 'alumnoOverlay';
   overlay.className     = 'alumno-overlay';
+  overlay.dataset.closeAction = 'closeAlumno';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-labelledby', 'alumnoTitle');
@@ -17964,13 +17989,14 @@ window.openRanking = function() {
     panel.setAttribute('aria-modal', 'true');
     panel.setAttribute('aria-labelledby', 'rankingTitle');
     panel.dataset.closeAction = 'closeRanking';
-    panel.innerHTML = `
+    panel.innerHTML = `<div class="ranking-caja">
       <div class="ranking-header">
         <h2 id="rankingTitle" class="ranking-title">📊 Títulos más consultados hoy</h2>
         <button type="button" class="ranking-close" data-action="closeRanking" aria-label="Cerrar ranking">✕</button>
       </div>
       <div id="rankingBody" class="ranking-body"></div>
-      <p class="ranking-footer">Datos de esta sesión · Se resetean al cerrar el navegador</p>`;
+      <p class="ranking-footer">Datos de esta sesión · Se borran al cerrar el navegador</p>
+    </div>`;
     document.body.appendChild(panel);
     panel.addEventListener('click', e => { if (e.target === panel) closeRanking(); });
   }
