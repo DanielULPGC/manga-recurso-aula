@@ -271,3 +271,11 @@ test('una obra con aviso 13+ o superior no se ofrece en Primaria', async ({ page
     .map(t => t.titulo));
   expect(malas).toEqual([]);
 });
+
+test('no vuelven los enlaces externos retirados y ninguno se repite en Recursos', async ({ page }) => {
+  await page.goto(RECURSO);
+  const urls = await page.locator('.rec-link').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  const rotos = /theteachco|manga-ikkyu-san|manga-ghost-house|omusubi-activity|pixton\.com\/school|updates\/new_chapter/;
+  expect(urls.filter(u => rotos.test(u))).toEqual([]);
+  expect(urls.filter((u, i) => urls.indexOf(u) !== i)).toEqual([]);
+});

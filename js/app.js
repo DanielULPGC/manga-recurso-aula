@@ -16450,6 +16450,12 @@ function generarRubricaLocal(titulo, etapa, comps) {
 //   Gaceta de Madrid, 13-7-1852 (puertos francos).
 //   Gobierno de Canarias: Canarias, región ultraperiférica.
 //   MITECO: historia del Parque Nacional de Timanfaya.
+//   Viña Brito, A. y Ronquillo Rubio, M. (2004). El primer ciclo del azúcar
+//     en Canarias. XVI Coloquio de Historia Canario-Americana.
+//   Garí, D. (2024). Revista Atlántida, 15, 49-67 (Canarias en 1898).
+//   Ley 8/2015, de Cabildos Insulares, preámbulo (ley de 11-7-1912).
+//   Hernández Arvelo, M. A. La inmigración canaria clandestina a Venezuela
+//     (1948-1952). Coloquio de Historia Canario-Americana.
 //   Ministerio del Interior: balances de llegadas de 2006, 2023 y 2024.
 // ══════════════════════════════════════════════════════════════════
 
@@ -16493,7 +16499,7 @@ const HITOS_CANARIOS = {
         fecha: 's. XVI',
         texto: 'Las islas, encrucijada atlántica',
         tipo: 'economico',
-        detalle: 'Canarias es escala en las rutas entre Europa, África y América. En la primera mitad del siglo prospera el azúcar, con trabajo de personas esclavizadas; después pierde peso frente al americano y crece el vino.',
+        detalle: 'Canarias es escala en las rutas entre Europa, África y América. El azúcar prospera hasta mediados de siglo, con labradores, técnicos y personas esclavizadas. Después decae y crece el vino.',
       },
     ],
   },
@@ -16527,7 +16533,7 @@ const HITOS_CANARIOS = {
         fecha: '1898',
         texto: 'El 98 visto desde Canarias',
         tipo: 'politico',
-        detalle: 'España pierde Cuba, Puerto Rico y Filipinas. Canarias, muy unida a Cuba por la emigración y el comercio, teme quedar expuesta a otras potencias. Crece el debate sobre la administración propia de las islas.',
+        detalle: 'España pierde Cuba, Puerto Rico y Filipinas. Canarias, muy unida a Cuba por la emigración y el comercio, no llega a ser atacada, pero se prepara ante las amenazas de invasión estadounidense.',
       },
     ],
   },
@@ -16555,7 +16561,7 @@ const HITOS_CANARIOS = {
         fecha: 'Años cuarenta a setenta',
         texto: 'Hambre, emigración y turismo',
         tipo: 'social',
-        detalle: 'La posguerra trae escasez y una gran emigración, sobre todo a Venezuela, a menudo clandestina. Desde los años sesenta, el turismo de masas transforma la economía y el paisaje.',
+        detalle: 'La posguerra trae escasez y una gran emigración a Venezuela, clandestina en pequeños barcos entre 1948 y 1951 y masiva después. Desde los años sesenta, el turismo de masas transforma la economía y el paisaje.',
       },
       {
         fecha: '1982',
