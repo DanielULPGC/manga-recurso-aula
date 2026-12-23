@@ -5511,6 +5511,17 @@ body.modo-proyeccion .emocion-bar { display: none; }
   border-color: rgba(42,58,122,.5);
   font-weight: 700;
 }
+.quiz-aviso {
+  margin: .6rem 1.2rem 0;
+  padding: .5rem .8rem;
+  border-left: 4px solid #8a5a00;
+  background: #fff6dc;
+  color: #3d2a00;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.quiz-aviso[hidden] { display: none; }
+
 .quiz-score-badge {
   font-size: .75rem;
   color: #5a3a00;
@@ -7287,3 +7298,27 @@ html.modo-lectura .rec-panel { display: block !important; }
 html.modo-lectura body { --grey: #4a3a2c; --rule: #8a7a5f; }
 html.modo-lectura .ac { background: #f5efe0; box-shadow: none; }
 html.modo-lectura .modo-lectura-btn.active { background: var(--gold, #a8852d); color: #fff; }
+
+/* ── Resultados de búsqueda: una sola columna de lectura ──────────
+   La rejilla de tres columnas partía el título letra a letra en el móvil. */
+#catGrid.search-active .cat-card-body {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: .4rem; min-width: 0; flex: 1;
+}
+#catGrid.search-active .cat-title,
+#catGrid.search-active .cat-author,
+#catGrid.search-active .cat-search-tip { align-self: stretch; overflow-wrap: break-word; }
+#catGrid.search-active .cat-author { white-space: normal; overflow: visible; text-overflow: clip; }
+#catGrid.search-active .cat-badges { align-self: flex-start; justify-content: flex-start; }
+#catGrid.search-active .cat-search-tip { order: 1; }
+#catGrid.search-active .cat-card-actions {
+  order: 2; align-self: stretch;
+  display: flex; flex-flow: row wrap; justify-content: flex-start; gap: 6px;
+  padding: 8px 0 0; border-left: 0;
+}
+#catGrid.search-active .cat-card-actions > button {
+  flex: 0 0 auto !important; width: auto !important; max-width: none !important;
+  border-radius: 3px !important; overflow: visible; text-overflow: clip;
+}
+#catGrid.search-active .periodo-badge { align-self: flex-start; width: auto; }
+.cat-expres-btn { justify-content: center; }
