@@ -159,16 +159,16 @@ window.AUTOCHECK_DATA = [
           { t: 'Edo.', ok: false },
           { t: 'Meiji.', ok: false },
         ],
-        explica: 'La era Heian (794-1185) es la más antigua de las tres: corte aristocrática, refinamiento estético y las Chōjū-giga como proto-manga. Edo abarca 1603-1868 y Meiji, 1868-1912.'
+        explica: 'La era Heian (794-1185) es la más antigua de las tres: corte aristocrática, refinamiento estético y los primeros rollos de las Chōjū-giga. Edo abarca 1603-1868 y Meiji, 1868-1912.'
       },
       {
-        q: 'Hokusai publica en 1814 los cuadernos que dan nombre al manga. ¿En qué era ocurre?',
+        q: 'Hokusai publica en 1814 los cuadernos que popularizan la palabra «manga». ¿En qué era ocurre?',
         opts: [
-          { t: 'En la era Edo, durante el cierre del país (sakoku).', ok: true },
+          { t: 'En la era Edo, durante el aislamiento del país (sakoku).', ok: true },
           { t: 'En la era Meiji, con la apertura a Occidente.', ok: false },
           { t: 'En la era Shōwa, tras la Segunda Guerra Mundial.', ok: false },
         ],
-        explica: 'Los Hokusai manga aparecen en 1814, en plena era Edo (1603-1868), con el país cerrado al exterior. La apertura Meiji llega en 1868 y la posguerra de Tezuka pertenece a la era Shōwa.'
+        explica: 'Los Hokusai manga aparecen en 1814, en plena era Edo (1603-1868), con los contactos exteriores muy restringidos. La apertura Meiji llega en 1868 y la posguerra de Tezuka pertenece a la era Shōwa.'
       },
       {
         q: '¿Qué caracteriza a la era Meiji (1868-1912)?',
@@ -233,13 +233,13 @@ window.AUTOCHECK_DATA = [
         explica: 'La desproporción y el espacio en torno al monte crean silencio y monumentalidad: el mismo ma que la página de manga usa entre viñetas para regular ritmo y emoción.'
       },
       {
-        q: 'Las Chōjū-giga (siglo XII) se consideran…',
+        q: 'Las Chōjū-giga (siglos XII y XIII) son…',
         opts: [
-          { t: 'Un antecedente medieval de la narración visual secuencial, el «proto-manga».', ok: true },
+          { t: 'Un conjunto de rollos ilustrados con animales que actúan como personas.', ok: true },
           { t: 'El primer tankōbon publicado en Japón.', ok: false },
           { t: 'Una revista satírica de la era Meiji.', ok: false },
         ],
-        explica: 'Las Pinturas Satíricas de Animales, atribuidas al círculo del monje Toba Sōjō (Kakuyū), narran en secuencia con humor y expresividad siglos antes de que existiera el término manga. El tankōbon y las revistas llegan en la época moderna.'
+        explica: 'Son rollos de los siglos XII y XIII, con humor y movimiento. Se atribuyeron al monje Toba Sōjō, sin pruebas. A veces se los llama «proto-manga», pero no hay una línea directa hasta el cómic actual. El tankōbon y las revistas llegan en la época moderna.'
       },
     ]
   },

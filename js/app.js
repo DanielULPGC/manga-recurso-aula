@@ -3470,13 +3470,13 @@ function generateQuestions(tip, uso, title) {
     ],
     'Dentro de los yokais.': [
       '¿Qué función social cumplían los yokai en el Japón preindustrial? ¿A qué figuras del folklore canario o español se parecen?',
-      '¿Por qué Mizuki dedicó décadas a catalogar y ilustrar estas criaturas? ¿Qué dice eso de su relación con la cultura popular?',
+      '¿Por qué Mizuki dedicó décadas a catalogar e ilustrar estas criaturas? ¿Qué dice eso de su relación con la cultura popular?',
       '¿Qué seres de esta enciclopedia se parecen a los de la mitología griega o a los de las leyendas canarias?'
     ],
     'Usagi Yojimbo : la colección Fantagraphics': [
-      '¿Qué significa que un autor americano (Stan Sakai) lleve 40 años creando un manga sobre el Japón feudal? ¿Es apropiación cultural o homenaje?',
-      '¿Qué hace que Usagi Yojimbo sea considerado manga si su autor no es japonés?',
-      '¿Qué aporta una edición crítica (con notas, contexto histórico, aparato editorial) frente a una edición comercial estándar?'
+      '¿Qué significa que un autor nacido en Kioto y criado en Hawái (Stan Sakai) lleve unos cuarenta años dibujando un cómic sobre el Japón del período Edo? ¿Es apropiación cultural o homenaje?',
+      'Usagi Yojimbo es un cómic estadounidense, no un manga. ¿Qué rasgos comparte con el manga y cuáles no?',
+      '¿Qué aporta leer juntos los primeros episodios de una serie que ha durado décadas?'
     ],
 
     // ── AUTOBIOGRAFÍAS Y CRÓNICAS ────────────────────────────────
@@ -3535,7 +3535,7 @@ function generateQuestions(tip, uso, title) {
       '¿Qué diferencias hay entre la historia de Arte y la de una pintora real de la época?'
     ],
     'Uzumaki : espiral': [
-      '¿Cómo usa Ito la espiral como estructura narrativa además de como motivo visual? ¿La forma cuenta la historia o solo la illustra?',
+      '¿Cómo usa Ito la espiral como estructura narrativa además de como motivo visual? ¿La forma cuenta la historia o solo la ilustra?',
       '¿Qué diferencia hay entre el terror de Uzumaki y el terror convencional de monstruos? ¿Por qué resulta más perturbador lo abstracto?',
       '¿Qué recursos del lenguaje visual —encuadre, repetición, escala— contribuyen al efecto de angustia progresiva?'
     ],
@@ -4836,7 +4836,7 @@ document.addEventListener('DOMContentLoaded', function() {
       nivel: 'Secundaria · Bachillerato · Universidad',
       preguntas: [
         '¿Por qué el arte japonés más refinado nació en un período de paz aristocrática? ¿Qué condiciones sociales permiten que florezca la cultura?',
-        'Las Chōjū-giga muestran animales que se comportan como humanos criticando a la nobleza. ¿Qué tradición artística occidental conoces que use el mismo recurso?',
+        'En las Chōjū-giga hay animales que se comportan como personas, quizá para burlarse de monjes y nobles. ¿Qué tradición artística occidental conoces que use el mismo recurso?',
         '🌊 En paralelo: mientras la corte Heian refina su arte, Canarias vive su período prehispánico, con sociedades amaziges sin escritura. ¿Puede existir una cultura visual y narrativa rica sin escritura? ¿Qué papel juegan la oralidad y la imagen en cada caso?'
       ]
     },
@@ -4844,7 +4844,7 @@ document.addEventListener('DOMContentLoaded', function() {
       nivel: 'Secundaria · Bachillerato',
       preguntas: [
         'Japón pasó de una nobleza cortesana a una clase guerrera (samurái) en el poder. ¿Conoces en la historia occidental algún cambio de élite similar?',
-        'El bushido establece un código de honor estricto. ¿En qué se parece y en qué se diferencia del código caballeresco europeo medieval?',
+        'El bushidō se presenta como un código antiguo, pero su formulación es sobre todo de la era Meiji. ¿Qué parecidos y qué diferencias ves con la idea que tenemos del caballero medieval europeo?',
         '🌊 En paralelo: mientras el Japón samurái guerrea entre clanes, Castilla conquista Canarias (1402-1496) y somete al pueblo guanche. ¿Quién escribe la historia en cada caso? ¿Cómo retrata el manga histórico a vencedores y vencidos?'
       ]
     },
@@ -4859,8 +4859,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Edo': {
       nivel: 'Secundaria · Bachillerato · Universidad',
       preguntas: [
-        'Japón cerró sus fronteras al mundo exterior durante más de 200 años (sakoku). ¿Qué consecuencias tuvo ese aislamiento en su desarrollo cultural, tecnológico y económico?',
-        'Hokusai publica en 1814 los cuadernos que darán nombre al manga. ¿Por qué una cultura con siglos de arte visual secuencial tarda tanto en crear un término propio para nombrarlo?',
+        'Japón restringió mucho sus contactos con el exterior durante más de 200 años (sakoku), aunque mantuvo el comercio con chinos, coreanos y neerlandeses. ¿Qué consecuencias tuvo ese aislamiento en su desarrollo cultural, tecnológico y económico?',
+        'La palabra «manga» ya circulaba a finales del siglo XVIII y Hokusai la popularizó desde 1814 con sus cuadernos de dibujos. ¿Por qué cambia de significado una palabra? ¿Qué otras palabras del arte o de los medios han cambiado así?',
         '🌊 En paralelo: Japón se cierra al exterior (sakoku) mientras Canarias vive precisamente de su apertura como escala entre tres continentes. ¿Qué gana y qué pierde una sociedad insular con cada estrategia? ¿Aislarse protege una cultura o la congela?'
       ]
     },
@@ -4875,7 +4875,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Taishō': {
       nivel: 'Secundaria · Bachillerato',
       preguntas: [
-        'La era Taishō fue la más democrática y cosmopolita del Japón premoderno. ¿Por qué duró tan poco? ¿Qué factores históricos pueden truncar un período liberal?',
+        'La era Taishō (1912-1926) conoció una apertura democrática y cosmopolita que se cerró en los años treinta. ¿Qué factores históricos pueden truncar un período liberal?',
         'El manga cómico de esta época mezcla humor absurdo con crítica social. ¿Qué otras formas artísticas conoces que usen el humor para decir verdades incómodas?',
         '🌊 En paralelo: la breve democracia Taishō coincide con la Ley de Cabildos (1912), que dio a cada isla canaria un gobierno propio. ¿Qué condiciones hacen frágiles a las instituciones nuevas? ¿Por qué unas sobreviven y otras se truncan?'
       ]
@@ -4884,7 +4884,7 @@ document.addEventListener('DOMContentLoaded', function() {
       nivel: 'Secundaria · Bachillerato · Universidad',
       preguntas: [
         'Tezuka sobrevivió los bombardeos de Osaka y en 1952 crea a Astroboy, un niño-robot símbolo de esperanza. ¿Cómo puede el trauma colectivo transformarse en arte que mira al futuro?',
-        'El manga de posguerra nació en revistas de alquiler para niños pobres que no podían comprarlas. ¿Qué relación existe entre la precariedad económica y la explosión de una forma artística popular?',
+        'Buena parte del manga de posguerra circuló en librerías de alquiler (kashihon), para quien no podía comprarlo. ¿Qué relación existe entre la precariedad económica y la explosión de una forma artística popular?',
         '🌊 En paralelo: la posguerra japonesa que vio nacer a Astroboy coincide con la gran emigración canaria a Venezuela. ¿Cómo elabora cada sociedad la escasez: emigrando, creando, recordando? ¿Qué relatos e imágenes produjo cada experiencia?'
       ]
     },
@@ -4899,8 +4899,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Reiwa': {
       nivel: 'ESO · Bachillerato · Universidad',
       preguntas: [
-        'El manga Reiwa representa protagonistas que buscan "vivir despacio" (日常系, nichijō-kei). ¿Qué dice eso de la sociedad japonesa actual? ¿Resonaría en el alumnado canario?',
-        'Por primera vez en su historia, el manga japonés tiene más lectoras que lectores. ¿Qué transforma una industria cultural cuando cambia quién la consume?',
+        'Algunos mangas recientes, como Hirayasumi, tienen protagonistas que buscan vivir despacio. ¿Qué puede decir eso de la sociedad japonesa actual? ¿Resonaría en el alumnado canario?',
+        'El manga se ha vendido durante décadas en revistas para chicos, chicas, mujeres y hombres. Muchas personas leen hoy fuera de esas etiquetas. ¿Qué cambia en una industria cultural cuando cambia quién la lee?',
         '🌊 En paralelo: el manga concentra hoy buena parte del cómic que se vende en España y entra en bibliotecas universitarias como esta. ¿Qué ha cambiado para que un material considerado marginal se convierta en recurso académico?'
       ]
     }
@@ -10686,7 +10686,7 @@ const LECTURA_TITULOS = {
 
   'Romeo y Julieta': {
     lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'La versión manga de Romeo y Julieta es la entrada más eficaz para alumnado de ESO al texto shakesperiano. Usar primero el manga para la comprensión de la trama; luego fragmentos del texto para el análisis del lenguaje.',
+    nota_docente: 'Versión romántica de Yumiko Igarashi. Usar primero el manga para seguir la trama y luego fragmentos del texto para analizar el lenguaje. Trata el suicidio de los protagonistas: avisar antes y no presentarlo como un gesto romántico.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Conocías la historia de Romeo y Julieta antes de leer el manga? ¿De dónde?', '¿Por qué sigue siendo tan popular esta historia 400 años después?'],
@@ -10710,7 +10710,7 @@ const LECTURA_TITULOS = {
 
   'La metamorfosis : el manga': {
     lomloe: ['CCL', 'CPSAA'],
-    nota_docente: 'La metamorfosis en manga es la mejor puerta de entrada a Kafka para alumnado de ESO. Usar el manga primero; luego el texto original en pequeños fragmentos. Lo más valioso es el tono: un narrador en tercera persona, muy cercano a la perspectiva de Gregor, cuenta lo absurdo como si fuera cotidiano. Compárese con lo que hace el manga.',
+    nota_docente: 'Útil como primer acercamiento a Kafka. Usar el manga primero; luego el texto original en pequeños fragmentos. Lo más valioso es el tono: un narrador en tercera persona, muy cercano a la perspectiva de Gregor, cuenta lo absurdo como si fuera cotidiano. Compárese con lo que hace el manga.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Alguna vez te has sentido "como un bicho raro"? ¿Qué ocurrió?', '¿Qué harías si un día te despertaras siendo literalmente diferente a los demás?'],
@@ -10722,7 +10722,7 @@ const LECTURA_TITULOS = {
 
   'Hamlet : el manga': {
     lomloe: ['CCL', 'CCEC'],
-    nota_docente: 'Hamlet en manga: perfecta puerta de entrada al texto shakesperiano. El manga hace más claro el enredo de personajes y motivos. Usar para la comprensión de la trama; luego fragmentos del texto para análisis.',
+    nota_docente: 'El manga ayuda a seguir el enredo de personajes y motivos antes de leer el texto. Trata la muerte y el suicidio: mediación. Usar para la comprensión de la trama; luego fragmentos del texto para análisis.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Te ha pasado alguna vez que sabes lo que deberías hacer pero no lo haces? ¿Por qué?', '¿Puedes confiar siempre en lo que ves o escuchas? ¿Cómo sabes cuándo algo es verdad?'],
@@ -12049,9 +12049,9 @@ const QUIZ_BANCO = {
         explicacion:'Trabaja muchas horas y sin atención médica adecuada. Los derechos laborales importan también en internet.' }
     ], bachillerato: [
       { tipo:'comprension', p:'¿Por qué recoge Raymond objetos en el juego?',
-        opciones:['Porque es su trabajo', 'Porque quiere ganar un torneo', 'Porque se lo pide su escuela', 'Porque colecciona rarezas'],
+        opciones:['Porque vive de venderlos', 'Porque quiere ganar un torneo', 'Porque se lo pide su escuela', 'Porque colecciona rarezas'],
         respuesta:0,
-        explicacion:'Los vende a jugadores con dinero. Pasa muchas horas en malas condiciones.' },
+        explicacion:'Es su trabajo: los vende a jugadores con dinero y pasa muchas horas en malas condiciones.' },
       { tipo:'curriculo', p:'¿Qué se puede criticar de la ayuda de Anda?',
         opciones:['Que decide sin conocer bien su situación', 'Que abandona el juego demasiado pronto', 'Que le cobra a Raymond por su consejo', 'Que se niega a escuchar a su familia'],
         respuesta:0,
@@ -12149,8 +12149,8 @@ const QUIZ_BANCO = {
         respuesta:0,
         explicacion:'Casi todo su cuerpo es artificial. El «ghost» es lo que la haría ser ella misma.' },
       { tipo:'curriculo', p:'¿Qué problema filosófico recuerda su situación?',
-        opciones:['El barco de Teseo', 'La paradoja del mentiroso', 'El velo de ignorancia', 'La apuesta de Pascal'],
-        respuesta:0,
+        opciones:['El velo de ignorancia', 'El barco de Teseo', 'La apuesta de Pascal', 'La navaja de Ockham'],
+        respuesta:1,
         explicacion:'Si se cambian todas las piezas de un barco, ¿sigue siendo el mismo? La pregunta vale para un cuerpo.' }
     ]}
   },
@@ -12226,8 +12226,8 @@ const QUIZ_BANCO = {
         explicacion:'Cuando no hay peligro, se ve cómo se tratan. Ese vínculo da sentido al resto de la historia.' }
     ], primaria: [
       { tipo:'comprension', p:'¿Qué preparan Shiva y el doctor?',
-        opciones:['El té', 'Un viaje', 'Una carta', 'Un disfraz'],
-        respuesta:0,
+        opciones:['Una maleta de viaje', 'Una carta muy larga', 'Una merienda con té', 'Un disfraz de fiesta'],
+        respuesta:2,
         explicacion:'Es una tarde corriente. Lo importante es el tiempo que pasan juntos.' },
       { tipo:'curriculo', p:'¿Cómo se puede cuidar a alguien?',
         opciones:['Con gestos sencillos de cada día', 'Solo con regalos que sean muy caros', 'Haciendo todo en su lugar', 'Dándole siempre la razón'],
@@ -12514,8 +12514,8 @@ const QUIZ_BANCO = {
   'Sobre la libertad : el manga': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Cuándo es legítimo limitar la libertad, según Mill?',
-        opciones:['Cuando evita un daño a otros', 'Cuando una conducta resulta desagradable', 'Cuando la mayoría lo prefiere por costumbre', 'Cuando se quiere mejorar a una persona'],
-        respuesta:0,
+        opciones:['Cuando lo prefiere la mayoría', 'Cuando una conducta molesta', 'Cuando mejora a la persona', 'Cuando evita un daño a otros'],
+        respuesta:3,
         explicacion:'Es el llamado principio del daño. El bien de la propia persona no basta para obligarla, aunque sí para aconsejarla.' },
       { tipo:'curriculo', p:'¿Por qué defiende Mill que se expresen ideas falsas?',
         opciones:['Porque discutirlas obliga a razonar mejor', 'Porque toda idea es igual de verdadera', 'Porque las leyes no pueden cambiarse', 'Porque la verdad carece de importancia'],
@@ -12530,7 +12530,7 @@ const QUIZ_BANCO = {
         respuesta:0,
         explicacion:'En la fábrica de alfileres, cada persona hace una parte del proceso. Juntas producen mucho más que por separado.' },
       { tipo:'curriculo', p:'¿Es la «mano invisible» el tema principal del libro?',
-        opciones:['No: solo aparece una vez', 'Sí: da título a todos los capítulos', 'No: la frase la inventó Karl Marx', 'Sí: Smith la define en cada página'],
+        opciones:['No: solo aparece una vez', 'Sí: da título al libro', 'No: la inventó Karl Marx', 'Sí: sale en cada página'],
         respuesta:0,
         explicacion:'La fama de la metáfora es posterior. El libro trata muchos otros asuntos, entre ellos los deberes del Estado.' }
     ]}
@@ -12650,8 +12650,8 @@ const QUIZ_BANCO = {
         respuesta:0,
         explicacion:'El regreso de los Médici en 1512 le costó el puesto. Dedicó el libro a Lorenzo de Médici, duque de Urbino, con la esperanza de volver a servir.' },
       { tipo:'curriculo', p:'¿Dijo Maquiavelo «el fin justifica los medios»?',
-        opciones:['No: es una fórmula posterior', 'Sí, es la primera frase de El príncipe', 'Sí, pero solo en una carta a su madre', 'No, porque nunca escribió sobre política'],
-        respuesta:0,
+        opciones:['Sí: así empieza El príncipe', 'No: es una fórmula posterior', 'Sí: lo escribió en una carta', 'No: nunca trató de política'],
+        respuesta:1,
         explicacion:'La frase resume de manera discutible algunas de sus ideas. Comprobar una cita antes de repetirla es una buena costumbre.' }
     ]}
   },
@@ -12742,8 +12742,8 @@ const QUIZ_BANCO = {
   'Historias de Edgar Allan Poe': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Cuál de estas obras de Poe es un poema?',
-        opciones:['El cuervo', 'El corazón delator', 'El barril de amontillado', 'La casa Usher'],
-        respuesta:0,
+        opciones:['Berenice', 'El gato negro', 'El cuervo', 'Ligeia'],
+        respuesta:2,
         explicacion:'Se publicó en 1845. Las demás son cuentos, aunque todas buscan producir una emoción intensa.' },
       { tipo:'curriculo', p:'¿Qué pretendía Poe con la «unidad de efecto»?',
         opciones:['Que cada detalle contribuya a una impresión', 'Que haya un narrador en cada capítulo', 'Que el relato contenga una enseñanza moral', 'Que el lector pueda elegir el desenlace'],
@@ -12838,8 +12838,8 @@ const QUIZ_BANCO = {
   'Paseos de un gourmet solitario': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué lugar fuera de Japón visita Goro en este libro?',
-        opciones:['París', 'Lisboa', 'Nueva York', 'Seúl'],
-        respuesta:0,
+        opciones:['Lisboa', 'Roma', 'Seúl', 'París'],
+        respuesta:3,
         explicacion:'El resto de los episodios transcurre en Tokio y en otras zonas de Japón. En París prueba también platos de otras cocinas.' },
       { tipo:'curriculo', p:'¿Quién escribió el guion de la obra?',
         opciones:['Masayuki Kusumi', 'Natsuo Sekikawa', 'Hiromi Kawakami', 'Baku Yumemakura'],
@@ -13264,17 +13264,17 @@ const QUIZ_BANCO = {
       bachillerato: [
         {
           tipo: 'comprension',
-          p: '¿Qué recurso visual usa Oima para representar la experiencia auditiva de Shōko?',
-          opciones: ['Páginas en color azul para los momentos de silencio', 'Bocadillos vacíos y siluetas difuminadas de quienes le hablan', 'Cambios en el tamaño de la fuente tipográfica', 'Ausencia total de onomatopeyas en sus escenas'],
-          respuesta: 1,
-          explicacion: 'Oima traduce la sordera a lenguaje visual: los bocadillos de las personas que rodean a Shōko aparecen vacíos o borrosos desde su perspectiva. Es un ejemplo magistral de punto de vista en el lenguaje del cómic.'
+          p:'¿Cómo muestra Oima, en algunas escenas, lo que Shōko percibe de una conversación?',
+          opciones:['Con bocadillos de letras cortadas', 'Con páginas enteras en color azul', 'Con una letra cada vez más grande', 'Con subtítulos al pie de la viñeta'],
+          respuesta:0,
+          explicacion:'En las escenas contadas desde su punto de vista, el texto de los bocadillos aparece incompleto. Quien lee tiene que adivinar, como ella, lo que se ha dicho.'
         },
         {
           tipo: 'inferencia',
-          p: '¿Por qué el manga utiliza el silencio visual (páginas sin texto ni onomatopeyas) en las escenas más importantes entre Shōko y Shōya?',
-          opciones: ['Para reducir costes de producción editorial', 'Para que el lector oyente experimente algo análogo al silencio de Shōko', 'Porque los personajes no tienen nada que decirse', 'Es una convención estética del estilo de Oima sin significado narrativo'],
-          respuesta: 1,
-          explicacion: 'El silencio visual es el recurso central de la obra. Al privar al lector de texto en los momentos clave, Oima hace que quien lee experimente de forma aproximada la realidad comunicativa de Shōko.'
+          p:'¿Qué consigue una página sin texto en una obra sobre la sordera?',
+          opciones:['Que la edición resulte mucho más barata', 'Que el lector se fije en gestos y miradas', 'Que se entienda que nadie quiere hablar', 'Que el capítulo termine antes de tiempo'],
+          respuesta:1,
+          explicacion:'Sin palabras escritas, la atención pasa a las manos, los ojos y la distancia entre los personajes. No equivale a la experiencia de una persona sorda, pero ayuda a pensar en otras formas de comunicarse.'
         },
         { tipo:'curriculo', p:'¿Qué barrera encuentra Shoko en su clase de Primaria?',
         opciones:['La clase apenas adapta su forma de comunicarse', 'El centro no admite a alumnas con audífonos', 'La lengua de signos está prohibida por la ley', 'Los demás alumnos tienen también sordera'],
@@ -13499,12 +13499,12 @@ const QUIZ_BANCO = {
   'Happy!': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Por qué se hace Miyuki tenista profesional?',
-        opciones:['Por vocación desde niña','Para pagar la deuda de su hermano mayor','Porque se lo pide su madre','Para viajar a Europa'],
-        respuesta:1,
+        opciones:['Para cumplir un sueño de infancia', 'Para contentar a su madre enferma', 'Para pagar la deuda de su hermano', 'Para estudiar en el extranjero'],
+        respuesta:2,
         explicacion:'Su hermano desaparece tras dejar una deuda de 250 millones de yenes.' },
       { tipo:'comprension', p:'¿Quién depende de Miyuki?',
-        opciones:['Sus hijos','Sus hermanos pequeños','Sus abuelos','Nadie'],
-        respuesta:1,
+        opciones:['Sus hijos recién nacidos', 'Sus abuelos enfermos', 'Sus compañeras de equipo', 'Sus hermanos pequeños'],
+        respuesta:3,
         explicacion:'Tras la muerte de sus padres, ella cuida de sus hermanos menores.' }
     ]}
   },
@@ -13777,9 +13777,9 @@ const QUIZ_BANCO = {
         respuesta:1,
         explicacion:'Kim Hyun Sook empieza la universidad en 1983, durante la dictadura militar.' },
       { tipo:'curriculo', p:'¿Qué fue el levantamiento de Gwangju (1980)?',
-        opciones:['Una guerra con Japón','Una protesta contra la dictadura militar reprimida por el ejército','Unas elecciones','Un festival literario'],
-        respuesta:1,
-        explicacion:'La represión de Gwangju marcó al movimiento democrático surcoreano de los años ochenta.' }
+        opciones:['Una protesta contra la dictadura militar', 'Una guerra breve contra el Japón vecino', 'Unas elecciones ganadas por sorpresa', 'Un festival de literatura prohibida'],
+        respuesta:0,
+        explicacion:'El ejército la reprimió y hubo numerosas víctimas. Gwangju marcó al movimiento democrático surcoreano de los años ochenta.' }
     ]}
   },
 
@@ -13788,7 +13788,7 @@ const QUIZ_BANCO = {
       bachillerato: [
         { tipo:'comprension',
           p:'¿En qué país y momento comienza Flores de piedra?',
-          opciones:['En Japón, durante la industrialización Meiji','En Yugoslavia, en 1941, en vísperas de la invasión alemana','En Polonia, en 1939','En Corea, durante la ocupación japonesa'],
+          opciones:['En Polonia, en 1939', 'En Yugoslavia, en 1941', 'En Corea, en 1910', 'En Manchuria, en 1931'],
           respuesta:1,
           explicacion:'Krilo vive en un pueblo de Yugoslavia cuando la Alemania nazi invade el país en abril de 1941.' },
         { tipo:'curriculo',
@@ -13882,12 +13882,12 @@ const QUIZ_BANCO = {
   'Bestiarius': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué era un bestiarius en la antigua Roma?',
-        opciones:['Un libro de animales','Una persona que luchaba contra fieras en la arena','Un sacerdote','Un comerciante de animales'],
-        respuesta:1,
+        opciones:['Quien vendía animales en el mercado', 'Quien cuidaba los caballos del emperador', 'Quien luchaba contra fieras en la arena', 'Quien escribía libros sobre animales'],
+        respuesta:2,
         explicacion:'El título alude a quienes combatían contra animales en los espectáculos, no a los bestiarios medievales.' },
       { tipo:'comprension', p:'¿Cómo mezcla la obra historia y fantasía?',
-        opciones:['No hay fantasía','Sitúa dragones, minotauros y otras criaturas en el Imperio romano','Traslada Roma al futuro','Narra la Edad Media'],
-        respuesta:1,
+        opciones:['Traslada los gladiadores a una nave futura', 'Lleva a los dioses griegos a la Edad Media', 'Convierte a los emperadores en vampiros', 'Añade dragones y minotauros a la Roma imperial'],
+        respuesta:3,
         explicacion:'El marco es la Roma del siglo I, pero las criaturas son invención o proceden de la mitología.' }
     ]}
   },
@@ -13998,11 +13998,11 @@ const QUIZ_BANCO = {
   'Cielos radiantes': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué ocurre tras el accidente?',
-        opciones:['Kubota pierde la memoria','La conciencia de Kubota despierta en el cuerpo de Takuya','Takuya viaja al pasado','Los dos se hacen amigos en el hospital'],
-        respuesta:1,
+        opciones:['Kubota despierta en el cuerpo de Takuya', 'Takuya viaja al pasado para evitarlo', 'Los dos se hacen amigos en el hospital', 'Kubota pierde la memoria y huye de casa'],
+        respuesta:0,
         explicacion:'Kubota muere, pero despierta en el cuerpo del joven motorista y dispone de poco tiempo para despedirse de su familia.' },
       { tipo:'comprension', p:'¿Qué quiere hacer Kubota antes de marcharse?',
-        opciones:['Vengarse','Transmitir a su mujer y a su hija que las quiere','Recuperar su empleo','Escalar una montaña'],
+        opciones:['Vengarse del conductor que lo atropelló', 'Decir a su mujer y a su hija que las quiere', 'Recuperar el puesto que tenía en su empresa', 'Escalar la montaña que siempre quiso subir'],
         respuesta:1,
         explicacion:'Lamenta haberlas descuidado y quiere decírselo antes de devolver el cuerpo a Takuya.' }
     ]}
@@ -14100,8 +14100,8 @@ const QUIZ_BANCO = {
   'Tomoji': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué etapa de la vida de Tomoji narra la obra?',
-        opciones:['Su vejez','Su infancia y adolescencia, hasta el matrimonio','Su carrera empresarial','Su viaje a Europa'],
-        respuesta:1,
+        opciones:['Su vejez, contada por uno de sus nietos', 'Su vida en la ciudad, ya de empresaria', 'Su infancia y juventud, hasta casarse', 'Su viaje a Europa, durante la guerra'],
+        respuesta:2,
         explicacion:'El relato sigue sus primeros años en una zona rural.' },
       { tipo:'curriculo', p:'¿Entre qué años se extiende la era Taishō?',
         opciones:['1868-1912','1912-1926','1926-1989','1603-1868'],
@@ -14139,12 +14139,12 @@ const QUIZ_BANCO = {
   'Sky Hawk': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Dónde transcurre principalmente Sky Hawk?',
-        opciones:['En la guerra de Corea','En el Oeste de Norteamérica, entre los oglala de Caballo Loco','En la China de los años 30','En el frente del Pacífico de la Segunda Guerra Mundial'],
-        respuesta:1,
+        opciones:['En las trincheras de Corea', 'En la China de los años 30', 'En las islas del Pacífico', 'En el Oeste de Norteamérica'],
+        respuesta:3,
         explicacion:'Dos samuráis derrotados en la guerra Boshin (1868) se exilian en Norteamérica, conocen a Caballo Loco y acaban combatiendo junto a los oglala.' },
       { tipo:'curriculo', p:'¿Qué enfrentó a las fuerzas estadounidenses y a los pueblos lakota y cheyene en Little Bighorn (1876)?',
-        opciones:['La guerra de Secesión','El control de territorios indígenas durante la expansión hacia el Oeste, en el contexto de la guerra de las Colinas Negras','La independencia de México','La compra de Alaska'],
-        respuesta:1,
+        opciones:['El control de las Colinas Negras', 'La secesión de los estados del sur', 'La frontera marítima con México', 'La compra del territorio de Alaska'],
+        respuesta:0,
         explicacion:'La batalla formó parte del conflicto por las Colinas Negras, territorio reconocido a los lakota por el Tratado de Fort Laramie (1868). La presencia de samuráis es ficción.' }
     ]}
   },
@@ -14218,7 +14218,7 @@ const QUIZ_BANCO = {
   'Issak': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Cuál es la premisa de Issak?',
-        opciones:['Un samurái en la guerra de los Cien Años','Un tirador japonés que combate como mercenario en la guerra de los Treinta Años','Un espía europeo en el Japón Sengoku','Un comerciante portugués que aprende artes marciales'],
+        opciones:['Un samurái combate en la guerra de los Cien Años', 'Un tirador japonés lucha en la Europa de 1620', 'Un espía europeo se infiltra en el Japón Sengoku', 'Un comerciante portugués aprende artes marciales'],
         respuesta:1,
         explicacion:'La acción comienza en 1620. Issak, armado con un arcabuz, ha viajado de Japón a Europa en busca del hombre que mató a su maestro.' },
       { tipo:'curriculo', p:'¿Qué tratados pusieron fin a la guerra de los Treinta Años?',
@@ -14288,10 +14288,10 @@ const QUIZ_BANCO = {
       { tipo:'comprension', p:'¿Desde qué perspectiva aborda Trágica derrota la guerra?',
         opciones:['Desde la de los gobernantes que negociaron la rendición', 'Desde la de los pilotos que participaron en ataques suicidas', 'Desde la de quienes la vivieron y cargan con sus consecuencias', 'Desde la de los periodistas extranjeros que informaron de ella'],
         respuesta:2, explicacion:'La obra reúne historias de testigos, partícipes y víctimas, y muestra cómo la guerra sigue pesando sobre ellos después de la rendición. Se publicó en Japón en 2015, setenta años después del final del conflicto.' },
-      { tipo:'curriculo', p:'¿Por qué el manga bélico japonés tiene una tradición pacifista que lo distingue de géneros equivalentes en otros países?',
-        opciones:['Porque el ejército japonés prohíbe el manga que glorifica la guerra','Porque los autores de manga que vivieron la WWII (Tezuka, Mizuki, Nakazawa) la retrataron desde el horror y el absurdo, creando una tradición antimilitarista que influyó a generaciones posteriores','Porque el manga japonés está regulado por la Constitución pacifista de 1947','Porque los lectores japoneses no quieren ver violencia en el manga'],
-        respuesta:1,
-        explicacion:'La Constitución pacifista de 1947 y la experiencia traumática de la derrota y la bomba atómica crearon en Japón una cultura popular con una ambivalencia profunda hacia el militarismo. Los autores que vivieron la guerra (Mizuki perdió un brazo, Nakazawa sobrevivió Hiroshima) la retrataron con honestidad que se convirtió en tradición.' }
+      { tipo:'curriculo', p:'¿Cómo retrataron la guerra autores que la vivieron, como Mizuki, Nakazawa o Tezuka?',
+        opciones:['Como una sucesión de victorias gloriosas', 'Como un asunto que solo atañe a los mandos', 'Desde el sufrimiento de soldados y civiles', 'Desde la neutralidad de los informes'],
+        respuesta:2,
+        explicacion:'Mizuki perdió un brazo en el frente, Nakazawa sobrevivió a la bomba de Hiroshima y Tezuka vivió los bombardeos de Osaka. Su mirada crítica no es la única: en Japón también se han publicado mangas que idealizan la guerra.' }
     ]}
   },
 
@@ -14309,14 +14309,14 @@ const QUIZ_BANCO = {
 
   'Shingen Takeda : el tigre de Kai': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quién fue Takeda Shingen históricamente?',
-        opciones:['El primer shogun del período Edo','Un daimio (señor feudal) del período Sengoku (1521-1573), conocido por sus brillantes estrategias militares y sus rivalidades con Oda Nobunaga y Uesugi Kenshin','El fundador del shogunato Tokugawa','Un monje guerrero que unificó el Japón en el siglo XIV'],
-        respuesta:1,
-        explicacion:'Takeda Shingen (1521-1573) es uno de los señores de la guerra más legendarios del período Sengoku. Su rivalidad con Uesugi Kenshin (batallas de Kawanakajima) y su campaña contra Tokugawa Ieyasu son episodios canónicos de la historia militar japonesa.' },
-      { tipo:'curriculo', p:'El período Sengoku (1467-1615) tiene muchos paralelos con los feudalismos europeos. ¿Qué similitudes y diferencias existen?',
-        opciones:['Son prácticamente idénticos en estructura y valores','Ambos son sistemas de señores y vasallos con lealtades jerarquizadas; la diferencia principal es el código ético (bushido en Japón frente a la ética caballeresca en Europa) y el papel de la religión','El feudalismo japonés era más igualitario que el europeo','El feudalismo solo existió en Europa'],
-        respuesta:1,
-        explicacion:'Comparar el feudalismo japonés y europeo es un ejercicio de Historia comparada: ambos tienen jerarquías de lealtad (daimio/samurái vs. señor/caballero), sistemas de tenencia de la tierra y códigos éticos militares. Las diferencias culturales (confucianismo y budismo zen vs. caballerismo cristiano) son igualmente reveladoras.' }
+      { tipo:'comprension', p:'¿Quién fue Takeda Shingen?',
+        opciones:['El fundador del sogunato de los Tokugawa', 'El primer emperador de la era Meiji', 'Un monje que unificó Japón en el siglo XIV', 'Un señor de la guerra del período Sengoku'],
+        respuesta:3,
+        explicacion:'Takeda Shingen (1521-1573) gobernó la provincia de Kai. Se enfrentó varias veces a Uesugi Kenshin en Kawanakajima y venció a Tokugawa Ieyasu en Mikatagahara, poco antes de morir.' },
+      { tipo:'curriculo', p:'¿Qué hay que matizar al comparar a los samuráis con los caballeros europeos?',
+        opciones:['Que el bushidō se formuló sobre todo en la era Meiji', 'Que en Japón no existieron señores ni vasallos', 'Que los samuráis nunca llegaron a usar armas', 'Que los caballeros europeos seguían el bushidō'],
+        respuesta:0,
+        explicacion:'Hubo señores, vasallos y lealtades en ambos casos, con diferencias importantes. El historiador Oleg Benesch (Inventing the Way of the Samurai, 2014) muestra que el bushidō, tal como hoy se conoce, es en gran parte una construcción moderna.' }
     ]}
   },
 
@@ -14360,14 +14360,14 @@ const QUIZ_BANCO = {
 
   'Cuentos de un pasado lejano : konjaku monogatari': {
     niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué son los Konjaku Monogatari originales que adapta Mizuki?',
-        opciones:['Una novela medieval japonesa equivalente al Genji Monogatari','Una compilación de más de 1.000 cuentos del Japón, China e India recopilados en el s. XII, que mezcla historias budistas, folclóricas y históricas','Los primeros textos legales del shogunato Kamakura','Las crónicas oficiales del período Heian escritas por nobles cortesanas'],
+      { tipo:'comprension', p:'¿Qué es el Konjaku monogatari que adapta Mizuki?',
+        opciones:['Una novela cortesana escrita por una dama', 'Una colección de más de mil cuentos breves', 'Un código de leyes del sogunato Kamakura', 'Una crónica oficial de la familia imperial'],
         respuesta:1,
-        explicacion:'Los Konjaku Monogatari (Cuentos de tiempos pasados, c. 1120) son una de las grandes antologías medievales japonesas: 31 volúmenes con más de 1.000 historias procedentes de Japón, China e India, que mezclan enseñanzas budistas con folklore, historia y literatura popular.' },
-      { tipo:'curriculo', p:'¿Qué dice la existencia de los Konjaku Monogatari sobre la cultura letrada del Japón medieval?',
-        opciones:['Que el Japón medieval era culturalmente aislado','Que el Japón del período Heian tenía una cultura letrada sofisticada en contacto con China e India, capaz de compilar y transmitir literatura de tradiciones muy diversas','Que todos los japoneses medievales sabían leer y escribir','Que el folklore oral no existía en el Japón medieval'],
-        respuesta:1,
-        explicacion:'Los Konjaku revelan un Japón medieval culturalmente conectado: la corte Heian leía textos chinos y buddhistas indios, los adaptaba y los mezclaba con tradición local. Esa apertura cultural es comparable a la Europa medieval que preservó y transformó los textos de la Antigüedad.' }
+        explicacion:'Se compiló hacia comienzos del siglo XII y reúne relatos de la India, China y Japón, tanto budistas como profanos.' },
+      { tipo:'curriculo', p:'¿Qué muestra esta colección sobre el Japón de finales del período Heian?',
+        opciones:['Que vivía sin contacto con otros países', 'Que casi todo el mundo sabía leer y escribir', 'Que conocía relatos de China y de la India', 'Que había abandonado el budismo siglos antes'],
+        respuesta:2,
+        explicacion:'Los cuentos indios llegaron sobre todo a través de textos budistas chinos. La colección retrata también a campesinos, ladrones y guerreros, poco presentes en la literatura de la corte.' }
     ]}
   },
 
@@ -14719,12 +14719,12 @@ const QUIZ_BANCO = {
   'Crónicas de la era glacial': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Cuándo transcurre la obra?',
-        opciones:['En el Paleolítico','En un futuro con una nueva era glacial','En la Edad Media','En la actualidad'],
-        respuesta:1,
+        opciones:['En un Paleolítico con cazadores de mamuts', 'En una Edad Media con inviernos muy largos', 'En la actualidad, en una base de la Antártida', 'En un futuro con los hielos en expansión'],
+        respuesta:3,
         explicacion:'La historia muestra a una humanidad futura que ha sobrevivido a una glaciación.' },
       { tipo:'curriculo', p:'¿Qué es una glaciación?',
-        opciones:['Un invierno muy frío','Un período prolongado de temperaturas bajas y expansión de los hielos','El deshielo de los polos','Una tormenta de nieve'],
-        respuesta:1,
+        opciones:['Un período largo de expansión de los hielos', 'Un invierno con más nevadas de lo habitual', 'Un deshielo rápido de los casquetes polares', 'Una tormenta que cubre de nieve una región'],
+        respuesta:0,
         explicacion:'Las glaciaciones duran miles de años y se relacionan, entre otros factores, con variaciones de la órbita terrestre.' }
     ]}
   },
@@ -14775,12 +14775,12 @@ const QUIZ_BANCO = {
   'La tragedia de P': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué animal altera la vida de la familia en el relato que da título al libro?',
-        opciones:['Un gato','Un pingüino','Un loro','Un perro'],
+        opciones:['Un gato siamés', 'Un pingüino', 'Un loro verde', 'Un perro'],
         respuesta:1,
         explicacion:'La familia lo acoge en un edificio donde están prohibidas las mascotas.' },
       { tipo:'comprension', p:'¿Qué tipo de libro es?',
-        opciones:['Una novela de suspense','Una antología de relatos cortos','Un ensayo','Una biografía'],
-        respuesta:1,
+        opciones:['Una novela larga de suspense', 'Un ensayo sobre las mascotas', 'Una antología de relatos cortos', 'Una biografía de la autora'],
+        respuesta:2,
         explicacion:'Reúne historias breves de tono cotidiano y humorístico.' }
     ]}
   },
@@ -14906,10 +14906,10 @@ const QUIZ_BANCO = {
       { tipo:'comprension', p:'¿En qué personaje histórico se inspira La verdad sobre las brujas?',
         opciones:['En Johann Weyer, un médico que cuestionó la caza de brujas', 'En Heinrich Kramer, un inquisidor que persiguió a las brujas', 'En Paracelso, un médico que ejerció también la alquimia', 'En Erasmo, un humanista que tradujo textos religiosos'],
         respuesta:0, explicacion:'Johann Weyer (siglo XVI) defendió que muchas mujeres acusadas de brujería padecían enfermedades y no debían ser ejecutadas. Se le considera un precursor de la psiquiatría. Entre los siglos XV y XVIII se ejecutó en Europa a decenas de miles de personas por brujería, en su mayoría mujeres.' },
-      { tipo:'curriculo', p:'¿Qué explica históricamente el fenómeno de la caza de brujas?',
-        opciones:['El fanatismo religioso puro y simple de la Iglesia Católica','Una combinación de factores: misoginia estructural, conflictos sociales en comunidades bajo presión, el uso de los tribunales para resolver disputas vecinales, el Malleus Maleficarum como marco ideológico, y el rol de las mujeres curanderas en sociedades que controlaba la Iglesia','La superstición generalizada de las masas analfabetas','Solo la histeria colectiva sin raíces estructurales'],
-        respuesta:1,
-        explicacion:'La historiografía reciente (Silvia Federici, Brian Levack) ha complejizado la explicación: la caza de brujas no es solo fanatismo religioso sino un fenómeno social que criminalizó específicamente el saber y la autonomía femeninos en un período de transformación económica (la transición al capitalismo primitivo).' }
+      { tipo:'curriculo', p:'¿Cómo explica hoy la historiografía la caza de brujas?',
+        opciones:['Por una orden secreta de los papas', 'Por el miedo a una epidemia concreta', 'Por la rebeldía de unas hechiceras', 'Por la combinación de varias causas'],
+        respuesta:3,
+        explicacion:'Se combinaron tensiones entre vecinos, conflictos religiosos, tribunales que admitían la tortura y prejuicios contra las mujeres. Brian Levack calcula unas 45 000 ejecuciones. La tesis de Silvia Federici, que la vincula al origen del capitalismo, es influyente y muy discutida, y no está probado que se persiguiera sobre todo a curanderas.' }
     ]}
   },
 
@@ -15146,13 +15146,13 @@ const QUIZ_BANCO = {
   'Arte': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué quiere conseguir Arte, la protagonista?',
-        opciones:['Heredar el negocio familiar','Ser pintora en la Florencia del siglo XVI','Casarse con un mecenas','Vender un cuadro en blanco'],
-        respuesta:1,
+        opciones:['Ser pintora en la Florencia renacentista', 'Heredar el negocio textil de su familia', 'Casarse con un mecenas muy poderoso', 'Entrar en un convento para estudiar'],
+        respuesta:0,
         explicacion:'Arte busca un taller que la acepte como aprendiz en una época en que el oficio de pintor era casi exclusivamente masculino.' },
       { tipo:'curriculo', p:'¿Por qué fue difícil para las mujeres formarse como pintoras en el Renacimiento?',
-        opciones:['Porque no existían talleres','Porque el acceso al aprendizaje y a los gremios estaba en gran medida reservado a los hombres','Porque la pintura estaba prohibida','Porque solo se pintaba en monasterios'],
+        opciones:['Porque en las ciudades no existían los talleres', 'Porque el aprendizaje se reservaba a los hombres', 'Porque la Iglesia había prohibido la pintura', 'Porque solo se pintaba dentro de los monasterios'],
         respuesta:1,
-        explicacion:'La formación pasaba por los talleres y los gremios. Muchas de las pintoras conocidas se formaron en el taller familiar.' }
+        explicacion:'La formación pasaba por los talleres y los gremios, casi siempre masculinos. Muchas de las pintoras conocidas se formaron en el taller familiar.' }
     ]}
   },
 
@@ -15527,13 +15527,13 @@ const QUIZ_BANCO = {
   'Garoden': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué mueve a Bunshichi Tanba?',
-        opciones:['Proteger a un señor feudal','Desquitarse de una derrota','Ganar dinero','Aprender meditación'],
-        respuesta:1,
+        opciones:['Proteger a un señor feudal', 'Ganar un premio en metálico', 'Desquitarse de una derrota', 'Aprender a meditar en calma'],
+        respuesta:2,
         explicacion:'Tanba quiere volver a enfrentarse al hombre que lo venció.' },
       { tipo:'comprension', p:'¿De dónde procede la historia?',
-        opciones:['De una crónica del período Edo','De una serie de novelas de Baku Yumemakura','De una película de Hollywood','De un cuento popular'],
-        respuesta:1,
-        explicacion:'Taniguchi adaptó la novela de Yumemakura, con quien también trabajó en La cumbre de los dioses.' }
+        opciones:['De una crónica antigua', 'De una película famosa', 'De un cuento popular', 'De una serie de novelas'],
+        respuesta:3,
+        explicacion:'Taniguchi adaptó las novelas de Baku Yumemakura, con quien también trabajó en La cumbre de los dioses.' }
     ]}
   },
 
@@ -15602,23 +15602,23 @@ const QUIZ_BANCO = {
 }; // fin QUIZ_BANCO
 
 // ── Preguntas genéricas por uso pedagógico (fallback) ────────────
-// Se usan para los 269 títulos sin banco específico.
+// Todas son abiertas: sirven para cualquier obra, así que no tienen una respuesta correcta.
 
 const QUIZ_FALLBACK = {
   emocional: [
     {
-      tipo: 'comprension',
-      p: '¿Cuál es el conflicto emocional principal del protagonista en esta obra?',
-      opciones: ['Un conflicto externo con un antagonista visible', 'Un conflicto interno con sus propias emociones o decisiones', 'Un conflicto social con toda la comunidad a la vez', 'No hay conflicto: la obra describe situaciones cotidianas sin tensión'],
-      respuesta: 1,
-      explicacion: 'La mayoría de las obras de manga con uso pedagógico "emocional" sitúan el conflicto principal en el interior del personaje: sus miedos, sus contradicciones o sus vínculos rotos.'
+      tipo: 'reflexion',
+      p: '¿De qué tipo es el conflicto principal de la obra?',
+      opciones: ['Con otra persona', 'Interior, con las propias emociones', 'Con el entorno o la sociedad', 'No hay un conflicto claro'],
+      respuesta: null,
+      explicacion: 'La respuesta depende de la obra. Justifica la tuya con una escena concreta.'
     },
     {
       tipo: 'reflexion',
-      p: '¿Alguna vez te has sentido como el personaje principal? ¿Qué habías hecho tú en su lugar?',
-      opciones: ['Sí, y habría actuado igual', 'Sí, pero habría tomado decisiones distintas', 'No, mi situación es muy diferente a la del personaje', 'No he podido empatizar con el personaje'],
+      p: '¿Qué habrías hecho en el lugar del personaje principal?',
+      opciones: ['Lo mismo que el personaje', 'Habría tomado otra decisión', 'Habría pedido ayuda antes', 'No lo sé: me faltan datos'],
       respuesta: null,
-      explicacion: 'Pregunta abierta de conexión personal. El objetivo es activar la empatía y la reflexión sobre las propias emociones. No hay respuesta correcta.'
+      explicacion: 'Pregunta abierta. Habla del personaje y de sus motivos; no hace falta contar experiencias personales.'
     },
   ],
   historia: [
@@ -15639,11 +15639,11 @@ const QUIZ_FALLBACK = {
   ],
   filosofia: [
     {
-      tipo: 'inferencia',
-      p: '¿Qué dilema ético central plantea esta obra?',
-      opciones: ['La lucha entre el bien y el mal en sentido absoluto', 'Una decisión sin solución perfecta que implica pérdidas en cualquier opción elegida', 'La corrupción del poder y sus consecuencias sociales', 'El conflicto entre tradición y modernidad'],
-      respuesta: 1,
-      explicacion: 'Los mejores mangas de uso filosófico no presentan el bien y el mal como categorías absolutas, sino como dilemas genuinos donde cualquier elección tiene un coste moral.'
+      tipo: 'reflexion',
+      p: '¿Qué tipo de problema ético plantea la obra?',
+      opciones: ['Una decisión en la que todo tiene un coste', 'Un abuso de poder y sus consecuencias', 'Un choque entre tradición y cambio', 'Otro, que explico con mis palabras'],
+      respuesta: null,
+      explicacion: 'La respuesta depende de la obra. Defiende la tuya con una escena y una razón.'
     },
     {
       tipo: 'reflexion',
@@ -15671,11 +15671,11 @@ const QUIZ_FALLBACK = {
   ],
   visual: [
     {
-      tipo: 'comprension',
-      p: '¿Cuál de estos elementos es el más característico del lenguaje visual del manga frente al cómic occidental?',
-      opciones: ['El uso del color en todas las páginas', 'La lectura de derecha a izquierda y el énfasis en la expresión facial', 'Los bocadillos siempre redondos y de borde negro', 'Los personajes siempre con rasgos realistas y anatómicos'],
-      respuesta: 1,
-      explicacion: 'El manga se lee de derecha a izquierda (en su edición original japonesa), lo que cambia el flujo narrativo. Además, el manga tiene una tradición de gran expresividad facial y corporal (herencia del teatro kabuki y del anime).'
+      tipo: 'reflexion',
+      p: 'Elige una página. ¿Qué recurso visual pesa más en ella?',
+      opciones: ['El tamaño y la forma de las viñetas', 'Los gestos y las miradas', 'El contraste entre blanco y negro', 'El texto y las onomatopeyas'],
+      respuesta: null,
+      explicacion: 'Todas las respuestas pueden defenderse. Señala en la página qué te lleva a elegir la tuya.'
     },
     {
       tipo: 'reflexion',
@@ -15687,18 +15687,18 @@ const QUIZ_FALLBACK = {
   ],
   genero: [
     {
-      tipo: 'inferencia',
-      p: '¿Cómo representa esta obra la identidad de género o la orientación sexual de sus personajes?',
-      opciones: ['Como algo fijo e innato que no evoluciona a lo largo de la historia', 'Como un proceso de descubrimiento o afirmación que el personaje atraviesa', 'No aborda este tema directamente', 'Como un problema que el personaje debe resolver o superar'],
-      respuesta: 1,
-      explicacion: 'Los mejores mangas de uso pedagógico en esta área representan la identidad como un proceso dinámico, no como una categoría estática. Eso los hace especialmente valiosos para el trabajo con adolescentes.'
+      tipo: 'reflexion',
+      p: '¿Cómo trata la obra los papeles de mujeres y hombres?',
+      opciones: ['Los muestra y los cuestiona', 'Los muestra sin cuestionarlos', 'Cambian a lo largo de la historia', 'No es un tema importante en ella'],
+      respuesta: null,
+      explicacion: 'La respuesta depende de la obra. Apóyala en lo que hacen y dicen los personajes.'
     },
     {
       tipo: 'reflexion',
-      p: '¿Qué aprendiste sobre la experiencia de personas con identidades o vivencias diferentes a la tuya?',
-      opciones: ['Aprendí algo concreto que no sabía antes', 'Confirmé cosas que ya sabía', 'No aprendí nada nuevo: el tema ya lo conocía bien', 'No pude conectar con los personajes por diferencias de contexto'],
+      p: '¿Qué experiencia distinta de la tuya te ha ayudado a entender la obra?',
+      opciones: ['La de un personaje principal', 'La de un personaje secundario', 'La de una época o un lugar', 'Ninguna: explico por qué'],
       respuesta: null,
-      explicacion: 'Pregunta de metacognición. El objetivo es que el alumno identifique qué ha ganado con la lectura. No hay respuesta correcta ni incorrecta.'
+      explicacion: 'Pregunta abierta. Habla de los personajes; no hace falta contar experiencias personales.'
     },
   ],
   inclusion: [
@@ -15792,205 +15792,67 @@ function _quizPersist() {
  * @param {string} uso   - Uso pedagógico del catálogo (campo data-uso)
  * @returns {Array}
  */
-/* ══════════════════════════════════════════════════════════════════
-   _quizAutoGenerar — Generador automático de preguntas de quiz
-   v1.0 · El manga como recurso didáctico · ULPGC
-
-   Problema resuelto:
-     44 títulos del catálogo no tienen banco de preguntas específico
-     en QUIZ_BANCO y caen al QUIZ_FALLBACK genérico (2 preguntas que
-     no mencionan ni el título ni su contenido).
-
-   Estrategia (100% offline, sin API):
-     Usa los campos ricos de CATALOGO[] — tip, uso, badges, ods,
-     autor, niveles — para componer 4 preguntas específicas por
-     título mediante interpolación de plantillas parametrizadas.
-
-   Tipos de pregunta generados:
-     1. COMPRENSIÓN  — qué narra la obra (basada en tip)
-     2. CURRÍCULO    — conexión ODS + competencia LOMLOE (badges + ods)
-     3. INFERENCIA   — pregunta de uso pedagógico contextualizada
-     4. REFLEXIÓN    — pregunta abierta sin respuesta correcta
-
-   @param {string} title  - Título exacto del catálogo
-   @param {string} nivel  - 'primaria'|'secundaria'|'bachillerato'
-   @param {string} uso    - Uso pedagógico primario
-   @returns {Array|null}  - Array de preguntas o null si falta dato mínimo
-══════════════════════════════════════════════════════════════════ */
+/**
+ * Compone el cuestionario de un título sin banco propio.
+ * La primera pregunta pide reconocer la descripción de la obra entre otras tres
+ * reales del catálogo, de longitud parecida y de otros autores. El resto son
+ * preguntas abiertas: no se puede fijar una respuesta correcta para cualquier obra.
+ *
+ * @param {string} title
+ * @param {string} nivel
+ * @param {string} uso
+ * @returns {Array|null}
+ */
 function _quizAutoGenerar(title, nivel, uso) {
-  // Recuperar entrada completa del catálogo
-  const entrada = (typeof CATALOGO !== 'undefined')
-    ? CATALOGO.find(e => e.titulo === title)
-    : null;
+  const catalogo = (typeof CATALOGO !== 'undefined') ? CATALOGO : [];
+  const entrada  = catalogo.find(e => e.titulo === title);
+  if (!entrada?.tip) return null;
 
-  if (!entrada || !entrada.tip) return null;
-
-  const tip    = entrada.tip;
-  const autor  = (entrada.autor  || '').split('·')[0].trim();
-  const badges = entrada.badges  || [];
-  const ods    = entrada.ods     || [];
-  const badge1 = badges[0]       || 'esta área';
-
-  // ── Etiquetas ODS (subconjunto global del proyecto) ────────────
-  const ODS_NOMBRES = {
-    3:'Salud y bienestar', 4:'Educación de calidad', 5:'Igualdad de género',
-    8:'Trabajo digno y crecimiento', 9:'Industria e innovación',
-    10:'Reducción de desigualdades', 11:'Ciudades sostenibles',
-    13:'Acción por el clima', 15:'Ecosistemas terrestres',
-    16:'Paz, justicia e instituciones'
+  const autor = e => (e.autor || '').split('·')[0].trim();
+  // Primeras frases completas del texto, hasta una longitud comparable.
+  const resumen = e => {
+    const frases = e.tip.match(/[^.]+\.(?=\s|$)/g) || [e.tip];
+    let s = frases[0].trim();
+    if (s.length < 60 && frases[1]) s += ' ' + frases[1].trim();
+    return s;
   };
-  const ods1Nombre = ods[0] ? `ODS ${ods[0]} — ${ODS_NOMBRES[ods[0]] || 'Desarrollo sostenible'}` : 'los ODS';
-  const ods2Nombre = ods[1] ? `ODS ${ods[1]} — ${ODS_NOMBRES[ods[1]] || ''}` : null;
+  const propia = resumen(entrada);
+  const usoKey = (uso || entrada.uso || 'visual').split(' ')[0];
 
-  // ── Plantillas de inferencia por uso pedagógico ────────────────
-  const INFERENCIA_TPL = {
-    historia: {
-      p: `¿Por qué puede ser útil usar un manga como «${title}» para estudiar historia en el aula?`,
-      opciones: [
-        'Porque sustituye completamente a los libros de texto tradicionales',
-        'Porque humaniza los hechos históricos a través de personajes concretos y permite conectar emoción y conocimiento',
-        'Porque los datos que contiene son siempre más fiables que otras fuentes',
-        'Porque los alumnos prefieren el manga a cualquier otro recurso'
-      ],
-      respuesta: 1,
-      explicacion: `El manga histórico como «${title}» es especialmente valioso porque traduce hechos o contextos a experiencias de personajes, facilitando la empatía histórica —una competencia clave en la didáctica de las ciencias sociales.`
-    },
-    emocional: {
-      p: `¿Qué ventaja tiene usar «${title}» en lugar de un texto expositivo para trabajar la educación emocional?`,
-      opciones: [
-        'El manga ocupa menos tiempo de lectura que un texto expositivo',
-        'La narrativa visual permite identificar emociones en los personajes antes de verbalizarlas, facilitando la introspección',
-        'No hay ventaja real: el texto expositivo es siempre más preciso',
-        'El manga está diseñado específicamente para la educación emocional'
-      ],
-      respuesta: 1,
-      explicacion: `La narración visual del manga permite al lector leer el estado emocional de los personajes antes de que el texto lo nombre. Esa anticipación favorece la identificación y la reflexión propia sobre las emociones.`
-    },
-    ciencia: {
-      p: `¿Qué aporta «${title}» al trabajo de contenidos científicos que no ofrece un texto divulgativo convencional?`,
-      opciones: [
-        'Datos científicos más precisos y actualizados',
-        'Fórmulas matemáticas accesibles para cualquier nivel',
-        'Un contexto narrativo que sitúa la ciencia en dilemas humanos concretos',
-        'Diagramas técnicos más detallados que los libros de texto'
-      ],
-      respuesta: 2,
-      explicacion: `«${title}» no sustituye al rigor del texto científico, pero sí contextualiza los conceptos en situaciones humanas con consecuencias reales. Eso activa preguntas éticas y motivacionales que el texto divulgativo raramente abre.`
-    },
-    filosofia: {
-      p: `¿Por qué puede ser «${title}» un buen texto de entrada para filosofía de bachillerato?`,
-      opciones: [
-        'Porque contiene definiciones filosóficas más claras que los manuales',
-        'Porque plantea dilemas genuinos que invitan a pensar antes de conocer la respuesta teórica',
-        'Porque el manga facilita la memorización de conceptos filosóficos',
-        'Porque el autor es filósofo profesional'
-      ],
-      respuesta: 1,
-      explicacion: `El valor pedagógico de «${title}» en filosofía es que plantea el problema antes de que el alumno conozca la respuesta canónica. Eso reproduce la experiencia real del pensamiento filosófico: la perplejidad como punto de partida.`
-    },
-    genero: {
-      p: `¿Qué puede aportar la lectura de «${title}» a un debate sobre género en el aula?`,
-      opciones: [
-        'Ofrece definiciones académicas de los conceptos clave del feminismo',
-        'Presenta casos y personajes que encarnan los debates de manera accesible y no amenazante',
-        'Proporciona estadísticas actualizadas sobre desigualdad de género',
-        'Solo es útil para alumnas, no para alumnos'
-      ],
-      respuesta: 1,
-      explicacion: `«${title}» permite abordar cuestiones de género a través de personajes ficticios, lo que crea una distancia segura que facilita el debate sin que los alumnos sientan que deben defender posiciones personales de inmediato.`
-    },
-    visual: {
-      p: `¿Qué demuestra «${title}» sobre el lenguaje visual como medio de expresión artística?`,
-      opciones: [
-        'Que la imagen es solo un complemento del texto',
-        'Que el lenguaje visual tiene recursos expresivos propios que el texto solo no puede replicar',
-        'Que el manga es inferior al cómic occidental en términos artísticos',
-        'Que las imágenes sin texto no comunican significados complejos'
-      ],
-      respuesta: 1,
-      explicacion: `«${title}» es una muestra de cómo el lenguaje secuencial —el encuadre, el silencio visual, la expresión corporal— puede comunicar matices emocionales o conceptuales que el texto tendría dificultades para transmitir con la misma economía de medios.`
-    },
-    lenguas: {
-      p: `¿Qué aspecto del aprendizaje lingüístico o comunicativo trabaja principalmente «${title}»?`,
-      opciones: [
-        'La gramática formal y la ortografía',
-        'La comunicación no verbal, el contexto cultural o las barreras lingüísticas como experiencia humana',
-        'La memorización de vocabulario técnico',
-        'La comprensión de textos administrativos'
-      ],
-      respuesta: 1,
-      explicacion: `«${title}» trabaja la lengua como práctica social, no como sistema formal. Eso conecta con el enfoque comunicativo de la enseñanza de lenguas y con la competencia CCL (Comunicación Lingüística) de la LOMLOE.`
-    },
-    inclusion: {
-      p: `¿Cómo puede contribuir «${title}» a una cultura de inclusión en el aula?`,
-      opciones: [
-        'Proporcionando un glosario técnico sobre discapacidad',
-        'Mostrando desde dentro la experiencia de quienes viven situaciones de exclusión o diversidad',
-        'Ofreciendo estrategias de adaptación curricular para el profesorado',
-        'Solo es útil si el aula tiene alumnado con diversidad funcional'
-      ],
-      respuesta: 1,
-      explicacion: `«${title}» permite que el alumnado tome perspectiva desde dentro de una experiencia diferente a la propia, lo que activa la empatía y la comprensión —base de cualquier cultura inclusiva real en el centro.`
-    },
-  };
-
-  // ── Plantilla de reflexión final (universal, parametrizada) ────
-  const reflexion = {
-    tipo: 'reflexion',
-    p: `Después de explorar «${title}» (${autor}), ¿cuál es la pregunta más importante que te deja esta obra?`,
-    opciones: [
-      'Una pregunta sobre los personajes o los hechos de la trama',
-      'Una pregunta sobre mi propia vida o mis decisiones',
-      'Una pregunta sobre la sociedad o el mundo que nos rodea',
-      'No me ha generado ninguna pregunta: lo entendí todo directamente'
-    ],
-    respuesta: null,
-    explicacion: `Las mejores lecturas nos dejan preguntas abiertas, no solo respuestas. Identificar cuál es la pregunta que te queda es un ejercicio de metacognición: pensar sobre lo que has pensado. Todas las opciones son válidas.`
-  };
-
-  // ── Pregunta 1: Comprensión (basada en el tip) ─────────────────
-  // Tomamos las primeras dos oraciones del tip como base del diáctor correcto
-  const tipCorto = tip.split('.').slice(0, 2).join('.').trim();
+  const ajenas = catalogo
+    .filter(e => e.tip && e.nivel && autor(e) !== autor(entrada) && !/^Adaptación/.test(e.tip))
+    .map(e => resumen(e))
+    .sort((x, y) => Math.abs(x.length - propia.length) - Math.abs(y.length - propia.length))
+    .slice(0, 3);
 
   const comprension = {
     tipo: 'comprension',
-    p: `¿Cuál de estas descripciones se corresponde mejor con el contenido de «${title}»?`,
+    p: `¿Cuál de estas descripciones corresponde a «${title}»?`,
+    opciones: [propia, ...ajenas],
+    respuesta: 0,
+    explicacion: `Las otras tres describen obras distintas del mismo catálogo. ¿Qué dato te ha permitido reconocer «${title}»?`
+  };
+
+  const abiertas = QUIZ_FALLBACK[usoKey] || QUIZ_FALLBACK.visual;
+  const reflexion = {
+    tipo: 'reflexion',
+    p: `¿Qué pregunta te deja «${title}»?`,
     opciones: [
-      tipCorto + '.',
-      `Una obra sobre tradiciones culinarias japonesas sin conflicto narrativo central.`,
-      `Una guía técnica sobre la industria del manga en Japón contemporáneo.`,
-      `Una historia de ciencia ficción ambientada en el Japón del futuro.`
+      'Una sobre los personajes o la trama',
+      'Una sobre las decisiones que toman',
+      'Una sobre la sociedad que muestra',
+      'Una sobre cómo está dibujada'
     ],
-    respuesta: 0,
-    explicacion: `«${title}» de ${autor} corresponde a la opción señalada como correcta. Conocer el contenido básico de la obra es el punto de partida para cualquier análisis pedagógico.`
+    respuesta: null,
+    explicacion: 'Pregunta abierta. Escribe la tuya y compártela con el grupo.'
   };
 
-  // ── Pregunta 2: Currículo ODS ──────────────────────────────────
-  const odsOpciones = [
-    `${ods1Nombre}`,
-    ods2Nombre || `ODS 12 — Producción y consumo responsables`,
-    `ODS 2 — Hambre cero`,
-    `ODS 7 — Energía asequible y no contaminante`,
-  ];
-
-  const curriculo = {
-    tipo: 'curriculo',
-    p: `¿Con cuál de los Objetivos de Desarrollo Sostenible (ODS) conecta principalmente «${title}»?`,
-    opciones: odsOpciones,
-    respuesta: 0,
-    explicacion: `«${title}» trabaja temáticas relacionadas con el ${ods1Nombre}${ods2Nombre ? ` y el ${ods2Nombre}` : ''}. Identificar esta conexión permite integrar la lectura en proyectos interdisciplinares y situaciones de aprendizaje LOMLOE.`
-  };
-
-  // ── Pregunta 3: Inferencia por uso ────────────────────────────
-  const usoKey = (uso || 'visual').split(' ')[0];
-  const inferencia = {
-    tipo: 'inferencia',
-    ...(INFERENCIA_TPL[usoKey] || INFERENCIA_TPL.visual)
-  };
-
-  return [comprension, curriculo, inferencia, reflexion];
+  return [comprension, ...abiertas, reflexion];
 }
 
+/**
+ * Preguntas de un título y nivel: banco propio, alias o generación automática.
+ */
 function _quizGetPreguntas(title, nivel, uso) {
   // 1. Buscar por título exacto
   const banco = QUIZ_BANCO[title];
