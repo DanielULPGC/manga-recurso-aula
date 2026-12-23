@@ -8,6 +8,7 @@
 <meta name="author" content="Daniel Becerra Romero (Dir.) — Aula de Cómic, Facultad de Ciencias de la Educación, ULPGC">
 <meta name="generator" content="Manga como recurso para el aula · v5.10">
 <title>Manual docente — Manga como recurso para el aula · ULPGC</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fuentes.css">
 <style>
   :root {
@@ -46,12 +47,6 @@
   }
   .sheet:last-child { page-break-after: auto; }
 
-  @media print {
-    body { background: var(--paper); }
-    .sheet { box-shadow: none; margin: 0; padding: 0; width: auto; min-height: auto; }
-    .toolbar { display: none !important; }
-    .page-break { page-break-before: always; }
-  }
 
   /* ── Toolbar (en pantalla, oculto en impresión) ─────── */
   .toolbar {
@@ -497,6 +492,28 @@
     color: var(--red);
     margin-top: 6mm;
   }
+
+  @media screen and (max-width: 820px) {
+    .sheet { width: auto; min-height: 0; padding: 24px 18px; margin: 0 0 12px; }
+    .sheet .sheet-foot { position: static; }
+    .sheet * { min-width: 0; overflow-wrap: anywhere; }
+    .cover { height: auto; }
+    .toolbar { position: static; justify-content: center; padding: 12px 18px; }
+    .anat-leg-h { flex-wrap: wrap; } .anat-leg-item { padding-right: 4px; }
+    .sheet [style*="grid-template-columns"], .pillars, .decalogue, .phases, .anat-print, .proto-print, .pq-print, .dec-print { grid-template-columns: 1fr !important; }
+  }
+  @media print {
+    body { background: var(--paper); }
+    .sheet { box-shadow: none; margin: 0; padding: 0; width: auto; min-height: auto; }
+    .sheet { zoom: .8; }
+    .sheet-head { margin-bottom: 10mm; }
+    .sheet-foot { position: static; margin-top: 8mm; }
+    .toolbar { display: none !important; }
+    .pq-print > div.featured { background: none; color: var(--ink); }
+    .pq-print > div.featured .pq-pn { color: var(--red); }
+    .pq-print > div.featured .pq-pb { color: var(--ink); }
+    .page-break { page-break-before: always; }
+  }
 </style>
 </head>
 <body>
@@ -507,6 +524,7 @@
 </div>
 
 <!-- ════════ PORTADA ════════ -->
+<main>
 <section class="sheet">
   <div class="cover">
     <div>
@@ -551,7 +569,7 @@
     <div>
       <div class="pq-pn">— 02</div>
       <div class="pq-pt">Densidad narrativa alta</div>
-      <p class="pq-pb">Una página puede contener varios saltos temporales, dos puntos de vista y un símbolo recurrente. Descifrarlo entrena músculo lector: anticipación, inferencia, jerarquía de información.</p>
+      <p class="pq-pb">Una página puede contener varios saltos temporales, dos puntos de vista y un símbolo recurrente. Descifrarlo ejercita la atención lectora: anticipación, inferencia, jerarquía de información.</p>
     </div>
     <div>
       <div class="pq-pn">— 03</div>
@@ -571,7 +589,7 @@
     <div>
       <div class="pq-pn">— 06</div>
       <div class="pq-pt">Trabaja la elipsis</div>
-      <p class="pq-pb">El espacio entre viñetas, la calle, es donde el lector imagina lo que pasa. Inferencia activa en cada página, sin que el alumno lo perciba. Es la mejor escuela de lectura entre líneas.</p>
+      <p class="pq-pb">El espacio entre viñetas, la calle, es donde el lector imagina lo que pasa. Obliga a inferir en cada página lo que no se dibuja.</p>
     </div>
   </div>
   <div class="sheet-foot"><span>I · Por qué</span><span>Manual del docente · ULPGC</span></div>
@@ -590,7 +608,7 @@
     <div><div class="dec-n"><small>Pauta</small>04</div><div><div class="dec-t">Pregunta por la imagen, no por el texto.</div><p class="dec-b">"¿Qué se ve?", "¿qué no se ve?", "¿por qué está dibujado así?". La página manga tiene más cosas dichas en lo visual que en lo escrito.</p></div></div>
     <div><div class="dec-n"><small>Pauta</small>05</div><div><div class="dec-t">Trabaja la calle, no la viñeta.</div><p class="dec-b">El espacio entre dos viñetas es donde ocurre la inferencia. Una sola página y diez minutos en sus calles rinden más que cinco páginas leídas deprisa.</p></div></div>
     <div><div class="dec-n"><small>Pauta</small>06</div><div><div class="dec-t">Modera, no opines.</div><p class="dec-b">En el coloquio, devuelve la pregunta al grupo. Tu lectura es una más, no la canónica. La conversación entre lectores es el aprendizaje; tu cierre, una síntesis.</p></div></div>
-    <div><div class="dec-n"><small>Pauta</small>07</div><div><div class="dec-t">Conecta con lo que ya saben.</div><p class="dec-b">Cruza el manga con un texto, una imagen o una experiencia previa. Vagabond junto a un grabado de samuráis; Dinosan junto a una lámina del libro de Biología.</p></div></div>
+    <div><div class="dec-n"><small>Pauta</small>07</div><div><div class="dec-t">Conecta con lo que ya saben.</div><p class="dec-b">Cruza el manga con un texto, una imagen o una experiencia previa. Los guardianes del Louvre junto a un cuadro del museo; Dinosan junto a una lámina del libro de Biología.</p></div></div>
     <div><div class="dec-n"><small>Pauta</small>08</div><div><div class="dec-t">Permite la lectura voluntaria.</div><p class="dec-b">Cataloga visiblemente una pequeña selección en aula o biblioteca y deja que tomen lo que quieran sin tarea asociada. La animación lectora funciona cuando no obliga.</p></div></div>
     <div><div class="dec-n"><small>Pauta</small>09</div><div><div class="dec-t">Produce, no solo leas.</div><p class="dec-b">Cierra cualquier unidad con una pequeña producción del alumnado: una página propia, un storyboard, un análisis. Lo que se compone, se entiende.</p></div></div>
     <div><div class="dec-n"><small>Pauta</small>10</div><div><div class="dec-t">Vuelve al texto clásico.</div><p class="dec-b">El manga es puerta de entrada, no destino. Una unidad cierra cuando el alumnado salta a la novela, al ensayo o al filme adaptado.</p></div></div>
@@ -713,6 +731,7 @@
   <div class="sheet-foot"><span>IV · Anatomía</span><span>Manual del docente · ULPGC</span></div>
 </section>
 
+</main>
 <script>
   // Print delegation — sin handlers inline (consistencia con CSP del recurso)
   document.addEventListener('click', (e) => {

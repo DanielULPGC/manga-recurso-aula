@@ -2315,21 +2315,16 @@ function openRubricaFor(titulo) {
  * Navega al ancla superior de la página.
  * Sustituye el handler inline de window.print() del botón de impresión general.
  */
-function printAll() {
-  // Expand all tab panels before printing
-  document.querySelectorAll('.rec-panel, .cur-panel, .sa-panel, .itin-panel')
-    .forEach(p => p.classList.add('active'));
+async function printAll() {
+  // La hoja de impresión despliega las pestañas. Las láminas de carga diferida
+  // se piden antes; si alguna no llega en cinco segundos, se imprime sin ella.
+  const imgs = [...document.querySelectorAll('img[loading="lazy"]')];
+  imgs.forEach(i => { i.loading = 'eager'; });
+  await Promise.race([
+    Promise.all(imgs.map(i => i.decode().catch(() => {}))),
+    new Promise(r => setTimeout(r, 5000)),
+  ]);
   window.print();
-  setTimeout(() => {
-    document.querySelectorAll('.rec-panel:not([id="rec-r0-b"])')
-      .forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.cur-panel:not([id="cur-c1-b"])')
-      .forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.sa-panel:not([id="sa-sa1-b"])')
-      .forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.itin-panel:not([id="itin-inf-b"])')
-      .forEach(p => p.classList.remove('active'));
-  }, 1000);
 }
 
 /**
@@ -2867,14 +2862,28 @@ function printModal(cls) {
   if (!modal) { window.print(); return; }
 
   // Elementos a ocultar al imprimir (no el modal)
-  const HIDE_SELECTORS = '.ficha-actions, .rubrica-actions, .rubrica-controls, ' +
-    '.sec-actions, .expres-actions, .lectura-actions, .lectura-nivel-tabs, ' +
-    'button.ficha-print-btn, button.rubrica-print-btn, button.sec-print-btn, ' +
-    'button.expres-print-btn, button.lectura-print-btn, ' +
-    '.ficha-header button, .rubrica-header button, .sec-header button, .lectura-header button';
+  const HIDE_SELECTORS = '.ficha-actions, .rubrica-actions, .rubrica-controls, .sec-controls, ' +
+    '.sec-actions, .expres-actions, .lectura-actions, ' +
+    'button:not(.ficha-star):not(.lectura-nivel-tab.active)';
 
   // Clonar contenido del modal
   const clone = modal.cloneNode(true);
+
+  // cloneNode no copia lo que se ha escrito o elegido en los campos.
+  const _campos = 'input, textarea, select';
+  const _origen = modal.querySelectorAll(_campos);
+  clone.querySelectorAll(_campos).forEach((el, i) => {
+    const v = _origen[i];
+    if (el.tagName === 'TEXTAREA') {
+      const texto = document.createElement('div');
+      texto.className = 'print-campo';
+      texto.textContent = v.value;
+      el.replaceWith(texto);
+    } else if (el.type === 'checkbox' || el.type === 'radio') el.toggleAttribute('checked', v.checked);
+    else if (el.tagName === 'SELECT') [...el.options].forEach((o, k) => o.toggleAttribute('selected', v.options[k]?.selected));
+    else el.setAttribute('value', v.value);
+  });
+  clone.querySelectorAll('details').forEach(d => d.setAttribute('open', ''));
 
   // Ocultar botones de acción en el clon
   clone.querySelectorAll(HIDE_SELECTORS).forEach(el => el.style.display = 'none');
@@ -2900,6 +2909,7 @@ function printModal(cls) {
         position: static !important; overflow: visible !important;
         padding: 0 !important; z-index: auto !important;
       }
+      #__print_wrap__ .print-campo { min-height: 3.5em; border: 1px solid #999; padding: .4em .6em; white-space: pre-wrap; }
       #__print_wrap__ * { box-shadow: none !important; max-height: none !important; overflow: visible !important; }
     }
   `;
@@ -4705,6 +4715,26 @@ document.addEventListener('DOMContentLoaded', function() {
     escritura: { label: 'Escritura',       color: '#5A3A1A' },
   };
 
+  // Ensayos, catálogos y libros de láminas: no tienen protagonista ni trama.
+  const SIN_RELATO = window.SIN_RELATO = new Set([
+    'Mangavisión : [Guía del tebeo japonés]',
+    'Pokémon y feminismo : la gran revolución transmedia',
+    'Manga : the Citi exhibition',
+    'Hokusai manga',
+    'Kiss Of Fire',
+  ]);
+  const PLANTILLAS_SIN_RELATO = [
+    ['opinion',
+     '<strong>¿Qué defiende? (2+3 min)</strong><br>Abre <em>{titulo}</em> por una página. 2 minutos individuales: escribe en una frase qué idea transmite y en qué se apoya. Después: comparad en parejas. ¿Os convence la prueba que ofrece?',
+     'CCL · CC · Tesis y pruebas'],
+    ['visual',
+     '<strong>Texto e imagen (5 min)</strong><br>Elige una imagen de <em>{titulo}</em>. Describe qué se ve y después explica qué función cumple en la página: ¿informa, demuestra o adorna?',
+     'CCEC · Lectura crítica de imágenes'],
+    ['escritura',
+     '<strong>Pie de imagen (5 min)</strong><br>Tapa el pie de una imagen de <em>{titulo}</em> y escribe el tuyo en dos frases: qué es y por qué importa. Compáralo con el original. ¿Qué dato te faltaba?',
+     'CCL · CCEC · Escritura informativa'],
+  ];
+
   // ── Plantillas por uso pedagógico ─────────────────────────────
   // Cada entrada: [tipo, instrucciones HTML, competencia]
   const PLANTILLAS = {
@@ -4724,7 +4754,7 @@ document.addEventListener('DOMContentLoaded', function() {
        '<strong>El dilema (2+3 min)</strong><br><em>{titulo}</em> plantea una situación moralmente compleja. 2 minutos de reflexión individual: ¿qué otras decisiones podía tomar el protagonista? Después: una persona argumenta a favor de la decisión del personaje, otra en contra.',
        'CPSAA · Argumentación ética y pensamiento crítico'],
       ['visual',
-       '<strong>¿Qué preguntaría Sócrates? (5 min)</strong><br>Piensa en el protagonista de <em>{titulo}</em>. Formula la pregunta más incómoda que Sócrates le haría — una que el personaje no pueda responder fácilmente. Escríbela y comparte con el compañero de al lado.',
+       '<strong>¿Qué preguntaría Sócrates? (5 min)</strong><br>Piensa en el protagonista de <em>{titulo}</em>. Formula la pregunta más incómoda que Sócrates le haría — una que el personaje no pueda responder fácilmente. Escríbela y compártela con quien tengas al lado.',
        'CCL · Mayéutica y diálogo filosófico'],
       ['escritura',
        '<strong>Tesis en 3 frases (5 min)</strong><br>Resume el conflicto filosófico de <em>{titulo}</em> en exactamente 3 frases: (1) el problema, (2) la postura del protagonista, (3) tu propia opinión razonada. No uses más de 3 frases.',
@@ -4738,7 +4768,7 @@ document.addEventListener('DOMContentLoaded', function() {
        '<strong>Carta al personaje (5 min)</strong><br>Escribe una carta breve al protagonista de <em>{titulo}</em>. Solo tienes 3 frases: una para mostrar que le entiendes, una para preguntarle algo, una para darle un consejo. Sin introducción ni despedida.',
        'CCL · CPSAA · Empatía y escritura expresiva'],
       ['visual',
-       '<strong>Línea emocional (5 min)</strong><br>Dibuja en tu cuaderno una línea horizontal. Marca el inicio y el final de <em>{titulo}</em> en los extremos. Después traza cómo crees que va cambiando la emoción del protagonista a lo largo de la historia. Compara con tu compañero.',
+       '<strong>Línea emocional (5 min)</strong><br>Dibuja en tu cuaderno una línea horizontal. Marca el inicio y el final de <em>{titulo}</em> en los extremos. Después traza cómo crees que va cambiando la emoción del protagonista a lo largo de la historia. Compárala en pareja.',
        'CPSAA · Representación visual de procesos emocionales'],
     ],
     visual: [
@@ -4829,7 +4859,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!currentCard) return;
     const title = currentCard.querySelector('.cat-title')?.textContent?.trim() || '';
     const uso   = (currentCard.getAttribute('data-uso') || '').split(/\s+/)[0] || 'visual';
-    const pool  = PLANTILLAS[uso] || PLANTILLAS.visual;
+    const pool  = SIN_RELATO.has(title) ? PLANTILLAS_SIN_RELATO : (PLANTILLAS[uso] || PLANTILLAS.visual);
 
     // Pick next activity (cycle, not repeat consecutive)
     let idx;
@@ -5708,7 +5738,7 @@ if (typeof filterNivel === 'function') {
 ════════════════════════════════════════════════════════════════ */
 
 /* ── Colores ODS (definidos antes de renderCatalog) ── */
-const ODS_COLORES = {
+const ODS_COLORES = window.ODS_COLORES = {
   3:'#4C9F38', 4:'#C5192D', 5:'#FF3A21', 8:'#A21942',
   9:'#FD6925', 10:'#DD1367', 11:'#FD9D24', 13:'#3F7E44',
   15:'#56C02B', 16:'#00689D'
@@ -5818,7 +5848,7 @@ function renderCatalog() {
       const isOrange = t.sens_label?.includes('18+');
       sens.className = 'sens-badge' + (isOrange ? ' orange' : '');
       sens.title = t.sens_label || 'Contenido sensible';
-      sens.textContent = '⚠ ' + (t.sens_label || 'Contenido sensible');
+      sens.textContent = t.sens_label || '⚠ Contenido sensible';
       body.appendChild(sens);
     }
 
@@ -17779,21 +17809,23 @@ window.exportLecturaHTML = function() {
   const autor  = authorEl?.textContent?.trim() || '';
   const now    = new Date().toLocaleDateString('es-ES', { year:'numeric', month:'long', day:'numeric' });
 
-  // Expand all <details> for print
-  const allDetails = contentEl.querySelectorAll('details');
-  allDetails.forEach(d => d.setAttribute('open', ''));
-
-  const bodyHtml = contentEl.innerHTML;
-
-  // Restore (they were open already in the guiada spec)
-  allDetails.forEach(d => d.setAttribute('open', ''));
+  // Cada nivel, con su título. En pantalla los separan las pestañas.
+  const niveles = [...document.querySelectorAll('#lecturaNivelTabs .lectura-nivel-tab')].map(t => t.textContent.trim());
+  const copia = contentEl.cloneNode(true);
+  copia.querySelectorAll('details').forEach(d => d.setAttribute('open', ''));
+  copia.querySelectorAll('button, .similares-panel').forEach(b => b.remove());
+  copia.querySelectorAll('.lectura-panel').forEach((p, k) => {
+    p.insertAdjacentHTML('afterbegin', `<h2>${escapeHtml(niveles[k] || '')}</h2>`);
+  });
+  const aviso = CATALOGO.find(t => t.titulo === titulo)?.sens_label || '';
+  const bodyHtml = copia.innerHTML;
 
   const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ficha de lectura — ${titulo}</title>
+  <title>Ficha de lectura · ${escapeHtml(titulo)}</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -17806,7 +17838,9 @@ window.exportLecturaHTML = function() {
       line-height: 1.7;
     }
     h1 { font-size: 1.3rem; margin: 0 0 .2rem; font-family: 'Georgia', serif; }
-    .meta { font-size: .82rem; color: #666; margin-bottom: 1.2rem; }
+    h2 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; break-after: avoid; }
+    @page { size: A4; margin: 16mm; }
+    .meta { font-size: .82rem; color: #555; margin-bottom: 1.2rem; }
     .header { border-bottom: 3px solid #B8860B; padding-bottom: .8rem; margin-bottom: 1.2rem; }
     .lectura-lomloe { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .8rem; }
     .lectura-comp-badge {
@@ -17836,7 +17870,7 @@ window.exportLecturaHTML = function() {
     .lectura-nota-hd { padding: .45rem .8rem; font-size: .75rem; font-weight: 700; }
     .lectura-nota-body { padding: .4rem 1rem .6rem; font-size: .82rem; font-style: italic; }
     .footer { margin-top: 2rem; padding-top: .6rem; border-top: 1px solid rgba(0,0,0,.1);
-              font-size: .72rem; color: #888; }
+              font-size: .75rem; color: #555; }
     @media print {
       body { padding: 0; }
       details { page-break-inside: avoid; }
@@ -17845,8 +17879,9 @@ window.exportLecturaHTML = function() {
 </head>
 <body>
   <div class="header">
-    <h1>${titulo}</h1>
-    <div class="meta">${autor ? autor + ' · ' : ''}Ficha de lectura guiada</div>
+    <h1>${escapeHtml(titulo)}</h1>
+    <div class="meta">${autor ? escapeHtml(autor) + ' · ' : ''}Ficha de lectura guiada</div>
+    ${aviso ? `<div class="meta"><strong>${escapeHtml(aviso)}</strong></div>` : ''}
     <div class="meta">Biblioteca del Campus del Obelisco · ULPGC · ${now}</div>
   </div>
   ${bodyHtml}

@@ -1,7 +1,12 @@
 {
-  "version": "5.91.0",
+  "version": "5.92.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.92.0",
+      "fecha": "2026-12-23",
+      "cambio": "Impresion reparada: fichas, rubricas, secuencias y pagina completa salian en blanco; documentos imprimibles, presentacion y paginas auxiliares revisados."
+    },
     {
       "version": "5.91.0",
       "fecha": "2026-12-23",

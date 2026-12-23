@@ -426,3 +426,32 @@ button { min-height: 24px; }
 .alumno-lectura-inline .lectura-phase-sub,
 .alumno-lectura-inline .lectura-visual-box,
 .alumno-lectura-inline .lectura-phase ol.lectura-qs li { color: #f0e6d0 !important; }
+
+/* ══ IMPRESIÓN DEL RECURSO ═══════════════════════════════════════
+   El navegador no imprime los fondos: el texto claro sobre fondo
+   oscuro desaparecía en el papel. :not(#_) solo suma especificidad. */
+@media print {
+  body:not(.printing-ficha-pdf):not(#_) *:not(svg):not(svg *) {
+    color: #1a1008 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+  .rv-armed .rv { opacity: 1 !important; transform: none !important; }
+  #compDrawer, #expoOverlay, #leftDock, .mb-nav, #tools-fab, #gtt-btn,
+  .vocab-overlay, .alumno-overlay:not(.open), .ranking-panel:not(.open),
+  .cat-card-actions, .ac button, .etapa-selector-options, .mb-deck-toggle, .mb-deck-seg,
+  .seg-bar, .gloss-tour-btn, #generador-vinetas, #selector-docente, .catalog-mode-switch,
+  .catalog-collapsed-banner, .itin-progress-bar-wrap, .itin-progress-btn, .sa-tools-bar,
+  .citation-copy, .itin-reset-btn { display: none !important; }
+  .seg-block[hidden] { display: block !important; }
+  .mb-caso-aside, .mb-atlas-anchor { position: static !important; }
+  .rec-panel, .cur-panel, .sa-panel, .itin-panel, .univ-panel { break-inside: auto !important; }
+  h2, h3, h4 { break-after: avoid; }
+  body:not(#_) .ficha-star:not(.on):not(#_) { color: #c8c0b0 !important; }
+  #__print_wrap__ #fichaModal, #__print_wrap__ #rubricaModal, #__print_wrap__ #expresModal,
+  #__print_wrap__ #secModal, #__print_wrap__ #lecturaModal {
+    width: 100% !important; max-width: none !important; margin: 0 !important; border: 0 !important;
+  }
+}

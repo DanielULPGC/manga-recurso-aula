@@ -101,14 +101,15 @@
 .andl-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .andl-status { font-size: .78rem; color: var(--grey); margin: .4rem 0 0; }
 
-/* Impresión: aísla el andamiaje abierto */
+/* Impresión: aísla el andamiaje solo cuando está abierto. Sin esa condición,
+   la regla dejaba en blanco todo lo demás que se imprimía desde el recurso. */
 @media print {
-  body > *:not(.andl-overlay) { display: none !important; }
+  body:has(> .andl-overlay:not([hidden])) > *:not(.andl-overlay) { display: none !important; }
   .andl-overlay { position: static; background: none; padding: 0; }
   .andl-modal { box-shadow: none; border: 0; max-width: none; margin: 0; }
   .andl-header { background: none; color: #000; border-bottom: 1px solid #000; }
   .andl-header h2 { color: #000; }
-  .andl-close, .andl-actions, .andl-picker, .andl-intro { display: none !important; }
+  .andl-close, .andl-btn, .andl-status, .andl-actions, .andl-picker, .andl-intro { display: none !important; }
   .andl-fase { break-inside: avoid; border-color: #000; }
   .andl-fase-tag { background: #000; }
   .andl-rtag, .andl-result-meta { color: #000; }
