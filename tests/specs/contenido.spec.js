@@ -408,3 +408,10 @@ test('cada obra de la tabla curricular se cita en una etapa de su ficha', async 
   });
   expect(mal).toEqual([]);
 });
+
+test('los paneles con materias de Bachillerato enlazan su currículo oficial', async ({ page }) => {
+  await page.goto(RECURSO);
+  const n = await page.evaluate(() => ['c2', 'c3', 'c4', 'c5'].map(c =>
+    document.querySelectorAll(`#cur-${c} .cur-oficial a[href$="_BACH.pdf"]`).length));
+  expect(n).toEqual([1, 2, 3, 1]);
+});
