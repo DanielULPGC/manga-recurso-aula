@@ -554,7 +554,18 @@ const FocusTrap = (() => {
     if (focusables.length > 0) {
       // Pequeño delay para que la transición CSS del modal termine
       clearTimeout(_entrada);
-      _entrada = setTimeout(() => focusables[0]?.focus(), 50);
+      _entrada = setTimeout(() => {
+        const primero = focusables[0];
+        const marco   = primero.closest('[id$="Modal"]');
+        // Si el primer control queda más abajo de lo visible, enfocarlo abriría
+        // la ventana por la mitad: el foco va a la propia ventana.
+        if (marco && marco.scrollHeight > marco.clientHeight + 1 &&
+            primero.getBoundingClientRect().bottom > marco.getBoundingClientRect().bottom - 60) {
+          if (!marco.hasAttribute('tabindex')) marco.setAttribute('tabindex', '-1');
+          marco.scrollTop = 0;
+          marco.focus({ preventScroll: true });
+        } else primero.focus();
+      }, 50);
     } else {
       _container.setAttribute('tabindex', '-1');
       clearTimeout(_entrada);
@@ -579,7 +590,7 @@ const FocusTrap = (() => {
 
       if (e.shiftKey) {
         // Shift+Tab: si estamos en el primero → saltar al último
-        if (active === first || !_container.contains(active)) {
+        if (active === first || active === _container || !_container.contains(active)) {
           e.preventDefault();
           last.focus();
         }
@@ -2000,7 +2011,7 @@ function _pdExportar(body) {
   body.innerHTML = `
     <div class="pd-section">
       <h3 class="pd-section-title">Exportar mis datos</h3>
-      <p class="pd-export-desc">Descarga todos tus datos guardados en este navegador: notas de ficha, estadísticas de uso, scores de quiz e historial de visitas.</p>
+      <p class="pd-export-desc">Descarga todos tus datos guardados en este navegador: notas de ficha, estadísticas de uso, puntuaciones de los cuestionarios e historial de visitas.</p>
       <div class="pd-export-options">
         <button type="button" class="pd-btn pd-btn--pri pd-btn--full"
                 data-action="_pdExportarJSON">
@@ -2028,7 +2039,7 @@ function _pdExportarJSON() {
   // Llama al exportador existente con formato JSON
   const btn = window.confirm(
     '¿Exportar todos tus datos como archivo JSON?\n\n' +
-    'Incluye: notas de ficha, estadísticas, historial y scores de quiz.'
+    'Incluye: notas de ficha, estadísticas, historial y puntuaciones de los cuestionarios.'
   );
   if (btn) exportarDatosDocente();  // exportarDatosDocente ya incluye ambos formatos
 }
@@ -2353,7 +2364,7 @@ window._alumnoContinuar   = () => { _alumnoState.paso = 3; _alumnoRender(); };
 window._alumnoVerFicha    = () => {
   const entry = CATALOGO.find(t => t.titulo === _alumnoState.titulo);
   openFicha(_makeVirtualCard(_alumnoState.titulo, _alumnoState.autor,
-    (entry?.tip || '').slice(0, 180), _alumnoState.uso, _alumnoState.nivel));
+    (entry?.tip || ''), _alumnoState.uso, _alumnoState.nivel));
 };
 
 document.addEventListener('keydown', e => {
@@ -2471,7 +2482,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const label = USO_LABELS[uso] || uso;
 
   // Truncate description
-  const desc = tip.length > 180 ? tip.slice(0, 177) + '…' : tip;
+  const desc = _recortar(tip, 180);
 
 
   const bar = document.getElementById('totdBar');
@@ -4053,7 +4064,7 @@ window.alumnoVerFicha   = function() {
     ? CATALOGO_EFECTIVO : (typeof CATALOGO!=='undefined' ? CATALOGO : []);
   const entrada = cat.find(t=>t.titulo===estado.titulo);
   const vCard = _makeVirtualCard(estado.titulo||'', estado.autor||'',
-    (entrada?.tip||'').slice(0,180), (estado.uso||'visual'), (estado.nivel||'secundaria'));
+    (entrada?.tip||''), (estado.uso||'visual'), (estado.nivel||'secundaria'));
   openFicha(vCard);
 };
 window.openLecturaFor = openLecturaFor;
@@ -5647,8 +5658,22 @@ function _docenteRisk(entry) {
 function _docenteAlternative(entry) {
   const catalog = _docenteCatalog();
   const uso = String(entry?.uso || '').split(' ')[0];
-  const alt = catalog.find(t => t.titulo !== entry?.titulo && !t.sensitive && String(t.uso || '').includes(uso));
-  return alt?.titulo || 'Yotsuba!';
+  const etapas = _docenteLevel(entry).split(/\s+/).filter(Boolean);
+  const pool = catalog.filter(t => t.titulo === entry?.titulo || (!t.sensitive && String(t.uso || '').includes(uso)
+    && etapas.some(e => _docenteLevel(t).split(/\s+/).includes(e))));
+  // La siguiente del mismo uso y etapa: así no se repite siempre la misma obra.
+  const i = pool.findIndex(t => t.titulo === entry?.titulo);
+  const alt = pool.length > 1 ? pool[(i + 1) % pool.length] : null;
+  return alt?.titulo || 'Sin otra obra equivalente en el fondo';
+}
+
+/** Recorta por la última frase o palabra completa. */
+function _recortar(texto, max) {
+  const t = String(texto || '').trim();
+  if (t.length <= max) return t;
+  const corte = t.slice(0, max);
+  const frase = corte.lastIndexOf('. ');
+  return frase > max * .45 ? corte.slice(0, frase + 1) : corte.slice(0, corte.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
 }
 
 function _docenteCard(entry, forcedUso) {
@@ -5665,7 +5690,7 @@ function _docenteCard(entry, forcedUso) {
     <p class="docente-autor">${escapeHtml(entry.autor || '')}</p>
     <div class="docente-badges">${badges}</div>
     <dl class="decision-list">
-      <div><dt>Por qué</dt><dd>${escapeHtml(entry.tip || 'Título útil para activar lectura visual y conversación guiada.').slice(0, 180)}</dd></div>
+      <div><dt>Por qué</dt><dd>${escapeHtml(_recortar(entry.tip || 'Título útil para activar lectura visual y conversación guiada.', 200))}</dd></div>
       <div><dt>Riesgo</dt><dd>${escapeHtml(_docenteRisk(entry))}</dd></div>
       <div><dt>Actividad</dt><dd>${escapeHtml(DOCENTE_ACTIVIDADES[uso] || DOCENTE_ACTIVIDADES.visual)}</dd></div>
       <div><dt>Alternativa</dt><dd>${escapeHtml(_docenteAlternative(entry))}</dd></div>
@@ -5693,9 +5718,9 @@ function renderDocenteSelector() {
     const riskOk = madurez === 'abierta' || (madurez === 'media' ? true : !t.sensitive);
     return levelOk && useOk && riskOk;
   });
-  const fallback = catalog.filter(t => (uso === 'yokai' ? _docenteIsYokai(t) : String(t.uso || '').includes(uso)) && (madurez !== 'suave' || !t.sensitive));
-  const items = (pool.length ? pool : fallback).slice(0, limit);
-  box.innerHTML = items.map(_docenteCard).join('') || '<p class="docente-empty">No hay coincidencias suaves. Cambia madurez o propósito.</p>';
+  const items = pool.slice(0, limit);
+  box.innerHTML = items.map(t => _docenteCard(t, uso)).join('')
+    || '<p class="docente-empty">No hay obras de esa etapa con ese propósito y esa madurez. Cambia uno de los tres filtros.</p>';
   const summary = document.getElementById('docenteSummary');
   if (summary) {
     summary.textContent = `${items.length} títulos · ${DOCENTE_USO_LABELS[uso] || uso} · ${nivel} · ${madurez === 'suave' ? 'sin contenido sensible' : 'con revisión docente'}.`;
@@ -12278,10 +12303,10 @@ function _renderEmocionResults(titles, emocion) {
     const usoLabel  = USO_LABELS_V[uso] || uso;
     const nivel     = (t.nivel || t.niveles?.[0] || '').split(' ')[0];
     const nivelLbl  = NIVEL_LABELS_V[nivel] || nivel;
-    const tipShort  = t.tip ? t.tip.slice(0, 100) + (t.tip.length > 100 ? '…' : '') : '';
+    const tipShort  = _recortar(t.tip, 100);
     const safeTitle = (t.titulo || '').replace(/"/g, '&quot;');
     const safeAutor = (t.autor  || '').split('·')[0].trim().replace(/"/g, '&quot;');
-    const safeTip   = (t.tip   || '').slice(0, 200).replace(/"/g, '&quot;');
+    const safeTip   = (t.tip   || '').replace(/"/g, '&quot;');
 
     return `
       <article class="emocion-card" aria-label="${safeTitle}">
@@ -19087,7 +19112,7 @@ function renderSimilares(tituloActivo) {
                 style="border-left-color:#${(t.color||'#5a3a1a').replace('#','')}"
                 data-titulo="${(t.titulo||'').replace(/"/g,'&quot;')}"
                 data-autor="${(t.autor||'').replace(/"/g,'&quot;')}"
-                data-tip="${(t.tip||'').slice(0,200).replace(/"/g,'&quot;')}"
+                data-tip="${(t.tip||'').replace(/"/g,'&quot;')}"
                 data-uso="${t.uso||''}"
                 data-nivel="${t.nivel||''}"
                 aria-label="Abrir ficha de ${t.titulo}">
@@ -19447,4 +19472,11 @@ document.addEventListener('DOMContentLoaded', function() {
       tourBtn.insertAdjacentElement('afterend', vocabBtn);
     }
   }, 500);
+});
+
+// ── Etiquetas de columna para la tabla de currículo en el móvil ───
+document.querySelectorAll('.cur-table').forEach(tabla => {
+  const [cabecera, ...filas] = tabla.rows;
+  cabecera.classList.add('cur-cabecera');
+  filas.forEach(tr => [...tr.cells].forEach((td, i) => { td.dataset.label = cabecera.cells[i].textContent.trim(); }));
 });

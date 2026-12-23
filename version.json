@@ -1,7 +1,12 @@
 {
-  "version": "5.96.0",
+  "version": "5.97.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.97.0",
+      "fecha": "2026-12-23",
+      "cambio": "Revision en el movil: selector de etapa, glosario, tabla de curriculo, ventanas, presentacion y plantillas; numeracion de las plantillas de derecha a izquierda; selector docente corregido."
+    },
     {
       "version": "5.96.0",
       "fecha": "2026-12-23",

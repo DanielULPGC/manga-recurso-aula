@@ -313,6 +313,8 @@
       if (i === onomatoCell && state.onomato.trim()) {
         const o = document.createElement('div');
         o.className = 'gen-onomato';
+        // Longitud del texto: la hoja de estilos ajusta el cuerpo al ancho de la viñeta.
+        o.style.setProperty('--n', Math.max(3, [...state.onomato].length));
         o.textContent = state.onomato;
         panel.appendChild(o);
       }
