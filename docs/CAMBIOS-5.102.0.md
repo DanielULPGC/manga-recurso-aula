@@ -8,15 +8,13 @@ Corrección editorial (23-12-2026).
 
 ## Recorridos universitarios
 
-«Dónde encaja» cita asignaturas de los planes de la ULPGC en Educación Infantil, Educación Social, Lenguas Modernas, Historia, y Traducción e Interpretación (15 recorridos). Antes citaba asignaturas o ámbitos que no figuran con ese nombre, como «Historia de Asia», «Localización de Productos Multimedia», «Animación Sociocultural» o «Traducción Literaria».
+«Dónde encaja» cita asignaturas de los planes de la ULPGC en Educación Primaria, Educación Infantil y Educación Social (9 recorridos). Los demás grados no se han revisado, por decisión del equipo: recogen ámbitos orientativos, y la introducción lo advierte.
 
-- Educación Infantil: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/grados/folletogeducacioninfantilp4225052022.pdf
-- Educación Social: https://www2.ulpgc.es/plan-estudio/4018/41/estructuraporcursos y calendario de exámenes 2025-26 de la Facultad (extractos)
-- Historia: https://www.ulpgc.es/sites/default/files/ArchivosULPGC/grados/grado-historia_21.pdf
-- Lenguas Modernas: https://www2.ulpgc.es/plan-estudio/4010/41/estructuraporcursos, folleto y horarios 2024-26 (extractos)
-- Traducción (inglés-francés, plan 41): https://fti.ulpgc.es/estudios/grados/grado-en-traduccion-e-interpretacion-ingles-frances-plan-41-2022
+- Educación Primaria (plan 42): https://www2.ulpgc.es/plan-estudio/4017/42/estructuraporcursos, y horarios y exámenes 2024-26 de la Facultad
+- Educación Infantil (plan 42): https://www.ulpgc.es/sites/default/files/ArchivosULPGC/grados/folletogeducacioninfantilp4225052022.pdf
+- Educación Social (plan 41): https://www2.ulpgc.es/plan-estudio/4018/41/estructuraporcursos y exámenes 2025-26
 
-No se han comprobado los planes que empiezan en 2026-2027 ni el itinerario inglés-alemán completo.
+Las páginas de Primaria y Social se han leído en extractos de un buscador. No se han comprobado los planes que empiezan en 2026-2027.
 
 ## Cómo citar
 
