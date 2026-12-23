@@ -425,6 +425,7 @@ button { min-height: 24px; }
 .alumno-lectura-inline .lectura-phase-name,
 .alumno-lectura-inline .lectura-phase-sub,
 .alumno-lectura-inline .lectura-visual-box,
+.alumno-lectura-inline ol.lectura-qs li,
 .alumno-lectura-inline .lectura-phase ol.lectura-qs li { color: #f0e6d0 !important; }
 
 /* ══ IMPRESIÓN DEL RECURSO ═══════════════════════════════════════
