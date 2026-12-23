@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.104.0  (minificacion real, script de release, version unica)
+ * Versión: 5.105.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -21,7 +21,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.104.0';
+const CACHE_NAME = 'manga-ulpgc-v5.105.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -61,6 +61,14 @@ const PRECACHE_ASSETS = [
   './js/catalog-collapse.js',
   './js/etapa-selector.js',
   './js/left-dock.js',
+  './js/navegacion.js',
+  './img/partes/mini-1.jpg',
+  './img/partes/mini-2.jpg',
+  './img/partes/mini-3.jpg',
+  './img/partes/mini-4.jpg',
+  './img/partes/parte-2.jpg',
+  './img/partes/parte-3.jpg',
+  './img/partes/parte-4.jpg',
   './js/overlay-fab-hide.js',
   './js/filter-collapse-sticky.js',
   './js/timeline-jump.js',
@@ -106,6 +114,7 @@ const PRECACHE_ASSETS = [
   './css/v551-visual.css',
   './css/orden-lectura.css',
   './css/lectura.css',
+  './css/navegacion.css',
   './css/movil.css',
   './js/parte-nav.js',
   './js/preferencias.js',
