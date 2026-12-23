@@ -19480,3 +19480,31 @@ document.querySelectorAll('.cur-table').forEach(tabla => {
   cabecera.classList.add('cur-cabecera');
   filas.forEach(tr => [...tr.cells].forEach((td, i) => { td.dataset.label = cabecera.cells[i].textContent.trim(); }));
 });
+
+// El botón de subir no tapa los accesos de la portada.
+(() => {
+  const portada = document.getElementById('portada');
+  if (!portada || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => document.body.classList.toggle('en-portada', e.isIntersecting), { rootMargin: '0px 0px -60% 0px' }).observe(portada);
+})();
+
+// Accesos de la portada: salto directo a la sección y reajuste si cambia el alto de la página.
+// El desplazamiento animado recorría decenas de pantallas y se detenía fuera de la sección.
+(() => {
+  const portada = document.getElementById('portada');
+  if (!portada) return;
+  portada.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    const destino = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const ir = () => destino.scrollIntoView({ behavior: 'instant', block: 'start' });
+    history.pushState(null, '', a.getAttribute('href'));
+    ir();
+    if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
+    destino.focus({ preventScroll: true });
+    const esperas = [150, 500, 1200].map(ms => setTimeout(ir, ms));
+    const parar = () => esperas.forEach(clearTimeout);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, parar, { once: true, passive: true }));
+  });
+})();
