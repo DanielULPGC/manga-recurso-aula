@@ -4018,7 +4018,8 @@ function generarSecuenciaLocal(titulo, etapa, sesiones, comps) {
   const comp = comps.length ? comps.join(' · ') : 'CCL';
   const compPrincipal = comps[0] || 'CCL';
   const cat = (typeof CATALOGO !== 'undefined')
-    ? CATALOGO.find(t => t.titulo === titulo || titulo.toLowerCase().includes(t.titulo.toLowerCase().substring(0, 12)))
+    ? (CATALOGO.find(t => t.titulo.toLowerCase() === titulo.trim().toLowerCase())
+      || CATALOGO.find(t => titulo.trim().length > 3 && t.titulo.toLowerCase().includes(titulo.trim().toLowerCase())))
     : null;
   const uso = cat?.badges?.[0] || cat?.uso || 'lectura multimodal';
   const tip = cat?.tip || 'Título útil para activar lectura visual, conversación guiada y producción breve.';
@@ -4674,7 +4675,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ],
     filosofia: [
       ['opinion',
-       '<strong>El dilema (2+3 min)</strong><br><em>{titulo}</em> plantea una situación moralmente compleja. 2 minutos de reflexión individual: ¿qué habrías hecho tú en el lugar del protagonista? Después: una persona argumenta a favor de la decisión del personaje, otra en contra.',
+       '<strong>El dilema (2+3 min)</strong><br><em>{titulo}</em> plantea una situación moralmente compleja. 2 minutos de reflexión individual: ¿qué otras decisiones podía tomar el protagonista? Después: una persona argumenta a favor de la decisión del personaje, otra en contra.',
        'CPSAA · Argumentación ética y pensamiento crítico'],
       ['visual',
        '<strong>¿Qué preguntaría Sócrates? (5 min)</strong><br>Piensa en el protagonista de <em>{titulo}</em>. Formula la pregunta más incómoda que Sócrates le haría — una que el personaje no pueda responder fácilmente. Escríbela y comparte con el compañero de al lado.',
@@ -4729,7 +4730,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ],
     lenguas: [
       ['opinion',
-       '<strong>Traduce sin diccionario (5 min)</strong><br>El título <em>{titulo}</em> proviene de una cultura muy diferente. En grupos de 3: intentad deducir qué podría significar literalmente, qué connotaciones culturales tiene, y si existe un equivalente en español o en la cultura canaria.',
+       '<strong>Traduce sin diccionario (5 min)</strong><br>Buscad en grupos de 3 el título original de <em>{titulo}</em>. ¿Se ha traducido, se ha adaptado o se ha dejado igual? Proponed otra traducción y justificadla.',
        'CP · CCL · Mediación lingüística e intercultural'],
       ['escritura',
        '<strong>Préstamo cultural (5 min)</strong><br>El manga como forma artística viajó de Japón al mundo. Escribe 3 frases sobre qué crees que se mantuvo en ese viaje, qué cambió y qué ganó. Luego: ¿conoces otro ejemplo de algo que viajó de una cultura a otra y cambió por el camino?',
@@ -4841,7 +4842,7 @@ document.addEventListener('DOMContentLoaded', function() {
       preguntas: [
         '¿Por qué el arte japonés más refinado nació en un período de paz aristocrática? ¿Qué condiciones sociales permiten que florezca la cultura?',
         'En las Chōjū-giga hay animales que se comportan como personas, quizá para burlarse de monjes y nobles. ¿Qué tradición artística occidental conoces que use el mismo recurso?',
-        '🌊 En paralelo: mientras la corte Heian refina su arte, Canarias vive su período prehispánico, con sociedades amaziges sin escritura. ¿Puede existir una cultura visual y narrativa rica sin escritura? ¿Qué papel juegan la oralidad y la imagen en cada caso?'
+        '🌊 En paralelo: mientras la corte Heian refina su arte, en Canarias viven sociedades de origen amazige que dejaron inscripciones en la roca, pero no libros. ¿Puede existir una cultura visual y narrativa rica sin libros? ¿Qué papel juegan la oralidad y la imagen en cada caso?'
       ]
     },
     'Kamakura · Muromachi': {
@@ -4849,7 +4850,7 @@ document.addEventListener('DOMContentLoaded', function() {
       preguntas: [
         'Japón pasó de una nobleza cortesana a una clase guerrera (samurái) en el poder. ¿Conoces en la historia occidental algún cambio de élite similar?',
         'El bushidō se presenta como un código antiguo, pero su formulación es sobre todo de la era Meiji. ¿Qué parecidos y qué diferencias ves con la idea que tenemos del caballero medieval europeo?',
-        '🌊 En paralelo: mientras el Japón samurái guerrea entre clanes, Castilla conquista Canarias (1402-1496) y somete al pueblo guanche. ¿Quién escribe la historia en cada caso? ¿Cómo retrata el manga histórico a vencedores y vencidos?'
+        '🌊 En paralelo: mientras el Japón samurái guerrea entre clanes, se conquistan las islas Canarias (1402-1496) y se somete a sus poblaciones indígenas. ¿Quién escribe la historia en cada caso? ¿Cómo retrata el manga histórico a vencedores y vencidos?'
       ]
     },
     'Sengoku · Momoyama': {
@@ -4873,7 +4874,7 @@ document.addEventListener('DOMContentLoaded', function() {
       preguntas: [
         'Japón pasó en pocas décadas de feudalismo a potencia industrial moderna. ¿Qué pierde y qué gana una sociedad cuando moderniza a marcha forzada?',
         'Los primeros manga de la era Meiji copiaron técnicas de la caricatura occidental. ¿Es copiar una forma de resistencia cultural o de colonización cultural? ¿Puede ser las dos cosas?',
-        '🌊 En paralelo: mientras Japón se industrializa a marcha forzada, los puertos francos (1852) abren Canarias al comercio mundial y la crisis del 98 hunde al imperio español. ¿Por qué unas décadas encumbran a un país y sumen a otro en la crisis? ¿Qué papel juega el mar en ambos destinos?'
+        '🌊 En paralelo: mientras Japón se industrializa a marcha forzada, Canarias comercia con el mundo gracias a sus puertos francos, creados en 1852, y la crisis del 98 pone fin al imperio español en América y Filipinas. ¿Por qué unas décadas encumbran a un país y sumen a otro en la crisis? ¿Qué papel juega el mar en ambos destinos?'
       ]
     },
     'Taishō': {
@@ -5070,14 +5071,14 @@ document.addEventListener('DOMContentLoaded', function() {
     'El País de Tanabata':               [11,16], // comunidad, violencia
 
     // ── HISTORIA ─────────────────────────────────────────────
-    'Adolf':                             [16,10], // WWII, derechos humanos
+    'Adolf':                             [16,10], // Segunda Guerra Mundial, derechos humanos
     'Okinawa, el viento habla':          [16,3],  // guerra, trauma civil
     'Vinland Saga':                      [16,11], // guerra medieval, comunidad
     'Vagabond':                          [16,4],  // samurái, aprendizaje
     'Thermae Romae':                     [11,4],  // ciudad romana, cultura
     'Eagle':                             [16,10], // política, democracia
     'Buda':                              [16,4],  // filosofía, paz
-    'NeuN':                              [16,10], // WWII, resistencia
+    'NeuN':                              [16,10], // Segunda Guerra Mundial, resistencia
     'Ataque a los titanes':              [16,10], // libertad, opresión
     'Tokyo revengers':                   [16,10], // violencia, redención
     'Santuario':                         [16,8],  // política, corrupción
@@ -9367,7 +9368,7 @@ const LECTURA_TITULOS = {
 
   'Sailor Moon': {
     lomloe: ['CCEC', 'CPSAA', 'CCL'],
-    nota_docente: 'Referente histórico del manga shōjo y del género magical girl. Pedagogicamente, Sailor Moon es una obra sobre la amistad femenina como motor narrativo y sobre protagonistas activas que se enfrentan al mal con valentía. El manga incluye combates y muertes, y la editorial estadounidense lo recomienda desde los 13 años: en Primaria conviene limitarse a páginas seleccionadas. Advertir que los primeros volúmenes tienen algunos rasgos de la época (años 90) que conviene contextualizar.',
+    nota_docente: 'Referente histórico del manga shōjo y del género magical girl. Sailor Moon es una obra sobre la amistad femenina como motor narrativo y sobre protagonistas activas que se enfrentan al mal con valentía. El manga incluye combates y muertes, y la editorial estadounidense lo recomienda desde los 13 años. Advertir que los primeros volúmenes tienen algunos rasgos de la época (años 90) que conviene contextualizar.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -9866,7 +9867,7 @@ const LECTURA_TITULOS = {
 
   'Astroboy': {
     lomloe: ['STEM', 'CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Astroboy (1952) es la obra fundacional del manga moderno y del anime. Tezuka inventó aquí la mayoría de las convenciones visuales del manga contemporáneo: ojos grandes, líneas de velocidad, expresión dinámica. Usar en primaria como introducción al lenguaje del manga; en secundaria como texto sobre IA y derechos.',
+    nota_docente: 'Serie de 1952-1968 y una de las más influyentes de Tezuka; su versión animada (1963) fue decisiva para la animación televisiva japonesa. Muchos de sus recursos gráficos existían ya antes. Usar en primaria como introducción al lenguaje del manga; en secundaria como texto sobre IA y derechos.',
     niveles: {
       primaria: {
         label: 'Primaria',
@@ -10888,12 +10889,12 @@ const LECTURA_TITULOS = {
 
   'Big X': {
     lomloe: ['CC', 'STEM', 'CCL'],
-    nota_docente: 'Tezuka en 1963 trabajando la herencia de la WWII para lectores jóvenes. Usar para el análisis de cómo el manga de entretenimiento puede introducir reflexiones históricas sin perder al lector.',
+    nota_docente: 'Tezuka en 1963 trabajando la herencia de la Segunda Guerra Mundial para lectores jóvenes. Usar para el análisis de cómo el manga de entretenimiento puede introducir reflexiones históricas sin perder al lector.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué sabes de los experimentos médicos nazis? ¿Cuándo ocurrieron y qué consecuencias tuvieron?', '¿Puede alguien ser responsable de algo que le dieron sin pedirlo?'],
       durante: ['¿Cómo reacciona Akira al descubrir el origen del Big X? ¿Qué hace con ese poder heredado?', '¿Quién intenta controlar a Akira y por qué? ¿Qué dicen esos personajes sobre el poder?', '¿Hay diferencia entre usar el poder para el bien con un origen malo?'],
-      despues: ['Conecta con la WWII: ¿cuándo terminó la ocupación americana de Japón? ¿Cómo vivía el público japonés de 1963 esa herencia?', 'Reflexión: ¿puede algo con origen en el mal ser usado para el bien? ¿Eso lo legitima?', 'Compara Big X con Astroboy: dos obras de Tezuka del mismo período con personajes que tienen poderes no elegidos. ¿Qué temas comparten?'],
+      despues: ['Conecta con la Segunda Guerra Mundial: ¿cuándo terminó la ocupación americana de Japón? ¿Cómo vivía el público japonés de 1963 esa herencia?', 'Reflexión: ¿puede algo con origen en el mal ser usado para el bien? ¿Eso lo legitima?', 'Compara Big X con Astroboy: dos obras de Tezuka del mismo período con personajes que tienen poderes no elegidos. ¿Qué temas comparten?'],
       visual: 'Big X usa el recurso del tamaño variable: Akira se convierte en gigante. ¿Cómo gestiona el manga el cambio de escala? ¿Qué dice eso del poder?',
     }}
   },
@@ -15247,10 +15248,10 @@ const QUIZ_BANCO = {
         respuesta:0,
         explicacion:'Tezuka (1963) conecta la ciencia alemana nazi con el Japón de posguerra a través del Big X, una sustancia que agranda el cuerpo. El niño Akira hereda el secreto de su abuelo, un científico al que los nazis hicieron trabajar en el proyecto y que lo retrasó a propósito: ese origen moralmente contaminado es el corazón de la obra, que usa la acción para trabajar la responsabilidad histórica.' },
       { tipo:'curriculo',
-        p:'¿Por qué es relevante que Tezuka ambientara Big X en el contexto de la WWII y los experimentos nazis?',
+        p:'¿Por qué es relevante que Tezuka ambientara Big X en el contexto de la Segunda Guerra Mundial y los experimentos nazis?',
         opciones:['Porque el gobierno japonés pedía a los autores que elogiaran la guerra', 'Porque la guerra era reciente y permitía plantear los límites de la ciencia', 'Porque el público infantil desconocía por completo que hubiera existido la guerra', 'Porque los hechos narrados ocurrieron tal como aparecen en la obra'],
         respuesta:1,
-        explicacion:'Tezuka publicó Big X para niños en 1963, cuando la memoria de la WWII era muy reciente en Japón. Al usar el legado nazi, introduce preguntas sobre ciencia, poder y responsabilidad en un género de entretenimiento. Volvería sobre el nazismo en los años ochenta con Adolf.' }
+        explicacion:'Tezuka publicó Big X para niños en 1963, cuando la memoria de la Segunda Guerra Mundial era muy reciente en Japón. Al usar el legado nazi, introduce preguntas sobre ciencia, poder y responsabilidad en un género de entretenimiento. Volvería sobre el nazismo en los años ochenta con Adolf.' }
     ]}
   },
 
@@ -16441,12 +16442,15 @@ function generarRubricaLocal(titulo, etapa, comps) {
 // initEjeCanario() inyecta las barras sincronizadas en #ejeCanarioBars
 // alineándolas con las barras .bar del scroll horizontal existente.
 //
-// Fuentes:
-//   Lobo Cabrera, M. & Suárez Grimón, V.J. (eds.) (1997). El comercio
-//     en el Antiguo Régimen. ULPGC.
-//   Bethencourt Massieu, A. (1995). Historia de Canarias. Cabildo GC.
-//   Luxán Meléndez, S. (2018). La economía canaria en perspectiva
-//     histórica. Cuadernos del Guincho, 7. ISSN 2255-2480.
+// Fuentes (consultadas el 23-12-2026):
+//   Quartapelle, A. (2017). El redescubrimiento de las Islas Canarias en el
+//     anno Domini 1339. https://riull.ull.es/xmlui/handle/915/6143
+//   Mora Aguiar, I. y Springer Bunk, R. (2024). Palaeohispanica, 24(1).
+//     https://doi.org/10.36707/palaeohispanica.v24i1.600
+//   Gaceta de Madrid, 13-7-1852 (puertos francos).
+//   Gobierno de Canarias: Canarias, región ultraperiférica.
+//   MITECO: historia del Parque Nacional de Timanfaya.
+//   Ministerio del Interior: balances de llegadas de 2006, 2023 y 2024.
 // ══════════════════════════════════════════════════════════════════
 
 /**
@@ -16458,10 +16462,10 @@ const HITOS_CANARIOS = {
     periodo: '794–1185',
     hitos: [
       {
-        fecha: 'c. 900–1200',
-        texto: 'Período prehispánico tardío',
+        fecha: 'ss. VIII–XII',
+        texto: 'Las islas antes de la llegada europea',
         tipo: 'cultural',
-        detalle: 'Los guanches y otras poblaciones amaziges habitan las islas. Desarrollan una sociedad sin escritura, con organización tribal (menceyatos en Tenerife, cantones en Gran Canaria). Culturas como la de El Hierro y La Gomera permanecen casi aisladas entre sí.',
+        detalle: 'Poblaciones de origen amazige habitan las islas, con sociedades distintas en cada una. No conservamos libros suyos, pero sí inscripciones líbico-bereberes grabadas en la roca. «Guanche» designa en rigor a los habitantes de Tenerife.',
       },
     ],
   },
@@ -16469,16 +16473,16 @@ const HITOS_CANARIOS = {
     periodo: '1185–1573',
     hitos: [
       {
-        fecha: '1312',
-        texto: 'Primera expedición europea conocida',
+        fecha: 'Primera mitad del s. XIV',
+        texto: 'Lanzarotto Malocello llega a las islas',
         tipo: 'politico',
-        detalle: 'El genovés Lanzarotto Malocello llega a Canarias, dando nombre a Lanzarote. Las islas entran en los mapas europeos como "Insulae Fortunatae".',
+        detalle: 'El navegante genovés da nombre a Lanzarote. La fecha se discute: la tradición la sitúa en 1312 y otros estudios, en 1336 o 1339. El portulano de Angelino Dulcert (1339) es el primero fechado que dibuja parte del archipiélago.',
       },
       {
         fecha: '1402–1496',
-        texto: 'Conquista castellana de Canarias',
+        texto: 'Conquista de Canarias',
         tipo: 'belico',
-        detalle: 'Jean de Béthencourt inicia la conquista en 1402 (Lanzarote, Fuerteventura). Las islas de realengo —Gran Canaria, La Palma, Tenerife— son conquistadas entre 1478 y 1496 por la Corona de Castilla. El pueblo guanche es sometido, esclavizado o exterminado.',
+        detalle: 'Empieza en 1402 con la expedición de Jean de Béthencourt y Gadifer de La Salle, en las islas que serán de señorío. Gran Canaria, La Palma y Tenerife se conquistan para la Corona de Castilla entre 1478 y 1496. Muchos indígenas mueren o son esclavizados; quienes sobreviven se integran en la nueva sociedad.',
       },
     ],
   },
@@ -16486,10 +16490,10 @@ const HITOS_CANARIOS = {
     periodo: '1467–1603',
     hitos: [
       {
-        fecha: '1500–1600',
-        texto: 'Las Islas como encrucijada atlántica',
+        fecha: 's. XVI',
+        texto: 'Las islas, encrucijada atlántica',
         tipo: 'economico',
-        detalle: 'Canarias se convierte en escala obligada entre Europa y América. El puerto de Las Palmas es punto de aprovisionamiento de las flotas de Indias. Crece la producción de azúcar con mano de obra esclava africana.',
+        detalle: 'Canarias es escala en las rutas entre Europa, África y América. En la primera mitad del siglo prospera el azúcar, con trabajo de personas esclavizadas; después pierde peso frente al americano y crece el vino.',
       },
     ],
   },
@@ -16497,16 +16501,22 @@ const HITOS_CANARIOS = {
     periodo: '1603–1868',
     hitos: [
       {
-        fecha: '1618–1820',
+        fecha: 'Desde 1678',
         texto: 'Emigración canaria a América',
         tipo: 'social',
-        detalle: 'Miles de canarios emigran al Caribe, Venezuela y el Río de la Plata en virtud de las Leyes de Población. Las islas "exportan" emigrantes a cambio de privilegios comerciales. Se forma la diáspora canaria en América Latina.',
+        detalle: 'Una real cédula de 1678 obliga a llevar cinco familias por cada cien toneladas de mercancías que se envíen a América. Se la conoce como «tributo de sangre» y no siempre se cumplió. La emigración a Venezuela, Cuba y otras zonas continuó en los siglos siguientes.',
       },
       {
-        fecha: '1730',
-        texto: 'Erupción del Timanfaya (Lanzarote)',
+        fecha: '1730–1736',
+        texto: 'Erupción de Timanfaya (Lanzarote)',
         tipo: 'cultural',
-        detalle: 'La mayor catástrofe natural de la historia moderna canaria: seis años de erupciones (1730–1736) destruyen un tercio de Lanzarote. La población huye masivamente.',
+        detalle: 'Seis años de erupciones cubren cerca de una cuarta parte de la isla, destruyen pueblos y tierras de cultivo y obligan a marcharse a buena parte de la población.',
+      },
+      {
+        fecha: '1852',
+        texto: 'Puertos francos',
+        tipo: 'economico',
+        detalle: 'El Real Decreto de 11 de julio de 1852 declara francos siete puertos de las islas, entre ellos Santa Cruz de Tenerife, Las Palmas, Santa Cruz de La Palma y Arrecife. Japón abre sus puertos al comercio occidental en esos mismos años.',
       },
     ],
   },
@@ -16514,16 +16524,10 @@ const HITOS_CANARIOS = {
     periodo: '1868–1912',
     hitos: [
       {
-        fecha: '1852',
-        texto: 'Decreto de Puertos Francos',
-        tipo: 'economico',
-        detalle: 'Real Decreto de 11 de julio de 1852: Santa Cruz de Tenerife y Las Palmas se convierten en puertos francos. Arranque del turismo moderno y apertura definitiva de la economía insular al comercio internacional.',
-      },
-      {
         fecha: '1898',
-        texto: 'Crisis del 98 y el problema canario',
+        texto: 'El 98 visto desde Canarias',
         tipo: 'politico',
-        detalle: 'La pérdida de Cuba y Puerto Rico afecta gravemente a la economía canaria. Se consolida el movimiento regionalista canario, que reclama una administración propia para las islas.',
+        detalle: 'España pierde Cuba, Puerto Rico y Filipinas. Canarias, muy unida a Cuba por la emigración y el comercio, teme quedar expuesta a otras potencias. Crece el debate sobre la administración propia de las islas.',
       },
     ],
   },
@@ -16531,10 +16535,10 @@ const HITOS_CANARIOS = {
     periodo: '1912–1926',
     hitos: [
       {
-        fecha: '1912–1927',
-        texto: 'División provincial de Canarias',
+        fecha: '1912',
+        texto: 'Ley de Cabildos',
         tipo: 'politico',
-        detalle: 'La Ley de Cabildos (1912) crea los cabildos insulares. En 1927 se divide Canarias en dos provincias: Las Palmas y Santa Cruz de Tenerife, una división que genera tensión interinsular hasta hoy.',
+        detalle: 'La ley de 11 de julio de 1912 crea los cabildos insulares, un gobierno propio para cada isla. La división en dos provincias llega en 1927, ya en la era Shōwa.',
       },
     ],
   },
@@ -16542,22 +16546,22 @@ const HITOS_CANARIOS = {
     periodo: '1926–1989',
     hitos: [
       {
-        fecha: '18 julio 1936',
-        texto: 'Inicio de la Guerra Civil desde Las Palmas',
+        fecha: 'Julio de 1936',
+        texto: 'El golpe de Estado y la represión',
         tipo: 'belico',
-        detalle: 'El golpe de Estado que inicia la Guerra Civil Española se produce en Las Palmas de Gran Canaria, donde Franco embarca hacia Marruecos. Canarias sufre una brutal represión franquista durante décadas.',
+        detalle: 'La sublevación empieza en Melilla el 17 de julio. Franco, comandante general de Canarias, está en Las Palmas y el 18 vuela en el Dragon Rapide hacia Marruecos. En las islas no hay frente de guerra, pero sí una represión dura y prolongada.',
       },
       {
-        fecha: '1945–1975',
+        fecha: 'Años cuarenta a setenta',
         texto: 'Hambre, emigración y turismo',
         tipo: 'social',
-        detalle: 'La posguerra franquista lleva hambre y emigración masiva (Venezuela, Cuba). Desde los años 60, el turismo de masas transforma la economía y el paisaje de las islas radicalmente.',
+        detalle: 'La posguerra trae escasez y una gran emigración, sobre todo a Venezuela, a menudo clandestina. Desde los años sesenta, el turismo de masas transforma la economía y el paisaje.',
       },
       {
         fecha: '1982',
         texto: 'Estatuto de Autonomía de Canarias',
         tipo: 'politico',
-        detalle: 'Aprobación de la Ley Orgánica 10/1982 de Estatuto de Autonomía de Canarias. Las islas adquieren competencias propias en educación, sanidad, agricultura y turismo.',
+        detalle: 'La Ley Orgánica 10/1982 aprueba el primer Estatuto. El vigente es de 2018 (Ley Orgánica 1/2018).',
       },
     ],
   },
@@ -16565,16 +16569,16 @@ const HITOS_CANARIOS = {
     periodo: '1989–2019',
     hitos: [
       {
-        fecha: '1994',
-        texto: 'Canarias, Región Ultraperiférica de la UE',
+        fecha: '1999',
+        texto: 'Región ultraperiférica de la Unión Europea',
         tipo: 'politico',
-        detalle: 'El Tratado de Maastricht (1992, en vigor 1993) y su aplicación en 1994 consolidan el estatuto de Canarias como Región Ultraperiférica (RUP), reconociendo su alejamiento y permitiendo mantener franquicias fiscales y fondos estructurales europeos diferenciados.',
+        detalle: 'Una declaración aneja al Tratado de Maastricht (1992) menciona ya a las regiones ultraperiféricas. El Tratado de Ámsterdam, en vigor desde 1999, las reconoce en su artículo 299.2 y permite adaptar las normas europeas a su lejanía.',
       },
       {
-        fecha: '1994–2006',
-        texto: 'Crisis migratoria: cayucos',
+        fecha: '2006',
+        texto: 'La ruta de los cayucos',
         tipo: 'social',
-        detalle: 'Canarias se convierte en la principal puerta de entrada de migrantes subsaharianos a Europa. La crisis de los cayucos (2006) lleva al archipiélago a la primera página de la prensa internacional.',
+        detalle: 'Llegan por mar 31 678 personas, la mayoría desde África occidental. La ruta atlántica es una de las más peligrosas hacia Europa.',
       },
     ],
   },
@@ -16583,15 +16587,15 @@ const HITOS_CANARIOS = {
     hitos: [
       {
         fecha: '2021',
-        texto: 'Erupción de La Palma (Cumbre Vieja)',
+        texto: 'Erupción del Tajogaite (La Palma)',
         tipo: 'cultural',
-        detalle: 'La erupción del volcán Cumbre Vieja (septiembre–diciembre 2021) obliga a evacuar a 7.000 personas y destruye 1.676 edificios. Es la mayor erupción en La Palma en 50 años.',
+        detalle: 'Dura 85 días, la más larga documentada en la isla. Obliga a evacuar a unas 7000 personas y destruye 1676 edificaciones, según el Catastro.',
       },
       {
-        fecha: '2023',
-        texto: 'Crisis migratoria histórica',
+        fecha: '2023 y 2024',
+        texto: 'Máximos de llegadas por mar',
         tipo: 'social',
-        detalle: 'Canarias recibe en 2023 el mayor número de migrantes de su historia (39.910 llegadas), en su mayoría de África Occidental. El debate sobre la responsabilidad europea se intensifica.',
+        detalle: 'El Ministerio del Interior registra 39 910 llegadas en 2023 y 46 843 en 2024. El debate sobre la acogida, en especial de menores, y sobre la responsabilidad europea sigue abierto.',
       },
     ],
   },

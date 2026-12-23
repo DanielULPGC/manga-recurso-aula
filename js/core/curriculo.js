@@ -4,54 +4,54 @@
   const etapas = {
     infantil: {
       id: 'infantil',
-      etiqueta: 'Educacion Infantil',
+      etiqueta: 'Educación Infantil',
       estatal: {
         nombre: 'Real Decreto 95/2022, de 1 de febrero',
         abreviado: 'RD 95/2022',
-        descripcion: 'ordenacion y ensenanzas minimas de Educacion Infantil',
+        descripcion: 'ordenación y enseñanzas mínimas de Educación Infantil',
         url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654',
       },
       canaria: {
         nombre: 'Decreto 196/2022, de 13 de octubre',
         abreviado: 'Decreto 196/2022',
-        descripcion: 'ordenacion y curriculo de Educacion Infantil en Canarias',
+        descripcion: 'ordenación y currículo de Educación Infantil en Canarias',
         url: 'https://www.gobiernodecanarias.org/boc/2022/212/001.html',
       },
-      enfoque: 'Areas: Crecimiento en Armonia, Descubrimiento y Exploracion del Entorno, Comunicacion y Representacion de la Realidad. Metodologia: aprendizaje globalizado, rincones y juego simbolico.',
+      enfoque: 'Áreas: Crecimiento en Armonía, Descubrimiento y Exploración del Entorno, Comunicación y Representación de la Realidad. Metodología: aprendizaje globalizado, rincones y juego simbólico.',
     },
     primaria: {
       id: 'primaria',
-      etiqueta: 'Educacion Primaria',
+      etiqueta: 'Educación Primaria',
       estatal: {
         nombre: 'Real Decreto 157/2022, de 1 de marzo',
         abreviado: 'RD 157/2022',
-        descripcion: 'ordenacion y ensenanzas minimas de Educacion Primaria',
+        descripcion: 'ordenación y enseñanzas mínimas de Educación Primaria',
         url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296',
       },
       canaria: {
         nombre: 'Decreto 211/2022, de 10 de noviembre',
         abreviado: 'Decreto 211/2022',
-        descripcion: 'ordenacion y curriculo de Educacion Primaria en Canarias',
+        descripcion: 'ordenación y currículo de Educación Primaria en Canarias',
         url: 'https://www.gobiernodecanarias.org/boc/2022/231/001.html',
       },
-      enfoque: 'Enfasis en entorno insular, patrimonio natural, social y cultural canario, situaciones de aprendizaje contextualizadas e interdisciplinariedad.',
+      enfoque: 'Énfasis en entorno insular, patrimonio natural, social y cultural canario, situaciones de aprendizaje contextualizadas e interdisciplinariedad.',
     },
     eso: {
       id: 'eso',
-      etiqueta: 'Educacion Secundaria Obligatoria',
+      etiqueta: 'Educación Secundaria Obligatoria',
       estatal: {
         nombre: 'Real Decreto 217/2022, de 29 de marzo',
         abreviado: 'RD 217/2022',
-        descripcion: 'ordenacion y ensenanzas minimas de Educacion Secundaria Obligatoria',
+        descripcion: 'ordenación y enseñanzas mínimas de Educación Secundaria Obligatoria',
         url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975',
       },
       canaria: {
         nombre: 'Decreto 30/2023, de 16 de marzo',
         abreviado: 'Decreto 30/2023',
-        descripcion: 'ordenacion y curriculo de Educacion Secundaria Obligatoria en Canarias',
+        descripcion: 'ordenación y currículo de Educación Secundaria Obligatoria en Canarias',
         url: 'https://www.gobiernodecanarias.org/boc/2023/058/001.html',
       },
-      enfoque: 'Situaciones de aprendizaje, ODS, ciudadania global, lectura multimodal y enfoque competencial.',
+      enfoque: 'Situaciones de aprendizaje, ODS, ciudadanía global, lectura multimodal y enfoque competencial.',
     },
     bachillerato: {
       id: 'bachillerato',
@@ -59,16 +59,16 @@
       estatal: {
         nombre: 'Real Decreto 243/2022, de 5 de abril',
         abreviado: 'RD 243/2022',
-        descripcion: 'ordenacion y ensenanzas minimas del Bachillerato',
+        descripcion: 'ordenación y enseñanzas mínimas del Bachillerato',
         url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521',
       },
       canaria: {
         nombre: 'Decreto 30/2023, de 16 de marzo',
         abreviado: 'Decreto 30/2023',
-        descripcion: 'ordenacion y curriculo de Bachillerato en Canarias',
+        descripcion: 'ordenación y currículo de Bachillerato en Canarias',
         url: 'https://www.gobiernodecanarias.org/boc/2023/058/001.html',
       },
-      enfoque: 'Pensamiento critico, investigacion, madurez academica, argumentacion y preparacion para estudios posteriores.',
+      enfoque: 'Pensamiento crítico, investigación, madurez académica, argumentación y preparación para estudios posteriores.',
     },
   };
 

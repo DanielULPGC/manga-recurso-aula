@@ -15,7 +15,7 @@
     'El orden de lectura es coherente con el sentido marcado (derecha a izquierda en manga).',
     'El bocadillo está en la viñeta donde tiene sentido leerlo.',
     'La onomatopeya y las líneas cinéticas refuerzan un momento concreto.',
-    'Puedo explicar por qué el lector pasa de una viñeta a la siguiente (el papel del ma).',
+    'Puedo explicar por qué el lector pasa de una viñeta a la siguiente (el papel de la calle).',
   ];
 
   function el(tag, cls, html) {
@@ -41,7 +41,7 @@
       'Elige una composición y fija el sentido de lectura.',
       'Coloca el bocadillo (<em>fukidashi</em>) en la viñeta que el lector debe leer primero o en el momento clave.',
       'Aplica estilo y líneas cinéticas solo donde aporten intención.',
-      'Numera mentalmente el recorrido del ojo y comprueba que el <em>ma</em> (el salto entre viñetas) tiene sentido.',
+      'Numera mentalmente el recorrido del ojo y comprueba que el salto entre viñetas (la calle) tiene sentido.',
     ].forEach(t => pasos.appendChild(el('li', null, t)));
     card.appendChild(el('div', 'actividad-sub', 'Pasos'));
     card.appendChild(pasos);
@@ -67,7 +67,7 @@
     const sum = el('summary', null, 'Ver un ejemplo modelado de lectura');
     det.appendChild(sum);
     det.appendChild(el('p', null,
-      'Página de cuatro viñetas, lectura de derecha a izquierda. <strong>1</strong> (arriba derecha): plano general con un bocadillo que abre la escena. <strong>2</strong> (arriba izquierda): primer plano del personaje que reacciona; el bocadillo va aquí porque responde a la 1. <strong>3</strong> (abajo derecha): viñeta con líneas cinéticas para marcar una acción rápida; sin texto, el dibujo basta. <strong>4</strong> (abajo izquierda): viñeta más ancha y un <em>ma</em> mayor antes de ella, que da pausa y cierra. El recorrido del ojo y el ritmo están al servicio de lo que se cuenta.'));
+      'Página de cuatro viñetas, lectura de derecha a izquierda. <strong>1</strong> (arriba derecha): plano general con un bocadillo que abre la escena. <strong>2</strong> (arriba izquierda): primer plano del personaje que reacciona; el bocadillo va aquí porque responde a la 1. <strong>3</strong> (abajo derecha): viñeta con líneas cinéticas para marcar una acción rápida; sin texto, el dibujo basta. <strong>4</strong> (abajo izquierda): viñeta más ancha y un espacio mayor antes de ella, que da pausa y cierra. El recorrido del ojo y el ritmo están al servicio de lo que se cuenta.'));
     card.appendChild(det);
 
     card.appendChild(el('p', 'actividad-nota',

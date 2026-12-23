@@ -64,7 +64,7 @@ window.AUTOCHECK_DATA = [
           { t: 'Porque es más fácil que cualquier texto y exige menos al alumnado.', ok: false },
           { t: 'Porque elimina la necesidad de leer.', ok: false },
         ],
-        explica: 'La fuerza didáctica viene de la multimodalidad (imagen + texto), no de "rebajar" la exigencia. El manga puede ser tan complejo como cualquier obra literaria.'
+        explica: 'La fuerza didáctica viene de la multimodalidad (imagen + texto), no de "rebajar" la exigencia. Hay mangas sencillos y mangas muy complejos.'
       },
     ]
   },
@@ -215,13 +215,13 @@ window.AUTOCHECK_DATA = [
         explica: 'Es la estampa más célebre del ukiyo-e, obra de Hokusai hacia 1831, dentro de la serie Treinta y seis vistas del monte Fuji. Tezuka trabajó más de un siglo después, en la era Shōwa.'
       },
       {
-        q: 'La espuma resuelta en puntos sobre el cielo de la Gran ola anticipa…',
+        q: 'La espuma resuelta en puntos de la Gran ola puede compararse con…',
         opts: [
           { t: 'El tramado (screentone) con que el manga rellena tonos y atmósferas.', ok: true },
           { t: 'El bocadillo de diálogo (fukidashi).', ok: false },
           { t: 'La lectura furigana de los kanji.', ok: false },
         ],
-        explica: 'La textura de puntos funciona como un tramado: el mismo recurso que el manga industrializó en el screentone. El fukidashi es el bocadillo y el furigana, la guía de lectura silábica.'
+        explica: 'La textura de puntos recuerda al screentone, las tramas adhesivas del manga. Es un parecido visual, no una herencia demostrada. El fukidashi es el bocadillo y el furigana, la guía de lectura silábica.'
       },
       {
         q: 'El contraste entre el Fuji diminuto y la ola colosal ilustra sobre todo…',
@@ -230,7 +230,7 @@ window.AUTOCHECK_DATA = [
           { t: 'La numeración de las páginas en un tankōbon.', ok: false },
           { t: 'El orden de lectura occidental, de izquierda a derecha.', ok: false },
         ],
-        explica: 'La desproporción y el espacio en torno al monte crean silencio y monumentalidad: el mismo ma que la página de manga usa entre viñetas para regular ritmo y emoción.'
+        explica: 'La desproporción y el espacio en torno al monte crean silencio y monumentalidad. En el manga, los vacíos y las pausas también regulan el ritmo.'
       },
       {
         q: 'Las Chōjū-giga (siglos XII y XIII) son…',

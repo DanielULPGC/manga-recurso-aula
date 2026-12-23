@@ -4,7 +4,8 @@ Contraste de las partes que quedaban fuera del catálogo: índice LOMLOE, marco 
 
 ## Obras citadas que no están en el fondo
 
-- El índice LOMLOE proponía seis: *Gráfica. El ABC del cómic*, *Serial Experiments Lain* (una serie de animación), *After School Dice Club*, *Barefoot Gen*, *Bakuman* y *Blue Period*. Además, *Frieren* figuraba con un título que la búsqueda no encontraba. Sustituidas por obras del catálogo.
+- El índice LOMLOE proponía cinco: *Gráfica. El ABC del cómic*, *Serial Experiments Lain* (una serie de animación), *Barefoot Gen*, *Bakuman* y *Blue Period*. Además, *Frieren* figuraba con un título que la búsqueda no encontraba. Sustituidas por obras del catálogo.
+- Rectificación (5.88.0): aquí se incluyó por error *After School Dice Club*, que sí está en el fondo.
 - «Un manga para cada materia» proponía *Cells at Work!* y *El caminante*. Ahora, *Dinosan* y *Venecia*.
 - *Dragon Ball* sale de un itinerario: la prueba de la 5.86.0 la daba por buena porque contiene «Gon». La prueba compara ya palabras completas.
 
