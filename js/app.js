@@ -9433,7 +9433,7 @@ const LECTURA_TITULOS = {
 
   'Gon': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Manga completamente mudo: no hay texto, solo imágenes. En Infantil, proyectar solo páginas elegidas: hay escenas crudas de depredación y se publicó en una revista para público adulto. El mejor punto de entrada para trabajar la narración visual pura. Proyectar página a página en clase sin revelar nada: que el alumnado "lea" en voz alta.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué información se pierde y cuál se gana en un relato sin palabras?', '¿Qué animales no convivieron nunca con los dinosaurios?'],
@@ -10484,7 +10484,7 @@ const LECTURA_TITULOS = {
   },
   'Trágica derrota': {
     lomloe: ['CC', 'CCL'],
-    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Relatos de Nobuhisa Nozoe, publicados en Japón en el 70.º aniversario del final de la guerra, sobre testigos, partícipes y víctimas y sobre las huellas que dejó. Algunos se sitúan en la posguerra. Contiene situaciones duras, incluida la referencia a un veneno entregado al terminar la guerra: lectura previa y mediación.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué ocurre con la población cuando termina una guerra?', '¿Qué es un testimonio?'],
@@ -10676,7 +10676,7 @@ const LECTURA_TITULOS = {
       visual: '¿Cómo distingue Taniguchi el presente del velatorio de las escenas recordadas?',
     }}
   },
-  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
+  'Canción de Navidad : el manga': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Adaptación del estudio Variety Art Works, con epílogo en la edición española. Dickens y la crítica al individualismo económico. Recomendada desde el tercer ciclo de Primaria y en la ESO.',niveles:{ secundaria: {
       label: 'Secundaria',
       antes: ['¿Cómo vivían las familias trabajadoras en el Londres de 1843?', '¿Qué es la avaricia?'],
       durante: ['¿Qué le enseña cada espíritu a Scrooge?', '¿Qué vida lleva la familia Cratchit?', '¿Qué escena lo hace cambiar?'],
@@ -10874,7 +10874,7 @@ const LECTURA_TITULOS = {
 
   'El zorro y el pequeño tanuki': {
     lomloe: ['CCEC', 'CCL', 'CP'],
-    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Los dioses obligan a Senzō, un zorro negro castigado por su soberbia, a cuidar de Manpachi, una cría de tanuki. Humor, ternura y mitología japonesa. La edición estadounidense lo recomienda desde los 8 años; no se ha confirmado su uso en Infantil. Permite comparar el zorro de las fábulas de Esopo con el kitsune japonés.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué papel tienen el zorro y el tanuki en las leyendas japonesas?', '¿Se puede educar a alguien sin haberlo elegido?'],
@@ -10991,7 +10991,7 @@ const LECTURA_TITULOS = {
 
   'Dinosan : Dinosaurs Sanctuary': {
     lomloe: ['STEM', 'CC'],
-    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Suzume empieza a trabajar como cuidadora en un parque zoológico de dinosaurios con problemas económicos. En la obra, los dinosaurios nunca se extinguieron del todo: se hallaron vivos en una isla en 1946. Cuenta con asesoramiento de un paleontólogo. Conectar con los debates actuales sobre conservación de especies y parques naturales.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué funciones tiene hoy un zoológico?', '¿Cómo se sabe cómo era un animal extinguido?'],
@@ -11283,7 +11283,7 @@ const LECTURA_TITULOS = {
 
   'Mascotas': {
     lomloe: ['CPSAA', 'CCEC', 'CC'],
-    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Cinco relatos de Taniguchi sobre la convivencia con perros y gatos. El primero, «Tener un perro», parte de la vejez del perro del autor y aborda sus últimos días. Leer antes el ejemplar y seleccionar los relatos: puede afectar a quien haya perdido a un animal o a un familiar. No se recomienda en Infantil.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué responsabilidades tiene quien convive con un animal?', '¿Por qué se abandona a tantos animales? Busca un dato reciente.'],
@@ -11552,7 +11552,7 @@ const LECTURA_TITULOS = {
   },
   'X-venture : el cuerpo en crisis : story': {
     lomloe: ['STEM', 'CCL', 'CPSAA'],
-    nota_docente: 'Cómic divulgativo a color, de origen malasio, en tres tomos; no es un manga japonés. Un grupo de jóvenes viaja por el cuerpo del doctor Darwin con robots microscópicos. Contrastar los datos con el libro de texto. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Cómic divulgativo a color, de origen malasio, en tres tomos; no es un manga japonés. Un grupo de jóvenes viaja por el cuerpo del doctor Darwin con robots microscópicos. Contrastar los datos con el libro de texto.',
     niveles: { primaria: {
       label: 'Primaria',
       antes: ['¿Qué órganos conoces y para qué sirven?', '¿Cómo se puede ver lo que es muy pequeño?'],
@@ -17008,25 +17008,15 @@ const QUIZ_NIVEL = {
 // Al validarlas con la obra delante, se quita de aquí el título o la etapa.
 const QUIZ_SIN_CONTRASTAR = {
   'El pueblo de arena y escamas azules': ['secundaria'],
-  'Yotsuba!': ['secundaria'],
   'Planetes': ['secundaria'],
-  'Astroboy': ['secundaria'],
-  'Makanai': ['secundaria'],
-  'Gon': ['secundaria'],
   'Orgullo y Prejuicio': ['secundaria'],
   'La cumbre de los dioses': ['secundaria'],
   'Emma': ['secundaria'],
   'Family Compo': ['secundaria'],
-  'El club de los libros prohibidos': ['secundaria'],
-  'Trágica derrota': ['secundaria'],
   'La montaña mágica': ['secundaria'],
   'La verdad sobre las brujas': ['secundaria'],
   'After School Dice Club': ['secundaria'],
-  'Canción de Navidad : el manga': ['secundaria'],
-  'El zorro y el pequeño tanuki': ['secundaria'],
-  'Dinosan : Dinosaurs Sanctuary': ['secundaria'],
   'Cráter': ['secundaria'],
-  'Mascotas': ['secundaria'],
   'Atelier of witch hat = El atelier de sombreros de mago': ['secundaria'],
   'Ekhö mundo espejo, Integral': ['secundaria'],
   'El hombre sediento': ['bachillerato'],
@@ -17042,7 +17032,6 @@ const QUIZ_SIN_CONTRASTAR = {
   'Historias cortas': ['secundaria'],
   'Don Dracula': ['primaria', 'secundaria'],
   'Prime Rose': ['secundaria'],
-  'X-venture : el cuerpo en crisis : story': ['primaria', 'secundaria'],
   'Hinatsuba': ['secundaria'],
   'El fin del mundo de las brujas': ['secundaria'],
   'Blue Fighter': ['bachillerato'],
@@ -17054,8 +17043,6 @@ const QUIZ_SIN_CONTRASTAR = {
   'Leviatán': ['bachillerato'],
   'Historias con aroma a café': ['secundaria'],
   'Romeo y Julieta.': ['secundaria'],
-  'El ratón de biblioteca': ['primaria', 'secundaria'],
-  '¡Kota, ven!': ['primaria'],
 };
 
 function _quizSinContrastar(title, nivel) {
