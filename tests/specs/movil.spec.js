@@ -87,14 +87,14 @@ test('el selector docente respeta la etapa, nombra el propósito y no corta pala
   expect(mal).toEqual([]);
 });
 
-for (const ancho of [360, 1280]) {
+for (const ancho of [320, 360, 1280]) {
   test(`el generador muestra enteros el bocadillo y la onomatopeya a ${ancho} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
     await page.goto('/recurso.html');
     await page.waitForSelector('.gen-onomato', { state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
     const cortados = () => page.evaluate(() => ['.gen-bubble', '.gen-onomato'].filter(s => {
-      const e = document.querySelector(s), v = e.closest('.gen-panel').getBoundingClientRect();
+      const e = document.querySelector(s), v = (s === '.gen-bubble' ? e : e.closest('.gen-panel')).getBoundingClientRect();
       const g = document.createRange(); g.selectNodeContents(e);
       return [...g.getClientRects()].some(q => q.left < v.left - 1 || q.right > v.right + 1);
     }));
