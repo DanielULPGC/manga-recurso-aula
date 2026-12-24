@@ -1,7 +1,12 @@
 {
-  "version": "5.108.0",
+  "version": "5.109.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.109.0",
+      "fecha": "2026-12-24",
+      "cambio": "Dos imagenes historicas con uso didactico: una pagina de Wilhelm Busch para comparar el sentido de lectura y una estampa de Harunobu en la eleccion de obras."
+    },
     {
       "version": "5.108.0",
       "fecha": "2026-12-24",

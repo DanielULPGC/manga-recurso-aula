@@ -135,9 +135,9 @@
 }
 </script>
 <link rel="stylesheet" href="css/fuentes.css">
-<link rel="stylesheet" href="css/estilos.css?v=5.108.0">
-<link rel="stylesheet" href="css/editorial.css?v=5.108.0">
-<link rel="stylesheet" href="css/editorial-extras.css?v=5.108.0">
+<link rel="stylesheet" href="css/estilos.css?v=5.109.0">
+<link rel="stylesheet" href="css/editorial.css?v=5.109.0">
+<link rel="stylesheet" href="css/editorial-extras.css?v=5.109.0">
 <link rel="stylesheet" href="css/marco-bloques.css"><!-- Parte I editorial -->
 <link rel="stylesheet" href="css/marco-bloques-2.css"><!-- Parte I nuevosbis -->
 <link rel="stylesheet" href="css/estructura.css"><!-- Navegacion Parte I -->
@@ -145,13 +145,13 @@
 <link rel="stylesheet" href="css/a11y-contrast.css"><!-- G1: corrección de contraste WCAG 1.4.3 -->
 <link rel="stylesheet" href="css/preferencias.css"><!-- G2: panel de accesibilidad (DUA) -->
 <link rel="stylesheet" href="css/andamiaje-lectura.css"><!-- D1: andamiaje de lectura -->
-<link rel="stylesheet" href="css/v551-visual.css?v=5.108.0"><!-- v5.51: refinado visual de bloques nuevos -->
-<link rel="stylesheet" href="css/orden-lectura.css?v=5.108.0"><!-- v5.53: ejercicio de orden de lectura -->
-<link rel="stylesheet" href="css/lectura.css?v=5.108.0"><!-- lectura y portada -->
-<link rel="stylesheet" href="css/navegacion.css?v=5.108.0"><!-- barra móvil, herramientas y estampas -->
-<link rel="stylesheet" href="css/sistema.css?v=5.108.0"><!-- botones, títulos y etiquetas comunes -->
-<link rel="stylesheet" href="css/vistas.css?v=5.108.0"><!-- navegación por partes -->
-<link rel="stylesheet" href="css/movil.css?v=5.108.0"><!-- pantallas estrechas -->
+<link rel="stylesheet" href="css/v551-visual.css?v=5.109.0"><!-- v5.51: refinado visual de bloques nuevos -->
+<link rel="stylesheet" href="css/orden-lectura.css?v=5.109.0"><!-- v5.53: ejercicio de orden de lectura -->
+<link rel="stylesheet" href="css/lectura.css?v=5.109.0"><!-- lectura y portada -->
+<link rel="stylesheet" href="css/navegacion.css?v=5.109.0"><!-- barra móvil, herramientas y estampas -->
+<link rel="stylesheet" href="css/sistema.css?v=5.109.0"><!-- botones, títulos y etiquetas comunes -->
+<link rel="stylesheet" href="css/vistas.css?v=5.109.0"><!-- navegación por partes -->
+<link rel="stylesheet" href="css/movil.css?v=5.109.0"><!-- pantallas estrechas -->
 </head>
 <body>
 
@@ -601,6 +601,25 @@
     <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:.9rem; max-width:65ch;">El esquema anterior muestra el orden; aquí lo reconstruyes tú. Pulsa las viñetas en el orden en que se leerían en un manga y comprueba el resultado. Esquemas originales con fines didácticos. En el aula funciona bien en proyección, con el grupo decidiendo cada paso en voz alta.</p>
     <div id="orden-lectura-root"></div>
     <noscript><p style="font-size:.875rem; color:var(--grey);">Este ejercicio interactivo necesita JavaScript. El esquema anatómico anterior muestra el orden de lectura completo.</p></noscript>
+  </div>
+
+  <div class="compara-lectura" id="comparar-lectura">
+    <figure class="lamina-historica">
+      <img src="img/partes/busch-1865.jpg" width="960" height="1675" loading="lazy" decoding="async" alt="Página de 1865 con cinco dibujos de un sastre. Arriba sale empapado del río con dos gansos; debajo, en dos filas, se encoge de dolor dos veces, se apoya en una silla y se sienta sobre una estufa. Los versos en alemán van fuera de los dibujos.">
+      <figcaption>Wilhelm Busch, <i>Max und Moritz</i> (Múnich, Braun &amp; Schneider, 1865), página 21. Biblioteca del Congreso de Estados Unidos, World Digital Library. Dominio público.</figcaption>
+    </figure>
+    <div class="compara-texto">
+      <h3>Para comparar: una página que se lee al revés</h3>
+      <p><i>Max und Moritz</i> es una historia alemana en imágenes y versos. Suele señalarse como modelo de <i>The Katzenjammer Kids</i> (1897), una de las primeras tiras de la prensa de Estados Unidos.</p>
+      <dl>
+        <div><dt>Sentido</dt><dd>Aquí, de izquierda a derecha y de arriba abajo. En el manga, de derecha a izquierda.</dd></div>
+        <div><dt>Texto</dt><dd>Aquí va debajo de los dibujos, en verso. En el manga suele ir dentro, en globos.</dd></div>
+        <div><dt>Tiempo</dt><dd>Aquí no hay marcos: el blanco del papel separa un momento de otro. En el manga lo hacen la viñeta y la calle.</dd></div>
+      </dl>
+      <p><b>En clase.</b> «Tapad los versos: ¿qué le pasa al sastre? ¿Y si leyerais las cuatro figuras de abajo de derecha a izquierda?»</p>
+      <p><b>Respuesta esperable.</b> Los gestos bastan para entender que se ha mojado y le duele el estómago. Al invertir el sentido, la página ya no termina en la estufa, que es donde el sastre se calienta, sino en la silla.</p>
+      <p class="compara-nota">Conviene usar solo esta página: el libro completo contiene bromas crueles y un final violento. Estudio sobre su influencia: <a href="https://doi.org/10.7202/1104240ar" target="_blank" rel="noopener">Van de Wiele y Pintor Iranzo (2023)</a>.</p>
+    </div>
   </div>
 
 </section>
@@ -2052,6 +2071,7 @@
     </div>
   </div>
 
+  <div class="selector-lamina">
   <div class="docente-method" aria-label="Criterios de selección docente">
     <div>
       <span>01</span>
@@ -2073,6 +2093,11 @@
       <strong>Salida de aula</strong>
       <p>Cada selección termina en lectura guiada, localización del fondo o actividad defendible.</p>
     </div>
+  </div>
+  <figure class="lamina-historica">
+    <img src="img/partes/harunobu-1767.jpg" width="960" height="1256" loading="lazy" decoding="async" alt="Una joven de pie saca un libro de un estante lleno; otra, recostada en el suelo junto a un libro abierto, levanta la vista hacia ella.">
+    <figcaption>Elegir la lectura siguiente. Suzuki Harunobu, <i>Dos jóvenes leyendo libros</i> (hacia 1767-1768). Art Institute of Chicago. Dominio público (CC0).</figcaption>
+  </figure>
   </div>
 
   <div class="docente-planner" aria-label="Selector docente de recomendación">
@@ -4528,7 +4553,7 @@
   </span>
   <br>
   <span style="font-size:.8125rem; color:var(--grey); font-style:italic;">
-    Última actualización: <span id="pieFecha">24 de diciembre de 2026</span> · <span id="pieVersion">v5.108.0</span> &nbsp;·&nbsp;
+    Última actualización: <span id="pieFecha">24 de diciembre de 2026</span> · <span id="pieVersion">v5.109.0</span> &nbsp;·&nbsp;
     Fondo: 287 títulos &nbsp;·&nbsp;
     Licencia de los contenidos propios: CC BY-NC 4.0 &nbsp;·&nbsp;
     Los derechos de los títulos reseñados pertenecen a sus respectivos autores y editoriales.
@@ -4551,7 +4576,7 @@
   <h3 style="color:var(--gold); font-size:1rem; margin-bottom:.6rem;"><span class="kicker-jp" lang="ja">引用</span>Cómo citar este recurso</h3>
   <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:.8rem;">Si empleas este recurso en una publicación, un trabajo académico (TFG, TFM, tesis) o una programación didáctica, puedes citarlo así (APA 7.ª edición):</p>
   <blockquote style="font-size:.875rem; line-height:1.6; margin:0; padding:.9rem 1.1rem; background:rgba(255,252,235,.7); border-left:3px solid var(--gold);">
-    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.108.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
+    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.109.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
   </blockquote>
   <p style="font-size:.8125rem; color:var(--grey); margin:.8rem 0 0;">La dirección de la cita es provisional. Mientras no esté activa, el recurso se consulta en <a href="https://danielulpgc.github.io/manga-recurso-aula/" target="_blank" rel="noopener noreferrer">danielulpgc.github.io/manga-recurso-aula</a>. Recurso de acceso abierto bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC 4.0</a>. Indica la fecha de consulta si tu normativa de citación lo requiere.</p>
 </div>
@@ -4987,12 +5012,12 @@
        modulos js/*.js   -> consumen la API de app via DOM/eventos
        timeline-jump.js -> navegacion temporal (consume app)
      ============================================================ -->
-<script defer src="assets/libs/d3.min.js?v=5.108.0"></script>
-<script defer src="js/datos.min.js?v=5.108.0"></script>
-<script defer src="js/core/config.js?v=5.108.0"></script>
-<script defer src="js/core/utils.js?v=5.108.0"></script>
-<script defer src="js/core/curriculo.js?v=5.108.0"></script>
-<script defer src="js/app.min.js?v=5.108.0"></script>
+<script defer src="assets/libs/d3.min.js?v=5.109.0"></script>
+<script defer src="js/datos.min.js?v=5.109.0"></script>
+<script defer src="js/core/config.js?v=5.109.0"></script>
+<script defer src="js/core/utils.js?v=5.109.0"></script>
+<script defer src="js/core/curriculo.js?v=5.109.0"></script>
+<script defer src="js/app.min.js?v=5.109.0"></script>
 <script defer src="js/vinetas-generator.js"></script>
 <script defer src="js/catalog-collapse.js"></script>
 <script defer src="js/etapa-selector.js"></script>
@@ -5012,9 +5037,9 @@
 <script defer src="js/planificador.js"></script>
 <script defer src="js/preferencias.js"></script><!-- G2 -->
 <script defer src="js/andamiaje-lectura.js"></script><!-- D1 -->
-<script defer src="js/v551-reveal.js?v=5.108.0"></script><!-- v5.51: revelado sobrio -->
-<script defer src="js/orden-lectura.js?v=5.108.0"></script><!-- v5.53: orden de lectura -->
-<script defer src="js/guia-fix.js?v=5.108.0"></script><!-- Correccion robusta guia didactica -->
+<script defer src="js/v551-reveal.js?v=5.109.0"></script><!-- v5.51: revelado sobrio -->
+<script defer src="js/orden-lectura.js?v=5.109.0"></script><!-- v5.53: orden de lectura -->
+<script defer src="js/guia-fix.js?v=5.109.0"></script><!-- Correccion robusta guia didactica -->
 
 <div id="lecturaOverlay" role="dialog" aria-modal="true" aria-labelledby="lecturaTitleEl" data-close-action="closeLectura">
   <div id="lecturaModal">
@@ -5156,8 +5181,8 @@
   </div>
 </div>
   <script defer src="js/vistas.js"></script>
-  <script defer src="js/timeline-jump.js?v=5.108.0"></script>
+  <script defer src="js/timeline-jump.js?v=5.109.0"></script>
   <script defer src="js/modo-lectura.js"></script>
-  <script defer src="sw-register.js?v=5.108.0"></script>
+  <script defer src="sw-register.js?v=5.109.0"></script>
 </body>
 </html>
