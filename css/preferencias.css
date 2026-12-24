@@ -109,35 +109,35 @@ html[data-lectura="on"] :focus-visible {
   border-bottom: 1.5px solid var(--ink);
 }
 .pref-header h2 {
-  margin: 0; font-size: 1.05rem; color: #e0b040;
-  font-family: 'Cinzel', 'Shippori Mincho B1', serif; letter-spacing: .04em;
+  margin: 0; font-size: 1.0625rem; color: #e0b040;
+  font-family: var(--ed-serif); letter-spacing: 0;
 }
 .pref-close {
   background: transparent; border: 1px solid rgba(255, 255, 255, .35);
   color: #f3ede1; border-radius: 4px;
-  width: 32px; height: 32px; font-size: 1.1rem; line-height: 1;
+  width: 32px; height: 32px; font-size: 1.0625rem; line-height: 1;
   cursor: pointer; flex: 0 0 auto;
 }
 .pref-close:hover { background: rgba(255, 255, 255, .12); }
 .pref-close:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
 
 .pref-body { padding: 1.1rem 1.2rem 1.3rem; }
-.pref-intro { margin: 0 0 1rem; font-size: .86rem; color: var(--grey); line-height: 1.55; }
+.pref-intro { margin: 0 0 1rem; font-size: .875rem; color: var(--grey); line-height: 1.55; }
 
 .pref-group { margin-bottom: 1.1rem; }
 .pref-group:last-child { margin-bottom: 0; }
 .pref-legend {
   display: block; font-family: 'JetBrains Mono', monospace;
-  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold-text); margin-bottom: .45rem;
 }
-.pref-hint { font-size: .76rem; color: var(--grey); margin: .35rem 0 0; line-height: 1.5; }
+.pref-hint { font-size: .8125rem; color: var(--grey); margin: .35rem 0 0; line-height: 1.5; }
 
 /* Segmentos (radio group estilizado como segmented control accesible) */
 .pref-seg { display: flex; gap: .35rem; flex-wrap: wrap; }
 .pref-seg .pref-btn {
   flex: 1 1 auto; min-width: 84px;
-  padding: .55rem .6rem; font-size: .85rem;
+  padding: .55rem .6rem; font-size: .875rem;
   background: var(--paper2); color: var(--ink);
   border: 1.5px solid var(--rule); border-radius: 4px;
   cursor: pointer; transition: background .15s, border-color .15s;
@@ -150,7 +150,7 @@ html[data-lectura="on"] :focus-visible {
 
 .pref-reset {
   margin-top: 1.1rem; width: 100%;
-  padding: .55rem; font-size: .82rem;
+  padding: .55rem; font-size: .8125rem;
   background: transparent; color: var(--grey);
   border: 1px dashed var(--rule); border-radius: 4px; cursor: pointer;
 }

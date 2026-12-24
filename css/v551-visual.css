@@ -11,8 +11,8 @@
 .tabla-editorial {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'EB Garamond', serif;
-  font-size: .92rem;
+  font-family: var(--ed-serif);
+  font-size: .9375rem;
   background: rgba(255,252,235,.7);
   border: 1px solid rgba(184,134,11,.35);
   box-shadow: 0 1px 6px rgba(26,16,8,.08);
@@ -22,15 +22,15 @@
   text-align: left;
   font-style: italic;
   color: var(--grey);
-  font-size: .85rem;
+  font-size: .875rem;
   padding: 0 0 .6rem;
 }
 .tabla-editorial thead th {
-  font-family: 'Cinzel', serif;
-  font-size: .75rem;
+  font-family: var(--ed-serif);
+  font-size: .8125rem;
   font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   text-align: left;
   color: var(--paper, #f5efe0);
   background: var(--ink, #1a1008);
@@ -54,7 +54,7 @@
   font-weight: 600;
   color: var(--ink, #1a1008);
 }
-.tabla-editorial .celda-cautela { font-size: .86rem; color: var(--grey); }
+.tabla-editorial .celda-cautela { font-size: .875rem; color: var(--grey); }
 .tabla-editorial em { font-style: italic; }
 
 /* Colapso a tarjetas en pantallas estrechas: cada celda muestra su
@@ -77,11 +77,11 @@
   .tabla-editorial tbody td::before {
     content: attr(data-label);
     display: block;
-    font-family: 'Cinzel', serif;
-    font-size: .75rem;
+    font-family: var(--ed-serif);
+    font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--gold, #b8860b);
     margin-bottom: .1rem;
   }
@@ -111,7 +111,7 @@
   width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
   font-family: 'Noto Serif JP', serif;
-  font-size: 1.05rem; font-weight: 700;
+  font-size: 1.0625rem; font-weight: 700;
   color: #8b1a1a;
   border: 2px solid #8b1a1a;
   border-radius: 5px;
@@ -143,18 +143,18 @@
 }
 .era-q-fondo-label {
   display: block;
-  font-family: 'Cinzel', serif;
-  font-size: .75rem;
+  font-family: var(--ed-serif);
+  font-size: .8125rem;
   font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: rgba(245,239,224,.55);
   margin-bottom: .35rem;
 }
 .era-q-chip {
   display: inline-block;
-  font-family: 'EB Garamond', serif;
-  font-size: .75rem;
+  font-family: var(--ed-serif);
+  font-size: .8125rem;
   line-height: 1.25;
   color: var(--paper, #f5efe0);
   border: 1px solid rgba(184,134,11,.55);

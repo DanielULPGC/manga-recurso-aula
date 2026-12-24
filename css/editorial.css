@@ -19,9 +19,9 @@
   --rule:   #1a1410;              /* las líneas son tinta, no marrón */
 
   /* Tokens propios para la capa editorial */
-  --ed-serif: 'Shippori Mincho B1', 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
-  --ed-sans:  'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ed-display: 'Cinzel', serif;
+  --ed-serif: 'Shippori Mincho B1', Georgia, serif;
+  --ed-sans:  var(--ed-serif);
+  --ed-display: var(--ed-serif);
   --ed-mono:  'JetBrains Mono', ui-monospace, monospace;
   --ed-rule:  rgba(26, 20, 16, 0.95);
   --ed-soft:  rgba(26, 20, 16, 0.08);
@@ -30,7 +30,7 @@
 /* ─── TIPOGRAFÍA BASE ───────────────────────────────────────── */
 body {
   font-family: var(--ed-serif);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   background-color: var(--paper);
@@ -80,7 +80,7 @@ header h1 em {
 
 header .sub {
   font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-size: .8125rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--ink) !important;
@@ -111,9 +111,9 @@ header .jp {
 }
 
 .visit-counter {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.1em !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .875rem !important;
+  letter-spacing: 0 !important;
   color: var(--ink) !important;
   opacity: 0.55;
   grid-column: 1;
@@ -135,10 +135,10 @@ header .jp {
   background: rgba(243, 237, 225, 0.05) !important;
 }
 .emocion-toggle-label {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--red) !important;
 }
 .emocion-toggle-hint {
@@ -189,7 +189,7 @@ header .jp {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--ed-mono);
-  font-size: .75rem;
+  font-size: .8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.4rem 0.7rem;
@@ -291,7 +291,7 @@ header .jp {
 .welcome-panel h2,
 .welcome-panel h3 {
   font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-size: .8125rem !important;
   font-weight: 500 !important;
   color: var(--red) !important;
   letter-spacing: 0.18em !important;
@@ -317,7 +317,7 @@ header .jp {
 }
 .welcome-panel .wr .wr-if {
   font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-size: .8125rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--red) !important;
@@ -325,7 +325,7 @@ header .jp {
 }
 .welcome-panel .wr .wr-do {
   font-family: var(--ed-serif) !important;
-  font-size: 1.15rem !important;
+  font-size: 1.2rem !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
   color: var(--paper) !important;
@@ -333,7 +333,7 @@ header .jp {
 }
 .welcome-panel .wr .wr-arrow {
   font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-size: .8125rem !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: var(--gold) !important;
@@ -352,10 +352,10 @@ header .jp {
 .legend {
   background: var(--paper) !important;
   border-bottom: 1px solid var(--ink) !important;
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .875rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--ink) !important;
   padding: 0.7rem 3rem !important;
   gap: 1.6rem !important;
@@ -366,10 +366,10 @@ header .jp {
 }
 
 .hint {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .875rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--ink) !important;
   opacity: 0.6;
   background: var(--paper) !important;
@@ -385,19 +385,19 @@ header .jp {
   padding: 0.85rem 3rem !important;
 }
 .fb-label {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.18em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--ink) !important;
   opacity: 0.65;
 }
 .fb {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   border-radius: 0 !important;
   padding: 0.4rem 0.8rem !important;
   color: var(--paper) !important;
@@ -414,7 +414,7 @@ header .jp {
 .global-search-wrap input[type=search],
 #globalSearch {
   font-family: var(--ed-serif) !important;
-  font-size: 0.95rem !important;
+  font-size: .9375rem !important;
   background: var(--paper) !important;
   border: 1px solid var(--ink) !important;
   border-radius: 0 !important;
@@ -440,7 +440,7 @@ header .jp {
 }
 .adapt p {
   font-family: var(--ed-serif) !important;
-  font-size: 1.15rem !important;
+  font-size: 1.2rem !important;
   font-style: normal !important;
   color: rgba(26, 20, 16, 0.7) !important;
   line-height: 1.55 !important;
@@ -463,23 +463,23 @@ header .jp {
 .ac b {
   font-family: var(--ed-serif) !important;
   font-weight: 600 !important;
-  font-size: 1.15rem !important;
+  font-size: 1.2rem !important;
   letter-spacing: -0.01em !important;
   color: var(--ink) !important;
 }
 .ac i {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .875rem !important;
   font-style: normal !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--red) !important;
   margin-top: 0.3rem !important;
   display: block !important;
 }
 .ac s {
   font-family: var(--ed-serif) !important;
-  font-size: 0.98rem !important;
+  font-size: 1rem !important;
   color: rgba(26, 20, 16, 0.75) !important;
   line-height: 1.55 !important;
   margin-top: 0.55rem !important;
@@ -542,7 +542,7 @@ header .jp {
 }
 .catalog-sub {
   font-family: var(--ed-serif) !important;
-  font-size: 1.1rem !important;
+  font-size: 1.0625rem !important;
   font-style: normal !important;
   color: rgba(26, 20, 16, 0.72) !important;
   text-wrap: pretty;
@@ -565,16 +565,16 @@ header .jp {
 /* ─── TABLA CURRÍCULO ──────────────────────────────────────── */
 .cur-table {
   font-family: var(--ed-serif) !important;
-  font-size: 0.98rem !important;
+  font-size: 1rem !important;
   border: 1px solid var(--ink) !important;
 }
 .cur-table th {
   background: var(--ink) !important;
   color: var(--paper) !important;
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .875rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   padding: 0.85rem 1rem !important;
 }
 .cur-table td {
@@ -593,11 +593,11 @@ header .jp {
 
 /* ─── TABS (currículo, situaciones, itinerarios, universidad, recursos) ─── */
 .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   padding: 0.5rem 1.1rem !important;
   border-radius: 0 !important;
   border: 1px solid var(--ink) !important;
@@ -672,19 +672,19 @@ header .jp {
 .western-label,
 .tl-western [class*=west],
 .eje-canario-toggle {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--ink) !important;
 }
 
 /* ─── BOTONES SECUNDARIOS ───────────────────────────────────── */
 .compact-btn {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   background: var(--ink) !important;
   color: var(--paper) !important;
   border: none !important;
@@ -694,10 +694,10 @@ header .jp {
 }
 
 .catalog-explore-btn {
-  font-family: var(--ed-mono) !important;
-  font-size: .75rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
+  font-family: var(--ed-serif) !important;
+  font-size: .9375rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   background: var(--ink) !important;
   color: var(--paper) !important;
   border: 1px solid var(--ink) !important;
@@ -712,7 +712,7 @@ header .jp {
 
 /* Cualquier .btn / botón genérico — un punto más editorial */
 button {
-  font-family: var(--ed-mono) !important;
+  font-family: var(--ed-serif) !important;
 }
 
 /* ─── MODALS Y PANELES ──────────────────────────────────────── */

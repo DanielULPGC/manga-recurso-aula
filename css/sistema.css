@@ -1,0 +1,41 @@
+/* 5.106.0 · Sistema visual: una forma común para botones, pestañas, títulos y etiquetas.
+   Letra: Shippori Mincho para leer, titular y pulsar; JetBrains Mono solo en rótulos cortos; Noto Serif JP en japonés.
+   Escala (rem): .8125 · .875 · .9375 · 1 · 1.0625 · 1.2 · 1.4 · 1.7 · 2.1 · 2.6 · 3.4 */
+@media screen {
+  /* Botones y pestañas */
+  .fb, .es-btn, .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab, .ol-tab, .ol-btn, .seg-btn, .seg-toggle, .autocheck-opt, .autocheck-retry,
+  .gloss-tour-btn, .catalog-mode-btn, .catalog-explore-btn, .docente-secondary, .eje-canario-toggle, .compact-btn, .citation-copy, .itin-reset-btn,
+  .itin-progress-btn, .era-q-btn, .vitrina-action-btn, .vitrina-catalog-btn, .comp-drawer-btn, .expo-submit-btn, .expo-reset-btn, .gc-opac, .mb-mode,
+  .gen-presets button, .mcr-clear, .sa-body button, .recursos-section button {
+    border-radius: 4px !important; text-transform: none !important; letter-spacing: 0 !important; font-style: normal !important;
+  }
+  .fb, .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab, .ol-tab, .ol-btn, .seg-btn, .seg-toggle, .autocheck-retry, .gloss-tour-btn, .catalog-mode-btn,
+  .catalog-explore-btn, .docente-secondary, .eje-canario-toggle, .citation-copy, .itin-reset-btn, .vitrina-action-btn, .vitrina-catalog-btn, .comp-drawer-btn,
+  .expo-submit-btn, .expo-reset-btn, .gen-presets button {
+    font-size: .9375rem !important; line-height: 1.25 !important; min-height: 40px; padding: .45rem .9rem !important;
+  }
+  .cur-tabs, .sa-tabs, .itin-tabs, .univ-tabs, .rec-tabs { display: flex; flex-wrap: wrap; gap: .5rem !important; }
+
+  /* Títulos de sección: mismo cuerpo, color y aire */
+  #curriculo-heading, #itinerarios-heading, #universidad-heading, #situaciones-heading, #recursos-heading, #catalogo-heading,
+  #mitos-heading, #glosario-heading, #puentes-heading {
+    font: normal 600 2.1rem/1.2 var(--ed-serif) !important; letter-spacing: -.01em !important; color: var(--ink) !important; padding-bottom: .5rem !important;
+  }
+  .adapt > h3, .rec-panel h3, .rec-panel h4 { font-style: normal !important; }
+  .rec-panel a, .catalog-section .catalog-collapsed-banner * { font-style: normal !important; }
+
+  /* Sello de los mitos: reserva su hueco y no pisa el título */
+  .mito-card > :nth-child(2) { padding-right: 2.6rem; display: block; }
+
+  /* Selector docente: mismas líneas y fondo que el resto */
+  .selector-docente, .selector-docente select, .docente-card { border-radius: 4px !important; }
+}
+@media screen and (max-width: 760px) {
+  #curriculo-heading, #itinerarios-heading, #universidad-heading, #situaciones-heading, #recursos-heading, #catalogo-heading,
+  #mitos-heading, #glosario-heading, #puentes-heading { font-size: 1.7rem !important; }
+  .fb, .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab, .seg-btn, .seg-toggle, .catalog-mode-btn { min-height: 44px; }
+}
+@media screen { .docente-nivel { text-transform: capitalize !important; } .itin-reset-btn { margin-bottom: .6rem; } }
+@media screen {
+  .filter-bar.is-compact::after, body.minimal-filters #filterBar::after { font-family: var(--ed-serif) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .9375rem !important; }
+}

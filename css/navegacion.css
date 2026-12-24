@@ -86,7 +86,7 @@
   body.has-overlay .barra-movil, body.modo-proyeccion .barra-movil, body.modo-descubrimiento .barra-movil,
   body.escribiendo .barra-movil, body:has(#globalResultsPanel.open) .barra-movil, body:has(#compDrawer.visible) .barra-movil, body:has(#compDrawer.open) .barra-movil { display: none; }
 }
-@media print { .barra-movil, .parte-estampa { display: none !important; } }
+@media print { .barra-movil, .parte-estampa, .portada-question, .portada-tareas, .portada-seguir, .path-img, .portada-credito-img { display: none !important; } .path-texto { display: flex; flex-direction: column; } .path-card { min-height: 0 !important; } .mb-atlas-anchor .ad-seal { position: static !important; } }
 
 /* ── Buscador ── */
 .grp-campo { padding: .7rem 1rem; border-bottom: 1px solid var(--rule); background: #fbf7ee; }
@@ -99,7 +99,7 @@
 
 #globalResultsBox .grp-item-section-tag { display: none; }
 #globalResultsBox .grp-close { white-space: nowrap; }
-@media (max-width: 480px) { #globalResultsBox .grp-count { font-size: .75rem; } }
+@media (max-width: 480px) { #globalResultsBox .grp-count { font-size: .8125rem; } }
 
 /* ── Portada: partes compactas con su estampa ── */
 @media screen {
@@ -114,7 +114,7 @@
   .path-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 1.5px solid var(--ink); }
   .path-texto { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem 1rem; }
   .path-parte { font-size: .875rem; color: #9c2a17; }
-  .path-card .path-title { font-size: 1.3rem; line-height: 1.2; color: var(--ink); }
+  .path-card .path-title { font-size: 1.4rem; line-height: 1.2; color: var(--ink); }
   .path-card:focus-visible { outline: 3px solid #b8341d; outline-offset: 3px; }
   .portada-credito-img { margin: .5rem 0 0; font-size: .875rem; color: #5b5146; }
 }
@@ -124,7 +124,7 @@
   .path-img { width: 34%; flex: 0 0 34%; height: auto; min-height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1.5px solid var(--ink); }
   .path-img[src*="mini-2"] { object-position: 82% 50%; }
   .path-texto { padding: .6rem .8rem .7rem; justify-content: center; }
-  .path-card .path-title { font-size: 1.15rem; }
+  .path-card .path-title { font-size: 1.2rem; }
 }
 @media screen and (max-width: 760px) { .portada-paths { grid-template-columns: 1fr !important; } }
 /* Original de 657 px de ancho: se muestra entero y sin pasar de la mitad de esa medida. */

@@ -1,7 +1,12 @@
 {
-  "version": "5.105.0",
+  "version": "5.106.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.106.0",
+      "fecha": "2026-12-23",
+      "cambio": "Sistema visual unico: una letra de lectura, escala de tamanos comun y botones, pestanas y titulos con la misma forma."
+    },
     {
       "version": "5.105.0",
       "fecha": "2026-12-23",
