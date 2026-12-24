@@ -1,7 +1,12 @@
 {
-  "version": "5.109.0",
+  "version": "5.110.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.110.0",
+      "fecha": "2026-12-24",
+      "cambio": "Un globo de 1775: la doble pagina del sueno de Kinkin sensei, con guia de lectura y pregunta para clase."
+    },
     {
       "version": "5.109.0",
       "fecha": "2026-12-24",
