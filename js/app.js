@@ -19560,7 +19560,7 @@ document.querySelectorAll('.cur-table').forEach(tabla => {
 // si cambia el alto de la página. El desplazamiento animado recorría decenas de pantallas
 // y se detenía fuera de la sección.
 document.addEventListener('click', e => {
-  const a = e.target.closest('#portada a[href^="#"], #barraMovil a[href^="#"], #fabItems a[href^="#"]');
+  const a = e.target.closest('#portada a[href^="#"], #barraMovil a[href^="#"], #fabItems a[href^="#"], #partesNav a, #partesPie a');
   const destino = a && document.getElementById(a.getAttribute('href').slice(1));
   if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   e.preventDefault();
@@ -19571,5 +19571,5 @@ document.addEventListener('click', e => {
   destino.focus({ preventScroll: true });
   const esperas = [150, 500, 1200].map(ms => setTimeout(ir, ms));
   const parar = () => esperas.forEach(clearTimeout);
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => window.addEventListener(n, parar, { once: true, passive: true }));
+  ['wheel', 'touchstart', 'keydown', 'pointerdown', 'popstate'].forEach(n => window.addEventListener(n, parar, { once: true, passive: true }));
 });

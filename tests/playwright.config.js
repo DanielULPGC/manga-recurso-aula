@@ -6,6 +6,10 @@ import { defineConfig, devices } from '@playwright/test';
  * Arranca un servidor estático de la raíz sobre el puerto 4173 antes de
  * correr las suites. Para correr contra deploy real, exportar BASE_URL.
  */
+// Las suites generales recorren el recurso entero: se ejecutan en «Todo en una página».
+// La navegación por partes, que es lo que ve quien entra por primera vez, se prueba en vistas.spec.js.
+const origen = new URL(process.env.BASE_URL || 'http://127.0.0.1:4173').origin;
+
 export default defineConfig({
   testDir: './specs',
   fullyParallel: true,
@@ -18,6 +22,7 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.BASE_URL || 'http://127.0.0.1:4173',
+    storageState: { cookies: [], origins: [{ origin: origen, localStorage: [{ name: 'mr-vista', value: 'todo' }] }] },
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     serviceWorkers: 'block',

@@ -1,0 +1,43 @@
+/* 5.107.0 · Navegación por partes. Solo en pantalla: al imprimir sale el recurso completo. */
+@media screen {
+  body[data-vista="inicio"] > [data-parte]:not([data-parte="inicio"]),
+  body[data-vista="i"] > [data-parte]:not([data-parte="i"]),
+  body[data-vista="ii"] > [data-parte]:not([data-parte="ii"]),
+  body[data-vista="iii"] > [data-parte]:not([data-parte="iii"]),
+  body[data-vista="iv"] > [data-parte]:not([data-parte="iv"]) { display: none !important; }
+
+  .partes-nav[hidden], .partes-pie[hidden] { display: none; }
+  .partes-nav { display: flex; align-items: stretch; background: #fbf7ee; border-bottom: 1.5px solid var(--ink); }
+  .partes-nav a, .partes-nav button {
+    display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: .3rem 1.2rem; box-sizing: border-box;
+    border: 0; border-right: 1px solid rgba(26,20,16,.2); border-radius: 0; background: transparent; color: var(--ink);
+    font: normal 500 1rem/1.2 var(--ed-serif); text-align: left; text-decoration: none; cursor: pointer;
+  }
+  .partes-nav a span { font-size: .8125rem; font-weight: 400; color: #6b4a00; }
+  .partes-nav button { margin-left: auto; border-right: 0; border-left: 1px solid rgba(26,20,16,.2); font-size: .9375rem; }
+  .partes-nav a:hover, .partes-nav button:hover { background: #ece2cb; }
+  .partes-nav [aria-current], .partes-nav [aria-pressed="true"] { background: var(--ink); color: #f5efe0; }
+  .partes-nav [aria-current] span { color: #e3c77a; }
+  .partes-nav :focus-visible, .partes-pie :focus-visible { outline: 3px solid #b8341d; outline-offset: -4px; }
+  body[data-vista="inicio"] .partes-nav a[data-vista="inicio"] { display: none; }
+  body:not([data-vista="inicio"]):not([data-vista="todo"]) .parte-divider { margin-top: 0; scroll-margin-top: 90px; }
+
+  .partes-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1400px; margin: 3rem auto 2rem; padding: 0 2.4rem; }
+  .partes-pie a { display: flex; flex-direction: column; gap: .2rem; min-height: 56px; padding: .9rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 4px; color: var(--ink); background: #fbf7ee; text-decoration: none; }
+  .partes-pie a[hidden] { display: none; }
+  .partes-pie a:hover { background: #ece2cb; }
+  .partes-pie b { font-size: 1.2rem; font-weight: 600; }
+  .partes-pie span { font-size: .875rem; color: #6b4a00; }
+  #parteSiguiente { grid-column: 2; text-align: right; }
+  body[data-vista="todo"] .partes-pie, body[data-vista="inicio"] .partes-pie { display: none; }
+  body.modo-proyeccion .partes-nav, body.modo-proyeccion .partes-pie { display: none; }
+}
+@media screen and (max-width: 760px) {
+  .partes-nav { overflow-x: auto; scrollbar-width: none; }
+  .partes-nav a, .partes-nav button { flex: 0 0 auto; min-height: 52px; padding: .3rem .9rem; font-size: .9375rem; white-space: nowrap; }
+  body[data-vista="inicio"] .partes-nav { display: none; }
+  .partes-pie { padding: 0 1rem; gap: .6rem; }
+  .partes-pie a { padding: .7rem .8rem; }
+  .partes-pie b { font-size: 1.0625rem; }
+}
+@media print { .partes-nav, .partes-pie { display: none !important; } }
