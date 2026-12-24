@@ -171,3 +171,4 @@
 .globo-1775 .compara-nota { font-size: .9375rem; }
 @media screen and (min-width: 901px) { .globo-1775 dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; } }
 .globo-1775 .lamina-historica figcaption a { display: inline; }
+.parte-divider .parte-estampa figcaption a { color: inherit !important; text-decoration: underline; }
