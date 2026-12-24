@@ -1,7 +1,12 @@
 {
-  "version": "5.106.0",
+  "version": "5.107.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.107.0",
+      "fecha": "2026-12-24",
+      "cambio": "Navegacion por partes: se muestra una parte cada vez, con la opcion de ver todo en una pagina."
+    },
     {
       "version": "5.106.0",
       "fecha": "2026-12-23",

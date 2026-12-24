@@ -126,7 +126,7 @@
     var id = null;
     SECCIONES.forEach(function (s) {
       var n = document.getElementById(s[0]);
-      if (n && n.getBoundingClientRect().top <= linea) id = s[0];
+      if (n && n.getClientRects().length && n.getBoundingClientRect().top <= linea) id = s[0];
     });
     if (!id || id === ultima) return;
     ultima = id;
@@ -149,7 +149,7 @@
       ['curriculo', null], ['situaciones', 'situaciones'], ['recursos', null]];
     zonas.forEach(function (z) {
       var n = document.getElementById(z[0]);
-      if (n && n.getBoundingClientRect().top <= linea) actual = z[1];
+      if (n && n.getClientRects().length && n.getBoundingClientRect().top <= linea) actual = z[1];
     });
     recordar(linea);
     barra.querySelectorAll('a').forEach(function (a) {

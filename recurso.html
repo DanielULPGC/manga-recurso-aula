@@ -135,9 +135,9 @@
 }
 </script>
 <link rel="stylesheet" href="css/fuentes.css">
-<link rel="stylesheet" href="css/estilos.css?v=5.106.0">
-<link rel="stylesheet" href="css/editorial.css?v=5.106.0">
-<link rel="stylesheet" href="css/editorial-extras.css?v=5.106.0">
+<link rel="stylesheet" href="css/estilos.css?v=5.107.0">
+<link rel="stylesheet" href="css/editorial.css?v=5.107.0">
+<link rel="stylesheet" href="css/editorial-extras.css?v=5.107.0">
 <link rel="stylesheet" href="css/marco-bloques.css"><!-- Parte I editorial -->
 <link rel="stylesheet" href="css/marco-bloques-2.css"><!-- Parte I nuevosbis -->
 <link rel="stylesheet" href="css/estructura.css"><!-- Navegacion Parte I -->
@@ -145,19 +145,30 @@
 <link rel="stylesheet" href="css/a11y-contrast.css"><!-- G1: corrección de contraste WCAG 1.4.3 -->
 <link rel="stylesheet" href="css/preferencias.css"><!-- G2: panel de accesibilidad (DUA) -->
 <link rel="stylesheet" href="css/andamiaje-lectura.css"><!-- D1: andamiaje de lectura -->
-<link rel="stylesheet" href="css/v551-visual.css?v=5.106.0"><!-- v5.51: refinado visual de bloques nuevos -->
-<link rel="stylesheet" href="css/orden-lectura.css?v=5.106.0"><!-- v5.53: ejercicio de orden de lectura -->
-<link rel="stylesheet" href="css/lectura.css?v=5.106.0"><!-- lectura y portada -->
-<link rel="stylesheet" href="css/navegacion.css?v=5.106.0"><!-- barra móvil, herramientas y estampas -->
-<link rel="stylesheet" href="css/sistema.css?v=5.106.0"><!-- botones, títulos y etiquetas comunes -->
-<link rel="stylesheet" href="css/movil.css?v=5.106.0"><!-- pantallas estrechas -->
+<link rel="stylesheet" href="css/v551-visual.css?v=5.107.0"><!-- v5.51: refinado visual de bloques nuevos -->
+<link rel="stylesheet" href="css/orden-lectura.css?v=5.107.0"><!-- v5.53: ejercicio de orden de lectura -->
+<link rel="stylesheet" href="css/lectura.css?v=5.107.0"><!-- lectura y portada -->
+<link rel="stylesheet" href="css/navegacion.css?v=5.107.0"><!-- barra móvil, herramientas y estampas -->
+<link rel="stylesheet" href="css/sistema.css?v=5.107.0"><!-- botones, títulos y etiquetas comunes -->
+<link rel="stylesheet" href="css/vistas.css?v=5.107.0"><!-- navegación por partes -->
+<link rel="stylesheet" href="css/movil.css?v=5.107.0"><!-- pantallas estrechas -->
 </head>
 <body>
 
 <button type="button" class="compact-btn" id="cmpBtn" data-action="toggleCompact" title="Vista panorámica / Vista completa">⊟ Solo títulos</button>
 
+<!-- ══ PARTES: una vista cada vez (js/vistas.js) ══════════════ -->
+<nav class="partes-nav" id="partesNav" aria-label="Partes del recurso" hidden>
+  <a href="#portada" data-vista="inicio">Inicio</a>
+  <a href="#parte-i" data-vista="i"><span>Parte I</span> Marco pedagógico</a>
+  <a href="#parte-ii" data-vista="ii"><span>Parte II</span> Primeras etapas</a>
+  <a href="#parte-iii" data-vista="iii"><span>Parte III</span> El fondo</a>
+  <a href="#parte-iv" data-vista="iv"><span>Parte IV</span> Llevar al aula</a>
+  <button type="button" id="vistaTodo" aria-pressed="false">Todo en una página</button>
+</nav>
+
 <!-- ══════════════════ PORTADA — Hero didáctico ══════════════════ -->
-<section class="portada-hero" id="portada">
+<section data-parte="inicio" class="portada-hero" id="portada">
   <a href="https://educ.ulpgc.es/cultura/aula-de-comic" class="portada-banner" target="_blank" rel="noopener noreferrer" aria-label="Aula de Cómic · Facultad de Ciencias de la Educación · ULPGC">
     <picture>
       <source srcset="img/banner-ulpgc-aulacomic.webp" type="image/webp" />
@@ -237,7 +248,7 @@
 </section>
 
 <!-- ══ SELECTOR DE ETAPA — entrada por rol docente ═════════════ -->
-<div class="etapa-selector" id="etapaSelector" role="region" aria-label="Elige tu etapa educativa">
+<div data-parte="inicio" class="etapa-selector" id="etapaSelector" role="region" aria-label="Elige tu etapa educativa">
   <div class="etapa-selector-inner">
     <div class="etapa-selector-prompt">
       <span class="es-eyebrow">Antes de empezar</span>
@@ -276,7 +287,7 @@
 <!-- (welcome-panel sustituido por portada-hero) -->
 
 <!-- ══ ENTRADA EMOCIONAL / TEMÁTICA (Mejora 1) ═══════════════ -->
-<div class="emocion-bar" id="emocionBar"
+<div data-parte="inicio" class="emocion-bar" id="emocionBar"
      role="search"
      aria-label="Entrada por emoción o tema: encuentra títulos del fondo según cómo te sientes">
   <button type="button"
@@ -306,11 +317,11 @@
 </div>
 
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-<div class="totd-bar" id="totdBar" role="complementary" aria-label="Título del día"></div>
+<div data-parte="inicio" class="totd-bar" id="totdBar" role="complementary" aria-label="Título del día"></div>
 <!-- (header original integrado en portada-hero) -->
 
 <!-- ══════════════════ PARTE I ══════════════════ -->
-<div class="parte-divider" id="parte-i" data-screen-label="Parte I — Marco pedagógico">
+<div data-parte="i" class="parte-divider" id="parte-i" data-screen-label="Parte I — Marco pedagógico">
   <span class="parte-eyebrow">Parte I de IV</span>
   <h2 class="parte-title">Marco <em>pedagógico</em>.</h2>
   <p class="parte-lede">Por qué el manga funciona en el aula, decálogo de mediación, anatomía visual de la página y protocolo en tres fases. Material para preparar y defender la propuesta.</p>
@@ -321,7 +332,7 @@
 </div>
 
 <!-- ══════════════════ NAV FIJA + MAPA DE ENTRADA ══════════════════ -->
-<nav class="mb-nav" aria-label="Navegación de la Parte I">
+<nav data-parte="i" class="mb-nav" aria-label="Navegación de la Parte I">
   <a class="mb-nav-home" href="#parte-i">Parte I · <b>Marco pedagógico</b></a>
   <div class="mb-nav-list">
     <a href="#porque"><span class="nv-n">I</span><span class="nv-label">Por qué</span></a>
@@ -336,7 +347,7 @@
   <div class="mb-nav-progress" aria-hidden="true"></div>
 </nav>
 
-<section class="mb-mapa" id="mapa" aria-label="Mapa del recurso">
+<section data-parte="i" class="mb-mapa" id="mapa" aria-label="Mapa del recurso">
   <div>
     <p class="mb-mapa-h">El recurso · cuatro partes</p>
     <div class="mb-parts">
@@ -361,7 +372,7 @@
 </section>
 
 <!-- ══════════════════ POR QUÉ EL MANGA EN EL AULA ══════════════════ -->
-<section class="ed-block" id="porque">
+<section data-parte="i" class="ed-block" id="porque">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -401,7 +412,7 @@
     </ul>
   </details>
 </section>
-<section class="ed-block" id="cruce">
+<section data-parte="i" class="ed-block" id="cruce">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -427,7 +438,7 @@
 </section>
 
 <!-- ══════════════════ DECÁLOGO DE MEDIACIÓN ══════════════════ -->
-<section class="ed-block" id="decalogo">
+<section data-parte="i" class="ed-block" id="decalogo">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -463,7 +474,7 @@
 </section>
 
 <!-- ══════════════════ MITOS Y MALENTENDIDOS ══════════════════ -->
-<section class="adapt" id="mitos" aria-labelledby="mitos-heading" style="background:rgba(245,239,224,.6); border-top:3px solid #8b1a1a;">
+<section data-parte="i" class="adapt" id="mitos" aria-labelledby="mitos-heading" style="background:rgba(245,239,224,.6); border-top:3px solid #8b1a1a;">
   <h2 id="mitos-heading" style="color:#8b1a1a; font-size:1.0625rem;"><span class="kicker-jp" lang="ja">誤解</span>Mitos y malentendidos sobre el manga</h2>
   <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:1.2rem;">Cinco objeciones que aparecen una y otra vez en claustros, reuniones de familias y comisiones de biblioteca, con la respuesta que este recurso permite dar. Útiles para preparar la defensa del manga como recurso antes de proponerlo.</p>
   <div class="adapt-grid">
@@ -496,7 +507,7 @@
 </section>
 
 <!-- ══════════════════ ANTES / DURANTE / DESPUÉS ══════════════════ -->
-<section class="ed-block" id="protocolo">
+<section data-parte="i" class="ed-block" id="protocolo">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -521,7 +532,7 @@
 </section>
 
 <!-- ══════════════════ CÓMO LEER UNA PÁGINA ══════════════════ -->
-<section class="ed-block" id="anatomia">
+<section data-parte="i" class="ed-block" id="anatomia">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -595,7 +606,7 @@
 </section>
 
 <!-- ══════════════════ CASO TRABAJADO ══════════════════ -->
-<section class="ed-block" id="caso">
+<section data-parte="i" class="ed-block" id="caso">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Parte I · Marco</small>
@@ -671,7 +682,7 @@
 
 
 <!-- ══════════════════ CODA · RAÍCES UKIYO-E ══════════════════ -->
-<section class="ed-block" id="raices">
+<section data-parte="i" class="ed-block" id="raices">
   <div class="ed-block-header">
     <div class="ed-block-num"><small>Coda · recursos comparables</small>↗</div>
     <div><h3 class="ed-block-title">Raíces: del <em>ukiyo-e</em> a la viñeta.</h3><p class="ed-block-kicker">El manga dialoga con imágenes anteriores. Primero leemos en detalle una de las estampas más conocidas del mundo; luego, tres más del periodo Edo —todas de dominio público— que muestran recursos emparentados con los de la viñeta. La continuidad directa se discute: <a href="https://doi.org/10.36019/9781978827257" target="_blank" rel="noopener noreferrer">Exner (2022)</a> vincula el manga moderno al cómic estadounidense traducido en Japón.</p></div>
@@ -893,7 +904,7 @@
   </div>
 </section>
 
-<div class="parte-divider parte-divider-featured" id="parte-ii" data-screen-label="Parte II — Para primeras etapas">
+<div data-parte="ii" class="parte-divider parte-divider-featured" id="parte-ii" data-screen-label="Parte II — Para primeras etapas">
   <span class="parte-eyebrow">Parte II de IV · Especial Infantil · Primaria</span>
   <h2 class="parte-title">Para <em>primeras etapas</em>.</h2>
   <p class="parte-lede">Selección para primeros lectores, criterios para elegir manga con primeros lectores, protocolo de mediación adaptado y errores frecuentes a evitar.</p>
@@ -901,7 +912,7 @@
 </div>
 
 <!-- ══════════════════ GARANTÍA INFANTIL/PRIMARIA ══════════════ -->
-<section class="ed-block" id="garantia-primaria">
+<section data-parte="ii" class="ed-block" id="garantia-primaria">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Recomendación · Primeras etapas</small>
@@ -1005,7 +1016,7 @@
 </section>
 
 <!-- ══════════════════ CÓMO ELEGIR MANGA PARA PRIMEROS LECTORES ══════════════════ -->
-<section class="ed-block" id="como-elegir">
+<section data-parte="ii" class="ed-block" id="como-elegir">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Microguía · Primeras etapas</small>
@@ -1194,7 +1205,7 @@
 </section>
 
 <!-- ══════════════════ PROTOCOLO ADAPTADO PRIMARIA ══════════════ -->
-<section class="ed-block" id="protocolo-primaria">
+<section data-parte="ii" class="ed-block" id="protocolo-primaria">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Protocolo · Primeras etapas</small>
@@ -1278,7 +1289,7 @@
 </section>
 
 <!-- ══════════════════ ERRORES FRECUENTES PRIMARIA ══════════════ -->
-<section class="ed-block" id="errores-primaria">
+<section data-parte="ii" class="ed-block" id="errores-primaria">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Honestidad · Primeras etapas</small>
@@ -1346,14 +1357,14 @@
 </section>
 
 <!-- ══════════════════ PARTE III ══════════════════ -->
-<div class="parte-divider" id="parte-iii" data-screen-label="Parte III — El fondo">
+<div data-parte="iii" class="parte-divider" id="parte-iii" data-screen-label="Parte III — El fondo">
   <span class="parte-eyebrow">Parte III de IV</span>
   <h2 class="parte-title">El <em>fondo</em>.</h2>
   <p class="parte-lede">287 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras japonesas, glosario japonés y tabla currículo → manga. La biblioteca, abierta.</p>
   <figure class="parte-estampa parte-estampa-alta"><img src="img/partes/parte-3.jpg" width="657" height="878" loading="lazy" decoding="async" alt="Clientes que miran estampas y libros apilados en una tienda del Edo; en la entrada, un farol y carteles de novedades."><figcaption>Katsushika Hokusai, tienda de estampas de Tsutaya Jūzaburō, en <i>Ehon azuma asobi</i> (1802). Biblioteca Metropolitana de Tokio. Dominio público.</figcaption></figure>
 </div>
 
-<div class="legend" tabindex="0" role="group" aria-label="Leyenda de colores por uso">
+<div data-parte="iii" class="legend" tabindex="0" role="group" aria-label="Leyenda de colores por uso">
   <span><span class="dot" style="background:#5A3A1A"></span>Historia</span>
   <span><span class="dot" style="background:#4A2A6A"></span>Filosofía y ética</span>
   <span><span class="dot" style="background:#7A5A0A"></span>Educación emocional</span>
@@ -1365,9 +1376,9 @@
   <span><span class="dot" style="background:var(--gold)"></span>★ Hito fundacional</span>
 </div>
 
-<div class="hint">← Arrastra para explorar · Abre un título para ver su ficha → &nbsp;|&nbsp; <a href="#glosario" style="color:var(--gold);text-decoration:none;" title="Glosario de términos japoneses">辞書 Glosario</a> &nbsp;|&nbsp; <a href="#recursos" style="color:var(--gold);text-decoration:none;">Recursos digitales</a> · <a href="#curriculo" style="color:var(--gold);text-decoration:none;">Currículo → Manga</a> · <a href="#itinerarios" style="color:var(--gold);text-decoration:none;">Itinerarios</a> · <a href="#universidad" style="color:var(--gold);text-decoration:none;">Universidad</a> · <a href="#situaciones" style="color:var(--gold);text-decoration:none;">Situaciones de aprendizaje</a> · <a href="#catalogo" style="color:var(--gold);text-decoration:none;">Catálogo</a> · <a href="#recursos" style="color:var(--gold);text-decoration:none;">Recursos</a></div>
+<div data-parte="iii" class="hint">← Arrastra para explorar · Abre un título para ver su ficha → &nbsp;|&nbsp; <a href="#glosario" style="color:var(--gold);text-decoration:none;" title="Glosario de términos japoneses">辞書 Glosario</a> &nbsp;|&nbsp; <a href="#recursos" style="color:var(--gold);text-decoration:none;">Recursos digitales</a> · <a href="#curriculo" style="color:var(--gold);text-decoration:none;">Currículo → Manga</a> · <a href="#itinerarios" style="color:var(--gold);text-decoration:none;">Itinerarios</a> · <a href="#universidad" style="color:var(--gold);text-decoration:none;">Universidad</a> · <a href="#situaciones" style="color:var(--gold);text-decoration:none;">Situaciones de aprendizaje</a> · <a href="#catalogo" style="color:var(--gold);text-decoration:none;">Catálogo</a> · <a href="#recursos" style="color:var(--gold);text-decoration:none;">Recursos</a></div>
 
-<div class="filter-bar" id="filterBar" role="search" aria-label="Filtros de la línea del tiempo">
+<div data-parte="iii" class="filter-bar" id="filterBar" role="search" aria-label="Filtros de la línea del tiempo">
   <div class="fb-row">
     <span class="fb-label" id="uso-label">Uso pedagógico →</span>
     <button type="button" class="fb fb-all-uso active" data-uso="all" data-action="filterUso" data-arg="all">Todos</button>
@@ -1423,7 +1434,7 @@
     </div>
   </div>
 </div>
-<main id="main-content"><div class="scroll" id="sc">
+<main data-parte="iii" id="main-content"><div class="scroll" id="sc">
 <span class="western-label">Historia universal →</span>
 <div class="tl-western" role="img" aria-label="Eje cronológico histórico occidental">
   <div class="tl-western-spacer"></div>
@@ -1767,7 +1778,7 @@
 
 <!-- ══════════════════ ADAPTACIONES ══════════════════ -->
 <!-- ══════════════════ PRIMEROS LECTORES ══════════════════ -->
-<div class="adapt" style="background:rgba(255,235,210,.2); border-top-color:#C0440A;">
+<div data-parte="iii" class="adapt" style="background:rgba(255,235,210,.2); border-top-color:#C0440A;">
   <h3 style="color:#C0440A; font-size:1.0625rem;">Manga para primeros lectores y animación lectora (Primaria · 1.º–2.º ESO)</h3>
   <p>Un ángulo que la exposición puede desarrollar especialmente bien en un contexto de Ciencias de la Educación: el manga como herramienta de <strong>animación lectora</strong> y de transición hacia la lectura autónoma. Estos títulos del fondo son adecuados para trabajar con alumnado de Primaria y 1.º–2.º de ESO, y permiten introducir la lectura de izquierda a derecha frente a la lectura manga (derecha a izquierda) como actividad metacognitiva sobre el propio acto de leer.</p>
   <div class="adapt-grid" style="margin-top:1.2rem;">
@@ -1819,7 +1830,7 @@
   </div>
 </div>
 
-<div class="adapt">
+<div data-parte="iii" class="adapt">
   <h3>Adaptaciones de Clásicos de la Literatura Occidental</h3>
   <p>Estos títulos no encajan en una era japonesa concreta porque sus fuentes son obras de la literatura occidental. Son especialmente valiosos para trabajar la intertextualidad y comparar lenguajes narrativos.</p>
   <div class="adapt-grid">
@@ -1833,7 +1844,7 @@
 </div>
 
 <!-- ══════════════════ NOTAS ══════════════════ -->
-<div class="notes">
+<div data-parte="iii" class="notes">
   <div class="nb">
     <h3>El sistema de eras japonés (元号 Gengō)</h3>
     <p>A diferencia del sistema occidental, Japón utiliza, junto al calendario gregoriano, un cómputo por eras (gengō). Desde la era Meiji (1868), a cada reinado corresponde una sola era; antes, un mismo reinado podía tener varias. La era actual, Reiwa (令和, «bella armonía»), comenzó en 2019 con la entronización del Emperador Naruhito.</p>
@@ -1849,7 +1860,7 @@
 </div>
 
 <!-- ══════════════════ FICHA DIDÁCTICA ══════════════════ -->
-<div class="adapt" style="background:rgba(210,235,255,.18); border-top-color:#1A5A8B;">
+<div data-parte="iii" class="adapt" style="background:rgba(210,235,255,.18); border-top-color:#1A5A8B;">
   <h3 style="color:#1A5A8B; font-size:1.0625rem;">✦ Propuestas de uso en el aula</h3>
   <p>Esta línea del tiempo puede usarse directamente como recurso didáctico en Secundaria, Bachillerato y formación universitaria. A continuación, seis actividades concretas que requieren poca preparación.</p>
   <div class="adapt-grid" style="margin-top:1.2rem;">
@@ -1887,7 +1898,7 @@
 </div>
 
 <!-- ══════════════════ GLOSARIO ══════════════════ -->
-<section aria-labelledby="glosario-heading" class="adapt" id="glosario" style="background:rgba(245,239,224,.6); border-top-color:var(--gold);">
+<section data-parte="iii" aria-labelledby="glosario-heading" class="adapt" id="glosario" style="background:rgba(245,239,224,.6); border-top-color:var(--gold);">
   <h2 id="glosario-heading" style="color:var(--gold); font-size:1.0625rem;">辞書 Glosario de términos japoneses</h2>
   <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:1.2rem;">Términos usados en esta línea del tiempo y en la exposición. Para consulta rápida del equipo docente y del público universitario.</p>
   <div class="adapt-grid">
@@ -2013,7 +2024,7 @@
 
 
 <!-- ══════════════════ GENERADOR DE VIÑETAS ══════════════════ -->
-<section class="ed-block" id="generador-vinetas">
+<section data-parte="iii" class="ed-block" id="generador-vinetas">
   <div class="ed-block-header">
     <div class="ed-block-num">
       <small>Taller</small>
@@ -2028,7 +2039,7 @@
 </section>
 
 <!-- ══════════════════ ENTRADA DOCENTE AL FONDO ══════════════════ -->
-<section aria-labelledby="selector-docente-heading" class="selector-docente" id="selector-docente">
+<section data-parte="iii" aria-labelledby="selector-docente-heading" class="selector-docente" id="selector-docente">
   <div class="selector-docente-head">
     <div>
       <span class="selector-eyebrow">Entrada docente</span>
@@ -2158,7 +2169,7 @@
 </section>
 
 <!-- ══════════════════ CATÁLOGO COMPLETO ══════════════════ -->
-<section aria-labelledby="catalogo-heading" class="catalog-section catalog-collapsed" id="catalogo">
+<section data-parte="iii" aria-labelledby="catalogo-heading" class="catalog-section catalog-collapsed" id="catalogo">
   <div class="catalog-header">
     <h2 id="catalogo-heading" class="catalog-title">Fondo completo en modo biblioteca</h2>
     <p class="catalog-sub">287 títulos disponibles para consulta experta. En modo aula permanece oculto para evitar sobrecarga cognitiva.</p>
@@ -2224,7 +2235,7 @@
 </section><!-- /catalogo --><!-- /catalog-section [fixed boundary 2026-05] -->
 
 <!-- ══════════════════ TABLA CURRÍCULO → MANGA ══════════════════ -->
-<section aria-labelledby="curriculo-heading" class="curriculo-section" id="curriculo">
+<section data-parte="iii" aria-labelledby="curriculo-heading" class="curriculo-section" id="curriculo">
   <h2 id="curriculo-heading">Del currículo al manga: tabla de correspondencias</h2>
   <p>Punto de entrada para el docente que llega con un contenido concreto y busca un título útil.
   Organizada por etapa educativa y área. Las correspondencias son orientativas. En Infantil y Primaria se indica el área y la competencia específica (C), con la numeración de los
@@ -2439,7 +2450,7 @@
 </section><!-- /curriculo -->
 
 <!-- ══════════════════ PUENTES LECTORES ══════════════════ -->
-<section class="adapt" id="puentes-lectores" aria-labelledby="puentes-heading" style="background:rgba(245,239,224,.6); border-top:3px solid var(--gold);">
+<section data-parte="iii" class="adapt" id="puentes-lectores" aria-labelledby="puentes-heading" style="background:rgba(245,239,224,.6); border-top:3px solid var(--gold);">
   <h2 id="puentes-heading" style="color:var(--gold); font-size:1.0625rem;"><span class="kicker-jp" lang="ja">架け橋</span>Puentes lectores: del manga a la literatura (y vuelta)</h2>
   <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:1rem;">El fondo incluye adaptaciones manga de clásicos del canon escolar y universal. Leer la adaptación antes o después del original, y comparar las decisiones del adaptador (qué se condensa, qué se visualiza, qué se pierde), es una práctica de literacidad multimodal directamente aprovechable en Lengua Castellana y Literatura, Lengua Extranjera y Cultura Clásica.</p>
   <div style="overflow-x:auto;">
@@ -2505,7 +2516,7 @@
 </section>
 
 <!-- ══════════════════ PARTE IV ══════════════════ -->
-<div class="parte-divider" id="parte-iv" data-screen-label="Parte IV — Llevar al aula">
+<div data-parte="iv" class="parte-divider" id="parte-iv" data-screen-label="Parte IV — Llevar al aula">
   <span class="parte-eyebrow">Parte IV de IV</span>
   <h2 class="parte-title">Llevar al <em>aula</em>.</h2>
   <p class="parte-lede">Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y recursos descargables. Material directamente aplicable.</p>
@@ -2513,7 +2524,7 @@
 </div>
 
 <!-- ══════════════════ ITINERARIOS ══════════════════ -->
-<section aria-labelledby="itinerarios-heading" class="itin-section" id="itinerarios">
+<section data-parte="iv" aria-labelledby="itinerarios-heading" class="itin-section" id="itinerarios">
   <h2 id="itinerarios-heading">Itinerarios didácticos: Educación Infantil y Primaria</h2>
   <p>Propuestas organizadas por ciclo y tipo de uso pedagógico. Cada itinerario incluye un eje competencial,
   los títulos del fondo recomendados y una secuencia orientativa de trabajo. Los itinerarios son complementarios
@@ -2851,7 +2862,7 @@
 
 
 <!-- ══════════════════ ITINERARIOS UNIVERSITARIOS ══════════════════ -->
-<section aria-labelledby="universidad-heading" class="univ-section" id="universidad">
+<section data-parte="iv" aria-labelledby="universidad-heading" class="univ-section" id="universidad">
   <h2 id="universidad-heading">Recorridos universitarios de la ULPGC</h2>
   <p class="univ-intro">Propuestas de uso del fondo de manga para la docencia universitaria en los grados del Campus del Obelisco.
   Cada recorrido propone ejes de trabajo, títulos relevantes del fondo y posibles articulaciones con los contenidos de grado.
@@ -3338,7 +3349,7 @@
 
 
 <!-- ══════════════════ SITUACIONES DE APRENDIZAJE ══════════════════ -->
-<section aria-labelledby="situaciones-heading" class="sa-section" id="situaciones">
+<section data-parte="iv" aria-labelledby="situaciones-heading" class="sa-section" id="situaciones">
   <h2 id="situaciones-heading">Situaciones de aprendizaje</h2>
   <p>Propuestas diseñadas conforme al marco competencial de la LOMLOE (Ley Orgánica 3/2020) y sus reales decretos
   de desarrollo: RD 95/2022 (Educación Infantil), RD 157/2022 (Educación Primaria), RD 217/2022 (ESO)
@@ -4058,7 +4069,7 @@
 
 
 <!-- ══════════════════ RECURSOS PARA EL AULA ══════════════════ -->
-<section aria-labelledby="recursos-heading" class="recursos-section" id="recursos">
+<section data-parte="iv" aria-labelledby="recursos-heading" class="recursos-section" id="recursos">
   <h2 id="recursos-heading">Recursos para el aula</h2>
   <p>Selección de materiales didácticos, publicaciones académicas, imágenes libres y normativa curricular
   para trabajar el manga en contextos educativos. Cada recurso indica el <strong>idioma</strong>
@@ -4517,7 +4528,7 @@
   </span>
   <br>
   <span style="font-size:.8125rem; color:var(--grey); font-style:italic;">
-    Última actualización: <span id="pieFecha">23 de diciembre de 2026</span> · <span id="pieVersion">v5.106.0</span> &nbsp;·&nbsp;
+    Última actualización: <span id="pieFecha">24 de diciembre de 2026</span> · <span id="pieVersion">v5.107.0</span> &nbsp;·&nbsp;
     Fondo: 287 títulos &nbsp;·&nbsp;
     Licencia de los contenidos propios: CC BY-NC 4.0 &nbsp;·&nbsp;
     Los derechos de los títulos reseñados pertenecen a sus respectivos autores y editoriales.
@@ -4540,11 +4551,16 @@
   <h3 style="color:var(--gold); font-size:1rem; margin-bottom:.6rem;"><span class="kicker-jp" lang="ja">引用</span>Cómo citar este recurso</h3>
   <p style="font-size:.875rem; color:var(--grey); font-style:italic; margin-bottom:.8rem;">Si empleas este recurso en una publicación, un trabajo académico (TFG, TFM, tesis) o una programación didáctica, puedes citarlo así (APA 7.ª edición):</p>
   <blockquote style="font-size:.875rem; line-height:1.6; margin:0; padding:.9rem 1.1rem; background:rgba(255,252,235,.7); border-left:3px solid var(--gold);">
-    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.106.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
+    Becerra Romero, D. (Dir.), Arocha Moros, P., Hernández Chio, L., Hernández García, D., y Rodríguez Panadero, Z. (2026). <em>El manga como recurso didáctico</em> (versión <span class="cita-version">5.107.0</span>) [Recurso educativo interactivo]. Biblioteca del Campus del Obelisco, Aula de Cómic, Universidad de Las Palmas de Gran Canaria. https://biblioteca.ulpgc.es/manga-recurso-didactico
   </blockquote>
   <p style="font-size:.8125rem; color:var(--grey); margin:.8rem 0 0;">La dirección de la cita es provisional. Mientras no esté activa, el recurso se consulta en <a href="https://danielulpgc.github.io/manga-recurso-aula/" target="_blank" rel="noopener noreferrer">danielulpgc.github.io/manga-recurso-aula</a>. Recurso de acceso abierto bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC 4.0</a>. Indica la fecha de consulta si tu normativa de citación lo requiere.</p>
 </div>
 </section><!-- /recursos -->
+
+<nav class="partes-pie" id="partesPie" aria-label="Parte anterior y siguiente" hidden>
+  <a id="partePrevia" href="#portada"><span></span><b></b></a>
+  <a id="parteSiguiente" href="#parte-i"><span></span><b></b></a>
+</nav>
 
 <footer>
   El manga como recurso didáctico — Biblioteca del Campus del Obelisco · Aula de Cómic · Facultad de Ciencias de la Educación · ULPGC
@@ -4971,12 +4987,12 @@
        modulos js/*.js   -> consumen la API de app via DOM/eventos
        timeline-jump.js -> navegacion temporal (consume app)
      ============================================================ -->
-<script defer src="assets/libs/d3.min.js?v=5.106.0"></script>
-<script defer src="js/datos.min.js?v=5.106.0"></script>
-<script defer src="js/core/config.js?v=5.106.0"></script>
-<script defer src="js/core/utils.js?v=5.106.0"></script>
-<script defer src="js/core/curriculo.js?v=5.106.0"></script>
-<script defer src="js/app.min.js?v=5.106.0"></script>
+<script defer src="assets/libs/d3.min.js?v=5.107.0"></script>
+<script defer src="js/datos.min.js?v=5.107.0"></script>
+<script defer src="js/core/config.js?v=5.107.0"></script>
+<script defer src="js/core/utils.js?v=5.107.0"></script>
+<script defer src="js/core/curriculo.js?v=5.107.0"></script>
+<script defer src="js/app.min.js?v=5.107.0"></script>
 <script defer src="js/vinetas-generator.js"></script>
 <script defer src="js/catalog-collapse.js"></script>
 <script defer src="js/etapa-selector.js"></script>
@@ -4996,9 +5012,9 @@
 <script defer src="js/planificador.js"></script>
 <script defer src="js/preferencias.js"></script><!-- G2 -->
 <script defer src="js/andamiaje-lectura.js"></script><!-- D1 -->
-<script defer src="js/v551-reveal.js?v=5.106.0"></script><!-- v5.51: revelado sobrio -->
-<script defer src="js/orden-lectura.js?v=5.106.0"></script><!-- v5.53: orden de lectura -->
-<script defer src="js/guia-fix.js?v=5.106.0"></script><!-- Correccion robusta guia didactica -->
+<script defer src="js/v551-reveal.js?v=5.107.0"></script><!-- v5.51: revelado sobrio -->
+<script defer src="js/orden-lectura.js?v=5.107.0"></script><!-- v5.53: orden de lectura -->
+<script defer src="js/guia-fix.js?v=5.107.0"></script><!-- Correccion robusta guia didactica -->
 
 <div id="lecturaOverlay" role="dialog" aria-modal="true" aria-labelledby="lecturaTitleEl" data-close-action="closeLectura">
   <div id="lecturaModal">
@@ -5139,8 +5155,9 @@
     </div>
   </div>
 </div>
-  <script defer src="js/timeline-jump.js?v=5.106.0"></script>
+  <script defer src="js/vistas.js"></script>
+  <script defer src="js/timeline-jump.js?v=5.107.0"></script>
   <script defer src="js/modo-lectura.js"></script>
-  <script defer src="sw-register.js?v=5.106.0"></script>
+  <script defer src="sw-register.js?v=5.107.0"></script>
 </body>
 </html>
