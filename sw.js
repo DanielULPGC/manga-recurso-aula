@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.105.0  (minificacion real, script de release, version unica)
+ * Versión: 5.106.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -21,7 +21,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.105.0';
+const CACHE_NAME = 'manga-ulpgc-v5.106.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -35,10 +35,6 @@ const PRECACHE_ASSETS = [
   './assets/fonts/shippori-mincho-b1-latin-400-normal.woff2',
   './assets/fonts/shippori-mincho-b1-latin-600-normal.woff2',
   './assets/fonts/jetbrains-mono-latin-400-normal.woff2',
-  './assets/fonts/eb-garamond-latin-400-normal.woff2',
-  './assets/fonts/eb-garamond-latin-600-normal.woff2',
-  './assets/fonts/cinzel-latin-400-normal.woff2',
-  './assets/fonts/cinzel-latin-700-normal.woff2',
   './assets/libs/qrcode.min.js',
   './css/estilos.css',
   './css/editorial.css',
@@ -115,6 +111,7 @@ const PRECACHE_ASSETS = [
   './css/orden-lectura.css',
   './css/lectura.css',
   './css/navegacion.css',
+  './css/sistema.css',
   './css/movil.css',
   './js/parte-nav.js',
   './js/preferencias.js',

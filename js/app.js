@@ -75,7 +75,7 @@ const SafeStorage = (() => {
       '<span>⚠️ Este navegador no permite guardar datos (modo privado o restricciones de seguridad). ' +
       'Las notas, quiz y estadísticas se perderán al cerrar la pestaña.</span>' +
       '<button type="button" data-action="_cerrarAviso" style="background:none;border:none;' +
-      'color:#fff;font-size:1.1rem;cursor:pointer;padding:.2rem .6rem;" ' +
+      'color:#fff;font-size:1.0625rem;cursor:pointer;padding:.2rem .6rem;" ' +
       'aria-label="Cerrar aviso">✕</button>';
 
     // Esperar al DOM antes de insertar
@@ -3898,7 +3898,7 @@ function toggleComp(btn) {
   if (compSelection.has(key)) {
     compSelection.delete(key);
     btn.classList.remove('selected');
-    btn.textContent = '⊕ Comparar';
+    btn.textContent = 'Comparar';
   } else {
     if (compSelection.size >= 3) return;
     compSelection.set(key, {
@@ -3948,7 +3948,7 @@ function removeFromComp(title) {
     const t = btn.closest('.cat-card')?.querySelector('.cat-title')?.textContent?.trim() || '';
     if (t.slice(0, 40) === key) {
       btn.classList.remove('selected');
-      btn.textContent = '⊕ Comparar';
+      btn.textContent = 'Comparar';
     }
   });
   updateCompDrawer();
@@ -3958,7 +3958,7 @@ function clearComp() {
   compSelection.clear();
   document.querySelectorAll('.cat-comp-btn').forEach(btn => {
     btn.classList.remove('selected');
-    btn.textContent = '⊕ Comparar';
+    btn.textContent = 'Comparar';
   });
   updateCompDrawer();
 }
@@ -5953,7 +5953,7 @@ function renderCatalog() {
       actions.innerHTML =
         `<button type="button" class="cat-comp-btn"
                  data-action="toggleCompCard"
-                 title="Añadir al comparador">⊕ Comparar</button>` +
+                 title="Añadir al comparador">Comparar</button>` +
         `<button type="button" class="cat-ficha-btn"
                  data-action="openFichaCard"
                  title="Ver ficha de aula">Ficha aula</button>` +
@@ -6189,7 +6189,7 @@ const ValidadorEsquema = (() => {
       `<strong>${icon} Validación catálogo (DEBUG)</strong><br>${summary}<br>` +
       `<small>Ver consola (F12) para detalles</small>` +
       `<button type="button" data-action="_cerrarAviso" style="position:absolute;top:.3rem;right:.5rem;` +
-      `background:none;border:none;color:#fff;cursor:pointer;font-size:.9rem;">✕</button>`;
+      `background:none;border:none;color:#fff;cursor:pointer;font-size:.875rem;">✕</button>`;
 
     document.body ? document.body.appendChild(banner) :
       document.addEventListener('DOMContentLoaded', () => document.body.appendChild(banner));
@@ -7499,32 +7499,32 @@ window.generarGuia = async function() {
     const safeNiveles = Array.isArray(t.niveles) ? t.niveles.map(n => escapeHtml(n)).join(' / ') : '';
     const safeOpac = /^https?:\/\//i.test(t.opac || '') ? t.opac : '';
     const lomloeHtml = incLomloe
-      ? `<p style="font-size:.8rem;color:#555;margin:.4rem 0;">
+      ? `<p style="font-size:.8125rem;color:#555;margin:.4rem 0;">
            <strong>Competencias LOMLOE:</strong> ${escapeHtml(LOMLOE_COMPS[t.uso] || 'CCL, CPSAA')}</p>`
       : '';
     const tipHtml = incTip && t.tip
-      ? `<p style="font-size:.85rem;line-height:1.65;color:#333;margin:.5rem 0;">${escapeHtml(t.tip)}</p>`
+      ? `<p style="font-size:.875rem;line-height:1.65;color:#333;margin:.5rem 0;">${escapeHtml(t.tip)}</p>`
       : '';
     const odsHtml = incOds && t.ods?.length
-      ? `<p style="font-size:.78rem;color:#555;margin:.3rem 0;">
+      ? `<p style="font-size:.8125rem;color:#555;margin:.3rem 0;">
            <strong>ODS:</strong> ${t.ods.map(n => 'ODS '+escapeHtml(String(n))).join(' · ')}</p>`
       : '';
     return `
     <div style="page-break-inside:avoid;border:1px solid #ddd;border-radius:6px;
                 padding:1.2rem 1.4rem;margin-bottom:1.2rem;
-                font-family:'EB Garamond',Georgia,serif;position:relative;overflow:hidden;">
+                font-family:var(--ed-serif),serif;position:relative;overflow:hidden;">
       <div style="position:absolute;top:0;left:0;width:5px;height:100%;background:${safeColor}"></div>
       <div style="padding-left:.4rem;">
-        <h3 style="font-family:'Cinzel',serif;font-size:1.05rem;margin:0 0 .15rem;color:#1a1008;">${safeTitle}</h3>
-        <p style="font-size:.82rem;color:#666;margin:0 0 .4rem;font-style:italic;">${safeAutor}</p>
-        <span style="display:inline-block;background:${safeColor};color:#fff;font-size:.68rem;
-                     padding:1px 8px;border-radius:2px;font-family:'Cinzel',serif;
+        <h3 style="font-family:var(--ed-serif);font-size:1.0625rem;margin:0 0 .15rem;color:#1a1008;">${safeTitle}</h3>
+        <p style="font-size:.8125rem;color:#666;margin:0 0 .4rem;font-style:italic;">${safeAutor}</p>
+        <span style="display:inline-block;background:${safeColor};color:#fff;font-size:.8125rem;
+                     padding:1px 8px;border-radius:2px;font-family:var(--ed-serif);
                      font-weight:700;letter-spacing:.05em;margin-bottom:.4rem;">
           ${safeUso}
         </span>
-        ${safeNiveles ? `<span style="font-size:.75rem;color:#777;margin-left:.5rem;">${safeNiveles}</span>` : ''}
+        ${safeNiveles ? `<span style="font-size:.8125rem;color:#777;margin-left:.5rem;">${safeNiveles}</span>` : ''}
         ${tipHtml}${lomloeHtml}${odsHtml}
-        ${safeOpac ? `<a href="${escapeHtml(safeOpac)}" style="font-size:.75rem;color:#1a5a8b;display:block;margin-top:.5rem;">
+        ${safeOpac ? `<a href="${escapeHtml(safeOpac)}" style="font-size:.8125rem;color:#1a5a8b;display:block;margin-top:.5rem;">
           Ver en catálogo ULPGC →</a>` : ''}
         <div style="clear:both"></div>
       </div>
@@ -7539,24 +7539,24 @@ window.generarGuia = async function() {
   <title>${safeTitulo}</title>
   <link href="${new URL('css/fuentes.css', location.href).href}" rel="stylesheet">
   <style>
-    body { font-family:'EB Garamond',Georgia,serif; max-width:860px; margin:0 auto; padding:2rem 1.5rem; color:#1a1008; }
+    body { font-family:var(--ed-serif),serif; max-width:860px; margin:0 auto; padding:2rem 1.5rem; color:#1a1008; }
     @media print { body { padding:0; } .no-print { display:none !important; } }
   </style>
 </head>
 <body>
   <div style="border-bottom:3px solid #B8860B;padding-bottom:1rem;margin-bottom:1.5rem;">
-    <h1 style="font-family:'Cinzel',serif;font-size:1.5rem;color:#1a1008;margin:0 0 .2rem;">${safeTitulo}</h1>
-    <p style="font-size:.82rem;color:#777;margin:0;">
+    <h1 style="font-family:var(--ed-serif);font-size:1.4rem;color:#1a1008;margin:0 0 .2rem;">${safeTitulo}</h1>
+    <p style="font-size:.8125rem;color:#777;margin:0;">
       Biblioteca del Campus del Obelisco · Aula de Cómic · ULPGC · ${now}
     </p>
   </div>
-  <p style="font-size:.85rem;color:#555;margin-bottom:1.5rem;">
+  <p style="font-size:.875rem;color:#555;margin-bottom:1.5rem;">
     Selección de <strong>${selected.length} título${selected.length!==1?'s':''}</strong>
     del fondo manga de la Biblioteca del Campus del Obelisco.
   </p>
   ${fichas}
   <footer style="margin-top:2rem;padding-top:.8rem;border-top:1px solid #ddd;
-                 font-size:.72rem;color:#999;font-family:'Cinzel',serif;letter-spacing:.05em;">
+                 font-size:.8125rem;color:#999;font-family:var(--ed-serif);letter-spacing:.05em;">
     ULPGC · Biblioteca Campus del Obelisco · Aula de Cómic
   </footer>
 </body>

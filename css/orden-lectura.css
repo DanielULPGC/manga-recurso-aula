@@ -9,9 +9,9 @@
 
 .ol-tabs { display: flex; gap: .5rem; margin-bottom: .6rem; }
 .ol-tab {
-  font-family: 'Cinzel', serif;
-  font-size: .75rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--ed-serif);
+  font-size: .8125rem; font-weight: 700;
+  letter-spacing: 0; text-transform: none;
   color: var(--grey);
   background: transparent;
   border: 1px solid rgba(184,134,11,.45);
@@ -32,7 +32,7 @@
 }
 
 .ol-desc {
-  font-size: .9rem; font-style: italic; color: var(--grey);
+  font-size: .875rem; font-style: italic; color: var(--grey);
   margin: 0 0 .8rem; line-height: 1.5;
 }
 
@@ -72,13 +72,13 @@
   border: 2px solid var(--ink, #1a1008);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: .9rem; color: var(--ink, #1a1008);
+  font-size: .875rem; color: var(--ink, #1a1008);
   background: #fff;
 }
 .ol-kakimoji {
   position: absolute; bottom: 8%; left: 10%;
   font-family: 'Noto Serif JP', serif;
-  font-weight: 700; font-size: 1.15rem;
+  font-weight: 700; font-size: 1.2rem;
   color: var(--ink, #1a1008);
   transform: rotate(-8deg);
   letter-spacing: .08em;
@@ -97,7 +97,7 @@
   width: 26px; height: 26px;
   display: none;
   align-items: center; justify-content: center;
-  font-family: 'Cinzel', serif; font-weight: 700; font-size: .85rem;
+  font-family: var(--ed-serif); font-weight: 700; font-size: .875rem;
   color: var(--paper, #f5efe0);
   background: var(--ink, #1a1008);
   border-radius: 50%;
@@ -112,16 +112,16 @@
 .ol-mal .ol-num { background: #8b1a1a; }
 .ol-esperado {
   position: absolute; bottom: 6px; right: 8px;
-  font-family: 'EB Garamond', serif; font-weight: 700;
-  font-size: .85rem; color: #8b1a1a;
+  font-family: var(--ed-serif); font-weight: 700;
+  font-size: .875rem; color: #8b1a1a;
 }
 .ol-solucion .ol-num { background: var(--gold, #b8860b); color: var(--ink, #1a1008); }
 
 /* Acciones y realimentación */
 .ol-acciones { display: flex; gap: .6rem; margin-top: .9rem; }
 .ol-btn {
-  font-family: 'Cinzel', serif; font-size: .75rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--ed-serif); font-size: .8125rem; font-weight: 700;
+  letter-spacing: 0; text-transform: none;
   color: var(--paper, #f5efe0);
   background: var(--ink, #1a1008);
   border: 1px solid var(--ink, #1a1008);
@@ -135,7 +135,7 @@
 .ol-feedback {
   min-height: 1.4em;
   margin: .8rem 0 0;
-  font-size: .92rem; line-height: 1.55;
+  font-size: .9375rem; line-height: 1.55;
 }
 .ol-fb-bien { color: #6b5500; }
 .ol-fb-mal  { color: #8b1a1a; }
@@ -149,7 +149,7 @@
 @media (max-width: 480px) {
   #orden-lectura-root { max-width: 100%; }
   .ol-panel { min-height: 64px; }
-  .ol-num { width: 24px; height: 24px; font-size: .8rem; }
+  .ol-num { width: 24px; height: 24px; font-size: .8125rem; }
   .ol-fukidashi { max-width: 54px; }
   .ol-tab { padding: .45rem .7rem; }
   .ol-btn { padding: .6rem .9rem; }
