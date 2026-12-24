@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.107.0  (minificacion real, script de release, version unica)
+ * Versión: 5.108.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -13,7 +13,12 @@
  * ───────────────────────────────────────────────────────────────
  *
  * Estrategia de caché:
- *   · Cache First  → assets estáticos propios (HTML, CSS, JS, datos).
+ *   · Primero la red → páginas, estilos, programas y datos: quien tiene
+ *     conexión ve siempre la última versión. Sin conexión, o si la red
+ *     tarda más de 4 s, se usa la copia guardada.
+ *   · Primero la copia → imágenes y tipografías.
+ *   · La copia se llena siempre desde el servidor (cache: 'reload'), nunca
+ *     desde la memoria temporal del navegador, que puede ser antigua.
  *   · Las tipografías son locales (assets/fonts): las básicas se
  *     precachean y el resto se guarda la primera vez que se usa.
  */
@@ -21,7 +26,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.107.0';
+const CACHE_NAME = 'manga-ulpgc-v5.108.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -122,58 +127,77 @@ const PRECACHE_ASSETS = [
   './js/orden-lectura.js',
 ];
 
+const PREFIJO = 'manga-ulpgc-';
+const ESPERA_RED = 4000;
+
 /* ── INSTALACIÓN: precachear assets estáticos ─────────────────── */
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE_ASSETS))
+      .then(cache => cache.addAll(PRECACHE_ASSETS.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())   // activa el SW nuevo inmediatamente
   );
 });
 
+/* Hasta la 5.107 las páginas se servían de la copia guardada y podían quedar atascadas. */
+function esAnteriorA5108(nombre) {
+  const v = /^manga-ulpgc-v(\d+)\.(\d+)/.exec(nombre);
+  return !!v && (Number(v[1]) < 5 || (Number(v[1]) === 5 && Number(v[2]) < 108));
+}
+
 /* ── ACTIVACIÓN: limpiar cachés de versiones anteriores ──────── */
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(k => k !== CACHE_NAME)   // conserva solo la versión actual
-            .map(k => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())      // toma control de pestañas abiertas
-  );
+  event.waitUntil((async () => {
+    const antiguas = (await caches.keys()).filter(k => k.startsWith(PREFIJO) && k !== CACHE_NAME);
+    await Promise.all(antiguas.map(k => caches.delete(k)));
+    await self.clients.claim();
+    // Una sola vez, al salir de una versión que podía estar atascada: se recarga la página abierta.
+    if (antiguas.some(esAnteriorA5108)) {
+      const abiertas = await self.clients.matchAll({ type: 'window' });
+      // Sin esperar: la recarga necesita que la activación haya terminado.
+      abiertas.forEach(c => { c.navigate(c.url).catch(() => null); });
+    }
+  })());
 });
 
-/* ── FETCH: Cache First para assets ───── */
+function guardar(request, response) {
+  if (response.ok && response.type !== 'opaque') {
+    const copia = response.clone();
+    caches.open(CACHE_NAME).then(cache => cache.put(request, copia)).catch(() => {});
+  }
+  return response;
+}
+
+async function copiaDe(request) {
+  const exacta = await caches.match(request);
+  if (exacta) return exacta;
+  const sinVersion = await caches.match(request, { ignoreSearch: true });
+  if (sinVersion) return sinVersion;
+  return request.mode === 'navigate' ? caches.match('./index.html') : undefined;
+}
+
+/* La red manda; la copia guardada solo cubre los cortes y las esperas largas. */
+async function primeroRed(event) {
+  const { request } = event;
+  const red = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => guardar(request, r));
+  event.waitUntil(red.catch(() => {}));
+  const espera = new Promise(resolve => setTimeout(resolve, ESPERA_RED));
+  try {
+    const respuesta = await Promise.race([red, espera]);
+    if (respuesta) return respuesta;
+  } catch (_) { /* sin conexión */ }
+  return (await copiaDe(request)) || red;
+}
+
+async function primeroCopia(request) {
+  return (await caches.match(request)) || fetch(request).then(r => guardar(request, r));
+}
+
+/* ── FETCH ────────────────────────────────────────────────────── */
 self.addEventListener('fetch', event => {
-  // Solo interceptar peticiones GET
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      // Cache hit → responder desde caché
-      if (cached) return cached;
-
-      // Cache miss → ir a red y cachear la respuesta
-      return fetch(event.request)
-        .then(response => {
-          // Cachear solo respuestas válidas del propio origen o CORS anónimo
-          if (response.ok && response.type !== 'opaque') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => {
-          // Fallback offline: devolver index.html para navegación SPA
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-          // Para otros recursos (imágenes, fuentes), fallo silencioso
-        });
-    })
-  );
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const cambia = request.mode === 'navigate' || /^(document|iframe|script|style|manifest)$/.test(request.destination)
+    || /\.(html|js|css|json)$/.test(new URL(request.url).pathname);
+  event.respondWith(cambia ? primeroRed(event) : primeroCopia(request));
 });

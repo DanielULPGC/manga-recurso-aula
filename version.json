@@ -1,7 +1,12 @@
 {
-  "version": "5.107.0",
+  "version": "5.108.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.108.0",
+      "fecha": "2026-12-24",
+      "cambio": "Las novedades llegan a quien ya habia visitado el recurso: primero la red, y la copia guardada solo sin conexion."
+    },
     {
       "version": "5.107.0",
       "fecha": "2026-12-24",
