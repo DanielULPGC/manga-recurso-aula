@@ -131,3 +131,28 @@
 @media screen { .parte-estampa-alta { max-width: 20rem !important; } .parte-estampa-alta img { aspect-ratio: auto; } }
 @media screen and (min-width: 901px) { .parte-divider > .parte-estampa-alta { justify-self: end; } }
 @media (max-width: 900px) { .mb-atlas-anchor { position: relative; } }
+
+/* ── Láminas históricas dentro del contenido (nunca por encima de la mitad de su anchura real) ── */
+.lamina-historica { margin: 0; }
+.lamina-historica img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); box-sizing: border-box; }
+.lamina-historica figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.4; color: var(--ink); }
+.compara-lectura { margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px solid var(--rule); }
+.compara-lectura .lamina-historica { max-width: 440px; }
+.compara-texto { max-width: 40rem; margin-top: 1.4rem; }
+.compara-texto h3 { margin: 0 0 .7rem; }
+.compara-texto p { margin: 0 0 .9rem; }
+.compara-texto dl { margin: 0 0 1.1rem; }
+.compara-texto dl > div { padding: .6rem 0; border-top: 1px solid var(--rule); }
+.compara-texto dt { font-weight: 700; }
+.compara-texto dd { margin: .1rem 0 0; }
+.compara-texto .compara-nota { font-size: .9375rem; }
+#selector-docente .lamina-historica img { display: block !important; }
+.selector-lamina .lamina-historica { max-width: 290px; margin: 0 0 1.2rem; }
+@media screen and (min-width: 901px) {
+  .compara-lectura { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 2.6rem; align-items: start; }
+  .compara-texto { margin-top: 0; }
+  .selector-lamina { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 2rem; align-items: start; }
+  .selector-lamina .docente-method { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.6rem; }
+  .selector-lamina .lamina-historica { margin: 1rem 0 0; }
+}
+@media print { .compara-lectura { break-inside: avoid; } .compara-lectura .lamina-historica { max-width: 9cm; } .selector-lamina .lamina-historica { display: none; } }
