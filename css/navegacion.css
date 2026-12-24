@@ -156,3 +156,17 @@
   .selector-lamina .lamina-historica { margin: 1rem 0 0; }
 }
 @media print { .compara-lectura { break-inside: avoid; } .compara-lectura .lamina-historica { max-width: 9cm; } .selector-lamina .lamina-historica { display: none; } }
+
+/* ── Globo de 1775 ── */
+.globo-1775 { max-width: 900px; margin: 3rem 0; padding-top: 1.8rem; border-top: 1px solid var(--rule); }
+.globo-1775 h4 { margin: 0 0 .7rem; font: 600 1.5rem/1.25 var(--ed-serif); }
+.globo-1775 > p { max-width: 42rem; margin: 0 0 .9rem; }
+.globo-1775 .lamina-historica { margin: 1.3rem 0; }
+.globo-1775 .lamina-historica a { display: block; }
+.globo-1775 .lamina-historica a:focus-visible { outline: 3px solid #b8341d; outline-offset: 2px; }
+.globo-1775 dl { margin: 0 0 1.3rem; }
+.globo-1775 dl > div { padding: .6rem 0; border-top: 1px solid var(--rule); }
+.globo-1775 dt { font-weight: 700; }
+.globo-1775 dd { margin: .1rem 0 0; }
+.globo-1775 .compara-nota { font-size: .9375rem; }
+@media screen and (min-width: 901px) { .globo-1775 dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; } }
