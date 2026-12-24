@@ -1,7 +1,17 @@
 {
-  "version": "5.110.1",
+  "version": "5.111.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.111.0",
+      "fecha": "2026-12-24",
+      "cambio": "Pregunta de debate para Historia (4.o de ESO y Bachillerato): que cuenta un manga sobre el pasado y que cuenta un documento."
+    },
+    {
+      "version": "5.110.2",
+      "fecha": "2026-12-24",
+      "cambio": "Credito de la tienda de Tsutaya (Hokusai, 1802) con enlace a la ficha de la Biblioteca Metropolitana de Tokio."
+    },
     {
       "version": "5.110.1",
       "fecha": "2026-12-24",
