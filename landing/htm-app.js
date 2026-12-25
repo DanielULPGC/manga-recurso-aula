@@ -104,7 +104,7 @@
   function Nav() {
     const links = [
       { l:'Marco', h:'recurso.html#parte-i' }, { l:'Línea', h:'recurso.html?timeline=1#sc' },
-      { l:'Fondo', h:'#fondo' }, { l:'Situaciones', h:'recurso.html#situaciones' }, { l:'Equipo', h:'#equipo' },
+      { l:'Fondo', h:'recurso.html#catalogo' }, { l:'Situaciones', h:'recurso.html#situaciones' }, { l:'Equipo', h:'#equipo' },
     ];
     return html`
       <nav className="portada-barra fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-2.5 flex items-center justify-between">
@@ -191,7 +191,7 @@
                 `)}
               </div>
             </>
-            <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.55}} className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.55}} className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
               <${StatCard} icon=${html`<${IconBook} />`}  number="287" suffix="títulos" label="Catálogo curado del fondo Aula de Cómic" />
               <${StatCard} icon=${html`<${IconClock} />`} number="9"   suffix="eras"     label="De Heian (s. XII) a Reiwa contemporánea" />
               <${StatCard} icon=${html`<${IconGlobe} />`} number="5"   suffix="niveles"  label="De Infantil a Universidad · LOMLOE" />
@@ -211,113 +211,43 @@
   }
 
   /* ─── 4 CAMINOS (PATHS) ─────────────────────────────────────── */
+  // Una sola sección: cada camino lleva a su parte y, debajo, a lo que más se busca en ella.
   const PATHS = [
-    { n:'01', t:'Marco pedagógico', b:'Por qué el manga funciona en el aula, decálogo de mediación, anatomía visual de la página y protocolo en tres fases.', tags:['Decálogo','Anatomía','Protocolo 3 fases','Defender en claustro'], h:'recurso.html#parte-i', icon: html`<${IconBook} size=${24}/>`, featured:false },
-    { n:'02', t:'Para primeras etapas', b:'Selección para primeros lectores, criterios para elegir, protocolo de 25 min y errores frecuentes a evitar.', tags:['Infantil','Primaria','4 títulos elegidos','Protocolo 25 min'], h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`, featured:true },
-    { n:'03', t:'El fondo', b:'287 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras y glosario japonés.', tags:['287 títulos','9 eras','OPAC','Glosario'], h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`, featured:false },
-    { n:'04', t:'Llevar al aula', b:'Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y materiales descargables.', tags:['5 SA LOMLOE','4 itinerarios','8 áreas de grado','Manual docente'], h:'recurso.html#parte-iv', icon: html`<${IconCompass} size=${24}/>`, featured:false },
+    { t:'Marco pedagógico', b:'Por qué el manga funciona en el aula y cómo se lee una página.', h:'recurso.html#parte-i', icon: html`<${IconBook} size=${24}/>`,
+      ir:[['Decálogo','recurso.html#decalogo'],['Anatomía de la página','recurso.html#anatomia'],['Protocolo en tres fases','recurso.html#protocolo']] },
+    { t:'Para primeras etapas', b:'Selección para Infantil y Primaria, con criterios para elegir.', h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`,
+      ir:[['Cómo elegir','recurso.html#como-elegir'],['Protocolo de 25 minutos','recurso.html#protocolo-primaria'],['Errores frecuentes','recurso.html#errores-primaria']] },
+    { id:'fondo', t:'El fondo', b:'287 títulos con nota docente, etapa y enlace al OPAC, situados en nueve eras.', h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`,
+      ir:[['Catálogo','recurso.html#catalogo'],['Línea del tiempo','recurso.html?timeline=1#sc'],['Glosario','recurso.html#glosario']] },
+    { t:'Llevar al aula', b:'Cinco situaciones de aprendizaje completas, de Infantil a Bachillerato, con rúbrica.', h:'recurso.html#parte-iv', icon: html`<${IconCompass} size=${24}/>`,
+      ir:[['Situaciones LOMLOE','recurso.html#situaciones'],['Itinerarios','recurso.html#itinerarios'],['Manual docente','manual-docente.html']] },
   ];
 
   function Paths() {
     return html`
-      <section id="caminos" className="relative bg-ink2 py-24 md:py-32 px-6 lg:px-12 overflow-hidden">
+      <section id="caminos" className="relative bg-ink2 py-16 md:py-24 px-6 lg:px-12 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-32 opacity-50" style=${{ background:'linear-gradient(180deg, #0e0a04 0%, transparent 100%)' }}></div>
         <div className="relative max-w-7xl mx-auto">
-          <div className="mb-16 max-w-4xl">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-6">// Cuatro caminos</>
+          <div className="mb-10 max-w-4xl">
             <${BlurText} text="Por dónde empezar." italic className="font-heading text-paper text-5xl md:text-7xl leading-[0.95] tracking-[-0.02em] font-semibold mb-6" tag="h2" stagger=${120} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.4 }} className="text-paper/75 text-lg md:text-xl max-w-2xl leading-relaxed">
-              El recurso se recorre por la puerta que necesitas. Cuatro entradas distintas según rol, etapa o momento del curso.
+              Cuatro entradas. Pulse el título para ver la parte completa o vaya directamente a lo que busca.
             </>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             ${PATHS.map((p, i) => html`
-              <${motion.a}
-                key=${p.n}
-                href=${p.h}
+              <${motion.div}
+                key=${p.t}
+                id=${p.id}
                 initial=${{ opacity:0, y:24 }}
                 whileInView=${{ opacity:1, y:0 }}
                 viewport=${{ once:true, amount:0.2 }}
-                transition=${{ duration:0.6, delay:i*0.08, ease:'easeOut' }}
-                whileHover=${{ y:-4, transition:{ duration:0.18 } }}
-                className=${(p.featured ? 'liquid-glass-strong' : 'liquid-glass') + ' group relative p-7 md:p-9 min-h-[280px] flex flex-col cursor-pointer overflow-hidden'}
-                style=${{ borderRadius:'1.5rem', background: p.featured ? 'linear-gradient(135deg, rgba(184,52,29,0.16) 0%, rgba(184,52,29,0.06) 100%)' : undefined }}
+                transition=${{ duration:0.5, delay:i*0.06, ease:'easeOut' }}
+                className="portada-camino"
               >
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  <div className="liquid-glass w-12 h-12 rounded-[0.85rem] flex items-center justify-center text-paper" style=${{ borderRadius:'0.85rem' }}>${p.icon}</div>
-                  <div className="flex flex-wrap justify-end gap-1.5 max-w-[65%]">
-                    ${p.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full portada-etiqueta">${t}</span>`)}
-                  </div>
-                </div>
-                <div className="flex-1"></div>
-                <div className="flex items-start gap-6">
-                  <div className="font-mono text-[13px] uppercase tracking-kicker text-paper/55 pt-2">— ${p.n}</div>
-                  <div className="flex-1">
-                    <h3 className="font-heading italic text-paper text-3xl md:text-4xl tracking-tight leading-none mb-3">${p.t}</h3>
-                    <p className="text-paper/75 text-sm font-body leading-relaxed max-w-[36ch]">${p.b}</p>
-                  </div>
-                  <div className="self-end text-paper/75 group-hover:text-paper group-hover:translate-x-1 transition-all">
-                    <${ArrowUpRight} size=${22} />
-                  </div>
-                </div>
-              </>
-            `)}
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  /* ─── CAPABILITIES (3 cards) ────────────────────────────────── */
-  const CAPS = [
-    { iconKey: 'timeline', t:'Línea del tiempo', b:'Nueve eras de Japón, de Heian (794) a Reiwa. Obras y notas situadas cronológicamente con nota pedagógica y enlace al OPAC.', tags:['9 eras','Obras y notas','Notas docentes','Historia universal'], cta:'Abrir la línea →', h:'recurso.html?timeline=1#sc' },
-    { iconKey: 'catalog',  t:'Catálogo curado', b:'287 títulos del fondo con descripción pedagógica, etiquetas de uso, nivel y ODS. Filtros cruzados, búsqueda y fichas con sugerencias de aula.', tags:['287 fichas','8 usos pedagógicos','Filtros ODS','Búsqueda libre'], cta:'Explorar el catálogo →', h:'recurso.html#catalogo' },
-    { iconKey: 'lomloe',   t:'Situaciones LOMLOE', b:'Cinco situaciones de aprendizaje completas (Infantil → Bachillerato) con competencias clave, saberes básicos, secuencia de tareas e instrumentos de evaluación.', tags:['5 niveles','Competencias clave','Saberes básicos','Rúbrica incluida'], cta:'Ver situaciones →', h:'recurso.html#situaciones' },
-  ];
-  function capIcon(k) {
-    const wrap = (kids) => html`<div className="liquid-glass w-12 h-12 rounded-[0.85rem] flex items-center justify-center text-paper" style=${{ borderRadius:'0.85rem' }}>${kids}</div>`;
-    if (k === 'timeline') return wrap(html`<${IconTimeline} />`);
-    if (k === 'catalog')  return wrap(html`<${IconCatalog} />`);
-    return wrap(html`<${IconLomloe} />`);
-  }
-
-  function Capabilities() {
-    return html`
-      <section id="fondo" className="relative bg-ink py-24 md:py-32 px-6 lg:px-12 overflow-hidden">
-        <div className="absolute inset-0 opacity-40" style=${{ backgroundImage:'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(184, 134, 11, 0.10) 0%, transparent 60%)' }}></div>
-        <div className="relative max-w-7xl mx-auto">
-          <div className="mb-16 max-w-3xl">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-6">// Qué ofrece el recurso</>
-            <${BlurText} text="Tres herramientas vivas." italic className="font-heading text-paper text-5xl md:text-7xl leading-[0.95] tracking-[-0.02em] font-semibold mb-6" tag="h2" stagger=${120} />
-            <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.4 }} className="text-paper/75 text-lg max-w-2xl leading-relaxed">
-              No es una página de consulta puntual: es un instrumento de planificación pedagógica que crece con el uso.
-            </>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            ${CAPS.map((c, i) => html`
-              <${motion.a}
-                key=${c.t}
-                href=${c.h}
-                initial=${{ opacity:0, y:24 }}
-                whileInView=${{ opacity:1, y:0 }}
-                viewport=${{ once:true, amount:0.2 }}
-                transition=${{ duration:0.6, delay:i*0.1, ease:'easeOut' }}
-                whileHover=${{ y:-4 }}
-                className="liquid-glass group p-7 min-h-[380px] flex flex-col cursor-pointer relative"
-                style=${{ borderRadius:'1.5rem' }}
-              >
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  ${capIcon(c.iconKey)}
-                  <div className="flex flex-wrap justify-end gap-1.5 max-w-[68%]">
-                    ${c.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full portada-etiqueta">${t}</span>`)}
-                  </div>
-                </div>
-                <div className="flex-1"></div>
-                <div>
-                  <h3 className="font-heading italic text-paper text-3xl md:text-4xl tracking-tight leading-none mb-4">${c.t}</h3>
-                  <p className="text-paper/75 text-sm font-body leading-relaxed max-w-[38ch] mb-6">${c.b}</p>
-                  <span className="font-mono text-[13px] uppercase tracking-kicker text-gold group-hover:text-paper transition-colors">${c.cta}</span>
-                </div>
+                <a className="portada-camino-t" href=${p.h}><span className="portada-camino-i">${p.icon}</span><h3>${p.t}</h3><${ArrowUpRight} size=${22} /></a>
+                <p>${p.b}</p>
+                <ul>${p.ir.map(([l, h]) => html`<li key=${l}><a href=${h}>${l}</a></li>`)}</ul>
               </>
             `)}
           </div>
@@ -330,13 +260,12 @@
   function CTAFinal() {
     return html`
       <section id="aula" className="relative overflow-hidden">
-        <div className="relative min-h-[80vh] flex items-center px-6 lg:px-12 py-32">
+        <div className="relative flex items-center px-6 lg:px-12 py-20 md:py-24">
           <${CinematicBg} image="img/hiroshige-lluvia.jpg" tint="gold" intensity=${1.1} />
           <div className="relative z-10 max-w-5xl mx-auto w-full text-center">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-8">// Bienvenida al recurso</>
             <${BlurText} text="Empieza por el camino que necesitas." italic className="font-heading text-paper text-5xl md:text-7xl lg:text-[6rem] leading-[0.95] tracking-[-0.02em] font-semibold mb-8 justify-center" tag="h2" stagger=${90} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.5 }} className="text-paper/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
-              Marco pedagógico, fondo de 287 títulos, situaciones LOMLOE e itinerarios — todo en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
+              Marco pedagógico, fondo de 287 títulos, situaciones LOMLOE e itinerarios en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
             </>
             <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.7 }} className="flex flex-col items-center gap-8">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-8 !py-4 text-[13px]">Entrar al recurso <${ArrowUpRight} size=${16} /></>
@@ -348,10 +277,9 @@
                 <div className="flex flex-col items-center gap-3">
                   <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">Para presentarlo</span>
                   <div className="flex flex-wrap items-center justify-center gap-3">
-                    <a href="deck-claustro.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">▶ Deck claustro</a>
+                    <a href="deck-claustro.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">▶ Presentación para el claustro</a>
                     <a href="jardin-de-tinta.html" title="Pieza de apertura para proyectar en claustro o primera sesión" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">❀ Jardín de tinta</a>
                   </div>
-                  <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">deck para el claustro · jardín para proyectar</span>
                 </div>
               </div>
             </>
@@ -393,7 +321,7 @@
 
   /* ─── ROOT APP ──────────────────────────────────────────────── */
   function App() {
-    return html`<div><${Hero}/><${Paths}/><${Capabilities}/><${CTAFinal}/></div>`;
+    return html`<div><${Hero}/><${Paths}/><${CTAFinal}/></div>`;
   }
 
   const root = ReactDOM.createRoot(document.getElementById('root'));

@@ -337,11 +337,59 @@ section { position: relative; }
   .jnav { padding: 8px 18px; }
   .jnav .marca, .jnav .visitar { letter-spacing: 0; white-space: nowrap; }
   .jnav .visitar { padding: 9px 14px; }
-  .solo-ancho { display: none; }
+  .solo-ancho, .jnav button.solo-ancho { display: none; }
   .cifra { grid-template-columns: 1fr; gap: 8px; }
   .cierre .pie { flex-direction: column; gap: 10px; }
   .kanji-lateral { display: none; }
 }
+/* ── Proyección en clase ── */
+.jnav-dcha { display: flex; gap: 10px; }
+.jnav button.visitar { background: none; cursor: pointer; }
+.proyectar {
+  margin-top: 30px; min-height: 48px; padding: 10px 28px;
+  font: 600 17px/1.2 var(--serif); color: var(--paper); background: var(--ink);
+  border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+}
+.proyectar:hover { background: var(--red); border-color: var(--red); }
+.proyectar:focus-visible, .jnav .visitar:focus-visible, .proyeccion button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.proyeccion {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  border: 0; padding: 0; margin: 0; background: var(--paper); color: var(--ink); z-index: 200; overflow: auto;
+}
+.py-paso:not([hidden]) {
+  min-height: calc(100% - 76px); padding: 3vh 4vw 2vh;
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 4vw; align-items: center;
+}
+.py-paso img {
+  justify-self: center; display: block; width: auto; height: auto;
+  max-width: 100%; max-height: calc(100vh - 76px - 5vh); max-height: calc(100dvh - 76px - 5vh);
+  border: 1px solid rgba(26,20,16,.25);
+}
+.py-anio { font: 700 clamp(44px, 5.4vw, 104px)/1 var(--display); color: var(--red); }
+.py-texto h2 { font: 600 clamp(28px, 3vw, 58px)/1.2 var(--serif); margin: .5em 0 .6em; text-wrap: balance; }
+.py-pregunta { font-size: clamp(22px, 2.1vw, 40px); line-height: 1.4; }
+.py-credito { font-size: clamp(16px, 1.15vw, 22px); line-height: 1.45; margin-top: 1.8em; }
+.py-paso.py-portada { grid-template-columns: minmax(0, 60rem); justify-content: center; text-align: center; }
+.py-portada h2 { font-size: clamp(34px, 5vw, 92px); }
+.py-mandos {
+  position: sticky; bottom: 0; height: 76px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--paper); border-top: 1px solid rgba(26,20,16,.18);
+}
+.py-dcha { display: flex; gap: 10px; }
+.py-cuenta { font-size: 18px; white-space: nowrap; }
+.py-mandos button {
+  min-height: 48px; padding: 8px 22px; font: 600 17px/1.2 var(--serif); color: var(--ink); background: none;
+  border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer;
+}
+.py-mandos button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.py-mandos button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 760px), (orientation: portrait) {
+  .py-paso:not([hidden]) { grid-template-columns: 1fr; gap: 20px; align-content: center; padding: 18px 20px; }
+  .py-paso img { max-height: 52vh; }
+  .py-anio { font-size: 40px; } .py-texto h2 { margin: .2em 0 .4em; } .py-credito { margin-top: 1em; }
+  .py-mandos { padding: 0 14px; gap: 8px; } .py-mandos button { padding: 8px 12px; font-size: 16px; } .py-dcha { gap: 8px; } .py-cuenta { font-size: 16px; }
+}
+@media print { .proyeccion, .proyectar, [data-proyectar] { display: none !important; } }
 </style>
 </head>
 <body>
@@ -351,7 +399,7 @@ section { position: relative; }
 
 <nav class="jnav" id="jnav" aria-label="Navegación">
   <a class="marca" href="index.html"><span class="kanji">漫画</span> <span>Aula de Cómic<span class="solo-ancho"> · ULPGC</span></span></a>
-  <a class="visitar" href="recurso.html">Visitar el recurso</a>
+  <span class="jnav-dcha"><button type="button" class="visitar solo-ancho" data-proyectar>Proyectar</button><a class="visitar" href="recurso.html">Visitar el recurso</a></span>
 </nav>
 
 <!-- ══ HERO ══ -->
@@ -362,6 +410,7 @@ section { position: relative; }
     <p class="eyebrow rev">Un paseo por el fondo de manga</p>
     <h1 class="rev">JARDÍN<br>DE TINTA</h1>
     <p class="lema rev">Donde cada viñeta se convierte en aula.</p>
+    <button type="button" class="proyectar rev" data-proyectar>Proyectar en clase</button>
   </div>
   <p class="scroll-hint" aria-hidden="true">Desliza</p>
 </section>
@@ -392,7 +441,7 @@ section { position: relative; }
     </figure>
     <div>
       <p class="est-num" aria-hidden="true">一</p>
-      <h3>La imagen japonesa más reproducida del mundo.</h3>
+      <h3>Una de las imágenes japonesas más conocidas.</h3>
       <p>Las estampas japonesas interesaron mucho a los pintores europeos del siglo XIX. En el aula abre la pregunta clave: ¿cómo viaja una imagen?
       Con el manga puede hacerse la misma pregunta.</p>
     </div>
@@ -406,7 +455,7 @@ section { position: relative; }
     <div>
       <p class="est-num" aria-hidden="true">二</p>
       <h3>El hombre que hizo popular una palabra.</h3>
-      <p>Hokusai publicó en 1814 sus cuadernos de bocetos: los <em>Hokusai manga</em>.
+      <p>Hokusai empezó a publicar en 1814 sus cuadernos de bocetos: los <em>Hokusai manga</em>.
       La palabra ya existía y significaba «dibujos sueltos»; hoy nombra el cómic japonés.
       La biblioteca tiene la edición de Satori (2023).</p>
     </div>
@@ -480,7 +529,7 @@ section { position: relative; }
     <a class="cta rev" href="recurso.html">Entrar al recurso →</a>
     <div class="secundarios rev">
       <a href="manual-docente.html">⎙ Manual docente</a>
-      <a href="deck-claustro.html">▶ Deck claustro</a>
+      <a href="deck-claustro.html">▶ Presentación para el claustro</a>
     </div>
   </div>
   <div class="pie">
@@ -490,8 +539,68 @@ section { position: relative; }
   </div>
 </section>
 
+<!-- ══ PROYECCIÓN EN CLASE ══ -->
+<dialog id="proyeccion" class="proyeccion" aria-label="Estampas para proyectar">
+  <section class="py-paso py-portada" hidden>
+    <div class="py-texto">
+      <h2>Antes del manga, la estampa</h2>
+      <p class="py-pregunta">Cuatro imágenes japonesas y una pregunta para cada una.</p>
+      <p class="py-credito">Avance con las flechas del teclado, con el mando o con los botones.</p>
+    </div>
+  </section>
+  <section class="py-paso" hidden>
+    <img src="img/partes/harumachi-1775.jpg" width="1840" height="1261" loading="lazy" decoding="async" alt="Doble página: a la derecha, un hombre duerme; de él sale un globo que cruza a la página izquierda con su sueño.">
+    <div class="py-texto">
+      <p class="py-anio">1775</p>
+      <h2>Un sueño dentro de un globo</h2>
+      <p class="py-pregunta">¿Qué partes son reales y cuáles soñadas? ¿Cómo lo sabéis sin leer el texto?</p>
+      <p class="py-credito">Koikawa Harumachi, <i>Kinkin sensei eiga no yume</i>. Biblioteca Metropolitana de Tokio. Dominio público.</p>
+    </div>
+  </section>
+  <section class="py-paso" hidden>
+    <img src="img/raices-atlas/hokusai-manga-rostros.jpg" width="1280" height="824" loading="lazy" decoding="async" alt="Doble página con retratos de personas ciegas en cuadrícula.">
+    <div class="py-texto">
+      <p class="py-anio">1814</p>
+      <h2>Dibujos en cuadrícula</h2>
+      <p class="py-pregunta">¿En qué se parece a una página de manga? ¿Qué le falta para contar una historia?</p>
+      <p class="py-credito">Katsushika Hokusai, <i>Hokusai Manga</i> (1814-1878), retratos de personas ciegas. Dominio público.</p>
+    </div>
+  </section>
+  <section class="py-paso" hidden>
+    <img src="img/hokusai-gran-ola.jpg" width="1280" height="883" loading="lazy" decoding="async" alt="Una ola gigante con espuma en forma de garras frente al monte Fuji.">
+    <div class="py-texto">
+      <p class="py-anio">1831</p>
+      <h2>La gran ola</h2>
+      <p class="py-pregunta">¿Dónde habíais visto antes esta imagen? ¿Cómo viaja una imagen por el mundo?</p>
+      <p class="py-credito">Katsushika Hokusai, <i>La gran ola de Kanagawa</i>, hacia 1831. Dominio público.</p>
+    </div>
+  </section>
+  <section class="py-paso" hidden>
+    <img src="img/hiroshige-lluvia.jpg" width="1280" height="1939" loading="lazy" decoding="async" alt="Figuras que cruzan un puente bajo líneas de lluvia.">
+    <div class="py-texto">
+      <p class="py-anio">1857</p>
+      <h2>La lluvia dibujada con líneas</h2>
+      <p class="py-pregunta">¿Cómo dibujaríais la velocidad? Buscad una página de manga que use líneas parecidas.</p>
+      <p class="py-credito">Utagawa Hiroshige, <i>Aguacero súbito sobre Shin-Ōhashi</i>. Dominio público.</p>
+    </div>
+  </section>
+  <section class="py-paso py-portada" hidden>
+    <div class="py-texto">
+      <h2>¿Qué queda de estas imágenes en el manga que leéis?</h2>
+      <p class="py-pregunta">El parecido no prueba el origen. Buscad un ejemplo y explicad en qué os basáis.</p>
+      <p class="py-credito">El manga como recurso didáctico. Aula de Cómic, ULPGC.</p>
+    </div>
+  </section>
+  <div class="py-mandos">
+    <button type="button" data-py="salir">Salir</button>
+    <span class="py-cuenta" aria-live="polite"></span>
+    <span class="py-dcha"><button type="button" data-py="antes">Anterior</button><button type="button" data-py="luego">Siguiente</button></span>
+  </div>
+</dialog>
+
 </main>
 <script src="js/jardin-arte.js"></script>
 <script src="js/jardin-scroll.js"></script>
+<script src="js/jardin-proyeccion.js"></script>
 </body>
 </html>

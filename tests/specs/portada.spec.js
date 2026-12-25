@@ -59,3 +59,41 @@ test('los perfiles de la portada se ven sin desplazarse en un portátil', async 
   expect(c.length).toBe(5);
   expect(Math.max(...c)).toBeLessThanOrEqual(768);
 });
+
+test('cada enlace de la portada llega a un destino que existe', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('introSeen', '1'));
+  await page.goto('/index.html');
+  await page.waitForTimeout(2000);
+  const anclas = await page.locator('#root a[href*="recurso.html"]').evaluateAll(l =>
+    [...new Set(l.map(a => a.getAttribute('href').split('#')[1]).filter(Boolean))]);
+  expect(anclas.length).toBeGreaterThan(14);
+  await page.goto('/recurso.html');
+  expect(await page.evaluate(ids => ids.filter(i => !document.getElementById(i)), anclas)).toEqual([]);
+});
+
+test('el Jardín se proyecta estampa a estampa con el teclado', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/jardin-de-tinta.html');
+  const boton = page.getByRole('button', { name: 'Proyectar en clase' });
+  await boton.click();
+  const d = page.locator('#proyeccion');
+  await expect(d).toBeVisible();
+  await expect(page.locator('.py-cuenta')).toHaveText('1 de 6');
+  for (const [i, tecla] of ['ArrowRight', 'PageDown', 'ArrowDown', 'ArrowRight'].entries()) {
+    await page.keyboard.press(tecla);
+    await expect(page.locator('.py-cuenta')).toHaveText(`${i + 2} de 6`);
+    const img = page.locator('.py-paso:not([hidden]) img');
+    await expect(img).toBeVisible();
+    const m = await img.evaluate(async e => { await e.decode(); return {
+      nitida: e.naturalWidth >= e.offsetWidth * devicePixelRatio,
+      cabe: document.getElementById('proyeccion').scrollHeight <= document.getElementById('proyeccion').clientHeight,
+      letra: parseFloat(getComputedStyle(e.parentElement.querySelector('.py-pregunta')).fontSize) }; });
+    expect(m.nitida && m.cabe).toBe(true);
+    expect(m.letra).toBeGreaterThanOrEqual(26);
+  }
+  await page.keyboard.press('Home');
+  await expect(page.locator('.py-cuenta')).toHaveText('1 de 6');
+  await d.getByRole('button', { name: 'Salir' }).click();
+  await expect(d).toBeHidden();
+  await expect(boton).toBeFocused();
+});
