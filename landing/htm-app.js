@@ -26,10 +26,10 @@
 
   /* ─── GLASS PRIMITIVES ──────────────────────────────────────── */
   const Pill = ({className='', children}) =>
-    html`<span className=${'liquid-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-kicker text-paper/85 ' + className}>${children}</span>`;
+    html`<span className=${'liquid-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-mono uppercase tracking-kicker text-paper/85 ' + className}>${children}</span>`;
 
   const PaperBtn = ({href, className='', children}) =>
-    html`<a href=${href} className=${'inline-flex items-center gap-2 px-5 py-3 rounded-full bg-paper text-ink2 font-mono uppercase tracking-kicker text-[11px] font-medium hover:bg-paper2 transition-colors ' + className}>${children}</a>`;
+    html`<a href=${href} className=${'inline-flex items-center gap-2 px-5 py-3 rounded-full bg-paper text-ink2 font-mono uppercase tracking-kicker text-[13px] font-medium hover:bg-paper2 transition-colors ' + className}>${children}</a>`;
 
   /* ─── BLUR TEXT (word-by-word entrance) ─────────────────────── */
   function BlurText({ text='', className='', tag='p', delay=0, stagger=100, italic=false }) {
@@ -107,14 +107,14 @@
       { l:'Fondo', h:'#fondo' }, { l:'Situaciones', h:'recurso.html#situaciones' }, { l:'Equipo', h:'#equipo' },
     ];
     return html`
-      <nav className="fixed top-4 left-0 right-0 z-50 px-6 lg:px-12 flex items-center justify-between">
+      <nav className="portada-barra fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-2.5 flex items-center justify-between">
         <${motion.a} href="#top" className="liquid-glass w-12 h-12 rounded-full flex items-center justify-center font-heading italic text-paper text-2xl leading-none" initial=${{ opacity:0, y:-10 }} animate=${{ opacity:1, y:0 }} transition=${{ duration:0.5, ease:'easeOut' }} aria-label="Inicio">漫</>
         <${motion.div} className="hidden md:flex liquid-glass rounded-full px-1.5 py-1.5 items-center gap-1" initial=${{ opacity:0, y:-10 }} animate=${{ opacity:1, y:0 }} transition=${{ duration:0.5, delay:0.1 }}>
-          ${links.map(l => html`<a key=${l.l} href=${l.h} className="px-3 py-2 text-[12px] font-mono uppercase tracking-kicker text-paper/85 hover:text-paper transition-colors rounded-full">${l.l}</a>`)}
+          ${links.map(l => html`<a key=${l.l} href=${l.h} className="px-3 py-2 text-[13px] font-mono uppercase tracking-kicker text-paper/85 hover:text-paper transition-colors rounded-full">${l.l}</a>`)}
           <${PaperBtn} href="recurso.html" className="ml-1.5">Entrar <${ArrowUpRight} size=${14} /></>
         </>
         <${motion.div} className="md:hidden" initial=${{ opacity:0, y:-10 }} animate=${{ opacity:1, y:0 }} transition=${{ duration:0.5, delay:0.1 }}>
-          <${PaperBtn} href="recurso.html" className="text-[10px] px-3.5 py-2">Entrar <${ArrowUpRight} size=${12} /></>
+          <${PaperBtn} href="recurso.html" className="text-[13px] px-3.5 py-2">Entrar <${ArrowUpRight} size=${12} /></>
         </>
         <div className="hidden md:block w-12 h-12" aria-hidden="true"></div>
       </nav>
@@ -124,13 +124,13 @@
   /* ─── STAT CARD ─────────────────────────────────────────────── */
   function StatCard({ icon, number, suffix, label }) {
     return html`
-      <div className="liquid-glass p-5 text-left" style=${{ borderRadius:'1.25rem' }}>
+      <div className="liquid-glass portada-cifra p-5 text-left" style=${{ borderRadius:'1.25rem' }}>
         <div className="text-gold mb-3">${icon}</div>
         <div className="flex items-baseline gap-2">
           <span className="font-heading italic text-paper text-4xl md:text-5xl leading-none tracking-tight font-semibold">${number}</span>
-          <span className="font-mono text-[10px] uppercase tracking-kicker text-paper/65">${suffix}</span>
+          <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">${suffix}</span>
         </div>
-        <p className="text-paper/65 text-[12px] font-body leading-snug mt-2 max-w-[28ch]">${label}</p>
+        <p className="text-paper/80 text-[13px] font-body leading-snug mt-2 max-w-[28ch]">${label}</p>
       </div>
     `;
   }
@@ -149,26 +149,26 @@
       <section id="top" className="relative min-h-screen flex flex-col overflow-hidden">
         <${CinematicBg} image="img/hokusai-gran-ola.jpg" tint="red" intensity=${0.9} />
         <${Nav} />
-        <div className="relative z-10 flex-1 flex items-center px-6 lg:px-12 pt-28 pb-12">
+        <div className="relative z-10 flex-1 flex items-center px-6 lg:px-12 pt-24 pb-12">
           <div className="max-w-5xl mx-auto w-full text-center">
-            <${motion.div} ...${fadeUp} transition=${{...ease, delay:0.4}} className="inline-block mb-8">
+            <${motion.div} ...${fadeUp} transition=${{...ease, delay:0.4}} className="inline-block mb-5">
               <${Pill} className="!py-1 !px-1">
-                <span className="bg-paper text-ink2 px-3 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-kicker font-mono">Nuevo</span>
-                <span className="pr-3 text-paper/90 font-mono text-[11px] uppercase tracking-kicker">Guías y cuestionarios propios para cada obra y etapa</span>
+                <span className="bg-paper text-ink2 px-3 py-1.5 rounded-full text-[13px] font-semibold uppercase tracking-kicker font-mono">Nuevo</span>
+                <span className="pr-3 text-paper/90 font-mono text-[13px] uppercase tracking-kicker">Guías y cuestionarios propios para cada obra y etapa</span>
               </>
             </>
-            <${motion.div} ...${fadeUp} transition=${{...ease, delay:0.5}} className="font-mono text-[11px] uppercase tracking-kicker text-paper/70 mb-6">
+            <${motion.div} ...${fadeUp} transition=${{...ease, delay:0.5}} className="font-mono text-[13px] uppercase tracking-kicker text-paper/85 mb-4">
               Aula de Cómic · Biblioteca Campus del Obelisco · ULPGC
             </>
-            <${BlurText} text="El manga como recurso didáctico." italic delay=${0.7} stagger=${140} className="font-heading text-paper text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] tracking-[-0.03em] font-semibold mb-6 justify-center" tag="h1" />
-            <${motion.p} ...${fadeUp} transition=${{...ease, delay:1.15}} className="mx-auto max-w-2xl text-paper/80 text-lg md:text-xl leading-relaxed font-body mb-10">
+            <${BlurText} text="El manga como recurso didáctico." italic delay=${0.7} stagger=${140} className="font-heading text-paper text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.03em] font-semibold mb-6 justify-center" tag="h1" />
+            <${motion.p} ...${fadeUp} transition=${{...ease, delay:1.15}} className="mx-auto max-w-2xl text-paper/80 text-lg md:text-xl leading-relaxed font-body mb-7">
               Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">287 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
             </>
-            <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.35}} className="flex flex-wrap items-center justify-center gap-4 mb-16">
-              <${PaperBtn} href="recurso.html#parte-i" className="!px-7 !py-3.5 text-[12px]">
+            <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.35}} className="flex flex-wrap items-center justify-center gap-4 mb-9">
+              <${PaperBtn} href="recurso.html#parte-i" className="!px-7 !py-3.5 text-[13px]">
                 Entrar al recurso <${ArrowUpRight} size=${16} />
               </>
-              <a href="recurso.html?timeline=1#sc" className="inline-flex items-center gap-2 text-paper/85 hover:text-paper transition-colors font-mono uppercase tracking-kicker text-[11px] px-3 py-2 group">
+              <a href="recurso.html?timeline=1#sc" className="inline-flex items-center gap-2 text-paper/85 hover:text-paper transition-colors font-mono uppercase tracking-kicker text-[13px] px-3 py-2 group">
                 <span className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center">
                   <${Play} size=${10} className="text-paper translate-x-[1px]" />
                 </span>
@@ -178,21 +178,21 @@
             <${motion.nav}
               ...${fadeUp}
               transition=${{...ease, delay:1.45}}
-              className="max-w-4xl mx-auto mb-12"
+              className="max-w-5xl mx-auto mb-12"
               aria-label="Acceso rápido por perfil de usuario"
             >
-              <div className="font-mono text-[10px] uppercase tracking-kicker text-paper/50 mb-3">Acceso por perfil</div>
-              <div className="flex flex-wrap justify-center gap-2.5">
+              <h2 className="font-heading text-paper text-xl md:text-2xl mb-4">¿Qué necesita?</h2>
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
                 ${PROFILE_LINKS.map(p => html`
-                  <a key=${p.l} href=${p.h} className="liquid-glass inline-flex flex-col items-center gap-1 px-4 py-3 text-paper hover:text-paper transition-colors" style=${{ borderRadius:'1rem', minWidth:'132px' }}>
-                    <span className="font-mono text-[10px] uppercase tracking-kicker">${p.l}</span>
-                    <span className="text-[12px] text-paper/65 font-body">${p.d}</span>
+                  <a key=${p.l} href=${p.h} className="portada-perfil">
+                    <span className="portada-perfil-t">${p.l}</span>
+                    <span className="portada-perfil-d">${p.d}</span>
                   </a>
                 `)}
               </div>
             </>
             <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.55}} className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-              <${StatCard} icon=${html`<${IconBook} />`}  number="280" suffix="títulos" label="Catálogo curado del fondo Aula de Cómic" />
+              <${StatCard} icon=${html`<${IconBook} />`}  number="287" suffix="títulos" label="Catálogo curado del fondo Aula de Cómic" />
               <${StatCard} icon=${html`<${IconClock} />`} number="9"   suffix="eras"     label="De Heian (s. XII) a Reiwa contemporánea" />
               <${StatCard} icon=${html`<${IconGlobe} />`} number="5"   suffix="niveles"  label="De Infantil a Universidad · LOMLOE" />
             </>
@@ -201,7 +201,7 @@
         <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.7}} className="relative z-10 pb-8 px-6 lg:px-12">
           <div className="flex flex-col items-center gap-5 max-w-5xl mx-auto">
             <${Pill}>Construido sobre el fondo de la Biblioteca del Campus del Obelisco</>
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 text-paper/70 font-heading italic text-xl md:text-2xl tracking-tight">
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 text-paper/85 font-heading italic text-xl md:text-2xl tracking-tight">
               <span>Tezuka</span><span>·</span><span>Urasawa</span><span>·</span><span>Taniguchi</span><span>·</span><span>Hokusai</span><span>·</span><span>Tatsumi</span>
             </div>
           </div>
@@ -213,7 +213,7 @@
   /* ─── 4 CAMINOS (PATHS) ─────────────────────────────────────── */
   const PATHS = [
     { n:'01', t:'Marco pedagógico', b:'Por qué el manga funciona en el aula, decálogo de mediación, anatomía visual de la página y protocolo en tres fases.', tags:['Decálogo','Anatomía','Protocolo 3 fases','Defender en claustro'], h:'recurso.html#parte-i', icon: html`<${IconBook} size=${24}/>`, featured:false },
-    { n:'02', t:'Para primeras etapas', b:'Selección para primeros lectores, criterios para elegir, protocolo de 25 min y errores frecuentes a evitar.', tags:['Infantil','Primaria','4 títulos recomendados','Protocolo 25 min'], h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`, featured:true },
+    { n:'02', t:'Para primeras etapas', b:'Selección para primeros lectores, criterios para elegir, protocolo de 25 min y errores frecuentes a evitar.', tags:['Infantil','Primaria','4 títulos elegidos','Protocolo 25 min'], h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`, featured:true },
     { n:'03', t:'El fondo', b:'287 títulos catalogados con criterio docente y enlace OPAC, línea del tiempo histórica de 9 eras y glosario japonés.', tags:['287 títulos','9 eras','OPAC','Glosario'], h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`, featured:false },
     { n:'04', t:'Llevar al aula', b:'Situaciones LOMLOE listas, itinerarios por ciclo, recorridos universitarios y materiales descargables.', tags:['5 SA LOMLOE','4 itinerarios','8 áreas de grado','Manual docente'], h:'recurso.html#parte-iv', icon: html`<${IconCompass} size=${24}/>`, featured:false },
   ];
@@ -224,7 +224,7 @@
         <div className="absolute inset-x-0 top-0 h-32 opacity-50" style=${{ background:'linear-gradient(180deg, #0e0a04 0%, transparent 100%)' }}></div>
         <div className="relative max-w-7xl mx-auto">
           <div className="mb-16 max-w-4xl">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[11px] uppercase tracking-kicker text-gold mb-6">// Cuatro caminos</>
+            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-6">// Cuatro caminos</>
             <${BlurText} text="Por dónde empezar." italic className="font-heading text-paper text-5xl md:text-7xl leading-[0.95] tracking-[-0.02em] font-semibold mb-6" tag="h2" stagger=${120} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.4 }} className="text-paper/75 text-lg md:text-xl max-w-2xl leading-relaxed">
               El recurso se recorre por la puerta que necesitas. Cuatro entradas distintas según rol, etapa o momento del curso.
@@ -246,12 +246,12 @@
                 <div className="flex items-start justify-between gap-4 mb-6">
                   <div className="liquid-glass w-12 h-12 rounded-[0.85rem] flex items-center justify-center text-paper" style=${{ borderRadius:'0.85rem' }}>${p.icon}</div>
                   <div className="flex flex-wrap justify-end gap-1.5 max-w-[65%]">
-                    ${p.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full px-2.5 py-1 text-[10px] font-mono uppercase tracking-kicker text-paper/85 whitespace-nowrap">${t}</span>`)}
+                    ${p.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full portada-etiqueta">${t}</span>`)}
                   </div>
                 </div>
                 <div className="flex-1"></div>
                 <div className="flex items-start gap-6">
-                  <div className="font-mono text-[10px] uppercase tracking-kicker text-paper/55 pt-2">— ${p.n}</div>
+                  <div className="font-mono text-[13px] uppercase tracking-kicker text-paper/55 pt-2">— ${p.n}</div>
                   <div className="flex-1">
                     <h3 className="font-heading italic text-paper text-3xl md:text-4xl tracking-tight leading-none mb-3">${p.t}</h3>
                     <p className="text-paper/75 text-sm font-body leading-relaxed max-w-[36ch]">${p.b}</p>
@@ -287,7 +287,7 @@
         <div className="absolute inset-0 opacity-40" style=${{ backgroundImage:'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(184, 134, 11, 0.10) 0%, transparent 60%)' }}></div>
         <div className="relative max-w-7xl mx-auto">
           <div className="mb-16 max-w-3xl">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[11px] uppercase tracking-kicker text-gold mb-6">// Qué ofrece el recurso</>
+            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-6">// Qué ofrece el recurso</>
             <${BlurText} text="Tres herramientas vivas." italic className="font-heading text-paper text-5xl md:text-7xl leading-[0.95] tracking-[-0.02em] font-semibold mb-6" tag="h2" stagger=${120} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.4 }} className="text-paper/75 text-lg max-w-2xl leading-relaxed">
               No es una página de consulta puntual: es un instrumento de planificación pedagógica que crece con el uso.
@@ -309,14 +309,14 @@
                 <div className="flex items-start justify-between gap-4 mb-6">
                   ${capIcon(c.iconKey)}
                   <div className="flex flex-wrap justify-end gap-1.5 max-w-[68%]">
-                    ${c.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full px-2.5 py-1 text-[10px] font-mono uppercase tracking-kicker text-paper/85 whitespace-nowrap">${t}</span>`)}
+                    ${c.tags.map(t => html`<span key=${t} className="liquid-glass rounded-full portada-etiqueta">${t}</span>`)}
                   </div>
                 </div>
                 <div className="flex-1"></div>
                 <div>
                   <h3 className="font-heading italic text-paper text-3xl md:text-4xl tracking-tight leading-none mb-4">${c.t}</h3>
                   <p className="text-paper/75 text-sm font-body leading-relaxed max-w-[38ch] mb-6">${c.b}</p>
-                  <span className="font-mono text-[11px] uppercase tracking-kicker text-gold group-hover:text-paper transition-colors">${c.cta}</span>
+                  <span className="font-mono text-[13px] uppercase tracking-kicker text-gold group-hover:text-paper transition-colors">${c.cta}</span>
                 </div>
               </>
             `)}
@@ -333,25 +333,25 @@
         <div className="relative min-h-[80vh] flex items-center px-6 lg:px-12 py-32">
           <${CinematicBg} image="img/hiroshige-lluvia.jpg" tint="gold" intensity=${1.1} />
           <div className="relative z-10 max-w-5xl mx-auto w-full text-center">
-            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[11px] uppercase tracking-kicker text-gold mb-8">// Bienvenida al recurso</>
+            <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6 }} className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-8">// Bienvenida al recurso</>
             <${BlurText} text="Empieza por el camino que necesitas." italic className="font-heading text-paper text-5xl md:text-7xl lg:text-[6rem] leading-[0.95] tracking-[-0.02em] font-semibold mb-8 justify-center" tag="h2" stagger=${90} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.5 }} className="text-paper/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
               Marco pedagógico, fondo de 287 títulos, situaciones LOMLOE e itinerarios — todo en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
             </>
             <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.7 }} className="flex flex-col items-center gap-8">
-              <${PaperBtn} href="recurso.html#parte-i" className="!px-8 !py-4 text-[12px]">Entrar al recurso <${ArrowUpRight} size=${16} /></>
+              <${PaperBtn} href="recurso.html#parte-i" className="!px-8 !py-4 text-[13px]">Entrar al recurso <${ArrowUpRight} size=${16} /></>
               <div className="flex flex-wrap items-start justify-center gap-x-12 gap-y-6">
                 <div className="flex flex-col items-center gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-kicker text-paper/45">Para ti</span>
-                  <a href="manual-docente.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[11px]">⎙ Manual docente</a>
+                  <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">Para ti</span>
+                  <a href="manual-docente.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">⎙ Manual docente</a>
                 </div>
                 <div className="flex flex-col items-center gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-kicker text-paper/45">Para presentarlo</span>
+                  <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">Para presentarlo</span>
                   <div className="flex flex-wrap items-center justify-center gap-3">
-                    <a href="deck-claustro.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[11px]">▶ Deck claustro</a>
-                    <a href="jardin-de-tinta.html" title="Pieza de apertura para proyectar en claustro o primera sesión" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[11px]">❀ Jardín de tinta</a>
+                    <a href="deck-claustro.html" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">▶ Deck claustro</a>
+                    <a href="jardin-de-tinta.html" title="Pieza de apertura para proyectar en claustro o primera sesión" className="inline-flex items-center gap-2 liquid-glass px-5 py-3.5 rounded-full text-paper font-mono uppercase tracking-kicker text-[13px]">❀ Jardín de tinta</a>
                   </div>
-                  <span className="font-mono text-[9px] uppercase tracking-kicker text-paper/35">deck para el claustro · jardín para proyectar</span>
+                  <span className="font-mono text-[13px] uppercase tracking-kicker text-paper/80">deck para el claustro · jardín para proyectar</span>
                 </div>
               </div>
             </>
@@ -360,12 +360,12 @@
         <div id="equipo" className="relative bg-ink2 px-6 lg:px-12 py-20 border-t border-rule">
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-kicker text-gold mb-4">Dirección</div>
+              <div className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-4">Dirección</div>
               <h3 className="font-heading italic text-paper text-2xl md:text-3xl leading-tight mb-3">Daniel Becerra Romero</h3>
-              <p className="text-paper/65 text-sm font-body leading-relaxed">Facultad de Ciencias de la Educación · Universidad de Las Palmas de Gran Canaria</p>
+              <p className="text-paper/80 text-sm font-body leading-relaxed">Facultad de Ciencias de la Educación · Universidad de Las Palmas de Gran Canaria</p>
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-kicker text-gold mb-4">Equipo</div>
+              <div className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-4">Equipo</div>
               <ul className="space-y-2 text-paper/85 font-heading italic text-xl md:text-2xl leading-snug">
                 <li>Paula Arocha Moros</li>
                 <li>Lucía Hernández Chio</li>
@@ -374,15 +374,15 @@
               </ul>
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-kicker text-gold mb-4">Institución</div>
+              <div className="font-mono text-[13px] uppercase tracking-kicker text-gold mb-4">Institución</div>
               <h3 className="font-heading italic text-paper text-2xl md:text-3xl leading-tight mb-3">Facultad de Ciencias de la Educación</h3>
-              <p className="text-paper/65 text-sm font-body leading-relaxed mb-4">Aula de Cómic · Facultad de Ciencias de la Educación · ULPGC</p>
-              <a href="https://educ.ulpgc.es/cultura/aula-de-comic" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-kicker text-gold hover:text-paper transition-colors">
+              <p className="text-paper/80 text-sm font-body leading-relaxed mb-4">Aula de Cómic · Facultad de Ciencias de la Educación · ULPGC</p>
+              <a href="https://educ.ulpgc.es/cultura/aula-de-comic" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-kicker text-gold hover:text-paper transition-colors">
                 Aula de Cómic ULPGC <${ArrowUpRight} size=${14} />
               </a>
             </div>
           </div>
-          <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-kicker text-paper/55">
+          <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-[13px] font-mono uppercase tracking-kicker text-paper/55">
             <span>El manga como recurso didáctico · CC BY-NC 4.0</span>
             <span>287 títulos · 5 niveles · 9 eras</span>
           </div>

@@ -19,7 +19,7 @@ module.exports = {
         rule:   'rgba(243,237,225,0.18)',
       },
       borderRadius: { DEFAULT: '9999px' },
-      letterSpacing: { kicker: '0.16em' },
+      letterSpacing: { kicker: '0.08em' },
     }
   },
   corePlugins: { preflight: true },
