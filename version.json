@@ -1,7 +1,12 @@
 {
-  "version": "5.113.0",
+  "version": "5.114.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.114.0",
+      "fecha": "2026-12-25",
+      "cambio": "Portada mas corta, con enlaces directos desde cuatro entradas; el Jardin de tinta se proyecta en clase, una estampa por pantalla."
+    },
     {
       "version": "5.113.0",
       "fecha": "2026-12-25",

@@ -41,7 +41,7 @@
   function medirZonas(canvas) {
     var c = canvas.getBoundingClientRect();
     var m = c.width < 700 ? 12 : 26;
-    ZONAS = [].map.call(document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .lema, .hero .scroll-hint, .hero .kanji-lateral'), function (el) {
+    ZONAS = [].map.call(document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .lema, .hero .proyectar, .hero .scroll-hint, .hero .kanji-lateral'), function (el) {
       var rango = document.createRange(); rango.selectNodeContents(el);
       var r = rango.getBoundingClientRect();
       return { x0: r.left - c.left - m, y0: r.top - c.top - m - 14, x1: r.right - c.left + m, y1: r.bottom - c.top + m + (el.className === 'scroll-hint' ? 56 : 0) };
