@@ -1465,6 +1465,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [3, 4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DLa+cumbre+de+los+dioses',
+    sensitive: true,
+    sens_label: '⚠ 13+ · Accidentes mortales',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://animenewsnetwork.com/encyclopedia/releases.php?id=28618' },
   },
   {
@@ -3112,8 +3114,8 @@ const CATALOGO = [
     ods:       [4, 5],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DFamily+Compo',
     sensitive: true,
-    sens_label:'⚠ 14+ · Comedia para adolescentes',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.mollat.com/livres/3248351/tsukasa-hojo-f-compo-vol-1' },
+    sens_label: '⚠ 14+ · Humor sexual / identidad de género',
+    revision_contenido: { fecha: '2026-12-25', fuente: 'https://www.manga-news.com/index.php/manga/Family-Compo-Edition-Perfect/vol-2' },
   },
   {
     titulo:    'Relatos de Sabu e ichi',
@@ -3531,7 +3533,9 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [3, 4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DEl+fin+del+mundo+de+las+brujas',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://admin.animenewsnetwork.com/encyclopedia/manga.php?id=23816' },
+    sensitive: true,
+    sens_label: '⚠ 13+ · Violencia mágica / discriminación',
+    revision_contenido: { fecha: '2026-12-25', fuente: 'https://yenpress.com/titles/9781975318031-a-witch-s-love-at-the-end-of-the-world-vol-1' },
   },
   {
     titulo:    'Hokusai manga',
@@ -4084,7 +4088,9 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [3, 4, 10],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DLa+calma+después+de+la+tormenta',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.mangaupdates.com/series/yjr6h7l/umi-nochi-hare' },
+    sensitive: true,
+    sens_label: '⚠ 14+ · Alcoholismo / abandono familiar',
+    revision_contenido: { fecha: '2026-12-25', fuente: 'https://blogvisual.es/2023/11/15/la-calma-despues-de-la-tormenta-de-nao-takami/' },
   },
   {
     titulo:    'A silent voice',
@@ -4167,6 +4173,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [4, 16],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DTrágica+derrota',
+    sensitive: true,
+    sens_label: '⚠ 14+ · Guerra y muerte',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.tebeosfera.com/numeros/tragica_derrota_2017_ecc.html' },
   },
   {
