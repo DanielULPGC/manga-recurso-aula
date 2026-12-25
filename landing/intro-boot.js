@@ -20,12 +20,12 @@
     if(skip) skip.addEventListener('click',finish);
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') finish(); });
     window.addEventListener('message',function(e){ if(e&&e.data==='intro-done') finish(); });
-    guard=setTimeout(finish,25000);
+    guard=setTimeout(finish,40000);
     function fallbackToCard(){
       if(usedFallback||done) return; usedFallback=true;
       if(vid) vid.style.display='none';
       if(card){ card.style.display='block'; card.src='intro/card.html'; }
-      clearTimeout(guard); guard=setTimeout(finish,25000);
+      clearTimeout(guard); guard=setTimeout(finish,40000);
     }
     // Sin vídeo de apertura no se espera: la tarjeta empieza al momento.
     if(vid&&(vid.currentSrc||vid.getAttribute('src')||vid.querySelector('source'))){

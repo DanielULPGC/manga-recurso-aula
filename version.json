@@ -1,7 +1,12 @@
 {
-  "version": "5.115.0",
+  "version": "5.115.1",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.115.1",
+      "fecha": "2026-12-25",
+      "cambio": "La introducción pasa de 15 a 25 segundos: cinco por imagen."
+    },
     {
       "version": "5.115.0",
       "fecha": "2026-12-25",
