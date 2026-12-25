@@ -9734,7 +9734,7 @@ const LECTURA_TITULOS = {
 
   'La cumbre de los dioses': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Jiro Taniguchi adapta la novela de Baku Yumemakura en cinco tomos. El fotógrafo Fukamachi encuentra en Katmandú una cámara que pudo ser la de George Mallory y sigue la pista del alpinista Habu. La edición inglesa la recomienda desde los 13 años. Hay accidentes mortales. Mallory es real; Habu y la cámara de la obra son ficción.',
+    nota_docente: 'Jiro Taniguchi adapta la novela de Baku Yumemakura en cinco tomos. El fotógrafo Fukamachi encuentra en Katmandú una cámara que pudo ser la de George Mallory y sigue la pista del alpinista Habu. La edición inglesa la recomienda desde los 13 años. Hay accidentes mortales. Mallory es real: su cuerpo se halló en 1999, sin la cámara. Habu y la cámara de la obra son ficción. Para preparar la sesión, el desenlace: Habu tomó la cámara, sin película, del cuerpo de Mallory, y no regresa de su última ascensión.',
     niveles: {
       secundaria: { label: 'Secundaria', antes: ['¿Qué riesgos tiene escalar una montaña de más de ocho mil metros?', '¿Quién fue George Mallory?'], durante: ['¿Qué busca Fukamachi y qué busca Habu?', '¿Qué ha perdido Habu por dedicarse solo a la montaña?', '¿Qué momentos de peligro aparecen y cómo se resuelven?'], despues: ['Sitúa en un mapa Katmandú y el Everest y señala una ruta de ascenso.', 'Debate: ¿dónde está el límite entre el esfuerzo y la obsesión?'], visual: '¿Cómo hace Taniguchi que la montaña parezca inmensa?' },
       bachillerato: {
@@ -9787,7 +9787,7 @@ const LECTURA_TITULOS = {
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
-    nota_docente: 'Publicada entre 1996 y 2000. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Publicada entre 1996 y 2000 en una revista para lectores adultos (seinen), no para adolescentes. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué forma una familia?', '¿Cómo se hablaba de las personas trans en la televisión de los años noventa?'],
@@ -11580,7 +11580,7 @@ const LECTURA_TITULOS = {
   },
   'El fin del mundo de las brujas': {
     lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'Fantasía de Kujira con romance entre chicas. En una academia que forma a brujas para vengarse, Alice debe tutelar a Mari, una humana sin magia. No preguntar por la orientación del alumnado. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Fantasía de Kujira con romance entre chicas. La edición inglesa la recomienda desde los 13 años. Hay violencia mágica y odio entre brujas y humanos. En una academia que forma a brujas para vengarse, Alice debe tutelar a Mari, una humana sin magia. No preguntar por la orientación del alumnado. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Cómo se transmite el odio de una generación a otra?', '¿Qué imagen tienen las brujas en los cuentos?'],
@@ -11658,7 +11658,7 @@ const LECTURA_TITULOS = {
   },
   'La calma después de la tormenta': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Dos compañeros de clase no encuentran refugio ni en casa ni en la escuela. Manga breve de Nao Takami. Coordinar con orientación, no pedir confidencias y recordar a quién se puede acudir en el centro. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Dos compañeros de clase no encuentran refugio ni en casa ni en la escuela. Manga breve de Nao Takami. El padre de él es alcohólico y lo insulta, y su madre se ha marchado; a ella la dejan de lado en casa. Coordinar con orientación, no pedir confidencias y recordar a quién se puede acudir en el centro. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué hace que un lugar sea un refugio?', '¿A quién se puede pedir ayuda en un centro escolar?'],

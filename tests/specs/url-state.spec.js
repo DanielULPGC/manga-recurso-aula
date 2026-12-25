@@ -86,19 +86,15 @@ test.describe('URL state · escritura desde UI', () => {
     await page.goto(RECURSO);
     await waitForApp(page);
     await page.locator('#catalogSearch').fill('urasawa');
-    // El hook tiene debounce de 200ms
-    await page.waitForTimeout(350);
-    const url = new URL(page.url());
-    expect(url.searchParams.get('q')).toBe('urasawa');
+    // El hook tiene debounce de 200ms; en equipos lentos tarda más: se espera al resultado
+    await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('urasawa');
   });
 
   test('vaciar el buscador elimina q de la URL', async ({ page }) => {
     await page.goto(RECURSO + '?q=urasawa');
     await waitForApp(page);
     await page.locator('#catalogSearch').fill('');
-    await page.waitForTimeout(350);
-    const url = new URL(page.url());
-    expect(url.searchParams.has('q')).toBe(false);
+    await expect.poll(() => new URL(page.url()).searchParams.has('q')).toBe(false);
   });
 });
 
