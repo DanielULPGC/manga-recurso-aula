@@ -6,15 +6,15 @@
 <title>Apertura: cinco imágenes de la historia visual de Japón</title>
 <link rel="stylesheet" href="../css/fuentes.css">
 <style>
-  :root{ --bg:#f5efe0; --ink:#1a1008; --red:#8b1a1a; --t:3000ms; }
+  :root{ --bg:#f5efe0; --ink:#1a1008; --red:#8b1a1a; --t:5000ms; }
   *{ margin:0; padding:0; box-sizing:border-box; }
   body{ background:var(--bg); color:var(--ink); font-family:'Shippori Mincho B1',Georgia,serif; overflow:hidden; }
   .paso{ position:fixed; inset:0; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,5vw,88px);
-    align-items:center; padding:clamp(28px,5vh,60px) clamp(28px,6vw,110px) 96px; opacity:0; transition:opacity .55s ease; }
+    align-items:center; padding:clamp(28px,5vh,60px) clamp(28px,6vw,110px) 96px; opacity:0; transition:opacity .8s ease; }
   .paso.ver{ opacity:1; }
   .lamina{ display:flex; justify-content:center; align-items:center; min-width:0; height:100%; }
   .lamina img{ display:block; max-width:100%; max-height:calc(100vh - 160px); max-height:calc(100svh - 160px); width:auto; height:auto;
-    border:1px solid rgba(26,16,8,.3); transform:scale(1); transition:transform 3.6s ease-out; }
+    border:1px solid rgba(26,16,8,.3); transform:scale(1); transition:transform 5.6s ease-out; }
   .paso.ver .lamina img{ transform:scale(1.02); }
   .anio{ font-family:'Cinzel',serif; font-weight:700; font-size:clamp(56px,8vw,124px); line-height:1; color:var(--red); }
   .frase{ font-size:clamp(24px,2.7vw,42px); font-weight:600; line-height:1.25; margin-top:16px; text-wrap:balance; }
@@ -36,7 +36,7 @@
   <main id="pasos"></main>
   <div class="marcas" id="marcas" aria-hidden="true"></div>
   <script>
-  /* Cinco imágenes históricas de dominio público, ya presentes en el recurso. 5 x 3 s = 15 s. */
+  /* Cinco imágenes históricas de dominio público, ya presentes en el recurso. 5 x 5 s = 25 s. */
   var PASOS = [
     { a:'1775', s:'../img/intro/1775.jpg', w:1500, h:1028, f:'Un sueño cabe en un globo.', c:'Koikawa Harumachi, <i>Kinkin sensei eiga no yume</i>', alt:'Un hombre dormido y, saliendo de él, un globo que contiene su sueño.' },
     { a:'1794', s:'../img/intro/1794.jpg', w:860, h:1338, f:'Un rostro lo cuenta todo.', c:'Tōshūsai Sharaku, <i>El actor Ōtani Oniji III</i>', alt:'Retrato de un actor de kabuki con gesto tenso y las manos abiertas.' },
@@ -44,7 +44,7 @@
     { a:'1831', s:'../img/intro/1831.jpg', w:1280, h:883, f:'Una ola recorre el mundo.', c:'Katsushika Hokusai, <i>La gran ola de Kanagawa</i>', alt:'Una ola gigante frente al monte Fuji.' },
     { a:'1857', s:'../img/intro/1857.jpg', w:860, h:1303, f:'La lluvia se dibuja con líneas.', c:'Utagawa Hiroshige, <i>Aguacero súbito sobre Shin-Ōhashi</i>', alt:'Personas cruzando un puente bajo la lluvia.' }
   ];
-  var DURA = 3000, caja = document.getElementById('pasos'), marcas = document.getElementById('marcas'), i = -1;
+  var DURA = 5000, caja = document.getElementById('pasos'), marcas = document.getElementById('marcas'), i = -1;
   PASOS.forEach(function(p){
     var s = document.createElement('section'); s.className = 'paso';
     var img = new Image(p.w, p.h);

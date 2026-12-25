@@ -11,8 +11,9 @@ const menudos = () => {
   return r;
 };
 
-test('la intro muestra cinco imágenes nítidas, dura unos 15 segundos y da paso a la portada', async ({ page }) => {
+test('la intro muestra cinco imágenes nítidas, dura unos 25 segundos y da paso a la portada', async ({ page }) => {
   test.setTimeout(60000);
+  const inicio = Date.now();
   await page.goto('/index.html');
   const marco = page.frameLocator('#intro-card');
   await expect(marco.locator('.paso.ver img')).toBeVisible({ timeout: 4000 });
@@ -22,7 +23,8 @@ test('la intro muestra cinco imágenes nítidas, dura unos 15 segundos y da paso
   })));
   expect(imgs.length).toBe(5);
   expect(imgs.filter(i => i.d < 1.95)).toEqual([]);
-  await expect(page.locator('#intro-overlay')).toBeHidden({ timeout: 22000 });
+  await expect(page.locator('#intro-overlay')).toBeHidden({ timeout: 34000 });
+  expect(Date.now() - inicio).toBeGreaterThan(24500);
   expect(Date.now() - t0).toBeGreaterThan(9000);
 });
 
