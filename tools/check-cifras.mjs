@@ -24,6 +24,11 @@ for (const f of PAGINAS) {
     if (Number(n) !== total) errores.push(`${f}: publica ${n} títulos y hay ${total}`);
   }
 }
+// Recuadros grandes: el número y la palabra «títulos» van en elementos distintos.
+for (const [f, patron] of [['landing/htm-app.js', /number="(\d+)"\s+suffix="títulos"/], ['jardin-de-tinta.html', /class="n">(\d+)<small>títulos/]]) {
+  const n = (await leer(f)).match(patron)?.[1];
+  if (Number(n) !== total) errores.push(`${f}: el recuadro publica ${n} títulos y hay ${total}`);
+}
 const m = (await leer('recurso.html')).match(/De los \d+ títulos del fondo, (\d+)/);
 if (!m || Number(m[1]) !== avisos) errores.push(`recurso.html: publica ${m?.[1]} obras con aviso y hay ${avisos}`);
 for (const [, n] of (await leer('recurso.html')).matchAll(/(\d+) títulos con advertencia/g)) {

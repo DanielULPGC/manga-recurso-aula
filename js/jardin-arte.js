@@ -36,6 +36,21 @@
     ctx.restore();
   }
 
+  /* ── Zonas con texto: ramas, flores y pétalos las rodean ── */
+  var ZONAS = [];
+  function medirZonas(canvas) {
+    var c = canvas.getBoundingClientRect();
+    var m = c.width < 700 ? 12 : 26;
+    ZONAS = [].map.call(document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .lema, .hero .scroll-hint, .hero .kanji-lateral'), function (el) {
+      var rango = document.createRange(); rango.selectNodeContents(el);
+      var r = rango.getBoundingClientRect();
+      return { x0: r.left - c.left - m, y0: r.top - c.top - m - 14, x1: r.right - c.left + m, y1: r.bottom - c.top + m + (el.className === 'scroll-hint' ? 56 : 0) };
+    });
+  }
+  function enTexto(x, y, r) {
+    return ZONAS.some(function (z) { return x > z.x0 - r && x < z.x1 + r && y > z.y0 - r && y < z.y1 + r; });
+  }
+
   /* ── Rama recursiva estilo sumi-e ── */
   function drawBranch(ctx, x, y, angle, len, width, depth, blossoms) {
     if (depth <= 0 || len < 8) {
@@ -48,9 +63,14 @@
     ctx.lineCap = 'round';
     for (var s = 0; s < segs; s++) {
       var segLen = len / segs;
-      var na = pa + rand(-0.28, 0.28);
-      var nx = px + Math.cos(na) * segLen;
-      var ny = py + Math.sin(na) * segLen;
+      var na, nx, ny, giro = 0.28, intentos = 0;
+      do { // si el trazo entra en el texto, la rama gira para rodearlo
+        na = pa + rand(-giro, giro);
+        nx = px + Math.cos(na) * segLen;
+        ny = py + Math.sin(na) * segLen;
+        giro += 0.12;
+      } while (++intentos < 14 && (enTexto(nx, ny, 6) || enTexto((px + nx) / 2, (py + ny) / 2, 6)));
+      if (enTexto(nx, ny, 6)) { blossoms.push({ x: px, y: py, r: rand(5, 11) }); return; }
       ctx.lineWidth = Math.max(width * (1 - s / (segs * 1.6)), 0.7);
       ctx.beginPath();
       ctx.moveTo(px, py);
@@ -83,6 +103,7 @@
     ctx.scale(DPR, DPR);
     ctx.clearRect(0, 0, w, h);
 
+    medirZonas(canvas);
     var blossoms = [];
     // rama principal: entra por la esquina superior derecha
     drawBranch(ctx, w * 1.02, h * -0.04, Math.PI * 0.78, Math.min(w, h) * 0.34, 13, 6, blossoms);
@@ -95,7 +116,9 @@
       // racimo: 1-3 flores próximas
       var n = 1 + Math.floor(Math.random() * 3);
       for (var i = 0; i < n; i++) {
-        drawBlossom(ctx, b.x + rand(-10, 10), b.y + rand(-10, 10),
+        var fx = b.x + rand(-10, 10), fy = b.y + rand(-10, 10);
+        if (enTexto(fx, fy, b.r)) continue;
+        drawBlossom(ctx, fx, fy,
           b.r * rand(0.7, 1.1), pick(PETAL_COLORS), rand(0.55, 0.92));
       }
     });
@@ -105,7 +128,9 @@
       ctx.globalAlpha = rand(0.12, 0.4);
       ctx.fillStyle = pick(PETAL_COLORS);
       ctx.beginPath();
-      ctx.ellipse(rand(0, w), rand(0, h), rand(2, 5), rand(1.2, 3), rand(0, Math.PI), 0, Math.PI * 2);
+      var hx = rand(0, w), hy = rand(0, h);
+      if (enTexto(hx, hy, 5)) continue;
+      ctx.ellipse(hx, hy, rand(2, 5), rand(1.2, 3), rand(0, Math.PI), 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;

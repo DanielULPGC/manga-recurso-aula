@@ -1,7 +1,12 @@
 {
-  "version": "5.112.0",
+  "version": "5.113.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.113.0",
+      "fecha": "2026-12-25",
+      "cambio": "Intro de 15 segundos con cinco estampas historicas; portada y Jardin de tinta con texto legible, cabeceras solidas y ramas que rodean el titulo; cifra de titulos corregida en la portada."
+    },
     {
       "version": "5.112.0",
       "fecha": "2026-12-24",
