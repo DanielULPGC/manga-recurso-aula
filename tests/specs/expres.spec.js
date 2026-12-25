@@ -31,10 +31,13 @@ test('el cuestionario avisa solo cuando sus preguntas no se han contrastado', as
   await expect(aviso).toBeVisible();
   await page.evaluate(() => { closeQuiz(); openQuizFor('Pluto', 'ciencia', 'bachillerato'); });
   await expect(aviso).toBeHidden();
-  await page.evaluate(() => { closeQuiz(); openQuizFor('Makanai : la cocinera de las maiko', 'emocional', 'primaria'); });
+  await page.evaluate(() => { closeQuiz(); openQuizFor('El pueblo de arena y escamas azules', 'emocional', 'primaria'); });
   await expect(aviso).toBeHidden();
   await page.locator('#quizNivelTabs button', { hasText: 'Secundaria' }).click();
   await expect(aviso).toBeVisible();
+  // Validada con el ejemplar en diciembre de 2026.
+  await page.evaluate(() => { closeQuiz(); openQuizFor('Makanai : la cocinera de las maiko', 'emocional', 'secundaria'); });
+  await expect(aviso).toBeHidden();
 });
 
 test('las tarjetas con actividades de aula tienen el botón exprés y abre la actividad', async ({ page }) => {

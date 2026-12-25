@@ -1,7 +1,12 @@
 {
-  "version": "5.111.0",
+  "version": "5.112.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.112.0",
+      "fecha": "2026-12-24",
+      "cambio": "Trece obras validadas por el equipo: sus guias y cuestionarios dejan de avisar de que estan sin contrastar."
+    },
     {
       "version": "5.111.0",
       "fecha": "2026-12-24",
