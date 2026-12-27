@@ -1877,6 +1877,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DRomeo+y+Julieta.',
+    sensitive: true,
+    sens_label: '⚠ 14+ · Suicidio y violencia',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.normaeditorial.com/ficha/manga/clasicos-manga/clasicos-manga/romeo-y-julieta' },
     bibliografia: { editorial: 'Norma Editorial', anio: 2020, isbn: ['978-84-679-4105-0'] },
   },
@@ -2168,6 +2170,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [3, 4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DDust+8',
+    sensitive: true,
+    sens_label: '⚠ 14+ · Muerte',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.planetadelibros.com/libro-dust-8/305951' },
   },
   {
@@ -2681,6 +2685,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DHamlet+:+el+manga',
+    sensitive: true,
+    sens_label: '⚠ 14+ · Muerte y suicidio',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.marcialpons.es/libros/hamlet/9788416540068/' },
   },
   {
@@ -3083,6 +3089,8 @@ const CATALOGO = [
     niveles:   ["Secundaria", "Bachillerato"],
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DRomeo+y+Julieta',
+    sensitive: true,
+    sens_label: '⚠ 14+ · Suicidio y violencia',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.animeclick.it/manga/15890/romeo-to-juliet/recensioni' },
   },
   {
