@@ -1,5 +1,5 @@
 ﻿/* ══════════════════════════════════════════════════════
-   datos.js — Catálogo de 287 títulos manga · ULPGC — v5.45
+   datos.js — Catálogo de 286 títulos manga · ULPGC — v5.45
    Biblioteca Campus del Obelisco · Aula de Cómic
    Generado automáticamente desde el HTML original
 ════════════════════════════════════════════════════════ */
@@ -1723,20 +1723,6 @@ const CATALOGO = [
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DGrandes+esperanzas',
     bibliografia:{editorial:'Norma Editorial', anio:2019, isbn:['978-84-679-3832-6']},
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.tebeosfera.com/numeros/clasicos_manga_2016_norma_9.html' },
-  },
-  {
-    titulo:    'Ekhö mundo espejo, Integral',
-    autor:     'Christophe Arleston · 2020',
-    uso:       'ciencia',
-    nivel:     'secundaria',
-    color:     '#1A5A8B',
-    tip:       'Cómic franco-belga, no manga, de Arleston y Barbucci. Fourmille viaja a Nueva York y aterriza en un mundo paralelo sin electricidad, con dragones. Fantasía humorística, útil para comparar el álbum europeo con el manga.',
-    periodo:   'Fantasía',
-    badges:    ["Ciencia y tecnología"],
-    niveles:   ["Secundaria"],
-    ods:       [4, 9],
-    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DEkhö+mundo+espejo,+Integral',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://livraddict.com/biblio/book.php?id=73669' },
   },
   {
     titulo:    'Issak',

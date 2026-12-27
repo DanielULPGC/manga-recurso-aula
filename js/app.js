@@ -6390,7 +6390,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ══════════════════════════════════════════════════════════════
    BÚSQUEDA GLOBAL — v6.0
    Busca simultáneamente en:
-     · Catálogo (287 títulos)
+     · Catálogo (286 títulos)
      · Línea del tiempo (.card)
      · Itinerarios (.itin-card)
      · Situaciones de Aprendizaje (.sa-card)
@@ -10761,7 +10761,7 @@ const LECTURA_TITULOS = {
   'Ranma 1': {lomloe:['CC','CCL','CPSAA'],nota_docente:'Comedia de artes marciales de 1987-1996. El cambio de sexo es un recurso cómico que permite analizar estereotipos; no es un relato sobre identidad trans. Incluye desnudos cómicos y bromas de acoso que conviene contextualizar: lectura previa.',niveles:{secundaria:{label:'Secundaria',antes:['¿Qué estereotipos de masculinidad y feminidad conoces?','¿Qué te sorprendería si pasaras un día en el cuerpo del otro sexo?'],durante:['¿Qué expectativas sociales descubre Ranma en su forma femenina?','¿Cómo reaccionan los demás cuando es "chica"?','¿Hay estereotipos de género que la obra critica aunque no lo diga explícitamente?'],despues:['Haz una lista de gestos y tareas que se consideran «de chicos» o «de chicas» en la obra. ¿Quién lo ha decidido?','¿Por qué Ranma, de 1987, puede leerse de formas muy distintas hoy?'],visual:'¿Cómo cambia el estilo de dibujo según la forma (masculina/femenina) de Ranma?'}}},
   'La verdad sobre las brujas': {
     lomloe: ['CC', 'CCL', 'CPSAA'],
-    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Drama histórico inspirado en Johann Weyer (Jean Wier), médico del siglo XVI que se opuso a la persecución por brujería y es considerado un precursor de la psiquiatría. Mezcla hechos y ficción. Útil para la historia de la ciencia, de las mentalidades y de género.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué es un rumor y cómo se extiende?', '¿Qué sabes de la caza de brujas en Europa?'],
@@ -11009,7 +11009,7 @@ const LECTURA_TITULOS = {
 
   'Cráter': {
     lomloe: ['CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Diecisiete relatos independientes de Osamu Tezuka, publicados entre 1969 y 1970, que van del terror al misterio y la ciencia ficción. Tono sombrío, con muertes y finales amargos: lectura previa para elegir los relatos. Se puede leer uno por sesión.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué necesita un relato breve para inquietar?', '¿Qué diferencia hay entre misterio y terror?'],
@@ -11364,17 +11364,6 @@ const LECTURA_TITULOS = {
       durante: ['¿Cómo es Bennosuke antes de convertirse en Musashi?', '¿A qué llama la obra «la bestia»?', '¿Se celebra la violencia o se muestran sus consecuencias?'],
       despues: ['Compara este Musashi con el de Vagabond.', 'Busca qué fuentes históricas hablan de la juventud de Musashi y qué lagunas dejan.', 'Debate: ¿por qué se vuelve una y otra vez sobre las mismas figuras legendarias?'],
       visual: '¿Cómo usa Mori las sombras y el trazo para transmitir fuerza física?',
-    }}
-  },
-  'Ekhö mundo espejo, Integral': {
-    lomloe: ['CCL', 'CCEC', 'CP'],
-    nota_docente: 'Cómic franco-belga de Arleston y Barbucci, no manga. Fourmille viaja a Nueva York y aterriza en un mundo paralelo sin electricidad. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
-    niveles: { secundaria: {
-      label: 'Secundaria',
-      antes: ['¿Qué cambiaría en una ciudad que no tuviera electricidad?', '¿Qué diferencias conoces entre un álbum europeo y un manga?'],
-      durante: ['¿Qué reconoce Fourmille de su mundo y qué le sorprende?', '¿Con qué se sustituyen las máquinas en Ekhö?', '¿Qué situaciones resultan cómicas y por qué?'],
-      despues: ['Elige un aparato eléctrico e inventa cómo funcionaría en Ekhö.', 'Compara una página con otra de un manga: sentido de lectura, color y número de viñetas.'],
-      visual: '¿Qué detalles de Nueva York se reconocen en el dibujo?',
     }}
   },
   'El hombre sediento': {
@@ -16298,18 +16287,6 @@ const QUIZ_BANCO = {
         explicacion:'Ocultar un saber puede evitar daños y también conservar privilegios. La obra permite discutir las dos razones.' }
     ]}
   },
-  'Ekhö mundo espejo, Integral': {
-    niveles: { secundaria: [
-      { tipo:'comprension', p:'¿Qué falta en el mundo de Ekhö?',
-        opciones:['El agua potable', 'La electricidad', 'La música', 'El invierno'],
-        respuesta:1,
-        explicacion:'Es un mundo paralelo al nuestro sin electricidad. En él hay dragones y otras criaturas.' },
-      { tipo:'comprension', p:'¿Es Ekhö un manga?',
-        opciones:['Sí: se publicó primero en Japón', 'Sí: se lee de derecha a izquierda', 'No: es un cómic franco-belga', 'No: es una novela sin dibujos'],
-        respuesta:2,
-        explicacion:'Lo firman Arleston y Barbucci. Compararlo con un manga ayuda a ver las diferencias de formato, color y sentido de lectura.' }
-    ] }
-  },
   'El hombre sediento': {
     niveles: { bachillerato: [
       { tipo:'comprension', p:'¿Qué oficio tiene Mondo Kainage?',
@@ -17011,10 +16988,6 @@ const QUIZ_SIN_CONTRASTAR = {
   'Orgullo y Prejuicio': ['secundaria'],
   'Emma': ['secundaria'],
   'La montaña mágica': ['secundaria'],
-  'La verdad sobre las brujas': ['secundaria'],
-  'Cráter': ['secundaria'],
-  'Atelier of witch hat = El atelier de sombreros de mago': ['secundaria'],
-  'Ekhö mundo espejo, Integral': ['secundaria'],
   'El hombre sediento': ['bachillerato'],
   'El chico de los ojos de gato.': ['bachillerato'],
   'Tabi no sakana = Bocados de un viaje gourmet': ['bachillerato'],
