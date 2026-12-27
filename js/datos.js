@@ -1,5 +1,5 @@
 ﻿/* ══════════════════════════════════════════════════════
-   datos.js — Catálogo de 286 títulos manga · ULPGC — v5.45
+   datos.js — Catálogo de 283 títulos manga · ULPGC — v5.45
    Biblioteca Campus del Obelisco · Aula de Cómic
    Generado automáticamente desde el HTML original
 ════════════════════════════════════════════════════════ */
@@ -454,20 +454,6 @@ const CATALOGO = [
     ods:       [4],
     opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DDon+Quijote+de+la+Mancha+:+el+manga',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://dialnet.unirioja.es/descarga/articulo/6290808.pdf' },
-  },
-  {
-    titulo:    'Les envahisseurs',
-    autor:     'Benjamin Kouadio · 2013',
-    uso:       'lenguas',
-    nivel:     'bachillerato',
-    color:     '#1A5A8B',
-    tip:       'Cómic humorístico de Costa de Marfil, en francés: los parientes del pueblo se instalan en casa de una familia de Abiyán y la ponen patas arriba. No es un manga. Para clase de Francés y para conocer el cómic africano.',
-    periodo:   'Siglo XXI',
-    badges:    ["Lengua extranjera"],
-    niveles:   ["Bachillerato"],
-    ods:       [4, 10],
-    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DLes+envahisseurs',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://takamtikou.bnf.fr/bibliographies/notices/afrique/les-envahisseurs' },
   },
   {
     titulo:    'Paseos de un gourmet solitario',
@@ -1606,20 +1592,6 @@ const CATALOGO = [
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://en.wikipedia.org/wiki/Path_of_the_Assassin' },
   },
   {
-    titulo:    'En la vida real',
-    autor:     'Cory Doctorow y Jen Wang · 2015',
-    uso:       'ciencia',
-    nivel:     'secundaria bachillerato',
-    color:     '#1A5A8B',
-    tip:       'Anda descubre que otro jugador trabaja recogiendo oro virtual. Novela gráfica estadounidense. Para los derechos laborales, la desigualdad y la convivencia en línea.',
-    periodo:   'Siglo XXI',
-    badges:    ["Ciencia y tecnología"],
-    niveles:   ["Secundaria", "Bachillerato"],
-    ods:       [4, 9],
-    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DEn+la+vida+real',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://kirkusreviews.com/book-reviews/cory-doctorow/in-real-life-doctorow/print' },
-  },
-  {
     titulo:    'Yotsuba!',
     autor:     'Kiyohiko Azuma · 2010',
     uso:       'lenguas',
@@ -1694,20 +1666,6 @@ const CATALOGO = [
     sensitive: true,
     sens_label:'⚠ 18+ · Violencia / Sexual',
     revision_contenido: { fecha: '2026-12-22', fuente: 'https://en.wikipedia.org/wiki/MW_(manga)' },
-  },
-  {
-    titulo:    'Norte Sur',
-    autor:     'Alberto Breccia, Juan Sasturain y otros · 1989',
-    uso:       'historia',
-    nivel:     'bachillerato universidad',
-    color:     '#5A3A1A',
-    tip:       'Álbum colectivo sobre la desigualdad entre países ricos y pobres (Ikusager, 1989), con historias de Breccia, Sasturain y Altarriba, entre otros. No es un manga. Para comparar tradiciones del cómic y tratar los derechos humanos.',
-    periodo:   'Guerra Fría',
-    badges:    ["Historia"],
-    niveles:   ["Bachillerato", "Universidad"],
-    ods:       [4, 16],
-    opac:      'https://opac.ulpgc.es/cgi-bin/abnetopac?ACCION=SREQ&q=TI%3DNorte+Sur',
-    revision_contenido: { fecha: '2026-12-22', fuente: 'https://www.jokercomics.es/libro/norte-sur_8706' },
   },
   {
     titulo:    'Grandes esperanzas',

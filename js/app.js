@@ -3658,13 +3658,6 @@ function generateQuestions(tip, uso, title) {
       '¿Qué cambia cuando una autora se dirige a lectoras adultas?'
     ],
 
-    // ── CIENCIA FICCIÓN COMPARADA ─────────────────────────────────
-    'Les envahisseurs': [
-      '¿Qué esperabas al leer el título y qué encontraste? ¿Cómo juega el autor con esa expectativa?',
-      '¿Dónde está el límite entre la hospitalidad y el abuso en esta historia?',
-      '¿Qué aporta un cómic de Costa de Marfil a un fondo formado sobre todo por manga?'
-    ],
-
     // ── TRATADOS CLÁSICOS ADAPTADOS ─────────────────────────────
     'El arte de la guerra : el manga': [
       '¿Qué diferencia hay entre el estratega histórico y el personaje del manga?',
@@ -5218,7 +5211,6 @@ document.addEventListener('DOMContentLoaded', function() {
     'Gyo':                               [16,3],  // armas, salud
     'La invasión de los hongos del espacio': [13,15], // ecología, amenaza natural
     'La casa de los insectos':           [5,16],  // violencia en la pareja
-    'Les envahisseurs':                  [10,11], // desigualdad campo-ciudad
     'Big X':                             [16,9],  // guerra, experimentos
     'Dark Angel':                        [4],     // historia del manga
     'Leviatán':                          [16,3],  // violencia y supervivencia
@@ -6390,7 +6382,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ══════════════════════════════════════════════════════════════
    BÚSQUEDA GLOBAL — v6.0
    Busca simultáneamente en:
-     · Catálogo (286 títulos)
+     · Catálogo (283 títulos)
      · Línea del tiempo (.card)
      · Itinerarios (.itin-card)
      · Situaciones de Aprendizaje (.sa-card)
@@ -7903,7 +7895,6 @@ const LECTURA_ALIAS = {
   'don quijote de la mancha el manga'                          : 'Don Quijote de la Mancha : el manga',
   'antologia'                                                  : 'Antología de Tezuka',
   'mundo perdido'                                              : 'Mundo perdido de Tatsumi',
-  'norte sur'                                                  : 'Norte Sur',
   // ── Acceso desde vitrina (no cat-card) ────────────────────────────
   'a silent voice'                                             : 'A Silent Voice',
   'makanai la cocina de las maiko'                             : 'Makanai',
@@ -8039,18 +8030,6 @@ const LECTURA_TITULOS = {
       durante: ['¿Cuándo deja de ser normal la espiral?', '¿Por qué no se marcha Kirie?', '¿Qué escenas inquietan sin mostrar violencia?'],
       despues: ['Localiza las espirales ocultas en una página.', 'Compara el miedo en Uzumaki y en un relato de Lovecraft.', 'Diseña una página de terror a partir de una forma geométrica.'],
       visual: '¿Cómo guía la espiral la mirada por la página?',
-    }}
-  },
-  'En la vida real': {
-    lomloe: ['CC', 'CD', 'CCL'],
-    nota_docente: 'Novela gráfica estadounidense, no manga: guion de Cory Doctorow y dibujo de Jen Wang (Sapristi, 2015). Anda juega en línea y descubre que Raymond, un chico chino, trabaja recogiendo objetos del juego para venderlos. Recomendada a partir de 12 años por Kirkus. Conviene discutir también la mirada de Anda, que intenta «salvar» a Raymond.',
-    niveles: {
-      secundaria: { label: 'Secundaria', antes: ['¿A qué juegas en línea y con quién?', '¿Qué harías si alguien te pagara por jugar?'], durante: ['¿Qué le gusta a Anda del juego?', '¿Quién es Raymond?', '¿Qué hace cambiar de opinión a Anda?'], despues: ['Haz una lista de normas para jugar en línea con respeto y seguridad.', 'Explica con un ejemplo qué es un trabajo digno.'], visual: '¿Cómo es Anda dentro y fuera del juego?' }, bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué se compra y se vende dentro de un videojuego?', '¿Quién decide qué es hacer trampa?'],
-      durante: ['¿Qué cree Anda al principio y qué descubre?', '¿Qué riesgos corre Raymond?', '¿Qué consecuencias tiene la ayuda de Anda?'],
-      despues: ['Investiga qué son los gold farmers con dos fuentes distintas.', 'Reescribe una escena desde el punto de vista de Raymond.', 'Debate: ¿qué responsabilidad tienen los jugadores?'],
-      visual: '¿Qué diferencia hay entre los colores del juego y los de la vida diaria?',
     }}
   },
   'Hokusai manga': {
@@ -10951,17 +10930,6 @@ const LECTURA_TITULOS = {
 
 
 
-  'Norte Sur': {
-    lomloe: ['CCEC', 'CC', 'CCL'],
-    nota_docente: 'Álbum colectivo de la colección Imágenes de la Historia (Ikusager, 1989) sobre la desigualdad entre países ricos y pobres. Reúne a varios autores; Alberto Breccia dibuja «Palabras sueltas, colores cautivos», con guion de Juan Sasturain. No es un manga: sirve para comparar tradiciones.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿A qué se llama Norte y Sur cuando se habla de desigualdad mundial?', '¿Qué autores de cómic conoces que no sean japoneses, estadounidenses ni franco-belgas?'],
-      durante: ['¿Qué desigualdad denuncia cada historia?', '¿Qué papel tiene el lenguaje en la historia dibujada por Breccia?', '¿Qué estilos gráficos distintos conviven en el álbum?'],
-      despues: ['Elige una historia y busca datos actuales sobre el problema que plantea.', 'Compara una página de Breccia con una de un manga de los años ochenta: trazo, viñetas y ritmo.', 'Debate: ¿puede un cómic de denuncia envejecer bien? ¿De qué depende?'],
-      visual: '¿Qué efecto producen el color y la mancha en las páginas de Breccia?',
-    }}
-  },
 
   'Dentro de los yokais.': {
     lomloe: ['CCEC', 'CCL', 'CC'],
@@ -11131,17 +11099,6 @@ const LECTURA_TITULOS = {
     }}
   },
 
-  'Les envahisseurs': {
-    lomloe: ['CCL', 'CP', 'CCEC'],
-    nota_docente: 'Cómic marfileño en francés, de Benjamin Kouadio (L\'Harmattan BD). No es un manga ni una obra de ciencia ficción: los invasores son los parientes del pueblo que se instalan en casa de una familia de Abiyán. Útil en Francés y para conocer el cómic africano francófono.',
-    niveles: { bachillerato: {
-      label: 'Bachillerato',
-      antes: ['¿Qué te sugiere el título antes de abrir el libro? Anota tus hipótesis.', '¿Dónde está Abiyán y qué lengua oficial tiene Costa de Marfil?'],
-      durante: ['¿Quiénes son en realidad los invasores y qué quieren?', '¿Qué recursos crean el humor: exageración, repetición, ironía?', '¿Qué tensiones aparecen entre la ciudad y el pueblo, y entre la hospitalidad y el abuso?'],
-      despues: ['Resume en francés la situación de Sika Saibon en cinco frases.', 'Debate: ¿hasta dónde llegan las obligaciones con la familia? ¿Varía según las culturas?', 'Investiga a otro autor o autora de cómic del África francófona.'],
-      visual: '¿Cómo muestra el dibujo que la casa se va llenando y desordenando?',
-    }}
-  },
 
   'Seraphim 266613336 Wings': {
     lomloe: ['CCEC', 'CCL', 'CPSAA'],
@@ -12557,27 +12514,6 @@ const QUIZ_BANCO = {
         opciones:['Unir relato y dibujo en un mismo motivo', 'Reducir el número de páginas del libro', 'Explicar cómo se forman los huracanes', 'Evitar que el lector mire los fondos'],
         respuesta:0,
         explicacion:'La espiral es tema y recurso gráfico a la vez. El lector empieza a buscarla en cada viñeta.' }
-    ]}
-  },
-  'En la vida real': {
-    niveles: { secundaria: [
-      { tipo:'comprension', p:'¿Dónde se conocen Anda y Raymond?',
-        opciones:['En un videojuego en línea', 'En un campamento de verano', 'En un concurso de cocina', 'En una estación de tren'],
-        respuesta:0,
-        explicacion:'Viven en países muy alejados. El juego los pone en contacto y revela lo distintas que son sus vidas.' },
-      { tipo:'curriculo', p:'¿Qué derecho le falta a Raymond?',
-        opciones:['Trabajar en buenas condiciones', 'Tener un ordenador muy caro', 'Ganar todas las partidas', 'Cambiar el nombre de su personaje'],
-        respuesta:0,
-        explicacion:'Trabaja muchas horas y sin atención médica adecuada. Los derechos laborales importan también en internet.' }
-    ], bachillerato: [
-      { tipo:'comprension', p:'¿Por qué recoge Raymond objetos en el juego?',
-        opciones:['Porque vive de venderlos', 'Porque quiere ganar un torneo', 'Porque se lo pide su escuela', 'Porque colecciona rarezas'],
-        respuesta:0,
-        explicacion:'Es su trabajo: los vende a jugadores con dinero y pasa muchas horas en malas condiciones.' },
-      { tipo:'curriculo', p:'¿Qué se puede criticar de la ayuda de Anda?',
-        opciones:['Que decide sin conocer bien su situación', 'Que abandona el juego demasiado pronto', 'Que le cobra a Raymond por su consejo', 'Que se niega a escuchar a su familia'],
-        respuesta:0,
-        explicacion:'Su intención es buena, pero las consecuencias las sufre Raymond. Ayudar exige escuchar primero.' }
     ]}
   },
   'Hokusai manga': {
@@ -15816,18 +15752,6 @@ const QUIZ_BANCO = {
 
 
 
-  'Norte Sur': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Qué es Norte Sur?',
-        opciones:['Un manga histórico sobre la guerra de Corea', 'Una novela gráfica de un solo autor argentino', 'Un álbum colectivo sobre la desigualdad mundial', 'Un atlas ilustrado de los viajes al Polo Sur'],
-        respuesta:2,
-        explicacion:'Ikusager lo publicó en 1989 en la colección Imágenes de la Historia, con historias de varios autores, entre ellos Alberto Breccia, Juan Sasturain, Antonio Altarriba y Enrique Breccia.' },
-      { tipo:'curriculo', p:'¿Qué permite comparar esta obra dentro de un fondo de manga?',
-        opciones:['Las traducciones de un mismo guion japonés', 'Las diferentes tradiciones y estilos del cómic', 'Las versiones en papel y digital de un tebeo', 'Las ediciones censuradas de un mismo álbum'],
-        respuesta:1,
-        explicacion:'Breccia, nacido en Montevideo y formado en Argentina, renovó el dibujo de la historieta con técnicas muy expresivas. Ponerlo junto a un manga ayuda a ver que no hay una sola manera de contar en viñetas.' }
-    ]}
-  },
 
   'Dentro de los yokais.': {
     niveles: { secundaria: [
@@ -15949,18 +15873,6 @@ const QUIZ_BANCO = {
     ]}
   },
 
-  'Les envahisseurs': {
-    niveles: { bachillerato: [
-      { tipo:'comprension', p:'¿Quiénes son los invasores de este cómic?',
-        opciones:['Extraterrestres con aspecto humano', 'Turistas que ocupan toda la playa', 'Parientes que se instalan en casa', 'Soldados que cruzan la frontera'],
-        respuesta:2,
-        explicacion:'Sika Saibon, contable, vive tranquilo en Abiyán con su mujer y sus dos hijos hasta que llegan sus parientes del pueblo y agotan la despensa y la paciencia. El título es humorístico.' },
-      { tipo:'curriculo', p:'¿A qué tradición del cómic pertenece la obra?',
-        opciones:['Al cómic africano en lengua francesa', 'Al manga japonés de ciencia ficción', 'Al cómic belga de aventura espacial', 'Al manhua chino dibujado en digital'],
-        respuesta:0,
-        explicacion:'Su autor, Benjamin Kouadio, es de Costa de Marfil y publicó el álbum en la colección de cómic de L\'Harmattan. En un fondo de manga permite comparar tradiciones distintas.' }
-    ]}
-  },
 
   'Queen Emeraldas': {
     niveles: { secundaria: [

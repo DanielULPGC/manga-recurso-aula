@@ -162,7 +162,7 @@
             </>
             <${BlurText} text="El manga como recurso didáctico." italic delay=${0.7} stagger=${140} className="font-heading text-paper text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.03em] font-semibold mb-6 justify-center" tag="h1" />
             <${motion.p} ...${fadeUp} transition=${{...ease, delay:1.15}} className="mx-auto max-w-2xl text-paper/80 text-lg md:text-xl leading-relaxed font-body mb-7">
-              Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">286 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
+              Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">283 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
             </>
             <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.35}} className="flex flex-wrap items-center justify-center gap-4 mb-9">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-7 !py-3.5 text-[13px]">
@@ -192,7 +192,7 @@
               </div>
             </>
             <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.55}} className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
-              <${StatCard} icon=${html`<${IconBook} />`}  number="286" suffix="títulos" label="Catálogo curado del fondo Aula de Cómic" />
+              <${StatCard} icon=${html`<${IconBook} />`}  number="283" suffix="títulos" label="Catálogo curado del fondo Aula de Cómic" />
               <${StatCard} icon=${html`<${IconClock} />`} number="9"   suffix="eras"     label="De Heian (s. XII) a Reiwa contemporánea" />
               <${StatCard} icon=${html`<${IconGlobe} />`} number="5"   suffix="niveles"  label="De Infantil a Universidad · LOMLOE" />
             </>
@@ -217,7 +217,7 @@
       ir:[['Decálogo','recurso.html#decalogo'],['Anatomía de la página','recurso.html#anatomia'],['Protocolo en tres fases','recurso.html#protocolo']] },
     { t:'Para primeras etapas', b:'Selección para Infantil y Primaria, con criterios para elegir.', h:'recurso.html#parte-ii', icon: html`<${IconLayers} size=${24}/>`,
       ir:[['Cómo elegir','recurso.html#como-elegir'],['Protocolo de 25 minutos','recurso.html#protocolo-primaria'],['Errores frecuentes','recurso.html#errores-primaria']] },
-    { id:'fondo', t:'El fondo', b:'286 títulos con nota docente, etapa y enlace al OPAC, situados en nueve eras.', h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`,
+    { id:'fondo', t:'El fondo', b:'283 títulos con nota docente, etapa y enlace al OPAC, situados en nueve eras.', h:'recurso.html#parte-iii', icon: html`<${IconMap} size=${24}/>`,
       ir:[['Catálogo','recurso.html#catalogo'],['Línea del tiempo','recurso.html?timeline=1#sc'],['Glosario','recurso.html#glosario']] },
     { t:'Llevar al aula', b:'Cinco situaciones de aprendizaje completas, de Infantil a Bachillerato, con rúbrica.', h:'recurso.html#parte-iv', icon: html`<${IconCompass} size=${24}/>`,
       ir:[['Situaciones LOMLOE','recurso.html#situaciones'],['Itinerarios','recurso.html#itinerarios'],['Manual docente','manual-docente.html']] },
@@ -265,7 +265,7 @@
           <div className="relative z-10 max-w-5xl mx-auto w-full text-center">
             <${BlurText} text="Empieza por el camino que necesitas." italic className="font-heading text-paper text-5xl md:text-7xl lg:text-[6rem] leading-[0.95] tracking-[-0.02em] font-semibold mb-8 justify-center" tag="h2" stagger=${90} />
             <${motion.p} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.5 }} className="text-paper/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
-              Marco pedagógico, fondo de 286 títulos, situaciones LOMLOE e itinerarios en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
+              Marco pedagógico, fondo de 283 títulos, situaciones LOMLOE e itinerarios en un único recurso, abierto y mantenido por el Aula de Cómic de la Facultad de Ciencias de la Educación.
             </>
             <${motion.div} initial=${{ opacity:0, y:10 }} whileInView=${{ opacity:1, y:0 }} viewport=${{ once:true, amount:0.3 }} transition=${{ duration:0.6, delay:0.7 }} className="flex flex-col items-center gap-8">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-8 !py-4 text-[13px]">Entrar al recurso <${ArrowUpRight} size=${16} /></>
@@ -312,7 +312,7 @@
           </div>
           <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-[13px] font-mono uppercase tracking-kicker text-paper/55">
             <span>El manga como recurso didáctico · CC BY-NC 4.0</span>
-            <span>286 títulos · 5 niveles · 9 eras</span>
+            <span>283 títulos · 5 niveles · 9 eras</span>
           </div>
         </div>
       </section>
