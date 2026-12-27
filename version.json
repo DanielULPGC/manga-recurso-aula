@@ -1,7 +1,12 @@
 {
-  "version": "5.118.0",
+  "version": "5.119.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.119.0",
+      "fecha": "2026-12-27",
+      "cambio": "Se retiran Les envahisseurs, Norte Sur y En la vida real, que no son manga: el fondo pasa a 283 títulos."
+    },
     {
       "version": "5.118.0",
       "fecha": "2026-12-27",

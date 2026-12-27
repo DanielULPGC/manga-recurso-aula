@@ -31,9 +31,9 @@ test.describe('Ficha PDF · inyección de botón', () => {
     await waitForCatalog(page);
     const cards = await page.locator('.cat-card').count();
     const buttons = await page.locator('.cat-card .cat-pdf-btn').count();
-    expect(cards).toBe(286);
+    expect(cards).toBe(283);
     const pendientes = await page.evaluate(() => CATALOGO.filter(t => t.estado_catalogo).length);
-    expect(buttons).toBe(286 - pendientes);
+    expect(buttons).toBe(283 - pendientes);
   });
 
   test('el template #fichaPDFTemplate existe pero está oculto', async ({ page }) => {
