@@ -9787,7 +9787,7 @@ const LECTURA_TITULOS = {
 
   'Family Compo': {
     lomloe: ['CC', 'CPSAA', 'CCL'],
-    nota_docente: 'Publicada entre 1996 y 2000 en una revista para lectores adultos (seinen), no para adolescentes. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Publicada entre 1996 y 2000 en una revista para lectores adultos (seinen), no para adolescentes. Masahiko, huérfano y estudiante universitario, se va a vivir con sus tíos y descubre que ella nació hombre y él nació mujer. El humor es el de los años noventa y algunas bromas hoy resultan discutibles. En Francia se recomienda desde los 14 años: usar desde 4.º de ESO, sin preguntar por la identidad del alumnado.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué forma una familia?', '¿Cómo se hablaba de las personas trans en la televisión de los años noventa?'],
@@ -9928,7 +9928,7 @@ const LECTURA_TITULOS = {
 
   'Planetes': {
     lomloe: ['STEM', 'CCL', 'CC', 'CPSAA'],
-    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Un equipo recoge basura espacial en la década de 2070. Ciencia ficción realista de Makoto Yukimura. La edición inglesa la recomienda desde los 14 años: hay accidentes mortales y un grupo terrorista. En Física sirve para estudiar órbitas, velocidad y riesgo de colisión, con datos actuales de la ESA o la NASA.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué es la basura espacial y por qué es peligrosa?', '¿Qué trabajos necesarios apenas se ven?'],
@@ -10790,7 +10790,7 @@ const LECTURA_TITULOS = {
 
   // ── Inclusion ─────────────────────────────────────────────────
 
-  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',niveles:{ secundaria: {
+  'After School Dice Club': {lomloe:['CPSAA','CCL','CC'],nota_docente:'Los juegos de mesa como espacio de integración. Útil para tutoría y orientación.',niveles:{ secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué se necesita para que un juego funcione en grupo?', '¿Qué juegos de mesa modernos conoces?'],
       durante: ['¿Qué le cuesta a Miki al principio?', '¿Qué aporta cada chica al grupo?', '¿Cómo se explican las reglas en las viñetas?'],
@@ -11507,7 +11507,7 @@ const LECTURA_TITULOS = {
   },
   'Historias cortas': {
     lomloe: ['CCL', 'CCEC', 'CPSAA'],
-    nota_docente: 'Relatos breves de Gosho Aoyama, creador de Detective Conan: detectives, béisbol, ciencia ficción y superpoderes. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Relatos breves de Gosho Aoyama, creador de Detective Conan: detectives, béisbol, ciencia ficción y superpoderes.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué necesita una historia para contarse en pocas páginas?', '¿Qué sabes de Detective Conan?'],
@@ -11580,7 +11580,7 @@ const LECTURA_TITULOS = {
   },
   'El fin del mundo de las brujas': {
     lomloe: ['CCL', 'CPSAA', 'CC'],
-    nota_docente: 'Fantasía de Kujira con romance entre chicas. La edición inglesa la recomienda desde los 13 años. Hay violencia mágica y odio entre brujas y humanos. En una academia que forma a brujas para vengarse, Alice debe tutelar a Mari, una humana sin magia. No preguntar por la orientación del alumnado. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Fantasía de Kujira con romance entre chicas. La edición inglesa la recomienda desde los 13 años. Hay violencia mágica y odio entre brujas y humanos. En una academia que forma a brujas para vengarse, Alice debe tutelar a Mari, una humana sin magia. No preguntar por la orientación del alumnado.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Cómo se transmite el odio de una generación a otra?', '¿Qué imagen tienen las brujas en los cuentos?'],
@@ -11658,7 +11658,7 @@ const LECTURA_TITULOS = {
   },
   'La calma después de la tormenta': {
     lomloe: ['CPSAA', 'CCL', 'CC'],
-    nota_docente: 'Dos compañeros de clase no encuentran refugio ni en casa ni en la escuela. Manga breve de Nao Takami. El padre de él es alcohólico y lo insulta, y su madre se ha marchado; a ella la dejan de lado en casa. Coordinar con orientación, no pedir confidencias y recordar a quién se puede acudir en el centro. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Dos compañeros de clase no encuentran refugio ni en casa ni en la escuela. Manga breve de Nao Takami. El padre de él es alcohólico y lo insulta, y su madre se ha marchado; a ella la dejan de lado en casa. Coordinar con orientación, no pedir confidencias y recordar a quién se puede acudir en el centro.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué hace que un lugar sea un refugio?', '¿A quién se puede pedir ayuda en un centro escolar?'],
@@ -17008,14 +17008,10 @@ const QUIZ_NIVEL = {
 // Al validarlas con la obra delante, se quita de aquí el título o la etapa.
 const QUIZ_SIN_CONTRASTAR = {
   'El pueblo de arena y escamas azules': ['secundaria'],
-  'Planetes': ['secundaria'],
   'Orgullo y Prejuicio': ['secundaria'],
-  'La cumbre de los dioses': ['secundaria'],
   'Emma': ['secundaria'],
-  'Family Compo': ['secundaria'],
   'La montaña mágica': ['secundaria'],
   'La verdad sobre las brujas': ['secundaria'],
-  'After School Dice Club': ['secundaria'],
   'Cráter': ['secundaria'],
   'Atelier of witch hat = El atelier de sombreros de mago': ['secundaria'],
   'Ekhö mundo espejo, Integral': ['secundaria'],
@@ -17029,17 +17025,14 @@ const QUIZ_SIN_CONTRASTAR = {
   'I.L.': ['bachillerato'],
   'Ambassador Magma': ['primaria', 'secundaria'],
   'Kamen Rider': ['secundaria'],
-  'Historias cortas': ['secundaria'],
   'Don Dracula': ['primaria', 'secundaria'],
   'Prime Rose': ['secundaria'],
   'Hinatsuba': ['secundaria'],
-  'El fin del mundo de las brujas': ['secundaria'],
   'Blue Fighter': ['bachillerato'],
   'Fireworks': ['secundaria'],
   'Cheat Sheets': ['secundaria'],
   'El príncipe del mar': ['secundaria'],
   'La invasión de los hongos del espacio': ['secundaria'],
-  'La calma después de la tormenta': ['secundaria'],
   'Leviatán': ['bachillerato'],
   'Historias con aroma a café': ['secundaria'],
   'Romeo y Julieta.': ['secundaria'],
