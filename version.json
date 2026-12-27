@@ -1,7 +1,12 @@
 {
-  "version": "5.117.0",
+  "version": "5.118.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.118.0",
+      "fecha": "2026-12-27",
+      "cambio": "Se retira Ekhö mundo espejo, que no es un manga: el fondo pasa a 286 títulos. Cráter, Atelier of witch hat y La verdad sobre las brujas, validadas."
+    },
     {
       "version": "5.117.0",
       "fecha": "2026-12-27",
