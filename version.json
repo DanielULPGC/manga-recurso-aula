@@ -1,7 +1,12 @@
 {
-  "version": "5.121.0",
+  "version": "5.122.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.122.0",
+      "fecha": "2026-12-29",
+      "cambio": "Ruta de yōkai completada: lámina de Hiroshige, actividad «Del lugar al manga» con la luz de Mafasca y fuentes para el profesorado."
+    },
     {
       "version": "5.121.0",
       "fecha": "2026-12-29",
