@@ -171,6 +171,9 @@
 .globo-1775 .compara-nota { font-size: .9375rem; }
 @media screen and (min-width: 901px) { .globo-1775 dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; } }
 .globo-1775 .lamina-historica figcaption a { display: inline; }
+.lamina-par { display: grid; gap: 0 1.6rem; }
+@media (min-width: 600px) { .lamina-par { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media print { .lamina-par { grid-template-columns: 1fr 1fr; } .lamina-par .lamina-historica { break-inside: avoid; } }
 .parte-divider .parte-estampa figcaption a { color: inherit !important; text-decoration: underline; }
 
 /* ── Pregunta de debate de Historia ── */
