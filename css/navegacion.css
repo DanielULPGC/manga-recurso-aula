@@ -181,3 +181,21 @@
 .debate-historia h4 { margin: 0 0 .5rem; font: 600 1.125rem/1.3 var(--ed-serif); }
 .debate-historia p { margin: 0 0 .8rem; max-width: none; }
 .debate-historia .debate-pregunta { font: 600 1.5rem/1.3 var(--ed-serif); }
+
+/* Ruta de yōkai: del lugar al manga */
+.yokai-visual-band.yokai-lugar { grid-template-columns: 1fr; gap: 1rem 1.6rem; padding: 1.2rem; align-items: start; }
+.yokai-lugar .lamina-historica { display: block; max-width: 440px; }
+.yokai-lugar .lamina-historica img { aspect-ratio: auto; object-fit: fill; }
+.yokai-lugar .lamina-historica a:focus-visible { outline: 3px solid #b8341d; outline-offset: 2px; }
+.yokai-lugar .lamina-historica > a { display: block; }
+.yokai-lugar .yokai-copy { display: block; padding: 0; color: #2a1b0e; }
+.yokai-lugar .yokai-copy h3 { line-height: 1.2; }
+.yokai-lugar .yokai-copy h4 { margin: 1.1rem 0 .4rem; font-size: 1.125rem; }
+.yokai-lugar .yokai-copy p { margin: 0 0 .8rem; max-width: 42rem; color: #2a1b0e; line-height: 1.55; }
+.yokai-lugar ol, .yokai-lugar ul { margin: 0 0 1rem; padding-left: 1.3rem; max-width: 42rem; line-height: 1.5; }
+.yokai-lugar li { margin-bottom: .5rem; }
+.yokai-lugar ol { list-style: decimal; }
+.yokai-lugar ul { list-style: disc; }
+.yokai-lugar summary { cursor: pointer; font-weight: 700; padding: .6rem 0; min-height: 44px; box-sizing: border-box; }
+@media (min-width: 800px) { .yokai-visual-band.yokai-lugar { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); } .yokai-lugar .yokai-copy { grid-column: auto; } }
+@media print { .yokai-visual-band.yokai-lugar { grid-template-columns: 6cm 1fr; box-shadow: none; } }
