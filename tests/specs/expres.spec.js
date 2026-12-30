@@ -31,7 +31,8 @@ test('el cuestionario avisa solo cuando sus preguntas no se han contrastado', as
   await expect(aviso).toBeVisible();
   await page.evaluate(() => { closeQuiz(); openQuizFor('Pluto', 'ciencia', 'bachillerato'); });
   await expect(aviso).toBeHidden();
-  await page.evaluate(() => { closeQuiz(); openQuizFor('El pueblo de arena y escamas azules', 'emocional', 'primaria'); });
+  // Caso simulado: solo una de las dos etapas está pendiente.
+  await page.evaluate(() => { closeQuiz(); QUIZ_SIN_CONTRASTAR['El pueblo de arena y escamas azules'] = ['secundaria']; openQuizFor('El pueblo de arena y escamas azules', 'emocional', 'primaria'); });
   await expect(aviso).toBeHidden();
   await page.locator('#quizNivelTabs button', { hasText: 'Secundaria' }).click();
   await expect(aviso).toBeVisible();

@@ -1,7 +1,12 @@
 {
-  "version": "5.123.0",
+  "version": "5.124.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.124.0",
+      "fecha": "2026-12-30",
+      "cambio": "Don Dracula deja de recomendarse en Primaria. La montaña mágica y El pueblo de arena y escamas azules, validadas."
+    },
     {
       "version": "5.123.0",
       "fecha": "2026-12-30",
