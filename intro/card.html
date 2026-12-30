@@ -10,12 +10,15 @@
   *{ margin:0; padding:0; box-sizing:border-box; }
   body{ background:var(--bg); color:var(--ink); font-family:'Shippori Mincho B1',Georgia,serif; overflow:hidden; }
   .paso{ position:fixed; inset:0; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,5vw,88px);
-    align-items:center; padding:clamp(28px,5vh,60px) clamp(28px,6vw,110px) 96px; opacity:0; transition:opacity .8s ease; }
+    align-items:center; padding:112px clamp(28px,6vw,110px) 92px; opacity:0; transition:opacity .8s ease; }
   .paso.ver{ opacity:1; }
   .lamina{ display:flex; justify-content:center; align-items:center; min-width:0; height:100%; }
-  .lamina img{ display:block; max-width:100%; max-height:calc(100vh - 160px); max-height:calc(100svh - 160px); width:auto; height:auto;
+  .lamina img{ display:block; max-width:100%; max-height:calc(100vh - 212px); max-height:calc(100svh - 212px); width:auto; height:auto;
     border:1px solid rgba(26,16,8,.3); transform:scale(1); transition:transform 5.6s ease-out; }
   .paso.ver .lamina img{ transform:scale(1.02); }
+  .titulo{ position:fixed; z-index:1; top:26px; left:clamp(28px,6vw,110px); right:clamp(28px,6vw,110px); padding-bottom:12px; border-bottom:1px solid rgba(26,16,8,.25); }
+  .titulo h1{ font-size:clamp(20px,1.75vw,34px); font-weight:700; line-height:1.2; }
+  .titulo p{ font-size:clamp(15px,1.2vw,22px); line-height:1.35; margin-top:3px; }
   .anio{ font-family:'Cinzel',serif; font-weight:700; font-size:clamp(56px,8vw,124px); line-height:1; color:var(--red); }
   .frase{ font-size:clamp(24px,2.7vw,42px); font-weight:600; line-height:1.25; margin-top:16px; text-wrap:balance; }
   .credito{ font-size:clamp(15px,1.25vw,19px); line-height:1.45; margin-top:18px; }
@@ -25,14 +28,26 @@
   .marcas i.hecha::after{ transform:none; }
   .marcas i.ahora::after{ transform:none; transition:transform var(--t) linear; }
   @media (max-width:760px), (orientation:portrait){
-    .paso{ grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:22px; padding:24px 22px 104px; }
-    .lamina img{ max-height:min(52vh,100%); max-height:min(52svh,100%); }
+    .paso{ grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:22px; padding:124px 22px 104px; }
+    .titulo{ top:22px; left:22px; right:22px; }
+    .lamina img{ max-height:min(48vh,100%); max-height:min(48svh,100%); }
     .anio{ font-size:52px; } .frase{ font-size:24px; margin-top:8px; } .credito{ margin-top:10px; }
     .marcas{ left:22px; width:32vw; }
+  }
+  @media (max-width:389px){ .titulo h1{ font-size:18px; } }
+  @media (max-width:340px){ .titulo h1{ font-size:16px; } }
+  @media (max-height:480px) and (orientation:landscape){
+    .titulo{ top:12px; padding-bottom:6px; } .titulo p{ display:none; }
+    .paso{ padding-top:58px; padding-bottom:64px; } .lamina img{ max-height:calc(100vh - 130px); max-height:calc(100svh - 130px); }
+    .anio{ font-size:44px; } .frase{ font-size:22px; margin-top:6px; } .credito{ margin-top:8px; } .marcas{ bottom:26px; }
   }
 </style>
 </head>
 <body>
+  <header class="titulo">
+    <h1>El manga como recurso didáctico</h1>
+    <p>Cinco imágenes de la historia visual de Japón, <span style="white-space:nowrap">1775-1857</span></p>
+  </header>
   <main id="pasos"></main>
   <div class="marcas" id="marcas" aria-hidden="true"></div>
   <script>
