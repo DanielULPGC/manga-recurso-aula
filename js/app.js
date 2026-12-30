@@ -9069,7 +9069,7 @@ const LECTURA_TITULOS = {
   },
   'El pueblo de arena y escamas azules': {
     lomloe: ['CPSAA', 'CCL', 'CCEC'],
-    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Desde el tercer ciclo de Primaria. Tokiko, de 12 años, se muda con su padre a un pueblo costero tras la separación de sus padres. Conviene cuidar al alumnado que viva una situación parecida y no pedir relatos personales en público.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué cambia al mudarse a un pueblo?', '¿Para qué sirven las leyendas de un lugar?'],
@@ -10592,7 +10592,7 @@ const LECTURA_TITULOS = {
 
   'La montaña mágica': {
     lomloe: ['CPSAA', 'CCEC', 'CCL'],
-    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo. Las preguntas de Secundaria no se han contrastado con el ejemplar: leer la obra antes y ajustarlas.',
+    nota_docente: 'Cuento fantástico, no una historia de alpinismo: Kenichi, de once años, y su hermana ayudan a una salamandra con la esperanza de que su madre enferma se cure. No debe confundirse con la novela de Thomas Mann. Desde el tercer ciclo de Primaria; atención al alumnado que tenga a un familiar enfermo.',
     niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué rasgos tiene un cuento fantástico?', '¿Qué se espera de un pacto en los cuentos?'],
@@ -11470,14 +11470,8 @@ const LECTURA_TITULOS = {
   },
   'Don Dracula': {
     lomloe: ['CCL', 'CCEC', 'CP'],
-    nota_docente: 'Comedia de terror de Osamu Tezuka. El conde Drácula se instala en Tokio con su hija Chocola y su criado Igor. Leer el ejemplar antes de usarlo en Primaria. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Qué sabes de los vampiros?', '¿Puede dar risa un personaje de miedo?'],
-      durante: ['¿Qué le cuesta a Drácula de vivir en Tokio?', '¿Cómo es Chocola? ¿En qué se parece a otras niñas?', '¿Qué situaciones te hacen gracia?'],
-      despues: ['Dibuja a otro monstruo que se muda a tu barrio y cuenta un problema que tendría.', 'Escribe una norma de convivencia para la familia Drácula.'],
-      visual: '¿Qué detalles del dibujo dan risa en lugar de miedo?',
-    }, secundaria: {
+    nota_docente: 'Comedia de terror de Osamu Tezuka. El conde Drácula se instala en Tokio con su hija Chocola y su criado Igor. No se recomienda en Primaria mientras no se haya leído el ejemplar. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿De dónde procede el personaje de Drácula?', '¿Qué es una parodia?'],
       durante: ['¿Qué rasgos del vampiro clásico conserva Tezuka y cuáles cambia?', '¿Qué choques hay entre las costumbres del conde y la ciudad?', '¿Quién resuelve los problemas en la familia?'],
@@ -16342,17 +16336,7 @@ const QUIZ_BANCO = {
     ] }
   },
   'Don Dracula': {
-    niveles: { primaria: [
-      { tipo:'comprension', p:'¿Quién vive con el conde Drácula en Tokio?',
-        opciones:['Un grupo de vampiros ingleses', 'Un detective y su perro', 'Su hija Chocola y su criado Igor', 'Los vecinos del edificio'],
-        respuesta:2,
-        explicacion:'La familia se ha mudado a una ciudad moderna y no siempre la entiende.' },
-      { tipo:'comprension', p:'¿Por qué hace gracia la historia?',
-        opciones:['Porque un personaje de miedo tiene problemas corrientes', 'Porque nadie habla en ningún momento de la obra', 'Porque todos los personajes son animales disfrazados', 'Porque ocurre debajo del mar'],
-        respuesta:0,
-        explicacion:'Tezuka toma un personaje terrorífico y lo pone en situaciones cómicas. Eso se llama parodia.' }
-    ],
-      secundaria: [
+    niveles: { secundaria: [
         { tipo:'comprension', p:'¿Qué es una parodia?',
           opciones:['La copia exacta de una obra famosa', 'La imitación burlesca de algo conocido', 'El resumen de una novela muy larga', 'La traducción de un texto antiguo'],
           respuesta:1,
@@ -16896,10 +16880,8 @@ const QUIZ_NIVEL = {
 // Preguntas redactadas a partir de la ficha, aún no contrastadas con el ejemplar.
 // Al validarlas con la obra delante, se quita de aquí el título o la etapa.
 const QUIZ_SIN_CONTRASTAR = {
-  'El pueblo de arena y escamas azules': ['secundaria'],
   'Orgullo y Prejuicio': ['secundaria'],
   'Emma': ['secundaria'],
-  'La montaña mágica': ['secundaria'],
   'El hombre sediento': ['bachillerato'],
   'El chico de los ojos de gato.': ['bachillerato'],
   'Tabi no sakana = Bocados de un viaje gourmet': ['bachillerato'],
@@ -16910,7 +16892,7 @@ const QUIZ_SIN_CONTRASTAR = {
   'I.L.': ['bachillerato'],
   'Ambassador Magma': ['primaria', 'secundaria'],
   'Kamen Rider': ['secundaria'],
-  'Don Dracula': ['primaria', 'secundaria'],
+  'Don Dracula': ['secundaria'],
   'Prime Rose': ['secundaria'],
   'Hinatsuba': ['secundaria'],
   'Blue Fighter': ['bachillerato'],
