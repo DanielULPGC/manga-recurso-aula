@@ -17,6 +17,16 @@ test('la intro muestra cinco imágenes nítidas, dura unos 25 segundos y da paso
   await page.goto('/index.html');
   const marco = page.frameLocator('#intro-card');
   await expect(marco.locator('.paso.ver img')).toBeVisible({ timeout: 4000 });
+  await expect(marco.locator('h1')).toHaveText('El manga como recurso didáctico');
+  await expect(marco.locator('h1')).toBeVisible();
+  for (const [width, height] of [[320, 640], [360, 640], [390, 844], [844, 390], [1920, 1080], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    const choques = await marco.locator('body').evaluate(() => {
+      const t = document.querySelector('.titulo').getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.lamina img, .anio')].filter(e => e.getBoundingClientRect().top < t).length;
+    });
+    expect(choques, `título sobre la lámina a ${width} px`).toBe(0);
+  }
   const t0 = Date.now();
   const imgs = await marco.locator('img').evaluateAll(l => Promise.all(l.map(async i => {
     await i.decode(); return { nombre: i.src, d: i.naturalWidth / i.offsetWidth };
