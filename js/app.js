@@ -11419,14 +11419,8 @@ const LECTURA_TITULOS = {
   },
   'Ambassador Magma': {
     lomloe: ['CCL', 'STEM', 'CCEC'],
-    nota_docente: 'Aventura de ciencia ficción de Osamu Tezuka (1965-1967). Magma, un gigante que se transforma en cohete, defiende la Tierra con ayuda del niño Mamoru. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
-    niveles: { primaria: {
-      label: 'Primaria',
-      antes: ['¿Qué necesitaría una nave para viajar por el espacio?', '¿Qué hace que un personaje sea un héroe?'],
-      durante: ['¿Qué quiere Goa?', '¿Cómo ayuda Mamoru a Magma?', '¿En qué momentos resulta importante trabajar en equipo?'],
-      despues: ['Dibuja un robot que se transforme y explica para qué sirve.', 'Cuenta un episodio en cuatro viñetas.'],
-      visual: '¿Cómo se nota en el dibujo que Magma es un gigante?',
-    }, secundaria: {
+    nota_docente: 'Aventura de ciencia ficción de Osamu Tezuka (1965-1967). Magma, un gigante que se transforma en cohete, defiende la Tierra con ayuda del niño Mamoru. No se recomienda en Primaria mientras no se haya leído el ejemplar. Preguntas redactadas a partir de la reseña del catálogo, no del ejemplar: leer la obra antes y ajustarlas.',
+    niveles: { secundaria: {
       label: 'Secundaria',
       antes: ['¿Qué se sabía del espacio en 1965?', '¿Qué invasiones extraterrestres conoces del cine o de los cómics?'],
       durante: ['¿Con qué medios quiere dominar Goa la Tierra?', '¿Qué relación hay entre Magma y Mamoru?', '¿Qué aspectos de la obra te parecen propios de los años sesenta?'],
@@ -16290,17 +16284,7 @@ const QUIZ_BANCO = {
     ] }
   },
   'Ambassador Magma': {
-    niveles: { primaria: [
-      { tipo:'comprension', p:'¿Qué quiere conseguir Goa?',
-        opciones:['Apoderarse de la Tierra', 'Ganar una carrera de cohetes', 'Encontrar a su familia', 'Aprender a cocinar'],
-        respuesta:0,
-        explicacion:'Es un invasor que llega del espacio. Magma y el niño Mamoru se enfrentan a él.' },
-      { tipo:'comprension', p:'¿En qué se transforma Magma?',
-        opciones:['En un dragón', 'En un cohete', 'En un submarino', 'En una montaña'],
-        respuesta:1,
-        explicacion:'Es un gigante que puede volar cuando cambia de forma.' }
-    ],
-      secundaria: [
+    niveles: { secundaria: [
         { tipo:'comprension', p:'¿Qué tipo de historia es Ambassador Magma?',
           opciones:['Una aventura con un gigante defensor', 'Un drama sobre una familia de médicos', 'Una crónica de la vida en el campo', 'Un relato policíaco sin fantasía'],
           respuesta:0,
@@ -16890,7 +16874,7 @@ const QUIZ_SIN_CONTRASTAR = {
   'La casa de los insectos': ['bachillerato'],
   'La leyenda de Kujaku': ['bachillerato'],
   'I.L.': ['bachillerato'],
-  'Ambassador Magma': ['primaria', 'secundaria'],
+  'Ambassador Magma': ['secundaria'],
   'Kamen Rider': ['secundaria'],
   'Don Dracula': ['secundaria'],
   'Prime Rose': ['secundaria'],

@@ -1,7 +1,12 @@
 {
-  "version": "5.124.0",
+  "version": "5.125.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.125.0",
+      "fecha": "2026-12-30",
+      "cambio": "Ambassador Magma deja de recomendarse en Primaria hasta que alguien lea el ejemplar."
+    },
     {
       "version": "5.124.0",
       "fecha": "2026-12-30",
