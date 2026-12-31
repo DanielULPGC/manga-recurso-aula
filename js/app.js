@@ -16864,8 +16864,6 @@ const QUIZ_NIVEL = {
 // Preguntas redactadas a partir de la ficha, aún no contrastadas con el ejemplar.
 // Al validarlas con la obra delante, se quita de aquí el título o la etapa.
 const QUIZ_SIN_CONTRASTAR = {
-  'Orgullo y Prejuicio': ['secundaria'],
-  'Emma': ['secundaria'],
   'El hombre sediento': ['bachillerato'],
   'El chico de los ojos de gato.': ['bachillerato'],
   'Tabi no sakana = Bocados de un viaje gourmet': ['bachillerato'],
