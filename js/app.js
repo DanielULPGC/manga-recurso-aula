@@ -16493,7 +16493,7 @@ const QUIZ_BANCO = {
           respuesta:0,
           explicacion:'Montescos y Capuletos llevan años enfrentados. Al ocultarlo, los jóvenes se quedan casi sin nadie a quien pedir ayuda.' },
         { tipo:'comprension', p:'¿Qué contribuye al final trágico?',
-          opciones:['Una carta que no llega a tiempo', 'Una guerra contra otra ciudad', 'Un viaje de Julieta a Inglaterra', 'Una epidemia que mata a los padres'],
+          opciones:['Una carta que no llega a tiempo', 'Una guerra contra otra ciudad', 'Un viaje de Julieta a Inglaterra', 'Un incendio que destruye la ciudad'],
           respuesta:0,
           explicacion:'Romeo no recibe la explicación del plan. La muerte de los dos no es una prueba de amor: es el fracaso de todo lo que podía haberse evitado. Si algo de la historia te remueve, habla con una persona de confianza.' }
       ]
@@ -16884,7 +16884,6 @@ const QUIZ_SIN_CONTRASTAR = {
   'La invasión de los hongos del espacio': ['secundaria'],
   'Leviatán': ['bachillerato'],
   'Historias con aroma a café': ['secundaria'],
-  'Romeo y Julieta.': ['secundaria'],
 };
 
 function _quizSinContrastar(title, nivel) {
