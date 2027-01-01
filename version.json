@@ -1,7 +1,12 @@
 {
-  "version": "5.127.0",
+  "version": "5.128.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.128.0",
+      "fecha": "2027-01-01",
+      "cambio": "Censura y sátira en el Japón de Edo: dos estampas de Kuniyoshi y actividad para 4.º de ESO y Bachillerato."
+    },
     {
       "version": "5.127.0",
       "fecha": "2026-12-31",
