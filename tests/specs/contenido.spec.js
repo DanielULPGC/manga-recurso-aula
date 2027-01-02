@@ -586,3 +586,19 @@ test('los enlaces del texto comparten color, van subrayados y se leen sobre su f
   expect(r.malos).toEqual([]);
   expect(r.colores).toEqual(['rgb(139, 26, 26)']);
 });
+
+test('la anatomía se señala sobre una doble página real y cada término resalta su zona', async ({ page }) => {
+  for (const ancho of [390, 1280]) {
+    await page.setViewportSize({ width: ancho, height: 844 });
+    await page.goto('/recurso.html');
+    const a = page.locator('#anatomia .anat-real');
+    await expect(a.locator('figcaption')).toContainText('1926');
+    for (const z of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      await a.locator(`label[data-zh="${z}"]`).click({ position: { x: 20, y: 20 } });
+      await expect(a.locator(`.pz[data-zone="${z}"]`)).toHaveCSS('opacity', '1');
+      await expect.poll(() => a.locator(`li[data-z="${z}"] .lg-desc`).evaluate(e => e.clientHeight >= e.scrollHeight - 1 && e.clientHeight > 20), { message: z }).toBe(true);
+    }
+    const densidad = await a.locator('img').evaluate(async i => { i.loading = 'eager'; await i.decode(); return i.naturalWidth / i.getBoundingClientRect().width; });
+    expect(densidad).toBeGreaterThan(1.95);
+  }
+});

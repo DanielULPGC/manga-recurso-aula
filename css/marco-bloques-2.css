@@ -205,3 +205,20 @@ figure.mb-caso-plate, .caso-mas figure{margin:0;}
   .mb-caso-aside{position:static;}
   .mb-pagina-plate, .mb-caso-plate{max-width:420px;}
 }
+
+/* Anatomía sobre una doble página real (5.134.0): la capa de señales va encima de la imagen. */
+.mb-pagina.anat-real{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr); gap:2.2rem;}
+.anat-real .mb-pagina-plate{margin:0; max-width:none;}
+.anat-real .mb-pagina-inner{position:relative; margin-top:.9rem;}
+.anat-real .mb-pagina-inner img{display:block; width:100%; height:auto;}
+.anat-real .anat-capa{position:absolute; inset:0; height:100%;}
+.anat-real .anat-capa .zln{stroke-width:6; stroke-dasharray:14 8; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);}
+.anat-real .anat-capa .zfl{fill-opacity:.3;}
+.anat-real .anat-capa .pg-pin{stroke-width:3;}
+.anat-real .anat-capa .pg-pin-t{font-size:28px;}
+@media (max-width:900px){.mb-pagina.anat-real{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:600px){
+  .anat-real .anat-capa .pg-pin{r:42px;}
+  .anat-real .anat-capa .pg-pin-t{font-size:52px;}
+  .anat-real .anat-capa .zln{stroke-width:11; stroke-dasharray:22 10;}
+}
