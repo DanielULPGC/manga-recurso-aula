@@ -1,7 +1,12 @@
 {
-  "version": "5.133.0",
+  "version": "5.134.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.134.0",
+      "fecha": "2027-01-02",
+      "cambio": "«Cómo leer una página» señala los seis elementos sobre una doble página real de 1926, en lugar de un esquema."
+    },
     {
       "version": "5.133.0",
       "fecha": "2027-01-02",

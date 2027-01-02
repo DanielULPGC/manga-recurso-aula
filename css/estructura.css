@@ -192,7 +192,7 @@ html{scroll-behavior:smooth;}
 .mb-explore:has(#ex-c:checked) li[data-z="c"] .lg-desc,
 .mb-explore:has(#ex-d:checked) li[data-z="d"] .lg-desc,
 .mb-explore:has(#ex-e:checked) li[data-z="e"] .lg-desc,
-.mb-explore:has(#ex-f:checked) li[data-z="f"] .lg-desc{max-height:8rem; opacity:1; margin-top:.4rem;}
+.mb-explore:has(#ex-f:checked) li[data-z="f"] .lg-desc{max-height:20rem; opacity:1; margin-top:.4rem;}
 .mb-explore:has(#ex-a:checked) li[data-z="a"],
 .mb-explore:has(#ex-b:checked) li[data-z="b"],
 .mb-explore:has(#ex-c:checked) li[data-z="c"],
