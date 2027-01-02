@@ -1,7 +1,12 @@
 {
-  "version": "5.131.0",
+  "version": "5.131.1",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.131.1",
+      "fecha": "2027-01-02",
+      "cambio": "La gran ola nueva llega también a quien ya había visitado el recurso: las láminas sustituidas cambian de nombre y no se recuperan de la copia antigua."
+    },
     {
       "version": "5.131.0",
       "fecha": "2027-01-02",

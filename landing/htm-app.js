@@ -147,7 +147,7 @@
   function Hero() {
     return html`
       <section id="top" className="relative min-h-screen flex flex-col overflow-hidden">
-        <${CinematicBg} image="img/hokusai-gran-ola.jpg" tint="red" intensity=${0.9} />
+        <${CinematicBg} image="img/gran-ola-jp1847.jpg" tint="red" intensity=${0.9} />
         <${Nav} />
         <div className="relative z-10 flex-1 flex items-center px-6 lg:px-12 pt-24 pb-12">
           <div className="max-w-5xl mx-auto w-full text-center">

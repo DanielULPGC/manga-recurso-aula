@@ -509,7 +509,7 @@ test('la gran ola es el ejemplar de época, a buen tamaño y con su museo', asyn
     ['/intro/card.html', ''],
   ]) {
     await page.goto(url);
-    const olas = await page.evaluate(() => Promise.all([...document.querySelectorAll('img[src*="hokusai-gran-ola"]')].map(async i => {
+    const olas = await page.evaluate(() => Promise.all([...document.querySelectorAll('img[src$="gran-ola-jp1847.jpg"]')].map(async i => {
       i.loading = 'eager';
       await i.decode();
       return [i.naturalWidth, i.naturalHeight, Number(i.getAttribute('width') || 1920)];

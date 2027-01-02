@@ -236,7 +236,7 @@
 #kuniyoshi-1844 .mb-atlas-grid { grid-template-columns: 1fr; }
 #kuniyoshi-1844 .mb-atlas-anchor { position: relative; top: auto; max-width: 900px; }
 #raices .ed-block-title em { white-space: nowrap; }
-#raices .gw-plate img[src$="gw-cartela.jpg"] { object-position: left center; }
+#raices .gw-plate img[src$="gran-ola-jp1847-cartela.jpg"] { object-position: left center; }
 .lamina-junto { display: grid; gap: 0 2rem; }
 .lamina-pequena { max-width: 300px; }
 @media screen and (min-width: 700px) {
