@@ -448,6 +448,12 @@ test('el cuadro de evidencia cita sus fuentes y no oculta los resultados en cont
   await expect(filas.nth(0)).toContainText('0,45');
   await expect(filas.nth(2)).toContainText('Sin demostrar');
   for (const ancla of await page.locator('#evidencia a[href^="#"]').evaluateAll(l => l.map(a => a.getAttribute('href')))) await expect(page.locator(ancla)).toHaveCount(1);
+  // Segundo cuadro: valor social y académico, con el tipo de trabajo declarado.
+  const social = page.locator('#valor-social');
+  await expect(social.locator('tbody tr')).toHaveCount(6);
+  for (const i of [0, 1, 2, 3]) await expect(social.locator('tbody tr').nth(i).locator('a[href^="https://doi.org/"]').first()).toBeAttached();
+  await expect(social.locator('.evidencia-nota')).toContainText('No miden cuánto aprende');
+  await expect(page.locator('#referencias-marco')).toContainText('Giner Monfort, J. (2021)');
   // El bocadillo de la viñeta 3 está dibujado con el contorno liso.
   await expect(page.locator('#caso')).toContainText('tiene el contorno liso');
 });
