@@ -457,3 +457,46 @@ test('el cuadro de evidencia cita sus fuentes y no oculta los resultados en cont
   // El bocadillo de la viñeta 3 está dibujado con el contorno liso.
   await expect(page.locator('#caso')).toContainText('tiene el contorno liso');
 });
+
+test('Raíces sigue el orden de las fechas, sin láminas repetidas', async ({ page }) => {
+  await page.goto('/recurso.html');
+  const d = await page.evaluate(() => {
+    const raiz = document.getElementById('raices');
+    return {
+      indice: [...raiz.querySelectorAll('.raices-indice a')].map(a => a.getAttribute('href').slice(1)),
+      fechas: [...raiz.querySelectorAll('.raices-indice b')].map(b => Number(b.textContent)),
+      paradas: [...raiz.querySelectorAll('.raiz')].map(x => x.id),
+      anios: [...raiz.querySelectorAll('.raiz-fecha')].map(x => Number(x.textContent.match(/\d{4}/)[0])),
+      laminas: [...raiz.querySelectorAll('img')].map(i => i.getAttribute('src')),
+    };
+  });
+  expect(d.paradas).toHaveLength(12);
+  expect(d.indice).toEqual(d.paradas);
+  expect(d.fechas).toEqual([...d.fechas].sort((a, b) => a - b));
+  expect(d.anios).toEqual(d.fechas);
+  expect(new Set(d.laminas).size).toBe(d.laminas.length);
+  // Los enlaces antiguos siguen llevando a su parada.
+  for (const id of ['censura-edo', 'entregas-1849', 'color-shiranui']) {
+    await page.goto('about:blank');
+    await page.goto('/recurso.html#' + id);
+    await expect(page.locator('#' + id + ' h4')).toBeInViewport({ timeout: 8000 });
+  }
+  await page.click('.raices-indice a[href="#globos-1923"]');
+  await expect(page.locator('#globos-1923 h4')).toBeInViewport();
+});
+
+test('las láminas de Raíces se ven nítidas en móvil y en escritorio', async ({ page }) => {
+  for (const ancho of [390, 800, 1280]) {
+    await page.setViewportSize({ width: ancho, height: 844 });
+    await page.goto('/recurso.html');
+    const flojas = await page.evaluate(() => Promise.all([...document.querySelectorAll('#raices img')].map(async i => {
+      i.loading = 'eager';
+      await i.decode();
+      const c = i.getBoundingClientRect();
+      const escala = getComputedStyle(i).objectFit === 'cover'
+        ? Math.max(c.width / i.naturalWidth, c.height / i.naturalHeight) : c.width / i.naturalWidth;
+      return 1 / escala < 1.95 ? i.getAttribute('src') + ' ' + (1 / escala).toFixed(2) : '';
+    })).then(l => l.filter(Boolean)));
+    expect(flojas, 'ancho ' + ancho).toEqual([]);
+  }
+});

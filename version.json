@@ -1,7 +1,12 @@
 {
-  "version": "5.129.0",
+  "version": "5.130.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.130.0",
+      "fecha": "2027-01-02",
+      "cambio": "«Raíces» se ordena por fechas, de 1775 a 1923, con índice y sin láminas repetidas; se añaden tres paradas: 1902, 1913 y 1923."
+    },
     {
       "version": "5.129.0",
       "fecha": "2027-01-02",

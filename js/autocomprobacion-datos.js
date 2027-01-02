@@ -241,6 +241,15 @@ window.AUTOCHECK_DATA = [
         ],
         explica: 'Son rollos de los siglos XII y XIII, con humor y movimiento. Se atribuyeron al monje Toba Sōjō, sin pruebas. A veces se los llama «proto-manga», pero no hay una línea directa hasta el cómic actual. El tankōbon y las revistas llegan en la época moderna.'
       },
+      {
+        q: 'En la página de Kitazawa Rakuten de 1902, ¿cómo se sabe quién habla?',
+        opts: [
+          { t: 'Por el nombre del personaje, escrito delante de sus palabras.', ok: true },
+          { t: 'Por el rabillo del globo, que señala la boca del personaje.', ok: false },
+          { t: 'Por el color del texto, distinto para cada personaje.', ok: false },
+        ],
+        explica: 'Todavía no hay globos: el diálogo se escribe como en una obra de teatro. En 1923 se extendieron en Japón las tiras con globos, y el rabillo pasó a indicar quién habla.'
+      },
     ]
   },
 ];

@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.129.0  (minificacion real, script de release, version unica)
+ * Versión: 5.130.0  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -26,7 +26,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.129.0';
+const CACHE_NAME = 'manga-ulpgc-v5.130.0';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -80,6 +80,9 @@ const PRECACHE_ASSETS = [
   './img/partes/kuniyoshi-1847.jpg',
   './img/partes/kuniyoshi-1853.jpg',
   './img/partes/kunichika-1864.jpg',
+  './img/partes/kitazawa-1902.jpg',
+  './img/partes/kitazawa-1913.jpg',
+  './img/partes/mcmanus-1915.jpg',
   './img/partes/hiroshige-1857.jpg',
   './js/overlay-fab-hide.js',
   './js/filter-collapse-sticky.js',
@@ -97,6 +100,7 @@ const PRECACHE_ASSETS = [
   './img/sharaku-actor.jpg',
   './img/kuniyoshi-esqueleto.jpg',
   './img/raices-atlas/hokusai-manga-rostros.jpg',
+  './img/raices-atlas/kuniyoshi-triptico.jpg',
   './manifest.json',
   './sw-register.js',
   './icons/icon.svg',

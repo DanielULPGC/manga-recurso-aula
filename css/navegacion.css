@@ -215,3 +215,33 @@
   .evidencia .tabla-editorial th:nth-child(4) { width: 24%; }
 }
 @media print { .evidencia tr { break-inside: avoid; } }
+
+/* Raíces: paradas por orden de fecha */
+.raices-indice ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.raices-indice li { border-top: 1px solid var(--rule); }
+.raices-indice a { display: block; padding: .65rem 0 .7rem; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.raices-indice b { display: block; font: 600 1.25rem/1.2 var(--ed-serif); color: #755600; }
+.raices-indice a:hover span { text-decoration: underline; }
+.raices-indice a:focus-visible { outline: 3px solid #b8341d; outline-offset: 2px; }
+@media (min-width: 760px) { .raices-indice ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.raiz { margin: 3.2rem 0 0; padding-top: 1.8rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+.globo-1775.raiz { max-width: none; }
+.globo-1775.raiz > figure, .globo-1775.raiz > dl, .globo-1775.raiz > .lamina-par, .globo-1775.raiz > .lamina-junto { max-width: 900px; }
+.globo-1775.raiz > .lamina-vertical { max-width: 440px; }
+.raiz-fecha { display: block; margin: 0 0 .3rem; font: 600 2rem/1.1 var(--ed-serif); color: #755600; }
+.raiz .mb-gw-head { margin-top: 0; }
+.raiz .mb-atlas-entry { padding: 0; border-bottom: 0; }
+.raiz .mb-atlas-head { display: block; }
+/* El tríptico es apaisado: entero y grande, con los detalles debajo. */
+#kuniyoshi-1844 .mb-atlas-grid { grid-template-columns: 1fr; }
+#kuniyoshi-1844 .mb-atlas-anchor { position: relative; top: auto; max-width: 900px; }
+#raices .ed-block-title em { white-space: nowrap; }
+#raices .gw-plate img[src$="gw-cartela.jpg"] { object-position: left center; }
+.lamina-junto { display: grid; gap: 0 2rem; }
+.lamina-pequena { max-width: 300px; }
+@media screen and (min-width: 700px) {
+  .lamina-junto { grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
+  .globo-1775 .lamina-junto dl { display: block; margin-top: 1.3rem; }
+}
+.raices-cierre { max-width: 42rem; margin: 2.4rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+@media print { .raices-indice { display: none; } .lamina-pequena { max-width: 7cm; } }
