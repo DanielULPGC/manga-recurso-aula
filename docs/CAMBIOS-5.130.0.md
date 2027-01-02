@@ -26,7 +26,7 @@ Un cierre enlaza con la línea del tiempo (1947).
 
 **Hokusai Manga.** La doble página de los retratos procedía de una reedición moderna. Se sustituye por la del tomo VIII de la Biblioteca Nacional de Francia (btv1b105257075, imagen 18).
 
-**La gran ola no es la estampa de 1831.** La imagen que usa todo el sitio (`img/hokusai-gran-ola.jpg`) coincide con «The Great Wave off Kanagawa.jpg» de Wikimedia Commons, descrita allí como copia moderna, grabada de nuevo hacia 1930. En «Raíces» ya se indica. Se propone cambiarla en todo el sitio por la del Museo Metropolitano (Great Wave off Kanagawa2.jpg, 8.242 × 5.640).
+**La gran ola no es la estampa de 1831.** La imagen que usa todo el sitio (`img/hokusai-gran-ola.jpg`) coincide con «The Great Wave off Kanagawa.jpg» de Wikimedia Commons, descrita allí como copia moderna, grabada de nuevo hacia 1930. En «Raíces» ya se indica. Se propone cambiarla en todo el sitio por la del Museo Metropolitano. *Corrección (5.131.0): aquí se citaba como tal el archivo «Great Wave off Kanagawa2.jpg», pero su ficha dice que es una reedición del taller Adachi, de la era Shōwa (1926-1989). El ejemplar del museo es «Tsunami by hokusai 19th century.jpg» (JP1847).*
 
 **Derechos.** Kitazawa murió en 1955 y McManus en 1954. En España, a las obras de países de fuera de la Unión Europea cuyo autor no sea nacional de un Estado miembro se les aplica el plazo del país de origen (artículo 199.4 de la Ley de Propiedad Intelectual). Ambos plazos han vencido. Este párrafo no es un dictamen jurídico.
 

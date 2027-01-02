@@ -128,6 +128,8 @@
 .mb-art-note{font-family:var(--mb-fbody); font-size:1rem; line-height:1.55; color:var(--mb-ink-soft);
   max-width:580px; margin:1.1rem auto 0;}
 .mb-art-note em{color:inherit; font-style:italic;}
+/* La cabecera de la parte es oscura: sin esto la nota quedaba en negro sobre negro. */
+.parte-divider .mb-art-note{color:var(--mb-paper); margin-top:1.1rem;}
 
 /* ============================================================
    CODA · Raíces ukiyo-e
