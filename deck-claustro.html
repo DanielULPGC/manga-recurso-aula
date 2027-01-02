@@ -369,98 +369,26 @@
   .proto-3 li strong { font-weight: 600; color: var(--ink); }
 
   /* SLIDE: anatomía */
-  .anat-grid {
-    padding-top: 0;
-    display: grid;
-    grid-template-columns: 480px 1fr;
-    gap: 48px;
-    margin-top: 28px;
-    height: 540px;
-  }
-  .anat-pg {
-    background: var(--paper2);
-    border: 1.5px solid var(--ink);
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 0.7fr 1fr;
-    gap: 8px;
-    position: relative;
-  }
-  .anat-pg > [data-area] {
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--ed-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(26, 20, 16, 0.72);
-  }
-  .anat-pg [data-area="A"] { grid-column: 1/3; grid-row: 1; background: var(--ink); color: rgba(243,237,225,1); }
-  .anat-pg [data-area="A"]::before {
-    content: ''; position: absolute; inset: 0;
-    background: repeating-linear-gradient(-75deg, transparent 0 6px, rgba(243,237,225,0.16) 6px 7px);
-  }
-  .anat-pg [data-area="B"] { grid-column: 1; grid-row: 2; }
-  .anat-pg [data-area="C"] { grid-column: 2; grid-row: 2; background: var(--red); color: rgba(243,237,225,1); }
-  .anat-pg [data-area="C"]::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(243,237,225,0.7) 1px, transparent 1.5px);
-    background-size: 8px 8px;
-    opacity: 0.4;
-  }
-  .anat-pg [data-area="D"] { grid-column: 1/3; grid-row: 3; }
-  .anat-bub {
-    position: absolute;
-    top: 14%;
-    left: 8%;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    border-radius: 50%/60%;
-    padding: 10px 18px;
-    font-family: var(--ed-serif);
-    font-size: 22px;
-    z-index: 4;
-  }
-  .anat-bub::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 28%;
-    width: 14px;
-    height: 14px;
-    background: var(--paper);
-    border-right: 1.5px solid var(--ink);
-    border-bottom: 1.5px solid var(--ink);
-    transform: rotate(45deg);
-  }
-  .anat-ono {
-    position: absolute;
-    top: 38%;
-    right: 9%;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 78px;
-    color: var(--paper);
-    -webkit-text-stroke: 2px var(--ink);
-    text-shadow: 6px 6px 0 var(--red);
-    transform: rotate(-7deg);
-    z-index: 4;
-    text-transform: uppercase;
-  }
-  .anat-legend { display: flex; flex-direction: column; gap: 12px; }
+  .anat-grid { display: grid; grid-template-columns: 700px 1fr; gap: 48px; margin-top: 24px; height: 580px; }
+  .anat-pg { margin: 0; }
+  .anat-lamina { position: relative; border: 1px solid var(--ink); }
+  .anat-lamina img { display: block; width: 100%; height: auto; }
+  .anat-capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .anat-zona { fill: none; stroke: #b5301f; stroke-width: 7; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+  .anat-capa circle { fill: #1a1410; stroke: #fff; stroke-width: 4; }
+  .anat-capa text { fill: #fff; font: 700 36px Georgia, serif; text-anchor: middle; }
+  .anat-cred { font-family: var(--ed-serif); font-size: 17px; line-height: 1.4; color: rgba(26, 20, 16, 0.72); margin-top: 12px; }
+  .anat-cred a { color: inherit; }
+  .anat-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; align-content: start; }
   .anat-leg-item {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 18px;
+    align-content: start;
     align-items: baseline;
-    padding-bottom: 10px;
-    border-bottom: 1px dotted var(--soft);
+    padding-top: 12px;
+    border-top: 1px dotted var(--soft);
   }
-  .anat-leg-item:last-child { border-bottom: none; }
   .anat-leg-mark {
     font-family: var(--ed-mono);
     font-size: 14px;
@@ -747,15 +675,22 @@
     <div class="s-head"><span>Capítulo IV · Marco</span><span>Aula de Cómic · ULPGC</span></div>
     <div class="sec-eyebrow">Capítulo IV · Marco</div>
     <h2 class="sec-title">Cómo leer una <em>página</em>.</h2>
-    <p class="sec-kicker">Los elementos básicos, uno a uno. Para la primera sesión con el alumnado.</p>
+    <p class="sec-kicker">Los seis elementos básicos, en una doble página de 1926. Para la primera sesión.</p>
     <div class="anat-grid">
-      <figure class="anat-pg" role="img" aria-label="Página manga esquemática">
-        <div data-area="A">A · Líneas cinéticas</div>
-        <div data-area="B">B · Viñeta neutra</div>
-        <div data-area="C">C · Trama (halftone)</div>
-        <div data-area="D">D · Resolución</div>
-        <div class="anat-bub">«¿Lo ves?»</div>
-        <div class="anat-ono">¡ZAS!</div>
+      <figure class="anat-pg">
+      <div class="anat-lamina">
+        <img src="img/partes/shochan-1926-p52-53.jpg" width="1920" height="1344" alt="Doble página japonesa de 1926, en color, con ocho viñetas numeradas del 5 al 12. Un hombrecillo se mete bajo un sombrero y el dueño lo persigue. Seis letras, de la A a la F, señalan los elementos de la lista.">
+        <svg viewBox="0 0 1600 1120" class="anat-capa" aria-hidden="true" focusable="false">
+          <g class="anat-zona"><rect x="977" y="15" width="327" height="248"/><rect x="1145" y="560" width="110" height="110"/><rect x="1034" y="816" width="34" height="134"/><rect x="1066" y="1040" width="32" height="34"/><rect x="355" y="938" width="108" height="34"/><rect x="143" y="271" width="519" height="18"/><path d="M1180 1092H460M486 1076l-26 16 26 16"/></g>
+          <circle cx="940" cy="60" r="30"/><text x="940" y="60" dy=".35em">A</text>
+          <circle cx="1112" cy="612" r="30"/><text x="1112" y="612" dy=".35em">B</text>
+          <circle cx="1000" cy="880" r="30"/><text x="1000" y="880" dy=".35em">C</text>
+          <circle cx="498" cy="956" r="30"/><text x="498" y="956" dy=".35em">D</text>
+          <circle cx="108" cy="280" r="30"/><text x="108" y="280" dy=".35em">E</text>
+          <circle cx="822" cy="1066" r="30"/><text x="822" y="1066" dy=".35em">F</text>
+        </svg>
+      </div>
+      <figcaption class="anat-cred"> Oda Shōsei (guion) y Kabashima Katsuichi (dibujo), <i lang="ja-Latn">Shō-chan no sonogo</i>, Tokio, Asahi Shimbunsha, 1926, pp. 52-53. Biblioteca Nacional de la Dieta de Japón, <a href="https://doi.org/10.11501/1717943">https://doi.org/10.11501/1717943</a>. Dominio público.</figcaption>
       </figure>
       <div class="anat-legend">
         <div class="anat-leg-item">
@@ -766,20 +701,25 @@
         <div class="anat-leg-item">
           <span class="anat-leg-mark">B</span>
           <span class="anat-leg-name">Fukidashi <small>吹き出し — bocadillo</small></span>
-          <p class="anat-leg-d">La forma cuenta tanto como el texto.</p>
+          <p class="anat-leg-d">La forma cuenta tanto como el texto. Aquí, rectángulos con rabillo.</p>
         </div>
         <div class="anat-leg-item">
           <span class="anat-leg-mark">C</span>
           <span class="anat-leg-name">Onomatopeya <small>擬音語</small></span>
-          <p class="anat-leg-d">No solo ruidos: también emociones y ambientes (ドキドキ, シーン).</p>
+          <p class="anat-leg-d">No solo ruidos: también emociones y ambientes (ドキドキ, シーン). Aquí van en el texto de al lado.</p>
         </div>
         <div class="anat-leg-item">
-          <span class="anat-leg-mark">·</span>
+          <span class="anat-leg-mark">D</span>
+          <span class="anat-leg-name">Líneas cinéticas</span>
+          <p class="anat-leg-d">Movimiento, velocidad y foco. Aquí, unas rayitas tras el sombrero.</p>
+        </div>
+        <div class="anat-leg-item">
+          <span class="anat-leg-mark">E</span>
           <span class="anat-leg-name">Ma <small>間 — calle</small></span>
           <p class="anat-leg-d">El espacio entre viñetas. La «clausura» de McCloud. Inferencia activa.</p>
         </div>
         <div class="anat-leg-item">
-          <span class="anat-leg-mark">↩</span>
+          <span class="anat-leg-mark">F</span>
           <span class="anat-leg-name">Lectura RTL</span>
           <p class="anat-leg-d">De derecha a izquierda. La mayoría de las ediciones actuales conserva ese sentido.</p>
         </div>
@@ -874,7 +814,7 @@
   "Cinco primeras pautas: la 01 parece obvia, pero conviene recordarla. La 03, enseña el código primero, tiene respaldo en la investigación: leer secuencias de imágenes se aprende con práctica (Cohn, 2020). La 05 sobre la calle entre viñetas viene de Scott McCloud; el glosario del recurso lo cita.",
   "Cinco últimas. La 06 — modera, no opines — es difícil para docentes que llevamos años explicando. La 10 es importante: el manga no es destino, es puerta. Si nuestros alumnos solo leen manga, no hemos terminado el trabajo.",
   "Protocolo en tres fases. Esquema clásico de Solé aplicado al manga. No es nuevo, es disciplina. La fase 'Durante' es donde más fácil se desordena la clase si no hay anclajes claros — preparad esos puntos de parada de antemano.",
-  "Esta lámina es para llevarla impresa al aula la primera sesión. Los seis elementos están en el glosario del recurso. Si pasáis quince minutos solo en esta página antes de leer nada, ahorráis horas después.",
+  "Esta lámina es para llevarla impresa al aula la primera sesión; está también en el manual docente. La historia es sencilla: un hombrecillo se mete bajo un sombrero y el dueño cree que anda solo. Los seis elementos están en el glosario del recurso. Si pasáis quince minutos solo en esta página antes de leer nada, ahorráis horas después.",
   "El catálogo es la columna vertebral. 283 títulos clasificados con criterio pedagógico. Filtrable por etapa, área y sensibilidad. Y cada ficha tiene su enlace al OPAC: el préstamo está a un clic.",
   "Esto está en línea, en producción. Las credenciales del equipo en pantalla. Cualquier mejora, dudas o casos de uso documentables: contactad con la biblioteca. Gracias."
 ]

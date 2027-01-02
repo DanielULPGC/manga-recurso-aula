@@ -1,7 +1,12 @@
 {
-  "version": "5.134.0",
+  "version": "5.135.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.135.0",
+      "fecha": "2027-01-02",
+      "cambio": "El manual docente y la presentación para el claustro explican los seis elementos sobre la doble página de 1926; corregidas las letras, que no coincidían con la lista."
+    },
     {
       "version": "5.134.0",
       "fecha": "2027-01-02",

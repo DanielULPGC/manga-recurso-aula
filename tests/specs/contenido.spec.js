@@ -602,3 +602,13 @@ test('la anatomía se señala sobre una doble página real y cada término resal
     expect(densidad).toBeGreaterThan(1.95);
   }
 });
+
+test('manual y presentación señalan los seis elementos con las mismas letras que su lista', async ({ page }) => {
+  for (const ruta of ['/manual-docente.html', '/deck-claustro.html']) {
+    await page.goto(ruta);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.anat-capa text')].map(e => e.textContent))).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.anat-leg-mark')].map(e => e.textContent))).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+    expect(await page.locator('.anat-lamina img').first().evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBe(1920);
+    await expect(page.locator('.anat-cred').first()).toContainText('1926');
+  }
+});
