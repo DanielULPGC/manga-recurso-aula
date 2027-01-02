@@ -1,7 +1,12 @@
 {
-  "version": "5.132.0",
+  "version": "5.133.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.133.0",
+      "fecha": "2027-01-02",
+      "cambio": "Los enlaces del texto comparten un solo color, rojo oscuro y subrayado, en lugar del azul por defecto del navegador."
+    },
     {
       "version": "5.132.0",
       "fecha": "2027-01-02",
