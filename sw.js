@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker para El manga como recurso didáctico
  * Biblioteca Campus del Obelisco · Aula de Cómic · ULPGC
- * Versión: 5.131.0  (minificacion real, script de release, version unica)
+ * Versión: 5.131.1  (minificacion real, script de release, version unica)
  *
  * ── PROTOCOLO DE MANTENIMIENTO ─────────────────────────────────
  * Cada vez que se publique una nueva versión del recurso:
@@ -26,7 +26,7 @@
 'use strict';
 
 /* ── VERSIÓN DE CACHÉ ── generada desde version.json ── */
-const CACHE_NAME = 'manga-ulpgc-v5.131.0';
+const CACHE_NAME = 'manga-ulpgc-v5.131.1';
 
 /* ── Assets precacheados en la instalación del SW ─────────────────
    Incluir aquí cualquier archivo nuevo que se añada al proyecto. */
@@ -95,7 +95,7 @@ const PRECACHE_ASSETS = [
   './js/jardin-arte.js',
   './js/jardin-scroll.js',
   './js/jardin-proyeccion.js',
-  './img/hokusai-gran-ola.jpg',
+  './img/gran-ola-jp1847.jpg',
   './img/hiroshige-lluvia.jpg',
   './img/sharaku-actor.jpg',
   './img/kuniyoshi-esqueleto.jpg',
@@ -208,8 +208,11 @@ async function primeroRed(event) {
   return (await copiaDe(request)) || red;
 }
 
+/* Las imágenes se sirven de la copia. La primera vez se piden al servidor, no a la caché del navegador:
+   si no, una lámina sustituida podía quedar guardada en su versión antigua. */
 async function primeroCopia(request) {
-  return (await caches.match(request)) || fetch(request).then(r => guardar(request, r));
+  return (await caches.match(request))
+    || fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => guardar(request, r));
 }
 
 /* ── FETCH ────────────────────────────────────────────────────── */

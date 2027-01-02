@@ -5628,12 +5628,12 @@ const DOCENTE_ACTIVIDADES = {
 
 const DOCENTE_VISUALS = {
   historia: { src: 'img/kuniyoshi-esqueleto.jpg', alt: 'Composición dramática de Kuniyoshi para trabajar historia y escala visual' },
-  filosofia: { src: 'img/gw-fuji.jpg', alt: 'Detalle del monte Fuji bajo la ola para trabajar escala, silencio y pensamiento' },
+  filosofia: { src: 'img/gran-ola-jp1847-fuji.jpg', alt: 'Detalle del monte Fuji bajo la ola para trabajar escala, silencio y pensamiento' },
   emocional: { src: 'img/hiroshige-lluvia.jpg', alt: 'Lluvia de Hiroshige para trabajar atmósfera y emoción visual' },
-  lenguas: { src: 'img/gw-cartela.jpg', alt: 'Cartela integrada en la imagen para trabajar texto y viñeta' },
-  inclusion: { src: 'img/gw-barca.jpg', alt: 'Detalle de barca y punto de vista para trabajar mirada e inclusión' },
-  visual: { src: 'img/hokusai-gran-ola.jpg', alt: 'La Gran Ola de Hokusai como entrada a la alfabetización visual' },
-  ciencia: { src: 'img/gw-trama.jpg', alt: 'Detalle de textura y trama para conectar observación y representación' },
+  lenguas: { src: 'img/gran-ola-jp1847-cartela.jpg', alt: 'Cartela integrada en la imagen para trabajar texto y viñeta' },
+  inclusion: { src: 'img/gran-ola-jp1847-barca.jpg', alt: 'Detalle de barca y punto de vista para trabajar mirada e inclusión' },
+  visual: { src: 'img/gran-ola-jp1847.jpg', alt: 'La Gran Ola de Hokusai como entrada a la alfabetización visual' },
+  ciencia: { src: 'img/gran-ola-jp1847-trama.jpg', alt: 'Detalle de textura y trama para conectar observación y representación' },
   genero: { src: 'img/sharaku-actor.jpg', alt: 'Retrato expresivo de Sharaku para trabajar cuerpo, gesto e identidad' },
   yokai: { src: 'img/public-domain/kyosai-yokai.jpg', alt: 'Yōkai de Kawanabe Kyōsai para trabajar folklore visual y continuidad con el manga' }
 };
