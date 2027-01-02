@@ -349,85 +349,25 @@
   .proto-list li strong { font-weight: 600; color: var(--ink); }
 
   /* ── Anatomía ─────────────────────────────────────────── */
-  .anat-print {
-    display: grid;
-    grid-template-columns: 70mm 1fr;
-    gap: 8mm;
-  }
-  .anat-page {
-    background: var(--paper2);
-    border: 1.2px solid var(--ink);
-    padding: 3mm;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 0.7fr 1fr;
-    gap: 1.5mm;
-    aspect-ratio: 3/4;
-    position: relative;
-  }
-  .anat-pc {
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--ed-mono);
-    font-size: 6pt;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(26, 20, 16, 0.72);
-    padding: 2mm;
-    text-align: center;
-  }
-  .anat-pc[data-area="A"] { grid-column: 1/3; grid-row: 1; background: var(--ink); color: rgba(243,237,225,1); }
-  .anat-pc[data-area="A"]::before {
-    content: ''; position: absolute; inset: 0;
-    background: repeating-linear-gradient(-75deg, transparent 0 4px, rgba(243,237,225,0.16) 4px 5px);
-  }
-  .anat-pc[data-area="B"] { grid-column: 1; grid-row: 2; }
-  .anat-pc[data-area="C"] { grid-column: 2; grid-row: 2; background: var(--red); color: rgba(243,237,225,1); }
-  .anat-pc[data-area="C"]::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(243,237,225,0.7) 0.6px, transparent 1px);
-    background-size: 4px 4px;
-    opacity: 0.4;
-  }
-  .anat-pc[data-area="D"] { grid-column: 1/3; grid-row: 3; }
-  .anat-bub {
-    position: absolute;
-    top: 14%;
-    left: 8%;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    border-radius: 50%/60%;
-    padding: 1.5mm 3mm;
-    font-family: var(--ed-serif);
-    font-size: 7pt;
-    z-index: 4;
-  }
-  .anat-ono {
-    position: absolute;
-    top: 38%;
-    right: 9%;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 18pt;
-    color: var(--paper);
-    -webkit-text-stroke: 0.8px var(--ink);
-    text-shadow: 1.5mm 1.5mm 0 var(--red);
-    transform: rotate(-7deg);
-    z-index: 4;
-    text-transform: uppercase;
-  }
+  .anat-print { display: grid; gap: 5mm; }
+  .sheet:has(.anat-print) .sheet-foot { position: static; margin-top: 8mm; }
+  .anat-page { display: grid; grid-template-columns: 114mm 1fr; gap: 6mm; align-items: end; margin: 0; }
+  .anat-lamina { position: relative; border: 1px solid var(--ink); }
+  .anat-lamina img { display: block; width: 100%; height: auto; }
+  .anat-capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .anat-zona { fill: none; stroke: #b5301f; stroke-width: 7; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+  .anat-capa circle { fill: #1a1410; stroke: #fff; stroke-width: 4; }
+  .anat-capa text { fill: #fff; font: 700 36px Georgia, serif; text-anchor: middle; }
+  .anat-cred { font-family: var(--ed-serif); font-size: 9pt; line-height: 1.42; color: rgba(26, 20, 16, 0.72); overflow-wrap: anywhere; }
   .anat-leg {
-    border-left: 1.2px solid var(--ink);
-    padding-left: 6mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 6mm;
   }
   .anat-leg-item {
-    border-bottom: 1px dotted var(--soft);
-    padding: 3mm 0;
+    border-top: 1px dotted var(--soft);
+    padding: 2.5mm 0;
   }
-  .anat-leg-item:last-child { border-bottom: none; }
   .anat-leg-h {
     display: flex;
     gap: 4mm;
@@ -466,8 +406,8 @@
   /* ── Cierre ─────────────────────────────────────────── */
   .end-block {
     border: 1.2px solid var(--ink);
-    padding: 10mm;
-    margin-top: 8mm;
+    padding: 6mm 8mm;
+    margin-top: 5mm;
   }
   .end-block h3 {
     font-family: var(--ed-serif);
@@ -490,7 +430,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--red);
-    margin-top: 6mm;
+    margin-top: 3mm;
   }
 
   @media screen and (max-width: 820px) {
@@ -499,7 +439,7 @@
     .sheet * { min-width: 0; overflow-wrap: anywhere; }
     .cover { height: auto; }
     .toolbar { position: static; justify-content: center; padding: 12px 18px; }
-    .anat-leg-h { flex-wrap: wrap; } .anat-leg-item { padding-right: 4px; }
+    .anat-page, .anat-leg { grid-template-columns: 1fr; } .anat-leg-h { flex-wrap: wrap; } .anat-leg-item { padding-right: 4px; }
     .sheet [style*="grid-template-columns"], .pillars, .decalogue, .phases, .anat-print, .proto-print, .pq-print, .dec-print { grid-template-columns: 1fr !important; }
   }
   @media print {
@@ -666,15 +606,22 @@
   <div class="sheet-head"><span>Manual del docente · Bloque IV</span><span>Anatomía — Aula de Cómic · ULPGC</span></div>
   <div class="sec-eyebrow">Capítulo IV · Marco</div>
   <h2 class="sec-title">Cómo leer una <em>página</em> de manga.</h2>
-  <p class="sec-kicker">Anatomía visual de los seis elementos básicos. Material para la primera sesión con el alumnado; cada término amplía su definición en el glosario del recurso.</p>
+  <p class="sec-kicker">Los seis elementos básicos, señalados en una doble página de 1926. Material para la primera sesión con el alumnado; cada término amplía su definición en el glosario del recurso.</p>
   <div class="anat-print">
     <figure class="anat-page">
-      <div class="anat-pc" data-area="A">A · Líneas cinéticas</div>
-      <div class="anat-pc" data-area="B">B · Viñeta neutra</div>
-      <div class="anat-pc" data-area="C">C · Trama (halftone)</div>
-      <div class="anat-pc" data-area="D">D · Resolución</div>
-      <div class="anat-bub">«¿Lo ves?»</div>
-      <div class="anat-ono">¡ZAS!</div>
+      <div class="anat-lamina">
+        <img src="img/partes/shochan-1926-p52-53.jpg" width="1920" height="1344" alt="Doble página japonesa de 1926, en color, con ocho viñetas numeradas del 5 al 12. Un hombrecillo se mete bajo un sombrero y el dueño lo persigue. Seis letras, de la A a la F, señalan los elementos de la lista.">
+        <svg viewBox="0 0 1600 1120" class="anat-capa" aria-hidden="true" focusable="false">
+          <g class="anat-zona"><rect x="977" y="15" width="327" height="248"/><rect x="1145" y="560" width="110" height="110"/><rect x="1034" y="816" width="34" height="134"/><rect x="1066" y="1040" width="32" height="34"/><rect x="355" y="938" width="108" height="34"/><rect x="143" y="271" width="519" height="18"/><path d="M1180 1092H460M486 1076l-26 16 26 16"/></g>
+          <circle cx="940" cy="60" r="30"/><text x="940" y="60" dy=".35em">A</text>
+          <circle cx="1112" cy="612" r="30"/><text x="1112" y="612" dy=".35em">B</text>
+          <circle cx="1000" cy="880" r="30"/><text x="1000" y="880" dy=".35em">C</text>
+          <circle cx="498" cy="956" r="30"/><text x="498" y="956" dy=".35em">D</text>
+          <circle cx="108" cy="280" r="30"/><text x="108" y="280" dy=".35em">E</text>
+          <circle cx="822" cy="1066" r="30"/><text x="822" y="1066" dy=".35em">F</text>
+        </svg>
+      </div>
+      <figcaption class="anat-cred"><strong>Dónde mirar.</strong> Donkichi se mete bajo un sombrero y el dueño cree que anda solo. Se empieza por la viñeta 5, arriba a la derecha.<br> Oda Shōsei (guion) y Kabashima Katsuichi (dibujo), <i lang="ja-Latn">Shō-chan no sonogo</i>, Tokio, Asahi Shimbunsha, 1926, pp. 52-53. Biblioteca Nacional de la Dieta de Japón, <a href="https://doi.org/10.11501/1717943">https://doi.org/10.11501/1717943</a>. Dominio público.</figcaption>
     </figure>
     <div class="anat-leg">
       <div class="anat-leg-item">
@@ -689,32 +636,32 @@
           <span class="anat-leg-mark">B</span>
           <span class="anat-leg-name">Fukidashi <small>吹き出し — bocadillo</small></span>
         </div>
-        <p class="anat-leg-d">Formas convencionales: redondo (voz), dentado (grito), nube (pensamiento), rectangular (voz en off). La forma cuenta tanto como el texto.</p>
+        <p class="anat-leg-d">Formas convencionales: redondo (voz), dentado (grito), nube (pensamiento), rectangular (voz en off). Esta página no usa ese código: todos son rectángulos de borde irregular.</p>
       </div>
       <div class="anat-leg-item">
         <div class="anat-leg-h">
           <span class="anat-leg-mark">C</span>
           <span class="anat-leg-name">Onomatopeya <small>擬音語</small></span>
         </div>
-        <p class="anat-leg-d">No solo ruidos: también estados emocionales (ドキドキ, corazón acelerado) y ambientales (シーン, silencio absoluto). Un repertorio más amplio que el habitual en el cómic occidental.</p>
+        <p class="anat-leg-d">No solo ruidos: también estados emocionales (ドキドキ, corazón acelerado) y ambientales (シーン, silencio absoluto). Un repertorio más amplio que el habitual en el cómic occidental. Aquí van en el texto de al lado: <i lang="ja-Latn">choko choko</i>, a pasitos.</p>
       </div>
       <div class="anat-leg-item">
         <div class="anat-leg-h">
           <span class="anat-leg-mark">D</span>
           <span class="anat-leg-name">Líneas cinéticas</span>
         </div>
-        <p class="anat-leg-d">Trazos paralelos que indican movimiento, velocidad o foco. Cuando convergen, dirigen la mirada del lector al punto de interés.</p>
+        <p class="anat-leg-d">Trazos paralelos que indican movimiento, velocidad o foco. Cuando convergen, dirigen la mirada del lector al punto de interés. Aquí, solo unas rayitas tras el sombrero.</p>
       </div>
       <div class="anat-leg-item">
         <div class="anat-leg-h">
-          <span class="anat-leg-mark">·</span>
+          <span class="anat-leg-mark">E</span>
           <span class="anat-leg-name">Ma <small>間 y calle</small></span>
         </div>
         <p class="anat-leg-d">El espacio entre dos viñetas. Es donde el lector imagina la acción invisible —la «clausura», en Scott McCloud—. Concepto clave para enseñar inferencia.</p>
       </div>
       <div class="anat-leg-item">
         <div class="anat-leg-h">
-          <span class="anat-leg-mark">↩</span>
+          <span class="anat-leg-mark">F</span>
           <span class="anat-leg-name">Lectura RTL</span>
         </div>
         <p class="anat-leg-d">El manga se lee de derecha a izquierda, de arriba hacia abajo. Algunas ediciones antiguas invertían las páginas; hoy casi todas conservan el sentido original.</p>
