@@ -136,7 +136,7 @@ for (const [nombre, abrir, selector] of [
   });
 }
 
-for (const pagina of ['/index.html', RECURSO, '/manual-docente.html', '/parte-i-marco.html', '/ficha-trabajo-manga.html']) {
+for (const pagina of ['/index.html', RECURSO, '/manual-docente.html', '/ficha-trabajo-manga.html']) {
   test(`accesibilidad automática (WCAG 2.1 AA) · ${pagina}`, async ({ page }) => {
     await page.goto(pagina);
     await page.waitForTimeout(3000);
@@ -145,7 +145,7 @@ for (const pagina of ['/index.html', RECURSO, '/manual-docente.html', '/parte-i-
   });
 }
 
-for (const pagina of [RECURSO, '/jardin-de-tinta.html', '/parte-i-marco.html']) {
+for (const pagina of [RECURSO, '/jardin-de-tinta.html']) {
   test(`todas las imágenes locales cargan · ${pagina}`, async ({ page, request }) => {
     await page.goto(pagina);
     const rutas = await page.locator('img[src^="img/"]').evaluateAll(l => [...new Set(l.map(i => i.getAttribute('src')))]);
@@ -246,7 +246,7 @@ test('los botones con título llevan solo a esa obra', async ({ page }) => {
 });
 
 test('ninguna página muestra restos de código', async ({ page }) => {
-  for (const ruta of ['/recurso.html', '/parte-i-marco.html', '/manual-docente.html', '/deck-claustro.html', '/jardin-de-tinta.html']) {
+  for (const ruta of ['/recurso.html', '/manual-docente.html', '/deck-claustro.html', '/jardin-de-tinta.html']) {
     await page.goto(ruta);
     expect(await page.evaluate(() => document.body.innerText), ruta).not.toMatch(/-->|<!--|═{4,}|\bundefined\b/);
   }
@@ -454,8 +454,6 @@ test('el cuadro de evidencia cita sus fuentes y no oculta los resultados en cont
   for (const i of [0, 1, 2, 3]) await expect(social.locator('tbody tr').nth(i).locator('a[href^="https://doi.org/"]').first()).toBeAttached();
   await expect(social.locator('.evidencia-nota')).toContainText('No miden cuánto aprende');
   await expect(page.locator('#referencias-marco')).toContainText('Giner Monfort, J. (2021)');
-  // El bocadillo de la viñeta 3 está dibujado con el contorno liso.
-  await expect(page.locator('#caso')).toContainText('tiene el contorno liso');
 });
 
 test('Raíces sigue el orden de las fechas, sin láminas repetidas', async ({ page }) => {
@@ -504,7 +502,6 @@ test('las láminas de Raíces se ven nítidas en móvil y en escritorio', async 
 test('la gran ola es el ejemplar de época, a buen tamaño y con su museo', async ({ page }) => {
   for (const [url, pie] of [
     ['/recurso.html', '.mb-art-plate .mb-cartela'],
-    ['/parte-i-marco.html', '.mb-art-plate .mb-cartela'],
     ['/jardin-de-tinta.html', '.estampa figcaption'],
     ['/intro/card.html', ''],
   ]) {
@@ -521,7 +518,7 @@ test('la gran ola es el ejemplar de época, a buen tamaño y con su museo', asyn
 });
 
 test('la nota bajo la gran ola se lee sobre el fondo oscuro', async ({ page }) => {
-  for (const url of ['/recurso.html', '/parte-i-marco.html']) {
+  for (const url of ['/recurso.html']) {
     await page.goto(url);
     const claro = await page.locator('.mb-art-note').first().evaluate(e => {
       const [r, g, b] = getComputedStyle(e).color.match(/[\d.]+/g).map(Number);
@@ -529,4 +526,32 @@ test('la nota bajo la gran ola se lee sobre el fondo oscuro', async ({ page }) =
     });
     expect(claro, url).toBeGreaterThan(200);
   }
+});
+
+test('«Una página, leída en clase» usa una página real, nítida, con fuente y continuación', async ({ page }) => {
+  for (const ancho of [390, 1280]) {
+    await page.setViewportSize({ width: ancho, height: 844 });
+    await page.goto('/recurso.html');
+    const caso = page.locator('#caso');
+    await expect(caso.locator('svg')).toHaveCount(0);
+    await expect(caso.locator('figcaption').first()).toContainText('1926');
+    await expect(caso.locator('figcaption a[href="https://doi.org/10.11501/1717943"]')).toHaveCount(1);
+    await expect(caso.locator('.mb-qa > li')).toHaveCount(9);
+    // La continuación está oculta hasta que el grupo ha hecho sus hipótesis.
+    const sigue = page.locator('#caso-siguiente');
+    await expect(sigue.locator('img')).toBeHidden();
+    await sigue.locator('summary').click();
+    await expect(sigue.locator('img')).toBeVisible();
+    const flojas = await caso.locator('img').evaluateAll(l => Promise.all(l.map(async i => {
+      i.loading = 'eager'; await i.decode();
+      return i.naturalWidth / i.getBoundingClientRect().width;
+    })));
+    expect(Math.min(...flojas), 'ancho ' + ancho).toBeGreaterThan(1.95);
+  }
+});
+
+test('la antigua página suelta de la Parte I lleva al recurso', async ({ page }) => {
+  await page.goto('/parte-i-marco.html');
+  await page.waitForURL('**/recurso.html#parte-i');
+  await expect(page.locator('#parte-i')).toBeVisible();
 });
