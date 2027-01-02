@@ -201,3 +201,17 @@
 .yokai-lugar summary { cursor: pointer; font-weight: 700; padding: .6rem 0; min-height: 44px; box-sizing: border-box; }
 @media (min-width: 800px) { .yokai-visual-band.yokai-lugar { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); } .yokai-lugar .yokai-copy { grid-column: auto; } }
 @media print { .yokai-visual-band.yokai-lugar { grid-template-columns: 6cm 1fr; box-shadow: none; } }
+
+/* ── Qué se sabe y qué no ── */
+.evidencia { margin: 2.6rem 0 0; }
+.evidencia h4 { margin: 0 0 .5rem; font: 600 1.5rem/1.25 var(--ed-serif); }
+.evidencia > p { max-width: 42rem; margin: 0 0 1rem; }
+.evidencia .tabla-editorial { width: 100%; }
+.evidencia .tabla-editorial td, .evidencia .tabla-editorial tbody th { vertical-align: top; }
+.evidencia .evidencia-nota { margin-top: 1rem; font-size: .9375rem; }
+@media (min-width: 901px) {
+  .evidencia .tabla-editorial th:nth-child(1) { width: 18%; }
+  .evidencia .tabla-editorial th:nth-child(3) { width: 15%; }
+  .evidencia .tabla-editorial th:nth-child(4) { width: 24%; }
+}
+@media print { .evidencia tr { break-inside: avoid; } }

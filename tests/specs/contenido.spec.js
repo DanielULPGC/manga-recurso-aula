@@ -439,3 +439,15 @@ test('los recorridos universitarios dan ejemplos de asignaturas y no citan las i
   });
   expect(r).toEqual({ vacios: 0, malos: [], provisional: true });
 });
+
+test('el cuadro de evidencia cita sus fuentes y no oculta los resultados en contra', async ({ page }) => {
+  await page.goto('/recurso.html');
+  const filas = page.locator('#evidencia tbody tr');
+  await expect(filas).toHaveCount(4);
+  for (const i of [0, 1, 2]) await expect(filas.nth(i).locator('a[href^="https://doi.org/"]').first()).toBeAttached();
+  await expect(filas.nth(0)).toContainText('0,45');
+  await expect(filas.nth(2)).toContainText('Sin demostrar');
+  for (const ancla of await page.locator('#evidencia a[href^="#"]').evaluateAll(l => l.map(a => a.getAttribute('href')))) await expect(page.locator(ancla)).toHaveCount(1);
+  // El bocadillo de la viñeta 3 está dibujado con el contorno liso.
+  await expect(page.locator('#caso')).toContainText('tiene el contorno liso');
+});
