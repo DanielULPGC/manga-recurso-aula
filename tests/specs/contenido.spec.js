@@ -500,3 +500,33 @@ test('las láminas de Raíces se ven nítidas en móvil y en escritorio', async 
     expect(flojas, 'ancho ' + ancho).toEqual([]);
   }
 });
+
+test('la gran ola es el ejemplar de época, a buen tamaño y con su museo', async ({ page }) => {
+  for (const [url, pie] of [
+    ['/recurso.html', '.mb-art-plate .mb-cartela'],
+    ['/parte-i-marco.html', '.mb-art-plate .mb-cartela'],
+    ['/jardin-de-tinta.html', '.estampa figcaption'],
+    ['/intro/card.html', ''],
+  ]) {
+    await page.goto(url);
+    const olas = await page.evaluate(() => Promise.all([...document.querySelectorAll('img[src*="hokusai-gran-ola"]')].map(async i => {
+      i.loading = 'eager';
+      await i.decode();
+      return [i.naturalWidth, i.naturalHeight, Number(i.getAttribute('width') || 1920)];
+    })));
+    expect(olas.length, url).toBeGreaterThan(0);
+    for (const o of olas) expect(o, url).toEqual([1920, 1291, 1920]);
+    if (pie) await expect(page.locator(pie).first()).toContainText('Museo Metropolitano de Arte, Nueva York');
+  }
+});
+
+test('la nota bajo la gran ola se lee sobre el fondo oscuro', async ({ page }) => {
+  for (const url of ['/recurso.html', '/parte-i-marco.html']) {
+    await page.goto(url);
+    const claro = await page.locator('.mb-art-note').first().evaluate(e => {
+      const [r, g, b] = getComputedStyle(e).color.match(/[\d.]+/g).map(Number);
+      return (r + g + b) / 3;
+    });
+    expect(claro, url).toBeGreaterThan(200);
+  }
+});

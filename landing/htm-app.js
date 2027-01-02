@@ -162,7 +162,7 @@
             </>
             <${BlurText} text="El manga como recurso didáctico." italic delay=${0.7} stagger=${140} className="font-heading text-paper text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.03em] font-semibold mb-6 justify-center" tag="h1" />
             <${motion.p} ...${fadeUp} transition=${{...ease, delay:1.15}} className="mx-auto max-w-2xl text-paper/80 text-lg md:text-xl leading-relaxed font-body mb-7">
-              Marco pedagógico, catálogo curado de <em className="text-gold not-italic font-medium">283 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
+              Marco pedagógico, catálogo curado de <em className="not-italic font-medium" style=${{ color:'#f3cf73' }}>283 títulos</em>, situaciones LOMLOE listas e itinerarios por etapa.
             </>
             <${motion.div} ...${fadeUp} transition=${{...ease, delay:1.35}} className="flex flex-wrap items-center justify-center gap-4 mb-9">
               <${PaperBtn} href="recurso.html#parte-i" className="!px-7 !py-3.5 text-[13px]">

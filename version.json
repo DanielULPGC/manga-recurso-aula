@@ -1,7 +1,12 @@
 {
-  "version": "5.130.0",
+  "version": "5.131.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.131.0",
+      "fecha": "2027-01-02",
+      "cambio": "La gran ola de Hokusai pasa a ser, en todo el sitio, un ejemplar impreso hacia 1830-1832 (Museo Metropolitano de Arte, JP1847), en lugar de una copia de hacia 1930; cinco detalles recortados de nuevo."
+    },
     {
       "version": "5.130.0",
       "fecha": "2027-01-02",
