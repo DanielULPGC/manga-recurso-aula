@@ -555,3 +555,34 @@ test('la antigua página suelta de la Parte I lleva al recurso', async ({ page }
   await page.waitForURL('**/recurso.html#parte-i');
   await expect(page.locator('#parte-i')).toBeVisible();
 });
+
+test('los enlaces del texto comparten color, van subrayados y se leen sobre su fondo', async ({ page }) => {
+  await page.goto('/recurso.html');
+  const r = await page.evaluate(() => {
+    document.querySelectorAll('details').forEach(d => { d.open = true; });
+    const num = c => c.match(/[\d.]+/g).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const fondo = e => {
+      const capas = [];
+      for (let b = e; b; b = b.parentElement) { const c = num(getComputedStyle(b).backgroundColor); capas.push(c); if (c.length < 4) break; }
+      let f = capas.pop().slice(0, 3);
+      while (capas.length) { const c = capas.pop(); const a = c[3] ?? 1; f = f.map((v, i) => v * (1 - a) + c[i] * a); }
+      return f;
+    };
+    const malos = [];
+    const colores = new Set();
+    for (const a of document.querySelectorAll('p a, li a, td a, dd a, figcaption a')) {
+      const s = getComputedStyle(a);
+      if (!a.textContent.trim()) continue;
+      if (s.color === 'rgb(0, 0, 238)') malos.push('azul: ' + a.textContent.trim());
+      if (s.color !== 'rgb(139, 26, 26)') continue;
+      colores.add(s.color);
+      const [x, y] = [lum(num(s.color)), lum(fondo(a))].sort((m, n) => n - m);
+      if ((x + 0.05) / (y + 0.05) < 4.5) malos.push('contraste: ' + a.textContent.trim());
+      if (!s.textDecorationLine.includes('underline') && !a.closest('nav, .mb-toc, .raices-indice')) malos.push('sin subrayar: ' + a.textContent.trim());
+    }
+    return { malos, colores: [...colores] };
+  });
+  expect(r.malos).toEqual([]);
+  expect(r.colores).toEqual(['rgb(139, 26, 26)']);
+});

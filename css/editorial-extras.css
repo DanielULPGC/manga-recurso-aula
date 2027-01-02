@@ -1253,13 +1253,8 @@ body.minimal-filters #filterBar:hover::after {
   font-weight: 600;
 }
 .etapa-selector-feedback .esf-text a {
-  color: var(--red);
+  color: var(--enlace);
   text-decoration: underline;
-  text-decoration-color: rgba(184, 52, 29, 0.4);
-  text-underline-offset: 3px;
-}
-.etapa-selector-feedback .esf-text a:hover {
-  text-decoration-color: var(--red);
 }
 .etapa-selector-feedback .esf-warning {
   display: inline-block;
@@ -1532,13 +1527,8 @@ body.modo-aula-on.etapa-joven::after { display: none; }
   border-top: 1px solid var(--ed-soft);
 }
 .garantia-foot a {
-  color: var(--red);
+  color: var(--enlace);
   text-decoration: underline;
-  text-decoration-color: rgba(184, 52, 29, 0.4);
-  text-underline-offset: 3px;
-}
-.garantia-foot a:hover {
-  text-decoration-color: var(--red);
 }
 
 @media (max-width: 900px) {

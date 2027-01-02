@@ -1,6 +1,11 @@
 /* 5.106.0 · Sistema visual: una forma común para botones, pestañas, títulos y etiquetas.
    Letra: Shippori Mincho para leer, titular y pulsar; JetBrains Mono solo en rótulos cortos; Noto Serif JP en japonés.
    Escala (rem): .8125 · .875 · .9375 · 1 · 1.0625 · 1.2 · 1.4 · 1.7 · 2.1 · 2.6 · 3.4 */
+/* Enlaces de texto: un solo color. Con :where() no pisa a los que ya tienen estilo propio (botones, menús, tarjetas). */
+:root { --enlace: #8b1a1a; }
+:where(a[href]) { color: var(--enlace); text-underline-offset: .15em; }
+:where(a[href]:hover) { text-decoration-thickness: 2px; }
+
 @media screen {
   /* Botones y pestañas */
   .fb, .es-btn, .cur-tab, .sa-tab, .itin-tab, .univ-tab, .rec-tab, .ol-tab, .ol-btn, .seg-btn, .seg-toggle, .autocheck-opt, .autocheck-retry,
