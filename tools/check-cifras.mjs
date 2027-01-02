@@ -14,7 +14,7 @@ const total = ctx.C.length;
 const avisos = ctx.C.filter(t => t.sensitive).length;
 
 const errores = [];
-const PAGINAS = ['index.html', 'recurso.html', 'parte-i-marco.html', 'manual-docente.html',
+const PAGINAS = ['index.html', 'recurso.html', 'manual-docente.html',
   'deck-claustro.html', 'manifest.json', 'README.md', 'js/app.js', 'js/catalog-collapse.js', 'landing/htm-app.js'];
 for (const f of PAGINAS) {
   // Solo totales del fondo: cifras de tres digitos seguidas de "titulos".

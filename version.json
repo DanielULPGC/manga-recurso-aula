@@ -1,7 +1,12 @@
 {
-  "version": "5.131.1",
+  "version": "5.132.0",
   "nota": "Fuente unica de version. Editar SOLO este fichero y ejecutar: npm run build",
   "historial": [
+    {
+      "version": "5.132.0",
+      "fecha": "2027-01-02",
+      "cambio": "«Una página, leída en clase» trabaja con una página real de 1926 (Shō-chan), con traducción, continuación y preguntas que se responden mirando la imagen; la página suelta de la Parte I lleva al recurso."
+    },
     {
       "version": "5.131.1",
       "fecha": "2027-01-02",

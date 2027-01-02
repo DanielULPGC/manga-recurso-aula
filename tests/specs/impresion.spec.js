@@ -43,7 +43,7 @@ for (const [nombre, [abrir, textos, despues]] of Object.entries(IMPRESOS)) {
   });
 }
 
-for (const p of ['parte-i-marco', 'manual-docente', 'pagina-vacia', 'ficha-trabajo-manga', 'jardin-de-tinta', 'deck-claustro']) {
+for (const p of ['manual-docente', 'pagina-vacia', 'ficha-trabajo-manga', 'jardin-de-tinta', 'deck-claustro']) {
   test(`${p}: accesible, con icono y sin desbordarse en el móvil`, async ({ page }) => {
     const fallos = [];
     page.on('response', r => { if (r.status() >= 400) fallos.push(r.url()); });
