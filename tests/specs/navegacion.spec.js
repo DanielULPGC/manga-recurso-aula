@@ -64,10 +64,10 @@ test('las estampas de las partes llevan crédito y resolución suficiente', asyn
       const imgs = [...document.querySelectorAll('.parte-estampa img, .path-img, .lamina-historica img')];
       return Promise.all(imgs.map(async i => { i.loading = 'eager'; await i.decode(); return [i.src, i.naturalWidth / i.getBoundingClientRect().width]; }));
     });
-    expect(datos.length).toBe(17);
+    expect(datos.length).toBe(20);
     for (const [src, densidad] of datos) expect(densidad, src).toBeGreaterThan(1.95);
   }
-  for (const pie of await page.locator('.parte-estampa figcaption, .lamina-historica figcaption').allInnerTexts()) expect(pie).toMatch(/(Hokusai|Hanasato|Harunobu|Harumachi|Kunisada|Kuniyoshi|Kunichika|Hiroshige|Busch).*Dominio público/s);
+  for (const pie of await page.locator('.parte-estampa figcaption, .lamina-historica figcaption').allInnerTexts()) expect(pie).toMatch(/(Hokusai|Hanasato|Harunobu|Harumachi|Kunisada|Kuniyoshi|Kunichika|Hiroshige|Kitazawa|McManus|Busch).*Dominio público/s);
 });
 
 test('la portada ofrece seguir donde se dejó', async ({ page }) => {

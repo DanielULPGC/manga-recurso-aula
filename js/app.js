@@ -19388,7 +19388,7 @@ document.querySelectorAll('.cur-table').forEach(tabla => {
 // si cambia el alto de la página. El desplazamiento animado recorría decenas de pantallas
 // y se detenía fuera de la sección.
 document.addEventListener('click', e => {
-  const a = e.target.closest('#portada a[href^="#"], #barraMovil a[href^="#"], #fabItems a[href^="#"], #partesNav a, #partesPie a');
+  const a = e.target.closest('#portada a[href^="#"], #barraMovil a[href^="#"], #fabItems a[href^="#"], #partesNav a, #partesPie a, .raices-indice a');
   const destino = a && document.getElementById(a.getAttribute('href').slice(1));
   if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   e.preventDefault();
